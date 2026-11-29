@@ -120,13 +120,16 @@ Bei jedem Lauf aktualisieren: `node jarvis/cockpit.js <kraftwerk-daten.json> ind
 ## Eingang
 
 - **29.11. Frage von Janis (Lauf-Chat):** «Machen Eiweiss-Tracker, Gewicht etc. so Sinn? Was kann man rausholen, fehlt etwas, das dem
-  Nutzer weiterhilft?» → beantwortet im Chat. Vorschläge (jeder mit Standard, Frist Di 1.12. 18:34, dann Monats-Check):
+  Nutzer weiterhilft?» → beantwortet im Chat. **Go von Janis 29.11.: «Kann so umgesetzt werden»** – alle 6 Punkte wie unten (Wasser: Go zum Entfernen gilt mit).
   1. «Was ist dran»: Übersicht schlägt das Training vor, das am längsten fehlt (Muskel-Balance), statt fester Reihenfolge → **bauen** (Vorschau).
   2. Gewicht: einmal pro Woche (Mo) auf der Übersicht fragen, Trend als Wochenmittel, im Monats-Check zusammen mit der Kraft deuten → **bauen**.
   3. Eiweiss: nach 2 Wochen mit eigenen Portionen (#38) Nutzung prüfen; wenn ungenutzt → Vorschlag 1-Tipp-Tagescheck → **abwarten**.
   4. Wasser: bringt für Muskelaufbau wenig, kostet Platz → **entfernen** (braucht Go, Standard: bleibt bis Go).
   5. Körpermasse: nur am Monatsanfang einmal anbieten statt dauernd sichtbar → **bauen**.
   6. Monats-Bilanz in der App (1 Screen: Trainings vs. Ziel, Kraft, Gewicht, was fehlte) → **Roadmap «Als Nächstes»**.
+- **29.11. Wunsch von Janis: Fitnesscoach in der App** – wie ein echter Personal Trainer: Tipps, Motivation, Übungen anpassen; auf
+  Profi-Niveau, nach aktuellen Studien, Aussagen müssen stimmen. Neuer grosser Bereich → zuerst Konzept/Mockups (Grenze: keine neuen
+  Dienste/Kosten, keine Daten ins öffentliche Repo). Rückfrage zur Umsetzungsart läuft im Lauf-Chat.
 
 ## Offene Fragen (Standard gilt ohne Antwort)
 
