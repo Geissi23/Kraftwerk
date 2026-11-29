@@ -129,7 +129,11 @@ Bei jedem Lauf aktualisieren: `node jarvis/cockpit.js <kraftwerk-daten.json> ind
      (P1–P16, Sofort-Hilfe-Regeln, `coach.json`-Format, Fach-Review durch zweiten Agenten), Mockups `docs/coach-mockups/`.
      **Schritt 2 fertig: PR #41 https://github.com/Geissi23/Kraftwerk/pull/41** (Sofort-Hilfe, Neu im Test «coach», Review-Agent,
      Befunde behoben). Kommt mit in die Sammel-Vorschau (siehe Offene Fragen).
-     Danach: Plan-Anpassung durch den Coach (Eingang 29.11. (a)–(c), Go): Split folgt echter Häufigkeit, Vorschläge mit «Übernehmen».
+     **(b) Split folgt Häufigkeit: PR #42 https://github.com/Geissi23/Kraftwerk/pull/42** (1–2×/Woche → Ganzkörper, ab 3 Rotation,
+     Hysterese 2,25/2,75; Review-Agent: Schwelle war falsch (2 statt 3) – behoben). Mit in die Sammel-Vorschau (#38–#42).
+     «Was ist dran» gab es schon (Rotation nach «am längsten her») → Körper-Punkt 1 damit erledigt.
+     Offen: (a) Tagesform im Training (schlechter Schlaf → 1 Satz weniger), (c) Plan-Vorschläge von Jarvis mit «Übernehmen»
+     (braucht `coach.json`, also zusammen mit Coach-Karte/-Seite), Wochenplan-Vorschlag Montag.
      Schritt 2 (erledigt): Sofort-Hilfe im Training bauen (Knopf «Coach» statt ⓘ, 6 Fragen, Antworten offline) → Vorschau. Danach Coach-Karte +
      Coach-Seite + `coach.json` lesen; dann Coach als Daueraufgabe (erste `coach.json` schreiben).
   0b. **Körper-Funktionen** (Go 29.11., siehe Eingang): «Was ist dran», Gewicht wöchentlich, Körpermasse monatlich, Wasser entfernen.
@@ -172,7 +176,7 @@ Bei jedem Lauf aktualisieren: `node jarvis/cockpit.js <kraftwerk-daten.json> ind
 - P20 Ernährung B–D → Standard **nicht umsetzen**, Frist Mo 30.11.
 - PR #37 Gewichtsschritt (in der Vorschau seit Sa 28.11. 13:36) → Standard **live**, Frist So 29.11. 13:34.
 - PR #38 Eigene Eiweiss-Portionen + PR #39 Aufwärmsätze speichern + PR #40 Aufwärmen bereit (Neu im Test): So 29.11. 13:34 nach #37
-  **gemeinsam** in die Vorschau (Sammel-Branch `jarvis/vorschau-38-41` = main + #38 + `jarvis/aufwaermen-bereit` (enthält #39) + #41
+  **gemeinsam** in die Vorschau (Sammel-Branch `jarvis/vorschau-38-42` = main + #38 + `jarvis/aufwaermen-bereit` (enthält #39) + #41 + #42
   Coach; Konflikt in `BETA`: beide Einträge `wuauto` und `coach` behalten)
   + ein Push «zum Ausprobieren» → Standard **live**, Frist Mo 30.11. 13:34. Reihenfolge beim Merge: #38, #39, dann #40 auf `main`
   umstellen (Basis ändern, mit main zusammenführen, CI abwarten) und mergen.
@@ -272,6 +276,7 @@ Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
 ## Log (ältere Einträge im Archiv)
 
+- 2026-11-29 (Sofort-Lauf): PR #42 Split nach Häufigkeit. Selbstkritisch: Schwelle selbst falsch aus der Abmachung übernommen (2 statt 3) – Abmachung vor dem Bauen wörtlich nachlesen.
 - 2026-11-29 (Sofort-Lauf, Fortsetzung): PR #41 Coach im Training (Review-Agent: 1 blockierend – Tausch löschte erledigte Sätze – behoben).
 
 - 2026-11-29 (Sofort-Lauf, Janis im Chat): Go Körper-Funktionen + Fitnesscoach («Jarvis als Coach», Sofort-Hilfe im Training);
