@@ -19,7 +19,8 @@ vereinfachen oder entfernen (Entfernen nur mit Go). Rückmeldungen an Janis ehrl
   (`preview/` schreibt nur der Workflow «Vorschau».)
 - Nie Daten löschen; Backup-, Sync- oder Datenformat-Änderungen nur mit Migrationspfad und neuen Feldern als optional.
 - Keine neuen externen Dienste, Konten oder Kosten.
-- Nie in `kraftwerk-daten` schreiben; keine Trainings- oder Gesundheitszahlen (auch keine Anzahlen) ins öffentliche Repo.
+- In `kraftwerk-daten` nur die eigene Datei `coach.json` schreiben (Go Janis 29.11.), alles andere dort nie anfassen; keine Trainings-
+  oder Gesundheitszahlen (auch keine Anzahlen) ins öffentliche Repo.
 - Hip Thrust, Kreuzheben (auch rumänisches) und MMA bleiben tabu.
 
 ## Trainingsdaten (Jarvis-Sync)
@@ -53,6 +54,19 @@ Bei jedem Lauf aktualisieren: `node jarvis/cockpit.js <kraftwerk-daten.json> ind
 `trainings.json`, `uebungen.json`, `muskeln.json` und `gewicht.json`. Diese als Asset hochladen
 (Artifact publish `asset: true`, `url` siehe oben). Danach mit ArtifactData `update` die Datensätze
 `datasets/<name>` auf die neue `source.url` und `updated.at` setzen, alte Assets löschen. Die Seite selbst nicht anfassen.
+
+## Fitnesscoach (Go von Janis 29.11.2026: «Jarvis als Coach», «setze es um»)
+
+- **Ziel:** wie ein echter Personal Trainer – Tipps, Motivation, Übungen und Plan anpassen, auf Profi-Niveau.
+- **Wie:** Jarvis wertet in den Arbeits-Läufen Trainings, Garmin und App-Notizen aus und schreibt `coach.json` ins private Repo
+  `kraftwerk-daten` (einzige Datei, die Jarvis dort schreibt). Die App liest sie wie `garmin.json` (nur lesen, Jarvis-Sync-Token).
+  Fragen stellt Janis per App-Notiz; Antwort im nächsten Lauf. Plan-Änderungen weiter per PR (Daueraufgabe 1), der Coach erklärt sie.
+- **Wahrheit:** jede Aussage mit Quelle (Meta-Analyse, systematische Übersicht oder Positionspapier, z. B. ACSM, ISSN) und
+  Evidenzstärke (stark / mittel / unsicher). Uneinigkeit offen sagen, nichts erfinden, keine medizinischen Diagnosen.
+  Wissensbasis als Doku unter `docs/coach-wissen.md` (öffentlich, ohne persönliche Daten), regelmässig mit neuen Studien prüfen.
+- **Ton:** kurz, direkt, ehrlich, motivierend ohne Floskeln; höchstens eine Hauptbotschaft pro Tag auf der Übersicht.
+- **Ablauf:** 1) Wissensbasis + `coach.json`-Format + Mockups (Coach-Karte Übersicht, Coach-Seite, Frage stellen) → Push mit Bildern,
+  Standard: ohne Einwand nach 24 h bauen. 2) App-Teil (Vorschau, Review-Agent). 3) Coach als Daueraufgabe in jedem Lauf.
 
 ## Arbeitsweise ab 27.11.2026 (Go von Janis: «ja alles»)
 
@@ -105,6 +119,8 @@ Bei jedem Lauf aktualisieren: `node jarvis/cockpit.js <kraftwerk-daten.json> ind
 ## Roadmap (Jetzt · Als Nächstes · Später – Jarvis arbeitet nur an «Jetzt», Janis verschiebt sonntags)
 
 - **Jetzt:**
+  0. **Fitnesscoach** (Go 29.11., siehe Abschnitt «Fitnesscoach»): Schritt 1 Wissensbasis, `coach.json`-Format, Mockups.
+  0b. **Körper-Funktionen** (Go 29.11., siehe Eingang): «Was ist dran», Gewicht wöchentlich, Körpermasse monatlich, Wasser entfernen.
   1. **Design v3 Etappe 2 Rest** (Go 26.11.): Aufwärm-Markierung als Datenfeld → PR #39 fertig (Review-Agent, Tests grün).
      Aufwärm-Vorschläge 40/60/80 % hinter «Neu im Test» → PR #40 fertig (auf #39 gestapelt, Review-Agent, Tests grün).
      Gewichtsschritt PR #37 in der Vorschau bis So 29.11. 13:34. Danach ist Etappe 2 komplett.
@@ -126,9 +142,10 @@ Bei jedem Lauf aktualisieren: `node jarvis/cockpit.js <kraftwerk-daten.json> ind
   3. Eiweiss: nach 2 Wochen mit eigenen Portionen (#38) Nutzung prüfen; wenn ungenutzt → Vorschlag 1-Tipp-Tagescheck → **abwarten**.
   4. Wasser: bringt für Muskelaufbau wenig, kostet Platz → **entfernen** (braucht Go, Standard: bleibt bis Go).
   5. Körpermasse: nur am Monatsanfang einmal anbieten statt dauernd sichtbar → **bauen**.
-  6. Monats-Bilanz in der App (1 Screen: Trainings vs. Ziel, Kraft, Gewicht, was fehlte) → **Roadmap «Als Nächstes»**.
+  6. Monats-Bilanz in der App (1 Screen: Trainings vs. Ziel, Kraft, Gewicht, was fehlte) → **Roadmap «Als Nächstes»** (passt zum Coach).
+  → Nicht erst ab 1.12.: Go ist da, Umsetzung ab dem nächsten Lauf (Roadmap «Jetzt» 0b), sichtbare Teile über die Vorschau.
 - **29.11. Wunsch von Janis: Fitnesscoach in der App** – wie ein echter Personal Trainer: Tipps, Motivation, Übungen anpassen; auf
-  Profi-Niveau, nach aktuellen Studien, Aussagen müssen stimmen. Neuer grosser Bereich → zuerst Konzept/Mockups (Grenze: keine neuen
+  Profi-Niveau, nach aktuellen Studien, Aussagen müssen stimmen. **«Setze es um» (29.11.)** → Roadmap «Jetzt» 0. Neuer grosser Bereich → zuerst Konzept/Mockups (Grenze: keine neuen
   Dienste/Kosten, keine Daten ins öffentliche Repo). **Entscheid Janis 29.11.: «Jarvis als Coach»** – Jarvis wertet in den Arbeits-Läufen
   Trainings, Garmin und Notizen aus und schreibt Coach-Nachrichten, Plan-Anpassungen und Technik-Tipps (mit Studienbeleg) in die App;
   Fragen per App-Notiz, Antwort im nächsten Lauf. **Ausnahme zur Grenze (Go Janis):** Jarvis darf die eigene Datei `coach.json` im
