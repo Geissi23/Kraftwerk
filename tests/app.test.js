@@ -103,21 +103,34 @@ async function runDevice(browserType, bname, devName, scheme) {
   ok(await p.evaluate(() => !!S.active), label + ': Training gestartet');
   // Neu im Test «Aufwärmen bereit»: Vorschlagszeile bei der ersten schweren Übung, Haken speichert alle (zählen nicht)
   if (await p.evaluate(() => (window.__BETA0 || []).some(b => b.id === 'wuauto'))) {
-    const wa = await p.evaluate(() => { BETA.push(...window.__BETA0.filter(b => b.id === 'wuauto')); const A = S.active, i = firstHeavy(); if (i < 0) return { skip: true };
-      const ex = A.exs[i]; if (!(topW(ex) > 0)) ex.rows.forEach(r => { r.w = 60; }); ex.wu = []; renderWorkout();
-      const a = activeSet(A); return { i, cur: a ? a.i : -1, pct: warmupSets(ex).every(x => /Stange|40 %|60 %|80 %/.test(x.t)), d: doneCount(A), v: vol(A) }; });
+    const calc = await p.evaluate(() => { const mk = (key, w) => ({ key, name: key, rows: [{ w, r: 8 }] }); const f = (key, w) => warmupSets(mk(key, w)).map(x => x.w + 'x' + x.r).join(',');
+      const bb = Object.keys(EX_LIB).find(k => isBarbell(mk(k, 50))), db = Object.keys(EX_LIB).find(k => gearOf(mk(k, 20)) === 'Kurzhantel');
+      const off = { bb50: bb && f(bb, 50) }; BETA.push(...window.__BETA0.filter(b => b.id === 'wuauto'));
+      const on = { bb50: bb && f(bb, 50), bb80: bb && f(bb, 80), db30: db && f(db, 30) }; S.beta = { wuauto: false }; const off2 = bb && f(bb, 50); S.beta = {};
+      return { bar: PL.bar, off, on, off2, bb: !!bb, db: !!db }; });
+    if (calc.bb) {
+      ok(calc.off.bb50 === calc.off2, label + ': Aufwärmen bereit aus = Prozente wie bisher');
+      ok(calc.on.bb50.startsWith(calc.bar + 'x10,') && calc.on.bb80 === '32.5x10,47.5x5,65x2', label + ': Aufwärmen bereit: Stange nur wenn 40 % darunter (' + calc.on.bb50 + ' / ' + calc.on.bb80 + ')');
+    }
+    if (calc.db) ok(calc.on.db30 === '12x10,18x5,24x2', label + ': Aufwärmen bereit: Kurzhantel in 2-kg-Schritten (' + calc.on.db30 + ')');
+    const wa = await p.evaluate(() => { const A = S.active, i = firstHeavy(); if (i < 0) return { skip: true };
+      const ex = A.exs[i], w0 = ex.rows.map(r => r.w); if (!(topW(ex) > 0)) ex.rows.forEach(r => { r.w = 60; }); ex.wu = []; WK_FOCUS = { id: A.id, i, j: 0 }; renderWorkout();
+      return { i, w0, d: doneCount(A), v: vol(A) }; });
     if (!wa.skip) {
       await p.waitForTimeout(150);
-      ok(wa.pct, label + ': Aufwärmen bereit nutzt 40/60/80 %');
-      const vis = await p.isVisible('#wkbody .wuline.sug');
-      if (wa.cur === wa.i) ok(vis, label + ': Aufwärmen bereit: Vorschlagszeile sichtbar');
-      if (vis) {
-        await shot('5a-aufwaermen-bereit');
-        await p.locator('#wkbody .wuline.sug [data-act="wuall"]').click(); await p.waitForTimeout(200);
-        ok(await p.evaluate(o => { const ex = S.active.exs[o.i]; return wuList(ex).length === warmupSets(ex).length && wuDone(ex).every(Boolean) && doneCount(S.active) === o.d && vol(S.active) === o.v && !document.querySelector('#wkbody .wuline.sug') && JSON.parse(localStorage.getItem('kraftwerk.v1')).active.exs[o.i].wu.length === wuList(ex).length; }, wa), label + ': Aufwärmen bereit: Haken speichert alle, zählt nicht');
-      }
-      await p.evaluate(i => { S.active.exs[i].wu = []; BETA.length = 0; persist(); renderWorkout(); }, wa.i); await p.waitForTimeout(150);
-    } else await p.evaluate(() => { BETA.length = 0; });
+      ok(await p.isVisible('#wkbody .wuline.sug'), label + ': Aufwärmen bereit: Vorschlagszeile sichtbar');
+      await shot('5a-aufwaermen-bereit');
+      await p.locator('#wkbody .wuline.sug [data-act="wutoggle"]').click(); await p.waitForTimeout(150);
+      ok(await p.evaluate(() => !!document.querySelector('#wkbody .wu') && !document.querySelector('#wkbody .wuline.sug') && !!document.querySelector('#wkbody .pill[data-act="wutoggle"][aria-expanded="true"]')), label + ': Aufwärmen bereit: Text öffnet Einzel-Abhaken');
+      await p.locator('#wkbody .pill[data-act="wutoggle"]').click(); await p.waitForTimeout(150);
+      ok(await p.evaluate(i => { const ex = S.active.exs[i], v0 = document.querySelector('#wusug' + i + ' [data-act="wuall"]').dataset.v; for (let k = 0; k < 4; k++) ACT.step({ dataset: { i: String(i), j: '0', d: '1', f: 'w' } });
+        const b = document.querySelector('#wusug' + i + ' [data-act="wuall"]'); return !!b && b.dataset.v === warmupSets(ex).map(x => x.w + 'x' + x.r).join(',') && b.dataset.v !== v0; }, wa.i), label + ': Aufwärmen bereit: Zeile folgt dem Gewicht');
+      await p.locator('#wkbody .wuline.sug [data-act="wuall"]').click(); await p.waitForTimeout(200);
+      ok(await p.evaluate(o => { const ex = S.active.exs[o.i]; return wuList(ex).length === warmupSets(ex).length && wuDone(ex).every(Boolean) && doneCount(S.active) === o.d && vol(S.active) === o.v && !document.querySelector('#wkbody .wuline.sug') && JSON.parse(localStorage.getItem('kraftwerk.v1')).active.exs[o.i].wu.length === wuList(ex).length; }, wa), label + ': Aufwärmen bereit: Haken speichert alle, zählt nicht');
+      ok(await p.evaluate(i => { const ex = S.active.exs[i]; ex.wu = []; S.beta = { wuauto: false }; renderWorkout(); const r = !document.querySelector('#wkbody .wuline.sug'); S.beta = {}; return r; }, wa.i), label + ': Aufwärmen bereit aus: keine Vorschlagszeile');
+      await p.evaluate(o => { const ex = S.active.exs[o.i]; ex.wu = []; ex.rows.forEach((r, k) => { r.w = o.w0[k]; }); WK_FOCUS = null; persist(); renderWorkout(); }, wa); await p.waitForTimeout(150);
+    }
+    await p.evaluate(() => { BETA.length = 0; S.beta = {}; persist(); renderWorkout(); });
   }
   const confirm = async () => {
     const rir = p.locator('#wk [data-act="rir"][data-v="2"]').first();
