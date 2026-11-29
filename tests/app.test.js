@@ -86,6 +86,27 @@ async function runDevice(browserType, bname, devName, scheme) {
   ok(sp.hi && sp.three, label + ': Coach: ab 3×/Woche Rotation (am längsten her)');
   ok(sp.lo && sp.dom, label + ': Coach: 1×/Woche → Ganzkörper mit Begründung');
   ok(sp.none && sp.noGk, label + ': Coach: ohne Trainings / ohne Ganzkörper in der Rotation keine Regel');
+  // Körper-Rhythmus: Gewicht einmal pro Woche, Körpermasse am Monatsanfang (feste Uhrzeit: Mi 2.12.2026)
+  const kr = await p.evaluate(() => { const RD = Date, T = new RD(2026, 11, 2, 9).getTime(), BW = S.bodyweight, MS = S.measures, o = {};
+    const keep = ['kraftwerk.bwskip', 'kraftwerk.msskip'].map(k => [k, localStorage.getItem(k)]);
+    window.Date = class extends RD { constructor(...a) { super(...(a.length ? a : [T])); } static now() { return T; } };
+    try {
+      keep.forEach(([k]) => localStorage.removeItem(k)); BWQ = null;
+      S.bodyweight = [{ d: '2026-11-27', kg: 80 }]; o.due = /bwqsave/.test(bwQuick());
+      S.bodyweight = [{ d: '2026-11-27', kg: 80 }, { d: '2026-11-30', kg: 80.2 }]; o.done = bwQuick() === '';
+      S.bodyweight = [{ d: '2026-11-27', kg: 80 }]; ACT.bwqskip(); o.skip = bwQuick() === '';
+      S.bodyweight = [{ d: '2026-10-05', kg: 79 }, { d: '2026-10-07', kg: 79.4 }, { d: '2026-11-02', kg: 80 }, { d: '2026-11-30', kg: 80.6 }];
+      o.mean = bwWeekMeans(S.bodyweight).length === 3 && /Wochenmittel \+0,15 kg\/Woche \(4 Wo/.test(weightCard());
+      S.measures = []; o.mq = /msqskip/.test(measQuick());
+      S.measures = [{ d: '2026-12-01', taille: 80 }]; o.mqDone = measQuick() === '' && /ab 1\. Januar/.test(measureCard());
+      S.measures = []; ACT.msqskip(); o.mqSkip = measQuick() === '';
+      localStorage.removeItem('kraftwerk.msskip'); window.Date = class extends RD { constructor(...a) { super(...(a.length ? a : [T + 8 * 864e5])); } static now() { return T + 8 * 864e5; } };
+      o.mqLate = measQuick() === '' && /Am Monatsanfang/.test(measureCard());
+    } finally { window.Date = RD; S.bodyweight = BW; S.measures = MS; BWQ = null; keep.forEach(([k, v]) => v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v)); render(); }
+    return o; });
+  ok(kr.due && kr.done && kr.skip, label + ': Gewicht: Karte bis zum Eintrag dieser Woche, × gilt für die Woche' + JSON.stringify(kr));
+  ok(kr.mean, label + ': Gewicht: Trend als Wochenmittel');
+  ok(kr.mq && kr.mqDone && kr.mqSkip && kr.mqLate, label + ': Körpermasse nur am Monatsanfang (1.–7.), einmal pro Monat');
   const shot = async n => { if (OUT) await p.screenshot({ path: path.join(OUT, `${bname}-${devName.replace(/\s/g, '')}-${scheme}-${n}.png`) }); };
 
   // Alle Screens
