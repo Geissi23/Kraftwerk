@@ -113,6 +113,28 @@ Ausgelagert am 27.11.2026 (Einrichtung neue Arbeitsweise). Nur zum Nachschlagen;
 
 ## Tagesprotokolle bis 27.11.2026
 
+### Fr 27.11.2026 – Arbeits-Lauf 13:34
+
+- PR #36 https://github.com/Geissi23/Kraftwerk/pull/36 – Abschluss-Screen wie Mockup 5 (Vollbild: Name, Training der Woche, Dauer/Sätze/
+  Ø Wdh im Tank, Rekorde mit bestem Satz, Vergleich zum letzten Mal). Tests grün, Vorschau steht. Testen: in der Vorschau ein Training
+  beenden. Ohne Einwand live am Sa 28.11. ab 13:34.
+- Kritischer Blick: alter Abschluss hatte 4 Kacheln plus 3 Textzeilen (XP, Prozent, «so viel wie …») – zu viel Text für den Moment nach
+  dem Training. Jetzt eine Aussage pro Zeile.
+- Daueraufgaben: Jarvis-Sync ok (heute 13:21), Garmin-Sync heute noch nicht (üblich Nachmittag), Erholung unverändert → **normal**.
+  Keine neuen Trainings → Daten aufräumen / Plan pflegen nichts. Cockpit: Morgenlauf.
+
+### Fr 27.11.2026 – Arbeits-Lauf 18:34
+
+- PR #37 https://github.com/Geissi23/Kraftwerk/pull/37 – Gewichtsschritt pro Übung: im Übungsmenü «Gewichtsschritt · x kg» (1–10 kg
+  oder Standard). Wirkt auf +/−, Ziel-Gewicht, «Nächster Satz», Comeback, Aufwärmen, Deload. Optionales Feld `wstep` mit Migration.
+  Review-Agent: keine blockierenden Befunde; behoben: 1,25-kg-Werte wurden auf 0,1 gerundet/angezeigt, nur gültige Schritte zulassen,
+  Test hing vom gestarteten Training ab. Bewusst so: Kurzhanteln steigen jetzt um 2 kg (wie die Tafel) statt 2,5.
+  Noch nicht in der Vorschau (dort steht #36 bis morgen 13:34). Kein Push (nichts live, keine neue Entscheidung).
+- Kritischer Blick: Übungsmenü hat jetzt 13 Knöpfe – zu viel für «eine Aktion pro Screen». Kandidat zum Vereinfachen (Gruppen oder
+  seltene Punkte nach unten), aber erst mit Nutzungszahlen.
+- Daueraufgaben: Jarvis-Sync zuletzt 13:21 (keine neuen Trainings, ok), Garmin-Sync heute 2× ok. Erholung: HRV ausgeglichen, Schlaf
+  etwas kurz → **normal**. App-Notizen: keine neuen. Daten aufräumen / Plan pflegen: nichts. Cockpit: Morgenlauf.
+
 Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo). Der Bericht-Lauf liest sie selbst aus `kraftwerk-daten`.
 
 ### Fr 27.11.2026 – Arbeits-Lauf (08:35) – Design v3 Etappe 4 + 5 (Berichtenswert: **ja**)

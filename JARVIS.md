@@ -139,7 +139,7 @@ Bei jedem Lauf aktualisieren: `node jarvis/cockpit.js <kraftwerk-daten.json> ind
   0b. **Körper-Funktionen** (Go 29.11., siehe Eingang): «Was ist dran», Gewicht wöchentlich, Körpermasse monatlich, Wasser entfernen.
   1. **Design v3 Etappe 2 Rest** (Go 26.11.): Aufwärm-Markierung als Datenfeld → PR #39 fertig (Review-Agent, Tests grün).
      Aufwärm-Vorschläge 40/60/80 % hinter «Neu im Test» → PR #40 fertig (auf #39 gestapelt, Review-Agent, Tests grün).
-     Gewichtsschritt PR #37 in der Vorschau bis So 29.11. 13:34. Danach ist Etappe 2 komplett.
+     Gewichtsschritt PR #37 live seit So 29.11. 13:35. #38–#40 in der Sammel-Vorschau bis Mo 30.11. 13:34 → dann ist Etappe 2 komplett.
   2. **Nutzung lernen – erste Auswertung:** welche Bereiche (Fotos, Rückblick, Level/Abzeichen, Körpermasse, Notizen, Geräte-Einstellungen,
      Scheibenrechner) werden genutzt? Erste Sicht 27.11.: Körpermasse/Zielgewicht noch nie, Notizen und Geräte-Einstellungen ja,
      Eiweiss/Wasser erst seit heute live. Fotos, Rückblick, Level, Scheibenrechner hinterlassen keine Spur → Nutzungszähler (Frage offen).
@@ -174,12 +174,11 @@ Bei jedem Lauf aktualisieren: `node jarvis/cockpit.js <kraftwerk-daten.json> ind
 - Squat-Aufwärmsätze vom 23.11. als Arbeitssätze erfasst → Standard **so lassen**, Frist Mo 30.11.
 - Supersätze im Wechsel oder nacheinander → Standard **im Wechsel lassen**, Frist Mo 30.11.
 - P20 Ernährung B–D → Standard **nicht umsetzen**, Frist Mo 30.11.
-- PR #37 Gewichtsschritt (in der Vorschau seit Sa 28.11. 13:36) → Standard **live**, Frist So 29.11. 13:34.
-- PR #38 Eigene Eiweiss-Portionen + PR #39 Aufwärmsätze speichern + PR #40 Aufwärmen bereit (Neu im Test): So 29.11. 13:34 nach #37
-  **gemeinsam** in die Vorschau (Sammel-Branch `jarvis/vorschau-38-42` = main + #38 + `jarvis/aufwaermen-bereit` (enthält #39) + #41 + #42
-  Coach; Konflikt in `BETA`: beide Einträge `wuauto` und `coach` behalten)
-  + ein Push «zum Ausprobieren» → Standard **live**, Frist Mo 30.11. 13:34. Reihenfolge beim Merge: #38, #39, dann #40 auf `main`
-  umstellen (Basis ändern, mit main zusammenführen, CI abwarten) und mergen.
+- PR #38 Eiweiss-Portionen, #39 Aufwärmsätze, #40 Aufwärmen bereit, #41 Coach im Training, #42 Split nach Häufigkeit: **seit So 29.11.
+  13:40 gemeinsam in der Vorschau** (Branch `jarvis/vorschau-38-42` = main inkl. #37 + alle fünf, Konflikte gelöst, Tests lokal grün)
+  → Standard **live**, Frist Mo 30.11. 13:34. Beim Merge: jeden PR-Branch mit `main` zusammenführen (Konflikte wie im Sammel-Branch:
+  Feldlisten vereinigen, `BETA` beide Einträge, Aufwärmen `step=wStep(ex)` + `wuPct(false)`, Tests aneinanderhängen), CI abwarten, mergen
+  in Reihenfolge #38, #39, #40 (Basis auf main), #41, #42. Am Ende muss `main` inhaltlich gleich dem Sammel-Branch sein (`git diff`).
 - **29.11. Janis: «Wie ist es mit den Trainingstipps – werden die Trainings angepasst, wo bringt es am meisten?»** → im Chat beantwortet.
   Vorschläge (Standard + Frist Mo 30.11. 18:34): (a) Coach passt den Plan selbst an statt nur Tipps zu geben, auf 3 Ebenen: pro
   Training (Ziel-Gewicht/Wdh, an Tagesform angepasst), pro Woche (Wochenplan Mo), alle 4–6 Wochen (Block: Wdh-Bereiche, Tausch bei
@@ -196,6 +195,18 @@ Bei jedem Lauf aktualisieren: `node jarvis/cockpit.js <kraftwerk-daten.json> ind
 ## Tagesprotokoll
 
 Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
+
+### So 29.11.2026 – Arbeits-Lauf 13:34
+
+- PR #37 https://github.com/Geissi23/Kraftwerk/pull/37 gemergt (Frist ohne Einwand abgelaufen, CI grün), Pages veröffentlicht – der
+  Gewichtsschritt pro Übung ist live. Rückgängig: «PR #37 rückgängig».
+- Sammel-Vorschau #38–#42 steht: https://geissi23.github.io/Kraftwerk/preview/ (Konflikte mit #37 in Feldlisten, `BETA`, Aufwärm-Schritt und
+  Tests gelöst; Tests lokal iPhone 13 hell/dunkel grün, keine Konsolenfehler). Push «zum Ausprobieren». Ohne Einwand live Mo 30.11. 13:34.
+- Kritischer Blick: Fünf PRs, alle aus demselben alten `main`, kollidieren jetzt einzeln mit #37 – das Stapeln verdoppelt die Konfliktarbeit
+  (einmal im Sammel-Branch, nochmals beim Merge). Künftig neue PRs direkt auf dem jeweils neuesten Stand bauen und nach jedem Merge die
+  offenen PR-Branches sofort nachziehen.
+- Daueraufgaben: Jarvis-Sync zuletzt heute 09:59 (kein neues Training seit 25.11.; ab Mo prüfen). Garmin-Sync gestern ok, heute noch nicht
+  (üblich Nachmittag) → **normal**. App-Notizen: keine neuen. Daten aufräumen / Plan pflegen: nichts. Coach-Daueraufgabe startet nach #41 live.
 
 ### So 29.11.2026 – Arbeits-Lauf 08:34
 
@@ -234,28 +245,6 @@ Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
   heute noch nicht (üblich Nachmittag). Erholung unverändert → **normal**. App-Notizen: keine neuen (die zwei vom 25.11. sind mit PR #22
   erledigt). Daten aufräumen / Plan pflegen: nichts. Cockpit: Morgenlauf.
 
-### Fr 27.11.2026 – Arbeits-Lauf 13:34
-
-- PR #36 https://github.com/Geissi23/Kraftwerk/pull/36 – Abschluss-Screen wie Mockup 5 (Vollbild: Name, Training der Woche, Dauer/Sätze/
-  Ø Wdh im Tank, Rekorde mit bestem Satz, Vergleich zum letzten Mal). Tests grün, Vorschau steht. Testen: in der Vorschau ein Training
-  beenden. Ohne Einwand live am Sa 28.11. ab 13:34.
-- Kritischer Blick: alter Abschluss hatte 4 Kacheln plus 3 Textzeilen (XP, Prozent, «so viel wie …») – zu viel Text für den Moment nach
-  dem Training. Jetzt eine Aussage pro Zeile.
-- Daueraufgaben: Jarvis-Sync ok (heute 13:21), Garmin-Sync heute noch nicht (üblich Nachmittag), Erholung unverändert → **normal**.
-  Keine neuen Trainings → Daten aufräumen / Plan pflegen nichts. Cockpit: Morgenlauf.
-
-### Fr 27.11.2026 – Arbeits-Lauf 18:34
-
-- PR #37 https://github.com/Geissi23/Kraftwerk/pull/37 – Gewichtsschritt pro Übung: im Übungsmenü «Gewichtsschritt · x kg» (1–10 kg
-  oder Standard). Wirkt auf +/−, Ziel-Gewicht, «Nächster Satz», Comeback, Aufwärmen, Deload. Optionales Feld `wstep` mit Migration.
-  Review-Agent: keine blockierenden Befunde; behoben: 1,25-kg-Werte wurden auf 0,1 gerundet/angezeigt, nur gültige Schritte zulassen,
-  Test hing vom gestarteten Training ab. Bewusst so: Kurzhanteln steigen jetzt um 2 kg (wie die Tafel) statt 2,5.
-  Noch nicht in der Vorschau (dort steht #36 bis morgen 13:34). Kein Push (nichts live, keine neue Entscheidung).
-- Kritischer Blick: Übungsmenü hat jetzt 13 Knöpfe – zu viel für «eine Aktion pro Screen». Kandidat zum Vereinfachen (Gruppen oder
-  seltene Punkte nach unten), aber erst mit Nutzungszahlen.
-- Daueraufgaben: Jarvis-Sync zuletzt 13:21 (keine neuen Trainings, ok), Garmin-Sync heute 2× ok. Erholung: HRV ausgeglichen, Schlaf
-  etwas kurz → **normal**. App-Notizen: keine neuen. Daten aufräumen / Plan pflegen: nichts. Cockpit: Morgenlauf.
-
 ### Sa 28.11.2026 – Arbeits-Lauf 08:34
 
 - PR #38 https://github.com/Geissi23/Kraftwerk/pull/38 – Eigene Eiweiss-Portionen: Fortschritt › Körper › Eiweiss & Wasser › Ändern →
@@ -276,6 +265,8 @@ Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
 ## Log (ältere Einträge im Archiv)
 
+- 2026-11-29 (Arbeits-Lauf 13:34): PR #37 live, Sammel-Vorschau #38–#42. Selbstkritisch: gestapelte PRs aus altem main kosten doppelte
+  Konfliktarbeit – offene PR-Branches nach jedem Merge sofort nachziehen.
 - 2026-11-29 (Sofort-Lauf): PR #42 Split nach Häufigkeit. Selbstkritisch: Schwelle selbst falsch aus der Abmachung übernommen (2 statt 3) – Abmachung vor dem Bauen wörtlich nachlesen.
 - 2026-11-29 (Sofort-Lauf, Fortsetzung): PR #41 Coach im Training (Review-Agent: 1 blockierend – Tausch löschte erledigte Sätze – behoben).
 
