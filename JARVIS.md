@@ -125,7 +125,10 @@ Bei jedem Lauf aktualisieren: `node jarvis/cockpit.js <kraftwerk-daten.json> ind
 ## Roadmap (Jetzt · Als Nächstes · Später – Jarvis arbeitet nur an «Jetzt», Janis verschiebt sonntags)
 
 - **Jetzt:**
-  0. **Fitnesscoach** (Go 29.11., siehe Abschnitt «Fitnesscoach»): Schritt 1 Wissensbasis, `coach.json`-Format, Mockups.
+  0. **Fitnesscoach** (Go 29.11., siehe Abschnitt «Fitnesscoach»): Schritt 1 erledigt 29.11. (Sofort-Lauf): `docs/coach-wissen.md`
+     (P1–P16, Sofort-Hilfe-Regeln, `coach.json`-Format, Fach-Review durch zweiten Agenten), Mockups `docs/coach-mockups/`.
+     Schritt 2: Sofort-Hilfe im Training bauen (Knopf «Coach» statt ⓘ, 6 Fragen, Antworten offline) → Vorschau. Danach Coach-Karte +
+     Coach-Seite + `coach.json` lesen; dann Coach als Daueraufgabe (erste `coach.json` schreiben).
   0b. **Körper-Funktionen** (Go 29.11., siehe Eingang): «Was ist dran», Gewicht wöchentlich, Körpermasse monatlich, Wasser entfernen.
   1. **Design v3 Etappe 2 Rest** (Go 26.11.): Aufwärm-Markierung als Datenfeld → PR #39 fertig (Review-Agent, Tests grün).
      Aufwärm-Vorschläge 40/60/80 % hinter «Neu im Test» → PR #40 fertig (auf #39 gestapelt, Review-Agent, Tests grün).
@@ -169,6 +172,7 @@ Bei jedem Lauf aktualisieren: `node jarvis/cockpit.js <kraftwerk-daten.json> ind
   **gemeinsam** in die Vorschau (Sammel-Branch `jarvis/vorschau-38-40` = main + #38 + `jarvis/aufwaermen-bereit`, das #39 enthält)
   + ein Push «zum Ausprobieren» → Standard **live**, Frist Mo 30.11. 13:34. Reihenfolge beim Merge: #38, #39, dann #40 auf `main`
   umstellen (Basis ändern, mit main zusammenführen, CI abwarten) und mergen.
+- Coach-Mockups (29.11., Janis hat sie im Chat bekommen) → Standard **so bauen**, Frist Mo 30.11. 13:34.
 - Nutzungszähler (neues optionales Feld `use` in der Sicherung: wie oft Fotos, Rückblick, Level, Scheibenrechner usw. geöffnet werden;
   nur Zähler) → Standard **einbauen**, Frist Mo 30.11. 18:34.
 
@@ -254,6 +258,11 @@ Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 - [ ] Verwaister Branch `jarvis/ci-test-probe` auf GitHub (Löschen über den Proxy nicht möglich) – Janis kann ihn bei Gelegenheit löschen.
 
 ## Log (ältere Einträge im Archiv)
+
+- 2026-11-29 (Sofort-Lauf, Janis im Chat): Go Körper-Funktionen + Fitnesscoach («Jarvis als Coach», Sofort-Hilfe im Training);
+  Schritt 1 Coach fertig (Wissensbasis + Mockups). Lauf-Anweisung angepasst (Jarvis darf `coach.json` schreiben).
+- 2026-11-29 (selbstkritisch): Meine erste Wissensbasis hatte bei Schmerz keine Notfallzeichen und mehrere Quellen falsch zugeordnet
+  (Blogartikel als Studie, veraltetes ACSM-Papier) – erst der Fach-Review hat es gefunden. Wissen immer gegenprüfen lassen.
 
 - 2026-11-29 (Arbeits-Lauf 08:34): PR #40 Aufwärmen bereit (Neu im Test, Review-Agent, Befunde behoben), Cockpit-Zeitstempel.
 - 2026-11-29 (selbstkritisch): Mein erster Test prüfte je nach Trainingsplan still gar nichts (`if (vis)`) – Tests nie an Bedingungen
