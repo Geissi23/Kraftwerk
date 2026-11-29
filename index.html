@@ -2127,27 +2127,32 @@ const cLast=ex=>{const d=ex.rows.filter(r=>r.done);return d[d.length-1]||null;};
 const cOpenW=ex=>{const r=ex.rows.find(r=>!r.done)||cLast(ex);return r?num(r.w):0;};
 /* neues Gewicht: pct (0–0.10) in Richtung dir, mindestens ein Schritt, auf den Gewichtsschritt gerundet */
 function cAdj(ex,w,pct,dir){const st=wStep(ex);let n=rnd(w*(1+dir*Math.min(.1,pct)),st);if(dir<0&&n>=w)n=w-st;if(dir>0&&n<=w)n=w+st;return Math.max(0,Math.round(n*100)/100);}
-ACT.coach=b=>{const c=cEx(b);if(!c)return;const {i,ex}=c;const L=cLast(ex),dn=ex.rows.filter(r=>r.done).length;
+const cOpen=ex=>ex.rows.some(r=>!r.done);
+ACT.coach=b=>{const c=cEx(b);if(!c)return;const {i,ex}=c;const L=cLast(ex),dn=ex.rows.filter(r=>r.done).length,op=cOpen(ex);
   openSheet(`<h2>Coach</h2><div class="muted small">${esc(ex.name)} · ${L?`Satz ${dn} von ${ex.rows.length}: ${fmtN(num(L.w))} kg × ${num(L.r)}`:`${ex.sets} × ${ex.repMin===ex.repMax?ex.repMin:ex.repMin+'–'+ex.repMax}`}</div>
     <div class="cq">
-      <button data-act="cschwer" data-i="${i}">Zu schwer<span>Gewicht anpassen</span></button>
+      ${op?`<button data-act="cschwer" data-i="${i}">Zu schwer<span>Gewicht anpassen</span></button>
       <button data-act="cleicht" data-i="${i}">Zu leicht<span>Gewicht anpassen</span></button>
       <button data-act="cbesetzt" data-i="${i}">Gerät besetzt<span>Alternative</span></button>
-      <button data-act="czwickt" data-i="${i}">Zwickt<span>Leichter oder tauschen</span></button>
+      <button data-act="czwickt" data-i="${i}">Zwickt<span>Leichter oder tauschen</span></button>`:''}
       ${EX_LIB[ex.key]?`<button data-act="exinfo" data-i="${i}">Technik<span>3 Punkte</span></button>`:''}
       <button data-act="cpause" data-i="${i}">Pause<span>Wie lange?</span></button>
       <button data-act="csatz" data-i="${i}">Noch ein Satz?<span>Lohnt es sich</span></button>
     </div>
     <div class="btnrow"><button class="btn ghost" data-act="closesheet">Schliessen</button></div>`);};
-function cWeight(b,dir){const c=cEx(b);if(!c)return;const {i,ex}=c;const L=cLast(ex),lo=ex.repMin,hi=ex.repMax;
-  const w0=L?num(L.w):cOpenW(ex);
+function cWeight(b,dir){const c=cEx(b);if(!c)return;const {i,ex}=c;let L=cLast(ex);const lo=ex.repMin,hi=ex.repMax;
+  if(L&&!(num(L.r)>0))L=null;
+  const w0=L&&num(L.w)>0?num(L.w):cOpenW(ex);
   if(!(w0>0)){openSheet(`<h2>${dir<0?'Zu schwer':'Zu leicht'}</h2><p class="muted">Ohne Gewicht: ${dir<0?'Wdh reduzieren oder eine leichtere Variante wählen.':'mehr Wdh, langsamer absenken oder eine schwerere Variante.'}</p><div class="btnrow">${cBack(i)}</div>`);return;}
   let off=0,why='',rirx=false;
   if(L){const r=num(L.r);off=dir<0?lo-r:r-hi;if(dir>0&&off<1&&L.rir!=null&&L.rir>=3){off=1;rirx=true;}}
   if(L&&off<=1&&dir<0&&off>0){openSheet(`<h2>Zu schwer</h2><div class="muted small">${esc(ex.name)} · ${fmtN(w0)} kg × ${num(L.r)} (Ziel ${lo}–${hi})</div>
     <div class="cans"><span class="eyebrow">Gewicht halten</span><span class="big">${fmtN(w0)} KG</span><p>Nur 1 Wdh unter dem Bereich – dranbleiben, ein paar Wdh weniger sind ok. Nächstes Mal kommt die Wdh.</p></div>
     ${cSrc('unsicher','Praxisregel · Nähe zum Versagen zählt, nicht das Gewicht')}<div class="btnrow">${cBack(i)}</div>`);return;}
-  if(L&&off<=0){why=dir<0?`Du warst im Bereich (${num(L.r)} Wdh). Fühlt es sich trotzdem zu schwer an: einen Schritt runter.`:`Du warst im Bereich (${num(L.r)} Wdh). Für mehr Gewicht erst ans obere Ende (${hi}) kommen.`;off=1;}
+  if(L&&off<=0&&dir>0){openSheet(`<h2>Zu leicht</h2><div class="muted small">${esc(ex.name)} · ${fmtN(w0)} kg × ${num(L.r)} (Ziel ${lo}–${hi})</div>
+    <div class="cans"><span class="eyebrow">Gewicht halten</span><span class="big">${fmtN(w0)} KG</span><p>${num(L.r)<hi?`Erst die Wdh steigern bis ${hi}, dann kommt mehr Gewicht.`:`Du bist am oberen Ende – ab dem nächsten Training mehr Gewicht.`} Fühlt es sich leicht an: näher ans Limit gehen (1–2 Wdh Reserve).</p></div>
+    ${cSrc('unsicher','Doppelte Progression · Praxisregel')}<div class="btnrow">${cBack(i)}</div>`);return;}
+  if(L&&off<=0){why=num(L.r)>hi?`Du hast sogar ${num(L.r)} Wdh geschafft. Fühlt es sich trotzdem zu schwer an: einen Schritt runter.`:`Du warst im Bereich (${num(L.r)} Wdh). Fühlt es sich trotzdem zu schwer an: einen Schritt runter.`;off=1;}
   else if(!L)why=dir<0?'Noch kein Satz eingetragen – ein Schritt runter für den Einstieg.':'Noch kein Satz eingetragen – ein Schritt rauf, dann am ersten Satz prüfen.';
   else if(rirx)why='Noch 3+ Wdh Reserve – so zählt der Satz wenig. Ein Schritt rauf, damit du wieder nahe ans Limit kommst.';
   else why=dir<0?`${off} Wdh unter dem Bereich → rund ${Math.min(10,off*3)} % leichter, damit du ${lo}–${hi} nahe am Limit schaffst.`:`${off} Wdh über dem Bereich → rund ${Math.min(10,off*3)} % schwerer, damit die Sätze wieder ${lo}–${hi} Wdh nahe am Limit sind.`;
@@ -2157,11 +2162,18 @@ function cWeight(b,dir){const c=cEx(b);if(!c)return;const {i,ex}=c;const L=cLast
     ${cSrc('unsicher','Praxisregel 2–4 % pro Wdh, max. 10 % · Nähe zum Versagen: mittel')}
     <div class="btnrow"><button class="btn" data-act="csetw" data-i="${i}" data-w="${nw}">Auf ${fmtN(nw)} kg setzen</button>${cBack(i)}</div>`);}
 ACT.cschwer=b=>cWeight(b,-1);ACT.cleicht=b=>cWeight(b,1);
-ACT.csetw=b=>{const c=cEx(b);if(!c)return;const w=num(b.dataset.w);c.ex.rows.forEach(r=>{if(!r.done)r.w=w;});persist();closeSheet();renderWorkout();updateWk();toast('Offene Sätze auf '+fmtN(w)+' kg');};
-function cAlts(ex){const e=EX_LIB[ex.key];return ((e&&e.a)||[]).filter(n=>!C_TABU.test(n)&&exKey(n)!==ex.key).slice(0,3);}
+ACT.csetw=b=>{const c=cEx(b);if(!c||!cOpen(c.ex))return;const w=num(b.dataset.w);c.ex.rows.forEach(r=>{if(!r.done)r.w=w;});persist();closeSheet();renderWorkout();updateWk();toast('Offene Sätze auf '+fmtN(w)+' kg');};
+function cAlts(ex){const e=EX_LIB[ex.key],have=new Set(S.active?S.active.exs.map(x=>x.key):[]);
+  return ((e&&e.a)||[]).filter(n=>{const k=exKey(n),x=EX_LIB[k];return !C_TABU.test(n)&&k!==ex.key&&!have.has(k)&&(!x||!e.bp||x.bp.some(b=>e.bp.includes(b)));}).slice(0,3);}
+/* Tauschen ohne Datenverlust: erledigte Sätze bleiben, die Alternative kommt direkt dahinter */
+ACT.cswap=b=>{const c=cEx(b);if(!c)return;const {i,ex}=c,name=b.dataset.name;
+  const nx=buildEx({name,sets:Math.max(1,ex.rows.filter(r=>!r.done).length),repMin:ex.repMin,repMax:ex.repMax,rest:ex.rest,ss:ex.ss});
+  const dn=ex.rows.filter(r=>r.done);
+  if(dn.length){ex.rows=dn;ex.sets=dn.length;S.active.exs.splice(i+1,0,nx);}else S.active.exs[i]=nx;
+  WK_FOCUS=null;LAST_DONE=null;persist();closeSheet();renderWorkout();updateWk();toast('Für heute: '+name);};
 function cAltBtns(i,ex){const a=cAlts(ex);if(!a.length)return '<p class="muted small">Keine passende Alternative in der Bibliothek – über ··· eine Übung hinzufügen.</p>';
   return `<div class="cq one">${a.map(n=>{const k=exKey(n),h=gymOnly().slice().reverse().find(w=>w.exs.some(x=>x.key===k&&x.rows.some(r=>r.done))),x=h&&h.exs.find(x=>x.key===k),tw=x?Math.max(...x.rows.filter(r=>r.done).map(r=>num(r.w))):0;
-    return `<button data-act="swaptoday" data-i="${i}" data-name="${esc(n)}">${esc(n)}<span>${tw>0?'Zuletzt '+fmtN(tw)+' kg':'Neu: leicht beginnen, 3 Wdh Reserve'}</span></button>`;}).join('')}</div>`;}
+    return `<button data-act="cswap" data-i="${i}" data-name="${esc(n)}">${esc(n)}<span>${tw>0?'Zuletzt '+fmtN(tw)+' kg':'Neu: leicht beginnen, 3 Wdh Reserve'}</span></button>`;}).join('')}</div>`;}
 ACT.cbesetzt=b=>{const c=cEx(b);if(!c)return;const {i,ex}=c;
   openSheet(`<h2>Gerät besetzt</h2><div class="muted small">${esc(ex.name)} · gleicher Muskel, nur für heute</div>${cAltBtns(i,ex)}${cSrc('','Gleiche Muskelgruppe, ähnliche Belastung')}<div class="btnrow">${cBack(i)}</div>`);};
 ACT.czwickt=b=>{const c=cEx(b);if(!c)return;const {i,ex}=c;const w=cOpenW(ex),nw=w>0?cAdj(ex,w,.1,-1):0;
@@ -2171,9 +2183,10 @@ ACT.czwickt=b=>{const c=cEx(b);if(!c)return;const {i,ex}=c;const w=cOpenW(ex),nw
       ${cAlts(ex).length?`<button data-act="cbesetzt" data-i="${i}">Übung tauschen<span>${esc(cAlts(ex).join(' · '))}</span></button>`:''}
       <button data-act="cweg" data-i="${i}">Für heute weglassen<span>Übung überspringen, wird für Jarvis notiert</span></button>
     </div>${cSrc('','Gelenk oder stechend → lieber tauschen oder weglassen.')}<div class="btnrow">${cBack(i)}</div>`);};
-ACT.cweg=b=>{const c=cEx(b);if(!c)return;const {ex}=c;
+ACT.cweg=b=>{const c=cEx(b);if(!c||!cOpen(c.ex))return;const {ex}=c;
   if(ex.rows.some(r=>r.done)){ex.rows=ex.rows.filter(r=>r.done);ex.sets=ex.rows.length;}else S.active.exs.splice(c.i,1);
   S.jarvisNotes=S.jarvisNotes||[];S.jarvisNotes.push({t:Date.now(),text:'Coach: '+ex.name+' wegen Zwicken heute weggelassen',ctx:'im Training: '+S.active.name});
+  if(S.jarvisNotes.length>100)S.jarvisNotes=S.jarvisNotes.slice(-100);WK_FOCUS=null;LAST_DONE=null;
   persist();savePlan();closeSheet();renderWorkout();updateWk();toast('Für heute weggelassen');};
 ACT.cpause=b=>{const c=cEx(b);if(!c)return;const {i,ex}=c;const big=isCompound(ex),rec=big?150:90,L=cLast(ex);
   const hard=L&&L.rir!=null&&L.rir<=1;
@@ -2181,16 +2194,22 @@ ACT.cpause=b=>{const c=cEx(b);if(!c)return;const {i,ex}=c;const big=isCompound(e
     <div class="cans"><span class="eyebrow">${big?'Grundübung':'Isolation'}</span><span class="big">${big?'2–3 MIN':'1–2 MIN'}</span>
     <p>${big?'Schwere Grundübung: genug Pause, damit der nächste Satz wieder nahe am Limit geht.':'Über 60 s ist besser als kürzer; ab etwa 90 s bringt längere Pause kaum mehr.'}${hard?' Letzter Satz war am Limit – Pause nicht verkürzen.':''}</p></div>
     ${cSrc('mittel','Singer et al. 2024, Meta-Analyse Satzpausen')}
-    <div class="btnrow">${ex.rest!==rec?`<button class="btn" data-act="crest" data-i="${i}" data-s="${rec}">Pause auf ${fmtClock(rec)}</button>`:''}${cBack(i)}</div>`);};
+    ${ex.ss?'<p class="muted small">Supersatz: zwischen den beiden Übungen kurz wechseln, die Pause gilt nach dem Paar.</p>':''}
+    <div class="btnrow">${!ex.ss&&(ex.rest<(big?120:60)||ex.rest>(big?180:120))?`<button class="btn" data-act="crest" data-i="${i}" data-s="${rec}">Pause auf ${fmtClock(rec)}</button>`:''}${cBack(i)}</div>`);};
 ACT.crest=b=>{const c=cEx(b);if(!c)return;c.ex.rest=+b.dataset.s;persist();closeSheet();renderWorkout();toast('Pause '+fmtClock(c.ex.rest));};
 function cWeekStart(){const d=new Date();d.setHours(0,0,0,0);return d.getTime()-((d.getDay()+6)%7)*864e5;}
-ACT.csatz=b=>{const c=cEx(b);if(!c)return;const {i,ex}=c;const m=muscleOf(ex.name),g=m&&m.p[0],I=g&&MG_INFO[g];
+ACT.csatz=b=>{const c=cEx(b);if(!c)return;const {i,ex}=c;const m=muscleOf(ex.name);
   const cnt=(arr,grp)=>arr.reduce((a,x)=>{const mm=muscleOf(x.name);if(!mm)return a;const n=x.rows.filter(r=>r.done).length;return a+(mm.p.includes(grp)?n:mm.s.includes(grp)?n/2:0);},0);
-  const today=g?cnt(S.active.exs,g):0,week=g?(muscleSetsRange(cWeekStart(),Date.now()+1).cnt[g]||0)+today:0;
+  const wkC=muscleSetsRange(cWeekStart(),Date.now()+1).cnt;
+  /* Hauptmuskeln mit Richtwert; der knappste entscheidet */
+  const cand=(m?m.p:[]).filter(x=>MG_INFO[x]&&MG_INFO[x].lo>0).map(x=>({g:x,today:cnt(S.active.exs,x),week:(wkC[x]||0)+cnt(S.active.exs,x)})).sort((a,b)=>a.week/MG_INFO[a.g].lo-b.week/MG_INFO[b.g].lo);
+  const g=cand.length?cand[0].g:null,I=g&&MG_INFO[g],today=g?cand[0].today:0,week=g?cand[0].week:0;
+  const R=recovery();
   const d=ex.rows.filter(r=>r.done),drop=d.length>1&&num(d[0].r)>0?1-num(d[d.length-1].r)/num(d[0].r):0;
   const lo=(I&&I.lo)||10,hi=(I&&I.hi)||20,r5=v=>fmtN(Math.round(v*2)/2);
   let head,txt;
-  if(!g){head='Nach Gefühl';txt='Für diese Übung kenne ich den Muskel nicht. Noch 1–2 Wdh Reserve im letzten Satz? Dann lohnt sich einer.';}
+  if(!g){head='Nach Gefühl';txt='Für diese Übung habe ich keinen Richtwert. Noch 1–2 Wdh Reserve im letzten Satz? Dann lohnt sich einer.';}
+  else if(R.st==='comeback'){head='Eher nein';txt='Deine Erholung ist heute schwach (Garmin). Lieber Kraft für das nächste Training sparen.';}
   else if(drop>.3){head='Nein';txt=`Die Wdh sind um ${Math.round(drop*100)} % gefallen – ein weiterer Satz bringt wenig, kostet aber Erholung.`;}
   else if(week>=hi){head='Nein';txt=`${g}: diese Woche schon ${r5(week)} Sätze (Richtwert ${lo}–${hi}). Mehr bringt kaum noch etwas.`;}
   else if(today>=8){head='Eher nein';txt=`${g}: heute schon ${r5(today)} harte Sätze. Lieber an einem anderen Tag.`;}
