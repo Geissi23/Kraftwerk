@@ -95,12 +95,44 @@ async function runDevice(browserType, bname, devName, scheme) {
   ok(await p.evaluate(() => betaOn('testfunktion')), label + ': Neu im Test standardmässig an');
   await p.click('[data-act="betatog"][data-id="testfunktion"]'); await p.waitForTimeout(150);
   ok(await p.evaluate(() => !betaOn('testfunktion') && JSON.parse(localStorage.getItem('kraftwerk.v1')).beta.testfunktion === false), label + ': Neu im Test ausschalten wird gespeichert');
-  await p.evaluate(() => { S.beta = {}; BETA.length = 0; persist(); closeSheet(); }); await p.waitForTimeout(200);
+  await p.evaluate(() => { window.__BETA0 = BETA.filter(b => b.id !== 'testfunktion'); S.beta = {}; BETA.length = 0; persist(); closeSheet(); }); await p.waitForTimeout(200);
 
   // Training komplett durchklicken
   await p.click('[data-tab="today"]'); await p.waitForTimeout(200);
   await p.locator('#main [data-act="start"]').first().click(); await p.waitForTimeout(400);
   ok(await p.evaluate(() => !!S.active), label + ': Training gestartet');
+  // Neu im Test «Coach im Training»: Sofort-Hilfe (Zustand danach vollständig zurücksetzen)
+  if (await p.evaluate(() => (window.__BETA0 || []).some(b => b.id === 'coach'))) {
+    await p.evaluate(() => { window.__CS = JSON.stringify({ a: S.active, n: S.jarvisNotes }); BETA.push(...window.__BETA0.filter(b => b.id === 'coach')); renderWorkout(); });
+    await p.waitForTimeout(150);
+    ok(await p.isVisible('#wkbody [data-act="coach"]'), label + ': Coach-Knopf an der Übung');
+    await p.locator('#wkbody [data-act="coach"]').first().click(); await p.waitForTimeout(250);
+    ok(await p.evaluate(() => document.querySelectorAll('#sheet .cq button').length >= 6), label + ': Coach zeigt die Fragen');
+    await shot('5c-coach');
+    const cr = await p.evaluate(() => {
+      const A = S.active, i = A.exs.findIndex(e => e.repMin > 3 && gearOf(e) !== 'Körpergewicht'), ex = A.exs[i], r = {};
+      ex.rows.forEach(x => { x.w = 60; x.done = false; }); ex.rows[0].done = true; ex.rows[0].r = ex.repMin - 2;
+      ACT.cschwer({ dataset: { i: String(i) } }); let bt = document.querySelector('#sheet [data-act="csetw"]'); r.schwer = bt ? num(bt.dataset.w) : -1;
+      if (bt) bt.click(); r.set = ex.rows.slice(1).every(x => num(x.w) === r.schwer);
+      ex.rows[0].r = ex.repMax + 3; ex.rows[0].w = 60; ACT.cleicht({ dataset: { i: String(i) } }); bt = document.querySelector('#sheet [data-act="csetw"]'); r.leicht = bt ? num(bt.dataset.w) : -1;
+      ex.rows[0].r = ex.repMin - 1; ACT.cschwer({ dataset: { i: String(i) } }); r.halten = !document.querySelector('#sheet [data-act="csetw"]') && /halten/i.test(document.getElementById('sheet').textContent);
+      ACT.cbesetzt({ dataset: { i: String(i) } }); r.alts = [...document.querySelectorAll('#sheet [data-act="swaptoday"]')].map(x => x.dataset.name);
+      ACT.czwickt({ dataset: { i: String(i) } }); r.zwickt = document.querySelectorAll('#sheet .cq button').length >= 2;
+      ACT.csatz({ dataset: { i: String(i) } }); r.satz = !!document.querySelector('#sheet .cans .big');
+      ex.rest = 45; ACT.cpause({ dataset: { i: String(i) } }); bt = document.querySelector('#sheet [data-act="crest"]'); if (bt) bt.click(); r.rest = ex.rest;
+      const n0 = A.exs.length, nn = S.jarvisNotes.length, name = A.exs[A.exs.length - 1].name; ACT.cweg({ dataset: { i: String(A.exs.length - 1) } });
+      r.weg = A.exs.length === n0 - 1 && S.jarvisNotes.length === nn + 1 && S.jarvisNotes[nn].text.includes(name);
+      return r; });
+    ok(cr.schwer > 0 && cr.schwer < 60 && cr.schwer >= 54 && cr.set, label + ': Coach «Zu schwer» rechnet und setzt (' + cr.schwer + ' kg)');
+    ok(cr.leicht > 60 && cr.leicht <= 66, label + ': Coach «Zu leicht» rechnet (' + cr.leicht + ' kg)');
+    ok(cr.halten, label + ': Coach: 1 Wdh darunter → Gewicht halten');
+    ok(cr.alts.every(n => !/hip thrust|kreuzheben|deadlift/i.test(n)), label + ': Coach-Alternativen ohne Tabu-Übungen');
+    ok(cr.zwickt && cr.satz, label + ': Coach «Zwickt» und «Noch ein Satz?» antworten');
+    ok(cr.rest === 90 || cr.rest === 150, label + ': Coach setzt die Pause (' + cr.rest + ' s)');
+    ok(cr.weg, label + ': Coach «weglassen» entfernt die Übung und notiert es');
+    await p.evaluate(() => { const o = JSON.parse(window.__CS); S.active = o.a; S.jarvisNotes = o.n; BETA.length = 0; persist(); closeSheet(); renderWorkout(); updateWk(); });
+    await p.waitForTimeout(200);
+  }
   const confirm = async () => {
     const rir = p.locator('#wk [data-act="rir"][data-v="2"]').first();
     if (await rir.count()) await rir.click();
