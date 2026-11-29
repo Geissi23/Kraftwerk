@@ -95,7 +95,7 @@ async function runDevice(browserType, bname, devName, scheme) {
   ok(await p.evaluate(() => betaOn('testfunktion')), label + ': Neu im Test standardmässig an');
   await p.click('[data-act="betatog"][data-id="testfunktion"]'); await p.waitForTimeout(150);
   ok(await p.evaluate(() => !betaOn('testfunktion') && JSON.parse(localStorage.getItem('kraftwerk.v1')).beta.testfunktion === false), label + ': Neu im Test ausschalten wird gespeichert');
-  await p.evaluate(() => { S.beta = {}; BETA.length = 0; persist(); closeSheet(); }); await p.waitForTimeout(200);
+  await p.evaluate(() => { window.__BETA0 = BETA.filter(b => b.id !== 'testfunktion'); S.beta = {}; BETA.length = 0; persist(); closeSheet(); }); await p.waitForTimeout(200);
   // Eigene Eiweiss-Portionen: anlegen, Knopf zählt, entfernen (danach wie vorher)
   await p.evaluate(() => { const n0 = S.nutri[ymd(new Date())]; window.__n0 = n0 ? JSON.stringify(n0) : null; ACT.gonutri(); }); await p.waitForTimeout(200);
   await p.click('[data-act="nutriedit"]'); await p.waitForTimeout(150);
@@ -126,6 +126,37 @@ async function runDevice(browserType, bname, devName, scheme) {
   await p.click('#sheet [data-act="wstepset"][data-v="0"]'); await p.waitForTimeout(200);
   ok(await p.evaluate(() => !(S.active.exs[0].key in S.wstep) && wStep(S.active.exs[0]) === wStepStd(S.active.exs[0])), label + ': Gewichtsschritt zurück auf Standard');
   await p.evaluate(w => { S.active.exs[0].rows[0].w = w; renderWorkout(); persist(); }, w00);
+  // Neu im Test «Aufwärmen bereit»: Vorschlagszeile bei der ersten schweren Übung, Haken speichert alle (zählen nicht)
+  if (await p.evaluate(() => (window.__BETA0 || []).some(b => b.id === 'wuauto'))) {
+    const calc = await p.evaluate(() => { const mk = (key, w) => ({ key, name: key, rows: [{ w, r: 8 }] }); const f = (key, w) => warmupSets(mk(key, w)).map(x => x.w + 'x' + x.r).join(',');
+      const bb = Object.keys(EX_LIB).find(k => isBarbell(mk(k, 50))), db = Object.keys(EX_LIB).find(k => gearOf(mk(k, 20)) === 'Kurzhantel');
+      const off = { bb50: bb && f(bb, 50) }; BETA.push(...window.__BETA0.filter(b => b.id === 'wuauto'));
+      const on = { bb50: bb && f(bb, 50), bb80: bb && f(bb, 80), db30: db && f(db, 30) }; S.beta = { wuauto: false }; const off2 = bb && f(bb, 50); S.beta = {};
+      return { bar: PL.bar, off, on, off2, bb: !!bb, db: !!db }; });
+    if (calc.bb) {
+      ok(calc.off.bb50 === calc.off2, label + ': Aufwärmen bereit aus = Prozente wie bisher');
+      ok(calc.on.bb50.startsWith(calc.bar + 'x10,') && calc.on.bb80 === '32.5x10,47.5x5,65x2', label + ': Aufwärmen bereit: Stange nur wenn 40 % darunter (' + calc.on.bb50 + ' / ' + calc.on.bb80 + ')');
+    }
+    if (calc.db) ok(calc.on.db30 === '12x10,18x5,24x2', label + ': Aufwärmen bereit: Kurzhantel in 2-kg-Schritten (' + calc.on.db30 + ')');
+    const wa = await p.evaluate(() => { const A = S.active, i = firstHeavy(); if (i < 0) return { skip: true };
+      const ex = A.exs[i], w0 = ex.rows.map(r => r.w); if (!(topW(ex) > 0)) ex.rows.forEach(r => { r.w = 60; }); ex.wu = []; WK_FOCUS = { id: A.id, i, j: 0 }; renderWorkout();
+      return { i, w0, d: doneCount(A), v: vol(A) }; });
+    if (!wa.skip) {
+      await p.waitForTimeout(150);
+      ok(await p.isVisible('#wkbody .wuline.sug'), label + ': Aufwärmen bereit: Vorschlagszeile sichtbar');
+      await shot('5a-aufwaermen-bereit');
+      await p.locator('#wkbody .wuline.sug [data-act="wutoggle"]').click(); await p.waitForTimeout(150);
+      ok(await p.evaluate(() => !!document.querySelector('#wkbody .wu') && !document.querySelector('#wkbody .wuline.sug') && !!document.querySelector('#wkbody .pill[data-act="wutoggle"][aria-expanded="true"]')), label + ': Aufwärmen bereit: Text öffnet Einzel-Abhaken');
+      await p.locator('#wkbody .pill[data-act="wutoggle"]').click(); await p.waitForTimeout(150);
+      ok(await p.evaluate(i => { const ex = S.active.exs[i], v0 = document.querySelector('#wusug' + i + ' [data-act="wuall"]').dataset.v; for (let k = 0; k < 4; k++) ACT.step({ dataset: { i: String(i), j: '0', d: '1', f: 'w' } });
+        const b = document.querySelector('#wusug' + i + ' [data-act="wuall"]'); return !!b && b.dataset.v === warmupSets(ex).map(x => x.w + 'x' + x.r).join(',') && b.dataset.v !== v0; }, wa.i), label + ': Aufwärmen bereit: Zeile folgt dem Gewicht');
+      await p.locator('#wkbody .wuline.sug [data-act="wuall"]').click(); await p.waitForTimeout(200);
+      ok(await p.evaluate(o => { const ex = S.active.exs[o.i]; return wuList(ex).length === warmupSets(ex).length && wuDone(ex).every(Boolean) && doneCount(S.active) === o.d && vol(S.active) === o.v && !document.querySelector('#wkbody .wuline.sug') && JSON.parse(localStorage.getItem('kraftwerk.v1')).active.exs[o.i].wu.length === wuList(ex).length; }, wa), label + ': Aufwärmen bereit: Haken speichert alle, zählt nicht');
+      ok(await p.evaluate(i => { const ex = S.active.exs[i]; ex.wu = []; S.beta = { wuauto: false }; renderWorkout(); const r = !document.querySelector('#wkbody .wuline.sug'); S.beta = {}; return r; }, wa.i), label + ': Aufwärmen bereit aus: keine Vorschlagszeile');
+      await p.evaluate(o => { const ex = S.active.exs[o.i]; ex.wu = []; ex.rows.forEach((r, k) => { r.w = o.w0[k]; }); WK_FOCUS = null; persist(); renderWorkout(); }, wa); await p.waitForTimeout(150);
+    }
+    await p.evaluate(() => { BETA.length = 0; S.beta = {}; persist(); renderWorkout(); });
+  }
   const confirm = async () => {
     const rir = p.locator('#wk [data-act="rir"][data-v="2"]').first();
     if (await rir.count()) await rir.click();
@@ -147,6 +178,23 @@ async function runDevice(browserType, bname, devName, scheme) {
   ok(await p.evaluate(() => S.active.exs[0].rows.every(r => r.done)), label + `: alle ${sets0} Sätze von «${ex0}» abgehakt`);
   const nxt = await p.evaluate(() => { const a = activeSet(S.active); return a ? a.i : -1; });
   ok(nxt > 0, label + ': nächste Übung ist aktiv');
+  // Aufwärmsatz über das Übungsmenü (zählt nicht als Satz)
+  const dc0 = await p.evaluate(() => ({ d: doneCount(S.active), v: vol(S.active) }));
+  await p.locator('#wk [data-act="exmenu"]').first().click(); await p.waitForTimeout(250);
+  await p.locator('#sheet [data-act="wuedit"]').click(); await p.waitForTimeout(250);
+  await p.fill('#wuw', '20'); await p.fill('#wur', '10');
+  await p.locator('#sheet [data-act="wuadd"]').click(); await p.waitForTimeout(250);
+  await shot('5b-aufwaermen');
+  await p.locator('#sheet [data-act="closesheet"]').last().click(); await p.waitForTimeout(250);
+  ok(await p.evaluate(() => JSON.stringify(S.active.exs[0].wu) === '[{"w":20,"r":10}]' && !!document.querySelector('#wkbody .wuline')), label + ': Aufwärmsatz gespeichert und angezeigt');
+  ok(await p.evaluate(o => doneCount(S.active) === o.d && vol(S.active) === o.v, dc0), label + ': Aufwärmsatz zählt nicht für Sätze und Volumen');
+  // Aufwärm-Vorschlag abhaken → Gewicht ändern → abwählen (Haken folgt den gespeicherten Sätzen)
+  ok(await p.evaluate(() => { const A = S.active, i = A.exs.findIndex(e => warmupSets(e).length); if (i < 0) return true; const ex = A.exs[i];
+    const before = JSON.stringify(ex.wu || []), d0 = wuDone(ex)[0], n0 = wuList(ex).length, tap = () => ACT.wucheck({ dataset: { i: String(i), j: '0' } });
+    tap(); const flip1 = wuDone(ex)[0] === !d0 && wuList(ex).length === n0 + (d0 ? -1 : 1);
+    tap(); const flip2 = wuDone(ex)[0] === d0 && wuList(ex).length === n0;
+    const same = JSON.stringify(wuList(ex).slice().sort((a, b) => a.w - b.w || a.r - b.r)) === JSON.stringify(JSON.parse(before).sort((a, b) => a.w - b.w || a.r - b.r));
+    renderWorkout(); return flip1 && flip2 && same; }), label + ': Aufwärm-Vorschlag abhaken und abwählen');
   // Abschluss (mit einer Neuerung im Test → Daumen-Rückmeldung)
   await p.evaluate(() => BETA.push({ id: 'testfunktion', name: 'Testfunktion', desc: 'Nur für den Test', since: ymd(new Date()) }));
   await p.locator('#wk [data-act="finish"]').first().click(); await p.waitForTimeout(200);
@@ -160,6 +208,7 @@ async function runDevice(browserType, bname, devName, scheme) {
   ok(await p.evaluate(() => !document.getElementById('sheet').classList.contains('full')), label + ': Abschluss schliesst sauber');
   const after = await p.evaluate(() => ({ active: S.active, n: S.workouts.length, w: JSON.parse(localStorage.getItem('kraftwerk.v1')).workouts }));
   ok(!after.active && after.n === oldWorkouts.length + 1, label + ': Training abgeschlossen und gespeichert');
+  ok(JSON.stringify(after.w[after.w.length - 1].exs[0].wu) === '[{"w":20,"r":10}]', label + ': Aufwärmsatz bleibt im gespeicherten Training');
   ok(JSON.stringify(after.w.slice(0, oldWorkouts.length)) === JSON.stringify(oldWorkouts), label + ': alle bisherigen Trainings unverändert');
   // Andere Schlüssel unverändert (ausser erwarteten)
   const snap2 = await p.evaluate(snapshot);
