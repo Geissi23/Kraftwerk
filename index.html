@@ -628,6 +628,8 @@ button.sn{background:transparent}
 .wuline{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;margin-top:8px;padding:8px 14px;border-radius:12px;background:var(--s1);color:var(--mut);text-align:left;font-size:14px}
 .wuline .wb,.wuli .wb{font-size:12px;font-weight:600;border:1px solid var(--s3);border-radius:6px;padding:2px 6px}
 .wuline .t{flex:1;min-width:0}
+.wuline.sug{padding-right:6px}.wuline.sug .t{text-align:left;color:inherit;font:inherit;background:none;border:0;padding:0;min-height:44px}
+.wuline.sug .nw{white-space:nowrap}.wuline.sug .chk{flex:none;width:48px;height:36px;border-radius:10px;background:var(--s2)}.wuline.sug .chk svg{width:20px;height:20px;stroke-width:2.6}
 .wuline svg{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
 .wuline .n,.wuli .n{font-family:var(--disp);font-style:italic;font-stretch:80%;font-weight:700;color:var(--fg)}
 .wuli{display:flex;align-items:center;gap:12px;min-height:48px;border-top:1px solid var(--s2)}
@@ -1069,7 +1071,7 @@ normExtras();
 /* ---------- Neu im Test (27.11.2026) ----------
    Grosse Neuerungen, die den Ablauf im Gym verändern, trägt Jarvis hier ein (höchstens 3). Standard: an.
    Testphase 2 Wochen ab «since», danach fragt Jarvis «behalten oder weg» und entfernt den Eintrag. */
-const BETA=[]; // Beispiel: {id:'xyz',name:'Kurzer Name',desc:'Was es macht',since:'2026-11-27'}
+const BETA=[{id:'wuauto',name:'Aufwärmen bereit',desc:'Bei der ersten schweren Übung stehen die Aufwärmsätze schon da (40 % × 10, 60 % × 5, 80 % × 2). Haken = alle erledigt.',since:'2026-11-29'}]; // Beispiel: {id:'xyz',name:'Kurzer Name',desc:'Was es macht',since:'2026-11-27'}
 const BETA_DAYS=14;
 const betaOn=id=>{if(!BETA.some(b=>b.id===id))return false;const v=S.beta&&S.beta[id];return typeof v==='boolean'?v:true;};
 /* Nach dem Training: kurz Daumen hoch/runter zu jeder eingeschalteten Neuerung (wertet Jarvis aus) */
@@ -2002,6 +2004,7 @@ function renderWorkout(){
       <div class="tools">${EX_LIB[ex.key]?`<button class="icon" data-act="exinfo" data-i="${i}" aria-label="Übungsinfo zu ${esc(ex.name)}">ⓘ</button>`:''}<button class="icon" data-act="exmenu" data-i="${i}" aria-label="Übung-Optionen">⋯</button></div></div>
       <div class="goal"${isCur?'':' hidden'}><span class="eyebrow">Ziel heute</span><span class="gv" id="gv${i}">${esc(g.head)}</span>${g.then?`<span class="gthen">${esc(g.then)}</span>`:''}${g.last?`<span class="glast">${esc(g.last)}</span>`:''}</div>
       ${isCur?exExtras(ex,i):''}
+      ${isCur&&wuSugShow(ex,i)?`<div class="wuline sug"><span class="wb">W</span><button class="t" data-act="wutoggle" data-i="${i}" aria-label="Aufwärm-Vorschlag ${esc(ex.name)}: ${esc(wuSugTxt(ex))}. Einzeln abhaken">Aufwärmen <span class="n">${wuSugHtml(ex)}</span></button><button class="chk" data-act="wuall" data-i="${i}" aria-label="Alle Aufwärmsätze erledigt">${checkSvg}</button></div>`:''}
       ${wuList(ex).length?`<button class="wuline" data-act="wuedit" data-i="${i}" aria-label="Aufwärmsätze ${esc(ex.name)}: ${esc(wuTxt(ex))}. Ändern"><span class="wb">W</span><span class="t">Aufwärmen <span class="n">${esc(wuTxt(ex))}</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>`:''}
       ${rows}
       <button class="addset" data-act="addset" data-i="${i}">+ Satz</button></div>`;
@@ -2217,20 +2220,30 @@ document.addEventListener('input',e=>{if(e.target.id==='plw'){PL_CUR.w=num(e.tar
 /* P2 – Aufwärmsätze */
 const WU={};
 const wuKey=ex=>(S.active?S.active.id:'')+'|'+(S.active?S.active.exs.indexOf(ex):'')+'|'+ex.key;
+/* Neu im Test «wuauto»: 40/60/80 % wie Design v3 Mockup 3, sonst bisher 50/70/85 % */
+const wuPct=bb=>betaOn('wuauto')?[[.4,10],[.6,5],[.8,2]]:bb?[[.5,6],[.7,3],[.85,1]]:[[.5,8],[.7,4],[.85,1]];
+/* Vorschlagszeile: nur erste schwere Übung, noch nichts gespeichert, Box zu */
+function wuSugShow(ex,i){if(!betaOn('wuauto')||wuList(ex).length||i!==firstHeavy())return false;const st=WU[wuKey(ex)];return !(st&&st.open)&&warmupSets(ex).length>0;}
+const wuSugTxt=ex=>warmupSets(ex).map(x=>fmtN(x.w)+' × '+x.r).join(' · ');
+const wuSugHtml=ex=>warmupSets(ex).map(x=>`<span class="nw">${fmtN(x.w)} × ${x.r}</span>`).join(' · ');
 function warmupSets(ex){
   const W=topW(ex);if(!(W>0))return [];
   const out=[];let prev=0;
   if(isBarbell(ex)){
     const bar=PL.bar;if(W<=bar)return [];
-    out.push({w:bar,r:10,t:'Leere Stange'});prev=bar;
-    [[.5,6],[.7,3],[.85,1]].forEach(([p,r])=>{const w=rnd(W*p,2.5);if(w>prev&&w<W){out.push({w,r,t:Math.round(p*100)+' %'});prev=w;}});
+    if(betaOn('wuauto')){const w0=rnd(W*.4,2.5);if(w0<=bar){out.push({w:bar,r:10,t:'Leere Stange'});prev=bar;}}
+    else{out.push({w:bar,r:10,t:'Leere Stange'});prev=bar;}
+    wuPct(true).forEach(([p,r])=>{const w=rnd(W*p,2.5);if(w>prev&&w<W){out.push({w,r,t:Math.round(p*100)+' %'});prev=w;}});
   }else{
     const step=gearOf(ex)==='Kurzhantel'?2:2.5;
-    [[.5,8],[.7,4],[.85,1]].forEach(([p,r])=>{const w=rnd(W*p,step);if(w>0&&w>prev&&w<W){out.push({w,r,t:Math.round(p*100)+' %'});prev=w;}});
+    wuPct(false).forEach(([p,r])=>{const w=rnd(W*p,step);if(w>0&&w>prev&&w<W){out.push({w,r,t:Math.round(p*100)+' %'});prev=w;}});
   }
   return out;
 }
 const firstHeavy=()=>S.active?S.active.exs.findIndex(isCompound):-1;
+ACT.wuall=b=>{const ex=S.active&&S.active.exs[+b.dataset.i];if(!ex)return;const dn=wuDone(ex);let n=0;
+  warmupSets(ex).forEach((x,j)=>{if(!dn[j]&&wuAdd(ex,x.w,x.r))n++;});if(!n)return;
+  const st=WU[wuKey(ex)];if(st)st.open=false;persist();renderWorkout();toast('Aufgewärmt. Jetzt zählt\'s!');};
 ACT.wutoggle=b=>{const ex=S.active&&S.active.exs[+b.dataset.i];if(!ex)return;if(!warmupSets(ex).length){if(b.closest('#sheet'))closeSheet();toast('Trag zuerst dein Arbeitsgewicht ein.');return;}const k=wuKey(ex);WU[k]=WU[k]||{done:[]};WU[k].open=!WU[k].open;if(b.closest('#sheet'))closeSheet();renderWorkout();};
 ACT.wucheck=b=>{const ex=S.active&&S.active.exs[+b.dataset.i];if(!ex)return;const k=wuKey(ex),j=+b.dataset.j,st=WU[k]=WU[k]||{open:true};
   const x=warmupSets(ex)[j];if(!x)return;
@@ -2306,7 +2319,7 @@ function exExtras(ex,i){
   const pills=[],k=wuKey(ex),st=WU[k];
   const wus=warmupSets(ex);
   const heavy=i===firstHeavy();
-  const showWu=wus.length&&(heavy||(st&&st.open));
+  const showWu=wus.length&&(heavy||(st&&st.open))&&!wuSugShow(ex,i);
   const wdn=wuDone(ex);
   if(showWu){const d=wdn.filter(Boolean).length;pills.push(`<button class="pill${st&&st.open?' on':''}" data-act="wutoggle" data-i="${i}" aria-expanded="${!!(st&&st.open)}">${ic('flame')}Aufwärmen${d?` ${Math.min(d,wus.length)}/${wus.length}`:` · ${wus.length} ${wus.length===1?"Satz":"Sätze"}`}</button>`);}
   if(isBarbell(ex)&&topW(ex)>0)pills.push(`<button class="pill" data-act="plates" data-i="${i}">${ic('plate')}Scheiben</button>`);
