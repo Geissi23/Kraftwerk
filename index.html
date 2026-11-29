@@ -112,6 +112,7 @@ h1,h2,h3{font-family:var(--disp);font-style:italic;font-stretch:70%;font-weight:
 .linkbtn{color:inherit;text-align:left;font-weight:600;text-decoration:underline;text-decoration-color:var(--dim);text-underline-offset:3px;min-height:44px}
 .icon{width:44px;height:44px;display:grid;place-items:center;color:var(--fg);font-size:22px;line-height:1;background:var(--s2);--c:8px;border-radius:var(--rad,12px)}
 .icon svg{width:20px;height:20px}
+.hc-why{display:flex;gap:8px;align-items:flex-start;font-size:13px;line-height:1.4;color:var(--mut);margin-top:8px}.hc-why .ic{width:16px;height:16px;flex:none;margin-top:2px}
 
 /* flächen */
 .card{background:var(--s1);padding:16px;margin-bottom:12px;border-radius:16px}
@@ -947,6 +948,7 @@ const ICONS={
  book:'<path d="M4 4h11a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3z"/><path d="M4 17a3 3 0 0 1 3-3h11"/>',
  gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-2.7 1.1V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-2.7-1.1l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.6 1.6 0 0 0 3.6 15H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.1-2.7l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.6 1.6 0 0 0 9.7 4.4V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 2.7 1.1l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0 1.1 2.7H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/>',
  sparkle:'<path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/>',
+ coach:'<path d="M4 5h16v10H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',
  flame:'<path d="M12 21c4 0 7-3 7-7 0-3-2-5-3-7-1 2-2 3-4 3 0-3-1-5-3-7 0 4-4 6-4 11 0 4 3 7 7 7z"/>',
  star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
  search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',
@@ -1576,8 +1578,16 @@ function viewTop(){
 const LEGACY_RID={r_ua:'r_k1',r_ub:'r_k1',r_la:'r_k2',r_lb:'r_k2'};
 const ridOf=w=>LEGACY_RID[w.routineId]&&!S.routines.some(r=>r.id===w.routineId)?LEGACY_RID[w.routineId]:w.routineId;
 function routineLast(id){let t=0,n=0;gymOnly().forEach(w=>{if(ridOf(w)===id){n++;if(w.start>t)t=w.start;}});return {t,n};}
+/* Coach (Go Janis 29.11.): Split folgt der echten Häufigkeit. Unter 2 Gym-Trainings pro Woche (Schnitt 4 Wochen) schlägt die App
+   immer das Ganzkörper-Training vor – so kommt jeder Muskel jede Woche dran. Ab 2 pro Woche: Rotation (am längsten her zuerst). */
+function gymFreq(){const from=Date.now()-28*864e5;return gymOnly().filter(w=>w.start>=from).length/4;}
+function fullBodyRoutine(rot){return rot.find(r=>r.id==='r_k3'&&routineIcon(r)==='b_full')||rot.find(r=>routineIcon(r)==='b_full')||null;}
+function nextWhy(){const rot=S.routines.filter(r=>r.rot&&r.ex.length);if(rot.length<2)return null;
+  const f=gymFreq(),gk=fullBodyRoutine(rot);if(!gk||f>=2)return null;
+  return {r:gk,f,txt:f<.5?'Wiedereinstieg: Ganzkörper trifft jeden Muskel auf einmal.':`Du trainierst zurzeit etwa ${f<1.25?'1':fmtN(Math.round(f*2)/2)}× pro Woche – mit Ganzkörper kommt jeder Muskel jede Woche dran.`};}
 function nextRoutine(){
   const rot=S.routines.filter(r=>r.rot&&r.ex.length);if(!rot.length)return null;
+  const why=nextWhy();if(why)return why.r;
   let best=null,bt=Infinity;rot.forEach(r=>{const t=routineLast(r.id).t;if(t<bt){bt=t;best=r;}});
   return best;
 }
@@ -1635,7 +1645,7 @@ function viewToday(){
       if(bst&&bst.w>0)beat=`<button class="hc-b" data-act="start" data-id="${r.id}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg><span>Heute schlagen: ${esc(first.name.replace(/\s*\(.*\)/,''))} <span class="num">${fmtN(bst.w)} × ${bst.r}</span></span></button>`;}
     hero=`<section class="hcard" aria-label="Nächstes Training"><div class="hc-h"><span class="lb">${today.length?'Heute erledigt · als Nächstes':'Heute dran'}</span>${recLine}</div>
       <div class="hc-m"><span class="hc-n">${esc(r.name)}</span><button class="hc-go" data-act="start" data-id="${r.id}" aria-label="${esc(r.name)} starten">${ic('play')}</button></div>
-      <span class="hc-s">${r.ex.length} Übungen · ${estMin(r)} Min · ${esc(agoText(routineLast(r.id).t).replace('Zuletzt ','zuletzt ').replace('Noch nie','noch nie'))}</span>${beat}</section>`;
+      <span class="hc-s">${r.ex.length} Übungen · ${estMin(r)} Min · ${esc(agoText(routineLast(r.id).t).replace('Zuletzt ','zuletzt ').replace('Noch nie','noch nie'))}</span>${(()=>{const w=nextWhy();return w&&w.r.id===r.id?`<span class="hc-why">${ic('coach')}<span>${esc(w.txt)}</span></span>`:'';})()}${beat}</section>`;
   }else{
     hero=`<section class="hcard"><div class="hc-h"><span class="lb">Los geht's</span></div><span class="hc-n">Bereit?</span><p class="hc-s">Schalte unter «Plan» bei deinen Kern-Trainings «Im Vorschlag» ein.</p></section>`;
   }
@@ -1684,6 +1694,7 @@ function viewPlan(){
   if(nx){const names=nx.ex.map(e=>e.name.replace(/\s*\(.*\)/,''));
     top=`<section class="pnext"><div class="hc-h"><span class="pill-y">Als Nächstes</span><span class="lb">zuletzt ${esc(ago(nx))}</span></div>
       <button class="pn-t" data-act="rsheet" data-id="${nx.id}" aria-label="${esc(nx.name)}: Optionen"><h2>${esc(nx.name)}</h2><span class="hc-s">${meta(nx)} · ${esc(names.slice(0,2).join(', '))}${names.length>2?' …':''}</span></button>
+      ${(()=>{const w=nextWhy();return w&&w.r.id===nx.id?`<span class="hc-why">${ic('coach')}<span>${esc(w.txt)} Ab 2× pro Woche wechseln Ober-, Unter- und Ganzkörper.</span></span>`:'';})()}
       <button class="btn acc full" data-act="start" data-id="${nx.id}">${ic('play')} Starten</button></section>`;}
   const rows=S.routines.filter(r=>!nx||r.id!==nx.id).map(r=>`<button class="prow" data-act="rsheet" data-id="${r.id}"><span class="pr-t"><b>${esc(r.name)}</b><span>${meta(r)} · ${r.rot?esc(ago(r)):'Extra · nur bei guter Erholung'}</span></span><span class="chev" aria-hidden="true">›</span></button>`).join('');
   return viewTop()+pageHead('','Plan',`<button class="btn sm ghost" data-act="newroutine">${ic('plus')} Neu</button>`)+`

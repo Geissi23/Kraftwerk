@@ -68,6 +68,11 @@ async function runDevice(browserType, bname, devName, scheme) {
   const before = await p.evaluate(snapshot);
   const oldWorkouts = JSON.parse(before['kraftwerk.v1']).workouts;
   ok(oldWorkouts.length > 10, label + ': Testdaten geladen');
+  // Coach: Split folgt der Häufigkeit (unter 2×/Woche → Ganzkörper), sonst Rotation
+  ok(await p.evaluate(() => { const W = S.workouts, rot = nextRoutine(), hi = !nextWhy();
+    const old = W.filter(w => w.start < Date.now() - 30 * 864e5), one = W.filter(w => w.start >= Date.now() - 10 * 864e5).slice(-1);
+    S.workouts = old.concat(one); const lo = nextWhy(), gk = nextRoutine(); S.workouts = W;
+    return hi && !!rot && !!lo && gk && routineIcon(gk) === 'b_full' && nextRoutine().id === rot.id; }), label + ': Coach: unter 2×/Woche Ganzkörper, sonst Rotation');
   const shot = async n => { if (OUT) await p.screenshot({ path: path.join(OUT, `${bname}-${devName.replace(/\s/g, '')}-${scheme}-${n}.png`) }); };
 
   // Alle Screens
