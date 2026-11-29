@@ -60,7 +60,13 @@ Bei jedem Lauf aktualisieren: `node jarvis/cockpit.js <kraftwerk-daten.json> ind
 - **Ziel:** wie ein echter Personal Trainer – Tipps, Motivation, Übungen und Plan anpassen, auf Profi-Niveau.
 - **Wie:** Jarvis wertet in den Arbeits-Läufen Trainings, Garmin und App-Notizen aus und schreibt `coach.json` ins private Repo
   `kraftwerk-daten` (einzige Datei, die Jarvis dort schreibt). Die App liest sie wie `garmin.json` (nur lesen, Jarvis-Sync-Token).
-  Fragen stellt Janis per App-Notiz; Antwort im nächsten Lauf. Plan-Änderungen weiter per PR (Daueraufgabe 1), der Coach erklärt sie.
+  Plan-Änderungen weiter per PR (Daueraufgabe 1), der Coach erklärt sie.
+- **Im Training sofort (Janis 29.11.: Antwort eine Stunde später bringt im Gym nichts):** pro Übung ein Knopf «Coach» mit den typischen
+  Gym-Fragen als 1-Tipp-Antwort, sofort und offline, aus Wissensbasis + eigenen Daten berechnet: «Gerät besetzt» (gleichwertige
+  Alternative für denselben Muskel, tabu-Liste beachten), «zu schwer / zu leicht» (Gewicht für die restlichen Sätze), «zieht / tut weh»
+  (Abbruch-Regel, schmerzfreie Variante, kein Arzt-Ersatz), «Technik» (3 Kernpunkte), «wie lange Pause», «noch ein Satz?».
+  Wissen steckt im Code und wird von Jarvis gepflegt. Nur freie, persönliche Fragen (Notiz) beantwortet Jarvis im nächsten Lauf –
+  für sofortige freie Fragen bleibt die Claude-App.
 - **Wahrheit:** jede Aussage mit Quelle (Meta-Analyse, systematische Übersicht oder Positionspapier, z. B. ACSM, ISSN) und
   Evidenzstärke (stark / mittel / unsicher). Uneinigkeit offen sagen, nichts erfinden, keine medizinischen Diagnosen.
   Wissensbasis als Doku unter `docs/coach-wissen.md` (öffentlich, ohne persönliche Daten), regelmässig mit neuen Studien prüfen.
