@@ -172,6 +172,12 @@ Bei jedem Lauf aktualisieren: `node jarvis/cockpit.js <kraftwerk-daten.json> ind
   **gemeinsam** in die Vorschau (Sammel-Branch `jarvis/vorschau-38-40` = main + #38 + `jarvis/aufwaermen-bereit`, das #39 enthält)
   + ein Push «zum Ausprobieren» → Standard **live**, Frist Mo 30.11. 13:34. Reihenfolge beim Merge: #38, #39, dann #40 auf `main`
   umstellen (Basis ändern, mit main zusammenführen, CI abwarten) und mergen.
+- **29.11. Janis: «Wie ist es mit den Trainingstipps – werden die Trainings angepasst, wo bringt es am meisten?»** → im Chat beantwortet.
+  Vorschläge (Standard + Frist Mo 30.11. 18:34): (a) Coach passt den Plan selbst an statt nur Tipps zu geben, auf 3 Ebenen: pro
+  Training (Ziel-Gewicht/Wdh, an Tagesform angepasst), pro Woche (Wochenplan Mo), alle 4–6 Wochen (Block: Wdh-Bereiche, Tausch bei
+  Plateau, Volumen pro Muskel 10–20) → **ja**. (b) Split folgt der echten Häufigkeit: bei 1–2 Trainings/Woche Ganzkörper, ab 3 OK/UK/GK
+  → **ja**. (c) Plan-Änderungen als Vorschlag mit Knopf «Übernehmen» in der App (Janis tippt, seine eigenen Anpassungen bleiben; kein
+  neues Datenfeld nötig ausser optional `coachApplied`) → **ja** (Go per Chat gilt als Go für «In den Plan übernehmen» aus «Als Nächstes»).
 - Coach: «Zieht / tut weh» heisst jetzt «Zwickt» mit 3 Handlungen, ohne Schmerz-Ampel und Notfall-Liste (Janis 29.11.: nicht übertreiben,
   er unterscheidet Muskelkater und Schmerz selbst). Gilt auch für Coach-Texte: keine Belehrungen.
 - Coach-Mockups (29.11., Janis hat sie im Chat bekommen) → Standard **so bauen**, Frist Mo 30.11. 13:34.
