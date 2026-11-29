@@ -137,6 +137,9 @@ Bei jedem Lauf aktualisieren: `node jarvis/cockpit.js <kraftwerk-daten.json> ind
      Schritt 2 (erledigt): Sofort-Hilfe im Training bauen (Knopf «Coach» statt ⓘ, 6 Fragen, Antworten offline) → Vorschau. Danach Coach-Karte +
      Coach-Seite + `coach.json` lesen; dann Coach als Daueraufgabe (erste `coach.json` schreiben).
   0b. **Körper-Funktionen** (Go 29.11., siehe Eingang): «Was ist dran», Gewicht wöchentlich, Körpermasse monatlich, Wasser entfernen.
+     Gewicht wöchentlich + Körpermasse monatlich: **PR #43 https://github.com/Geissi23/Kraftwerk/pull/43** (Review-Agent, Befunde behoben;
+     gestapelt auf `jarvis/vorschau-38-42`, Basis nach dem Merge von #38–#42 auf `main` umstellen, dann Vorschau). Offen: Wasser entfernen
+     (nach #38, weil dieselbe Karte), Monats-Check mit Kraft + Gewicht deuten (Daueraufgabe 6).
   1. **Design v3 Etappe 2 Rest** (Go 26.11.): Aufwärm-Markierung als Datenfeld → PR #39 fertig (Review-Agent, Tests grün).
      Aufwärm-Vorschläge 40/60/80 % hinter «Neu im Test» → PR #40 fertig (auf #39 gestapelt, Review-Agent, Tests grün).
      Gewichtsschritt PR #37 live seit So 29.11. 13:35. #38–#40 in der Sammel-Vorschau bis Mo 30.11. 13:34 → dann ist Etappe 2 komplett.
@@ -196,6 +199,18 @@ Bei jedem Lauf aktualisieren: `node jarvis/cockpit.js <kraftwerk-daten.json> ind
 
 Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
+### So 29.11.2026 – Arbeits-Lauf 18:34
+
+- PR #43 https://github.com/Geissi23/Kraftwerk/pull/43 – Körper-Rhythmus: Gewichts-Karte auf der Übersicht einmal pro Woche (ab Montag,
+  bis eingetragen; × gilt für die Woche), Trend als Wochenmittel im Körper-Tab, Körpermasse-Karte nur am 1.–7. des Monats, ohne Messungen
+  kompakt. Kein neues Datenfeld. Review-Agent: nichts Blockierendes; behoben: kaputter Skip-Wert blendete für immer aus, Gewicht mit
+  Zukunftsdatum, alter Trend ohne Hinweis, «−0 kg», Waage-Symbol auf dem SE weg, Tests (Wochenwechsel, altes Skip-Format) ergänzt.
+  Gestapelt auf die Sammel-Vorschau, damit nicht wieder Konflikte entstehen. Kein Push (nichts live, keine neue Entscheidung).
+- Kritischer Blick (Gewicht-Karte, alt): sie erschien alle 3 Tage und × galt nur für heute – also fast täglich eine Karte über den Kacheln.
+  Für 3 Trainings pro Woche zu laut; jetzt eine Frage pro Woche.
+- Daueraufgaben: Jarvis-Sync zuletzt heute 08:59 (kein Training seit 25.11.; Mo prüfen). Garmin-Sync heute 15:52 ok, HRV ausgeglichen,
+  letzte zwei Nächte ohne Schlafdaten (Uhr nachts nicht getragen?) → **normal**. App-Notizen: keine neuen. Daten aufräumen / Plan: nichts.
+
 ### So 29.11.2026 – Arbeits-Lauf 13:34
 
 - PR #37 https://github.com/Geissi23/Kraftwerk/pull/37 gemergt (Frist ohne Einwand abgelaufen, CI grün), Pages veröffentlicht – der
@@ -221,42 +236,6 @@ Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
   ausgeglichen, Schlaf normal → **normal**. App-Notizen: keine neuen. Daten aufräumen / Plan pflegen: nichts. Cockpit: Daten unverändert
   (gleiche Prüfsumme) → nur Zeitstempel.
 
-### Sa 28.11.2026 – Arbeits-Lauf 18:34
-
-- PR #39 https://github.com/Geissi23/Kraftwerk/pull/39 – Aufwärmsätze speichern: Übungsmenü «Aufwärmsatz hinzufügen · zählt nicht»,
-  abgehakte Vorschläge werden mitgespeichert, Zeile «W Aufwärmen …» wie Mockup 3, im Verlauf sichtbar. Optionales Feld `ex.wu`, zählt nie
-  für Sätze/Volumen/Rekorde. Review-Agent: nichts Blockierendes; behoben: Haken hingen an Indizes (falsch nach Gewichtsänderung, weg nach
-  Neuladen) → jetzt aus den gespeicherten Sätzen abgeleitet; Limit-Hinweis; Eingabeprüfung; Comeback «Normal» behielt sie nicht.
-  Bewusst so: Übung tauschen verwirft Aufwärmsätze; Übung nur mit Aufwärmen fällt beim Abschluss weg. Vorschau mit #38 am So. Kein Push.
-- Kritischer Blick: Der bestehende Aufwärm-Vorschlag lebte nur im Speicher – abgehakt und nach einem Neuladen der Web-App war alles weg.
-  Das war ein stiller Fehler seit P2; mit #39 behoben.
-- Daueraufgaben: Jarvis-Sync zuletzt 27.11. 13:21 (kein Training seit 25.11., Wochenende ok). Garmin-Sync heute ok; letzte Nacht ohne
-  Schlafdaten (Uhr vermutlich nicht getragen), HRV-Trend ausgeglichen → **normal**. App-Notizen: keine neuen. Daten aufräumen / Plan: nichts.
-
-### Sa 28.11.2026 – Arbeits-Lauf 13:34
-
-- PR #36 https://github.com/Geissi23/Kraftwerk/pull/36 gemergt (Frist ohne Einwand abgelaufen, Tests grün) – Abschluss-Screen v3 ist live,
-  Pages veröffentlicht. Rückgängig: «PR #36 rückgängig».
-- PR #37 https://github.com/Geissi23/Kraftwerk/pull/37 mit `main` zusammengeführt (keine Konflikte), Tests grün (CI Chromium + WebKit,
-  lokal iPhone 13), jetzt in der Vorschau. Testen: Vorschau › Training › Übungsmenü › «Gewichtsschritt». Ohne Einwand live So 29.11. 13:34.
-- Kritischer Blick: «Neu im Test» + 👍/👎 sind seit gestern live, aber leer (`fb` leer, nichts im Test) – also bisher reines Gerüst.
-  Erster echter Einsatz: Aufwärm-Vorschläge (ändern den Ablauf im Gym) kommen hinter den Schalter.
-- Daueraufgaben: Jarvis-Sync zuletzt 27.11. 13:21 (kein Training seit 25.11.; für Fr/Sa üblich, ab Mo prüfen). Garmin-Sync gestern ok,
-  heute noch nicht (üblich Nachmittag). Erholung unverändert → **normal**. App-Notizen: keine neuen (die zwei vom 25.11. sind mit PR #22
-  erledigt). Daten aufräumen / Plan pflegen: nichts. Cockpit: Morgenlauf.
-
-### Sa 28.11.2026 – Arbeits-Lauf 08:34
-
-- PR #38 https://github.com/Geissi23/Kraftwerk/pull/38 – Eigene Eiweiss-Portionen: Fortschritt › Körper › Eiweiss & Wasser › Ändern →
-  «Eigene Portionen» (Name + Gramm, max. 3). Sie ersetzen die Knöpfe +10/+25 g, Wasser bleibt. Optionales Feld `nport` mit Normalisierung.
-  Review-Agent: nichts Blockierendes; behoben: bei 1 Portion 2 Spalten statt Lücke, Hinweis bei voller Liste, Namen nicht im Emoji kürzen.
-  Vorschau nach #37. Kein Push (nichts live, keine neue Entscheidung).
-- Kritischer Blick: Eiweiss/Wasser ist seit gestern live und noch nie benutzt (Sicherung von 27.11. 13:21). Fester Knopf +10 g passt zu kaum
-  einer echten Portion – darum eigene Portionen. Nach einer Woche prüfen, ob der Zähler überhaupt genutzt wird.
-- Daueraufgaben: Jarvis-Sync zuletzt 27.11. 13:21 (keine neuen Trainings seit 25.11., ok für Fr/Sa). Garmin-Sync gestern 2×, heute noch
-  nicht (üblich Nachmittag). Erholung unverändert → **normal**. App-Notizen: keine neuen. Daten aufräumen / Plan pflegen: nichts.
-  Cockpit: Daten unverändert (gleiche Prüfsummen) → nur Zeitstempel aktualisiert.
-
 ## Backlog
 
 - [ ] Rest von Design v3 Etappe 2 (siehe Roadmap «Jetzt»).
@@ -265,6 +244,9 @@ Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
 ## Log (ältere Einträge im Archiv)
 
+- 2026-11-29 (Arbeits-Lauf 18:34): PR #43 Körper-Rhythmus (Review-Agent, Befunde behoben), gestapelt auf die Sammel-Vorschau.
+- 2026-11-29 (selbstkritisch, 18:34): Den Gewichts-Text mit `fmtN` (1 Nachkomma) gebaut, obwohl der Zielbereich 0,25–0,4 zwei braucht –
+  erst der eigene Test hat es gezeigt. Zahlenformat immer an der Grösse der Werte ausrichten, die verglichen werden.
 - 2026-11-29 (Arbeits-Lauf 13:34): PR #37 live, Sammel-Vorschau #38–#42. Selbstkritisch: gestapelte PRs aus altem main kosten doppelte
   Konfliktarbeit – offene PR-Branches nach jedem Merge sofort nachziehen.
 - 2026-11-29 (Sofort-Lauf): PR #42 Split nach Häufigkeit. Selbstkritisch: Schwelle selbst falsch aus der Abmachung übernommen (2 statt 3) – Abmachung vor dem Bauen wörtlich nachlesen.

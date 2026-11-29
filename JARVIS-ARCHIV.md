@@ -571,3 +571,38 @@ Safari durch, weil lokal nur Chromium läuft. Jetzt prüft WebKit in der CI mit 
 **Daueraufgaben:** Sync-Wächter ok (Jarvis-Sync 26.11. abends, Garmin-Sync gestern 2×, heute noch nicht – üblich Nachmittag).
 Erholung unverändert seit dem Morgen, Empfehlung **normal**. Daten aufräumen / Plan pflegen: nichts Neues. Cockpit: erledigt im Morgenlauf.
 
+### Sa 28.11.2026 – Arbeits-Lauf 18:34
+
+- PR #39 https://github.com/Geissi23/Kraftwerk/pull/39 – Aufwärmsätze speichern: Übungsmenü «Aufwärmsatz hinzufügen · zählt nicht»,
+  abgehakte Vorschläge werden mitgespeichert, Zeile «W Aufwärmen …» wie Mockup 3, im Verlauf sichtbar. Optionales Feld `ex.wu`, zählt nie
+  für Sätze/Volumen/Rekorde. Review-Agent: nichts Blockierendes; behoben: Haken hingen an Indizes (falsch nach Gewichtsänderung, weg nach
+  Neuladen) → jetzt aus den gespeicherten Sätzen abgeleitet; Limit-Hinweis; Eingabeprüfung; Comeback «Normal» behielt sie nicht.
+  Bewusst so: Übung tauschen verwirft Aufwärmsätze; Übung nur mit Aufwärmen fällt beim Abschluss weg. Vorschau mit #38 am So. Kein Push.
+- Kritischer Blick: Der bestehende Aufwärm-Vorschlag lebte nur im Speicher – abgehakt und nach einem Neuladen der Web-App war alles weg.
+  Das war ein stiller Fehler seit P2; mit #39 behoben.
+- Daueraufgaben: Jarvis-Sync zuletzt 27.11. 13:21 (kein Training seit 25.11., Wochenende ok). Garmin-Sync heute ok; letzte Nacht ohne
+  Schlafdaten (Uhr vermutlich nicht getragen), HRV-Trend ausgeglichen → **normal**. App-Notizen: keine neuen. Daten aufräumen / Plan: nichts.
+
+### Sa 28.11.2026 – Arbeits-Lauf 13:34
+
+- PR #36 https://github.com/Geissi23/Kraftwerk/pull/36 gemergt (Frist ohne Einwand abgelaufen, Tests grün) – Abschluss-Screen v3 ist live,
+  Pages veröffentlicht. Rückgängig: «PR #36 rückgängig».
+- PR #37 https://github.com/Geissi23/Kraftwerk/pull/37 mit `main` zusammengeführt (keine Konflikte), Tests grün (CI Chromium + WebKit,
+  lokal iPhone 13), jetzt in der Vorschau. Testen: Vorschau › Training › Übungsmenü › «Gewichtsschritt». Ohne Einwand live So 29.11. 13:34.
+- Kritischer Blick: «Neu im Test» + 👍/👎 sind seit gestern live, aber leer (`fb` leer, nichts im Test) – also bisher reines Gerüst.
+  Erster echter Einsatz: Aufwärm-Vorschläge (ändern den Ablauf im Gym) kommen hinter den Schalter.
+- Daueraufgaben: Jarvis-Sync zuletzt 27.11. 13:21 (kein Training seit 25.11.; für Fr/Sa üblich, ab Mo prüfen). Garmin-Sync gestern ok,
+  heute noch nicht (üblich Nachmittag). Erholung unverändert → **normal**. App-Notizen: keine neuen (die zwei vom 25.11. sind mit PR #22
+  erledigt). Daten aufräumen / Plan pflegen: nichts. Cockpit: Morgenlauf.
+
+### Sa 28.11.2026 – Arbeits-Lauf 08:34
+
+- PR #38 https://github.com/Geissi23/Kraftwerk/pull/38 – Eigene Eiweiss-Portionen: Fortschritt › Körper › Eiweiss & Wasser › Ändern →
+  «Eigene Portionen» (Name + Gramm, max. 3). Sie ersetzen die Knöpfe +10/+25 g, Wasser bleibt. Optionales Feld `nport` mit Normalisierung.
+  Review-Agent: nichts Blockierendes; behoben: bei 1 Portion 2 Spalten statt Lücke, Hinweis bei voller Liste, Namen nicht im Emoji kürzen.
+  Vorschau nach #37. Kein Push (nichts live, keine neue Entscheidung).
+- Kritischer Blick: Eiweiss/Wasser ist seit gestern live und noch nie benutzt (Sicherung von 27.11. 13:21). Fester Knopf +10 g passt zu kaum
+  einer echten Portion – darum eigene Portionen. Nach einer Woche prüfen, ob der Zähler überhaupt genutzt wird.
+- Daueraufgaben: Jarvis-Sync zuletzt 27.11. 13:21 (keine neuen Trainings seit 25.11., ok für Fr/Sa). Garmin-Sync gestern 2×, heute noch
+  nicht (üblich Nachmittag). Erholung unverändert → **normal**. App-Notizen: keine neuen. Daten aufräumen / Plan pflegen: nichts.
+  Cockpit: Daten unverändert (gleiche Prüfsummen) → nur Zeitstempel aktualisiert.
