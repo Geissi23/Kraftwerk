@@ -312,7 +312,7 @@ details.more>summary:focus-visible{outline:2px solid var(--fg);outline-offset:2p
 .tcard .ts .ic{width:13px;height:13px}
 /* körpergewicht schnell */
 .bwq{display:flex;align-items:center;gap:6px;padding:10px 10px 10px 14px}
-.bwq .bl{flex:1;min-width:0;display:flex;align-items:center;gap:8px;font-weight:600;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bwq .bl{flex:1;min-width:24px;display:flex;align-items:center;gap:8px;font-weight:600;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bwq .num{font-size:28px;min-width:58px;text-align:center}
 .bwq button{width:44px;height:44px;background:var(--s2);color:var(--fg);font-size:22px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;flex:none}
 .bwq button.ok{background:var(--fg);color:var(--bg)}
@@ -871,7 +871,7 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--fg);backgro
 #pvbar{position:fixed;z-index:60;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top) + 4px);background:var(--acc,#FFD400);color:#111;font-size:12px;font-weight:700;padding:4px 12px;border-radius:12px;pointer-events:none;white-space:nowrap}
 /* iPhone SE (320 px): Kalendertage dürfen schmaler als 40 px werden, sonst wird die Seite seitlich verschiebbar (WebKit) */
 @media (max-width:359px){.cal .cd{min-height:0}}
-@media (max-width:359px){.bwq{gap:4px;padding:8px 6px 8px 10px}.bwq .num{min-width:0}}
+@media (max-width:359px){.bwq{gap:4px;padding:8px 6px 8px 10px}.bwq .num{min-width:0}.bwq .num+.muted{display:none}}
 /* Sicherheitsnetz: nichts im Inhalt darf die Seite seitlich verschiebbar machen (clip erzeugt keinen Scroll-Container, sticky bleibt) */
 .wrap{overflow-x:clip}
 </style>
@@ -1759,10 +1759,11 @@ function weightCard(){
   let bwInfo='';
   if(all.length>=2){
     const a=all[0],days=(new Date(la.d)-new Date(a.d))/864e5,dd=la.kg-a.kg;
-    /* Trend als Wochenmittel (seit 29.11.2026): Mittel dieser Woche gegen das Mittel vor 4 Wochen (oder die älteste Woche) */
+    /* Trend als Wochenmittel (seit 29.11.2026): Mittel der letzten Woche mit Einträgen gegen das Mittel 4 Wochen davor (oder die älteste Woche);
+       nur wenn die letzte Woche höchstens 2 Wochen zurückliegt */
     const wm=bwWeekMeans(all),wl=wm[wm.length-1],w0=wm.filter(x=>x.w<=ymd(new Date(new Date(wl.w+'T12:00:00').getTime()-28*864e5))).pop()||wm[0];
-    const nw=Math.round((new Date(wl.w+'T12:00:00')-new Date(w0.w+'T12:00:00'))/(7*864e5)),per=nw?(wl.kg-w0.kg)/nw:0;
-    bwInfo=`<div class="muted small" style="margin-top:8px">${dd>=0?'+':''}${fmtN(dd)} kg seit ${fmtDate(a.d)}${nw?` · Wochenmittel ${per>=0?'+':'−'}${String(Math.abs(Math.round(per*100)/100)).replace('.',',')} kg/Woche (${nw} Wo, ideal +0,25 bis +0,4)`:''}</div>`;
+    const fresh=wl.w>=ymd(monday(new Date(Date.now()-14*864e5))),nw=fresh?Math.round((new Date(wl.w+'T12:00:00')-new Date(w0.w+'T12:00:00'))/(7*864e5)):0,per=nw?Math.round((wl.kg-w0.kg)/nw*100)/100:0;
+    bwInfo=`<div class="muted small" style="margin-top:8px">${dd>=0?'+':''}${fmtN(dd)} kg seit ${fmtDate(a.d)}${nw?` · Wochenmittel ${per>0?'+':per<0?'−':'±'}${String(Math.abs(per)).replace('.',',')} kg/Woche (${nw} Wo, ideal +0,25 bis +0,4)`:''}</div>`;
   }
   return `<div class="card">${head}
     <div class="kpi1"><span class="num">${fmtN(la.kg)}<small>KG</small></span>${bw.length>1&&f!==la?`<div class="d"><b>${diff>=0?'+':'−'}${fmtN(Math.abs(diff))} kg</b><span class="mono">${span} Tage</span></div>`:''}</div>
@@ -3369,8 +3370,8 @@ let BWQ=null;const BWQ_KEY='kraftwerk.bwskip';
 function bwQuick(){
   if(S.active)return '';
   const wk=ymd(monday(new Date()));let skip='';try{skip=LS.getItem(BWQ_KEY)||'';}catch(e){}
-  if(skip>=wk)return '';
-  const last=[...S.bodyweight].sort((a,b)=>a.d.localeCompare(b.d)).pop();
+  if(/^\d{4}-\d\d-\d\d$/.test(skip)&&skip>=wk)return '';
+  const td=ymd(new Date()),last=[...S.bodyweight].filter(x=>x.d<=td).sort((a,b)=>a.d.localeCompare(b.d)).pop();
   if(last&&last.d>=wk)return '';
   if(!last)return `<div class="card bwq"><div class="bl">${ic('weight')} Körpergewicht</div><button class="ok" style="width:auto;padding:0 16px;font-size:16px" data-act="bwadd">Eintragen</button><button class="x" data-act="bwqskip" aria-label="Diese Woche nicht">×</button></div>`;
   if(BWQ===null)BWQ=num(last.kg);
