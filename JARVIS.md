@@ -129,7 +129,12 @@ Bei jedem Lauf aktualisieren: `node jarvis/cockpit.js <kraftwerk-daten.json> ind
   6. Monats-Bilanz in der App (1 Screen: Trainings vs. Ziel, Kraft, Gewicht, was fehlte) → **Roadmap «Als Nächstes»**.
 - **29.11. Wunsch von Janis: Fitnesscoach in der App** – wie ein echter Personal Trainer: Tipps, Motivation, Übungen anpassen; auf
   Profi-Niveau, nach aktuellen Studien, Aussagen müssen stimmen. Neuer grosser Bereich → zuerst Konzept/Mockups (Grenze: keine neuen
-  Dienste/Kosten, keine Daten ins öffentliche Repo). Rückfrage zur Umsetzungsart läuft im Lauf-Chat.
+  Dienste/Kosten, keine Daten ins öffentliche Repo). **Entscheid Janis 29.11.: «Jarvis als Coach»** – Jarvis wertet in den Arbeits-Läufen
+  Trainings, Garmin und Notizen aus und schreibt Coach-Nachrichten, Plan-Anpassungen und Technik-Tipps (mit Studienbeleg) in die App;
+  Fragen per App-Notiz, Antwort im nächsten Lauf. **Ausnahme zur Grenze (Go Janis):** Jarvis darf die eigene Datei `coach.json` im
+  privaten Repo `kraftwerk-daten` schreiben – nur diese Datei, Trainingsdaten nie anfassen. Nächster Schritt: Konzept + Mockups
+  (Coach-Karte Übersicht, Coach-Seite, Frage stellen) an Janis, dann bauen. Wissensbasis: aktuelle Meta-Analysen/Positionspapiere,
+  jede Aussage mit Quelle und Evidenzstärke; unsichere Aussagen als solche kennzeichnen.
 
 ## Offene Fragen (Standard gilt ohne Antwort)
 
