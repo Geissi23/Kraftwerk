@@ -68,11 +68,24 @@ async function runDevice(browserType, bname, devName, scheme) {
   const before = await p.evaluate(snapshot);
   const oldWorkouts = JSON.parse(before['kraftwerk.v1']).workouts;
   ok(oldWorkouts.length > 10, label + ': Testdaten geladen');
-  // Coach: Split folgt der Häufigkeit (unter 2×/Woche → Ganzkörper), sonst Rotation
-  ok(await p.evaluate(() => { const W = S.workouts, rot = nextRoutine(), hi = !nextWhy();
-    const old = W.filter(w => w.start < Date.now() - 30 * 864e5), one = W.filter(w => w.start >= Date.now() - 10 * 864e5).slice(-1);
-    S.workouts = old.concat(one); const lo = nextWhy(), gk = nextRoutine(); S.workouts = W;
-    return hi && !!rot && !!lo && gk && routineIcon(gk) === 'b_full' && nextRoutine().id === rot.id; }), label + ': Coach: unter 2×/Woche Ganzkörper, sonst Rotation');
+  // Coach: Split folgt der Häufigkeit (1–2×/Woche → Ganzkörper, ab 3 → Rotation)
+  const sp = await p.evaluate(() => { const W = S.workouts, R = S.routines.map(r => r.rot), o = {};
+    try {
+      const rotPick = () => { const rot = S.routines.filter(r => r.rot && r.ex.length); let b = null, bt = Infinity; rot.forEach(r => { const t = routineLast(r.id).t; if (t < bt) { bt = t; b = r; } }); return b; };
+      const now = Date.now(), mk = (d, rid) => ({ ...W[0], id: 'sp' + d + rid, routineId: rid, start: now - d * 864e5, end: now - d * 864e5 + 3e6 });
+      S.workouts = W.filter(w => w.start < now - 60 * 864e5).concat([20, 13, 6].map(d => mk(d, 'r_k1')));
+      const w1 = nextWhy(); o.lo = !!w1 && nextRoutine().id === 'r_k3' && /1× pro Woche/.test(w1.txt);
+      S.workouts = W.filter(w => w.start < now - 60 * 864e5).concat([26, 24, 22, 19, 17, 15, 12, 10, 8, 5, 3, 1].map(d => mk(d, 'r_k1')));
+      o.three = !nextWhy(); o.hi = nextRoutine().id === rotPick().id && rotPick().id !== 'r_k1';
+      S.workouts = []; o.none = !nextWhy();
+      S.workouts = W.filter(w => w.start < now - 60 * 864e5).concat([20, 13, 6].map(d => mk(d, 'r_k1'))); S.routines.forEach(r => { if (r.id === 'r_k3') r.rot = false; });
+      o.noGk = !nextWhy() || nextWhy().r.rot;
+      S.routines.forEach((r, k) => r.rot = R[k]); render(); o.dom = !!document.querySelector('.hc-why');
+    } finally { S.workouts = W; S.routines.forEach((r, k) => r.rot = R[k]); }
+    render(); return o; });
+  ok(sp.hi && sp.three, label + ': Coach: ab 3×/Woche Rotation (am längsten her)');
+  ok(sp.lo && sp.dom, label + ': Coach: 1×/Woche → Ganzkörper mit Begründung');
+  ok(sp.none && sp.noGk, label + ': Coach: ohne Trainings / ohne Ganzkörper in der Rotation keine Regel');
   const shot = async n => { if (OUT) await p.screenshot({ path: path.join(OUT, `${bname}-${devName.replace(/\s/g, '')}-${scheme}-${n}.png`) }); };
 
   // Alle Screens

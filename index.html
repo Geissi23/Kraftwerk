@@ -112,7 +112,7 @@ h1,h2,h3{font-family:var(--disp);font-style:italic;font-stretch:70%;font-weight:
 .linkbtn{color:inherit;text-align:left;font-weight:600;text-decoration:underline;text-decoration-color:var(--dim);text-underline-offset:3px;min-height:44px}
 .icon{width:44px;height:44px;display:grid;place-items:center;color:var(--fg);font-size:22px;line-height:1;background:var(--s2);--c:8px;border-radius:var(--rad,12px)}
 .icon svg{width:20px;height:20px}
-.hc-why{display:flex;gap:8px;align-items:flex-start;font-size:13px;line-height:1.4;color:var(--mut);margin-top:8px}.hc-why .ic{width:16px;height:16px;flex:none;margin-top:2px}
+.hc-why{display:flex;gap:8px;align-items:flex-start;font-size:14px;line-height:1.4;color:var(--mut)}.hc-why .ic{width:16px;height:16px;flex:none;margin-top:2px}
 
 /* flächen */
 .card{background:var(--s1);padding:16px;margin-bottom:12px;border-radius:16px}
@@ -1578,13 +1578,20 @@ function viewTop(){
 const LEGACY_RID={r_ua:'r_k1',r_ub:'r_k1',r_la:'r_k2',r_lb:'r_k2'};
 const ridOf=w=>LEGACY_RID[w.routineId]&&!S.routines.some(r=>r.id===w.routineId)?LEGACY_RID[w.routineId]:w.routineId;
 function routineLast(id){let t=0,n=0;gymOnly().forEach(w=>{if(ridOf(w)===id){n++;if(w.start>t)t=w.start;}});return {t,n};}
-/* Coach (Go Janis 29.11.): Split folgt der echten Häufigkeit. Unter 2 Gym-Trainings pro Woche (Schnitt 4 Wochen) schlägt die App
-   immer das Ganzkörper-Training vor – so kommt jeder Muskel jede Woche dran. Ab 2 pro Woche: Rotation (am längsten her zuerst). */
-function gymFreq(){const from=Date.now()-28*864e5;return gymOnly().filter(w=>w.start>=from).length/4;}
-function fullBodyRoutine(rot){return rot.find(r=>r.id==='r_k3'&&routineIcon(r)==='b_full')||rot.find(r=>routineIcon(r)==='b_full')||null;}
+/* Coach (Go Janis 29.11.): Split folgt der echten Häufigkeit. Bei 1–2 Gym-Trainings pro Woche (Schnitt bis 4 Wochen) schlägt die App
+   Ganzkörper vor – so kommt jeder Muskel jede Woche dran. Ab 3 pro Woche: Rotation (am längsten her zuerst).
+   Hysterese 2,25 / 2,75 gegen tägliches Kippen; dazwischen bleibt es beim zuletzt gemachten Typ. */
+function gymFreq(){const G=gymOnly();if(!G.length)return null;const now=Date.now(),first=Math.min(...G.map(w=>w.start));
+  const wk=Math.min(4,Math.max(1,(now-first)/(7*864e5)));return G.filter(w=>w.start>=now-wk*7*864e5).length/wk;}
+function fullBodyRoutine(rot){return rot.find(r=>r.id==='r_k3')||rot.find(r=>/ganzk|full.?body/i.test(r.name))||null;}
 function nextWhy(){const rot=S.routines.filter(r=>r.rot&&r.ex.length);if(rot.length<2)return null;
-  const f=gymFreq(),gk=fullBodyRoutine(rot);if(!gk||f>=2)return null;
-  return {r:gk,f,txt:f<.5?'Wiedereinstieg: Ganzkörper trifft jeden Muskel auf einmal.':`Du trainierst zurzeit etwa ${f<1.25?'1':fmtN(Math.round(f*2)/2)}× pro Woche – mit Ganzkörper kommt jeder Muskel jede Woche dran.`};}
+  const gk=fullBodyRoutine(rot),f=gymFreq();if(!gk||f==null||f>=2.75)return null;
+  if(f>=2.25){const G=gymOnly(),last=G[G.length-1];if(!last||last.routineId!==gk.id)return null;}
+  const lt=routineLast(gk.id).t,x=Math.floor(f*2)/2;
+  const txt=lt&&Date.now()-lt<36*36e5?'Nächstes Mal wieder Ganzkörper – mit mindestens einem Tag Pause dazwischen.'
+    :f<.5?'Wiedereinstieg: Ganzkörper trifft jeden Muskel auf einmal.'
+    :`Du trainierst zurzeit etwa ${x<1?'1':fmtN(x)}× pro Woche – mit Ganzkörper kommt jeder Muskel jede Woche dran.`;
+  return {r:gk,f,txt};}
 function nextRoutine(){
   const rot=S.routines.filter(r=>r.rot&&r.ex.length);if(!rot.length)return null;
   const why=nextWhy();if(why)return why.r;
@@ -1694,7 +1701,7 @@ function viewPlan(){
   if(nx){const names=nx.ex.map(e=>e.name.replace(/\s*\(.*\)/,''));
     top=`<section class="pnext"><div class="hc-h"><span class="pill-y">Als Nächstes</span><span class="lb">zuletzt ${esc(ago(nx))}</span></div>
       <button class="pn-t" data-act="rsheet" data-id="${nx.id}" aria-label="${esc(nx.name)}: Optionen"><h2>${esc(nx.name)}</h2><span class="hc-s">${meta(nx)} · ${esc(names.slice(0,2).join(', '))}${names.length>2?' …':''}</span></button>
-      ${(()=>{const w=nextWhy();return w&&w.r.id===nx.id?`<span class="hc-why">${ic('coach')}<span>${esc(w.txt)} Ab 2× pro Woche wechseln Ober-, Unter- und Ganzkörper.</span></span>`:'';})()}
+      ${(()=>{const w=nextWhy();return w&&w.r.id===nx.id?`<span class="hc-why">${ic('coach')}<span>${esc(w.txt)} Ab 3× pro Woche wechseln deine Trainings ab.</span></span>`:'';})()}
       <button class="btn acc full" data-act="start" data-id="${nx.id}">${ic('play')} Starten</button></section>`;}
   const rows=S.routines.filter(r=>!nx||r.id!==nx.id).map(r=>`<button class="prow" data-act="rsheet" data-id="${r.id}"><span class="pr-t"><b>${esc(r.name)}</b><span>${meta(r)} · ${r.rot?esc(ago(r)):'Extra · nur bei guter Erholung'}</span></span><span class="chev" aria-hidden="true">›</span></button>`).join('');
   return viewTop()+pageHead('','Plan',`<button class="btn sm ghost" data-act="newroutine">${ic('plus')} Neu</button>`)+`
