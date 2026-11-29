@@ -106,7 +106,8 @@ Bei jedem Lauf aktualisieren: `node jarvis/cockpit.js <kraftwerk-daten.json> ind
 
 - **Jetzt:**
   1. **Design v3 Etappe 2 Rest** (Go 26.11.): Aufwärm-Markierung als Datenfeld → PR #39 fertig (Review-Agent, Tests grün).
-     Offen: Aufwärm-Vorschläge 40 %/60 % (hinter «Neu im Test»). Gewichtsschritt PR #37 in der Vorschau bis So 29.11. 13:34.
+     Aufwärm-Vorschläge 40/60/80 % hinter «Neu im Test» → PR #40 fertig (auf #39 gestapelt, Review-Agent, Tests grün).
+     Gewichtsschritt PR #37 in der Vorschau bis So 29.11. 13:34. Danach ist Etappe 2 komplett.
   2. **Nutzung lernen – erste Auswertung:** welche Bereiche (Fotos, Rückblick, Level/Abzeichen, Körpermasse, Notizen, Geräte-Einstellungen,
      Scheibenrechner) werden genutzt? Erste Sicht 27.11.: Körpermasse/Zielgewicht noch nie, Notizen und Geräte-Einstellungen ja,
      Eiweiss/Wasser erst seit heute live. Fotos, Rückblick, Level, Scheibenrechner hinterlassen keine Spur → Nutzungszähler (Frage offen).
@@ -118,7 +119,7 @@ Bei jedem Lauf aktualisieren: `node jarvis/cockpit.js <kraftwerk-daten.json> ind
 
 ## Eingang
 
-- (leer) App-Notizen 28.11. 13:35 geprüft: keine neuen.
+- (leer) App-Notizen 29.11. 08:34 geprüft: keine neuen.
 
 ## Offene Fragen (Standard gilt ohne Antwort)
 
@@ -126,15 +127,29 @@ Bei jedem Lauf aktualisieren: `node jarvis/cockpit.js <kraftwerk-daten.json> ind
 - Supersätze im Wechsel oder nacheinander → Standard **im Wechsel lassen**, Frist Mo 30.11.
 - P20 Ernährung B–D → Standard **nicht umsetzen**, Frist Mo 30.11.
 - PR #37 Gewichtsschritt (in der Vorschau seit Sa 28.11. 13:36) → Standard **live**, Frist So 29.11. 13:34.
-- PR #38 Eigene Eiweiss-Portionen + PR #39 Aufwärmsätze speichern: So 29.11. 13:34 nach #37 **gemeinsam** in die Vorschau
-  (Sammel-Branch `jarvis/vorschau-38-39` = main + #38 + #39, gegen den Vorschau-Stau) + ein Push «zum Ausprobieren» → Standard **live**,
-  Frist Mo 30.11. 13:34.
+- PR #38 Eigene Eiweiss-Portionen + PR #39 Aufwärmsätze speichern + PR #40 Aufwärmen bereit (Neu im Test): So 29.11. 13:34 nach #37
+  **gemeinsam** in die Vorschau (Sammel-Branch `jarvis/vorschau-38-40` = main + #38 + `jarvis/aufwaermen-bereit`, das #39 enthält)
+  + ein Push «zum Ausprobieren» → Standard **live**, Frist Mo 30.11. 13:34. Reihenfolge beim Merge: #38, #39, dann #40 auf `main`
+  umstellen (Basis ändern, mit main zusammenführen, CI abwarten) und mergen.
 - Nutzungszähler (neues optionales Feld `use` in der Sicherung: wie oft Fotos, Rückblick, Level, Scheibenrechner usw. geöffnet werden;
   nur Zähler) → Standard **einbauen**, Frist Mo 30.11. 18:34.
 
 ## Tagesprotokoll
 
 Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
+
+### So 29.11.2026 – Arbeits-Lauf 08:34
+
+- PR #40 https://github.com/Geissi23/Kraftwerk/pull/40 – «Aufwärmen bereit» (erster echter Eintrag in «Neu im Test»): bei der ersten
+  schweren Übung steht die Zeile «W Aufwärmen …» mit 40/60/80 % schon da (wie Mockup 3); Haken = alle als Aufwärmsätze gespeichert,
+  Text = einzeln abhaken. Schalter aus = wie bisher. Basis #39 (gestapelt). Review-Agent: nichts Blockierendes; behoben: Zeile zeigte nach
+  Gewichtsänderung alte Werte (Haken speicherte andere), Haken nur 36 px hoch, Zeile blieb nach dem ersten Arbeitssatz, Test prüfte je
+  nach Plan nichts → feste Fokus-Übung, Gewicht zurückgesetzt, Prozent-/Stangen-/Kurzhantel-Prüfungen. Kein Push (nichts live).
+- Kritischer Blick: Der alte Aufwärm-Vorschlag (P2) brauchte 4 Taps (Pille, Box, 3 Haken) und hinterliess bis #39 keine Spur – darum
+  wissen wir nicht, ob er je genutzt wurde. Mit #39 + #40 ist er messbar (Feld `wu`); nach 2 Wochen Test mit 👍/👎 entscheiden.
+- Daueraufgaben: Jarvis-Sync zuletzt 27.11. 13:21 (kein Training seit 25.11.; Sonntag ok, Mo prüfen). Garmin-Sync gestern ok, HRV
+  ausgeglichen, Schlaf normal → **normal**. App-Notizen: keine neuen. Daten aufräumen / Plan pflegen: nichts. Cockpit: Daten unverändert
+  (gleiche Prüfsumme) → nur Zeitstempel.
 
 ### Sa 28.11.2026 – Arbeits-Lauf 18:34
 
@@ -201,6 +216,10 @@ Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 - [ ] Verwaister Branch `jarvis/ci-test-probe` auf GitHub (Löschen über den Proxy nicht möglich) – Janis kann ihn bei Gelegenheit löschen.
 
 ## Log (ältere Einträge im Archiv)
+
+- 2026-11-29 (Arbeits-Lauf 08:34): PR #40 Aufwärmen bereit (Neu im Test, Review-Agent, Befunde behoben), Cockpit-Zeitstempel.
+- 2026-11-29 (selbstkritisch): Mein erster Test prüfte je nach Trainingsplan still gar nichts (`if (vis)`) – Tests nie an Bedingungen
+  hängen, die vom Datenstand abhängen; Zustand selbst herstellen. Und die Tafel zeichnet nicht neu: alles, was vom Gewicht abhängt, in `tafelSync`.
 
 - 2026-11-28 (Arbeits-Lauf 18:34): PR #39 Aufwärmsätze speichern (Review-Agent, Befunde behoben), Vorschau gebündelt mit #38.
 - 2026-11-28 (selbstkritisch, 18:34): Ich habe den Haken-Zustand zuerst an Listen-Indizes gehängt, obwohl die Vorschläge sich mit dem Gewicht
