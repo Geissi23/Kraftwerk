@@ -112,6 +112,16 @@ h1,h2,h3{font-family:var(--disp);font-style:italic;font-stretch:70%;font-weight:
 .linkbtn{color:inherit;text-align:left;font-weight:600;text-decoration:underline;text-decoration-color:var(--dim);text-underline-offset:3px;min-height:44px}
 .icon{width:44px;height:44px;display:grid;place-items:center;color:var(--fg);font-size:22px;line-height:1;background:var(--s2);--c:8px;border-radius:var(--rad,12px)}
 .icon svg{width:20px;height:20px}
+.icon.coachbtn{width:auto;padding:0 12px;gap:6px;display:flex;align-items:center;font-size:15px;font-weight:600}.icon.coachbtn svg{width:18px;height:18px}
+@media (max-width:389px){.icon.coachbtn{width:44px;padding:0;justify-content:center}.icon.coachbtn span{display:none}}
+.cq{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.cq.one{grid-template-columns:1fr}.cq button:last-child:nth-child(odd){grid-column:1/-1}
+.cq button{min-height:64px;border-radius:12px;background:var(--s2);color:var(--fg);text-align:left;padding:10px 14px;display:flex;flex-direction:column;justify-content:center;gap:2px;font-weight:600;font-size:15px}
+.cq button span{font-weight:400;font-size:12px;color:var(--mut)}
+.cans{border-radius:16px;background:var(--s2);padding:16px;margin-top:12px;display:flex;flex-direction:column;gap:8px}
+.cans .big{font-family:var(--disp);font-style:italic;font-stretch:80%;font-weight:800;font-size:36px;line-height:1}
+.cans p{margin:0;font-size:14px;line-height:1.45}
+.csrc{font-size:12px;color:var(--mut);display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.csrc .ev{font-weight:600;border:1px solid var(--s3);border-radius:6px;padding:1px 6px}
 
 /* flächen */
 .card{background:var(--s1);padding:16px;margin-bottom:12px;border-radius:16px}
@@ -960,6 +970,7 @@ const ICONS={
  book:'<path d="M4 4h11a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3z"/><path d="M4 17a3 3 0 0 1 3-3h11"/>',
  gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-2.7 1.1V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-2.7-1.1l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.6 1.6 0 0 0 3.6 15H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.1-2.7l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.6 1.6 0 0 0 9.7 4.4V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 2.7 1.1l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0 1.1 2.7H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/>',
  sparkle:'<path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/>',
+ coach:'<path d="M4 5h16v10H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',
  flame:'<path d="M12 21c4 0 7-3 7-7 0-3-2-5-3-7-1 2-2 3-4 3 0-3-1-5-3-7 0 4-4 6-4 11 0 4 3 7 7 7z"/>',
  star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
  search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',
@@ -1080,7 +1091,7 @@ normExtras();
 /* ---------- Neu im Test (27.11.2026) ----------
    Grosse Neuerungen, die den Ablauf im Gym verändern, trägt Jarvis hier ein (höchstens 3). Standard: an.
    Testphase 2 Wochen ab «since», danach fragt Jarvis «behalten oder weg» und entfernt den Eintrag. */
-const BETA=[{id:'wuauto',name:'Aufwärmen bereit',desc:'Bei der ersten schweren Übung stehen die Aufwärmsätze schon da (40 % × 10, 60 % × 5, 80 % × 2). Haken = alle erledigt.',since:'2026-11-29'}]; // Beispiel: {id:'xyz',name:'Kurzer Name',desc:'Was es macht',since:'2026-11-27'}
+const BETA=[{id:'wuauto',name:'Aufwärmen bereit',desc:'Bei der ersten schweren Übung stehen die Aufwärmsätze schon da (40 % × 10, 60 % × 5, 80 % × 2). Haken = alle erledigt.',since:'2026-11-29'},{id:'coach',name:'Coach im Training',desc:'Knopf «Coach» an jeder Übung: zu schwer, zu leicht, Gerät besetzt, zwickt, Technik, Pause, noch ein Satz – Antwort sofort, auch offline.',since:'2026-11-29'}]; // Beispiel: {id:'xyz',name:'Kurzer Name',desc:'Was es macht',since:'2026-11-27'}
 const BETA_DAYS=14;
 const betaOn=id=>{if(!BETA.some(b=>b.id===id))return false;const v=S.beta&&S.beta[id];return typeof v==='boolean'?v:true;};
 /* Nach dem Training: kurz Daumen hoch/runter zu jeder eingeschalteten Neuerung (wertet Jarvis aus) */
@@ -2012,7 +2023,7 @@ function renderWorkout(){
     return `<div class="ex${isCur?' cur':''}${fin?' fin':''}">
       <div class="exeb"><span class="eyebrow">Übung ${i+1}/${n}${mg?' · '+esc(mg):''} · ${ex.sets} × ${ex.repMin===ex.repMax?ex.repMin:ex.repMin+'–'+ex.repMax} · Pause ${fmtClock(ex.rest)}${!isCur&&!fin?` · ${dn}/${ex.rows.length}`:''}</span>${ex.ss?`<span class="ss">Supersatz ${esc(ex.ss)}</span>`:''}${fin?`<span class="tag ok">${ic('check')} Fertig</span>`:''}</div>
       <div class="exh"><div><h3>${esc(ex.name)}</h3></div>
-      <div class="tools">${EX_LIB[ex.key]?`<button class="icon" data-act="exinfo" data-i="${i}" aria-label="Übungsinfo zu ${esc(ex.name)}">ⓘ</button>`:''}<button class="icon" data-act="exmenu" data-i="${i}" aria-label="Übung-Optionen">⋯</button></div></div>
+      <div class="tools">${betaOn('coach')?`<button class="icon coachbtn" data-act="coach" data-i="${i}" aria-label="Coach zu ${esc(ex.name)}">${ic('coach')}<span>Coach</span></button>`:EX_LIB[ex.key]?`<button class="icon" data-act="exinfo" data-i="${i}" aria-label="Übungsinfo zu ${esc(ex.name)}">ⓘ</button>`:''}<button class="icon" data-act="exmenu" data-i="${i}" aria-label="Übung-Optionen">⋯</button></div></div>
       <div class="goal"${isCur?'':' hidden'}><span class="eyebrow">Ziel heute</span><span class="gv" id="gv${i}">${esc(g.head)}</span>${g.then?`<span class="gthen">${esc(g.then)}</span>`:''}${g.last?`<span class="glast">${esc(g.last)}</span>`:''}</div>
       ${isCur?exExtras(ex,i):''}
       ${isCur?wuSugRow(ex,i):''}
@@ -2132,6 +2143,108 @@ ACT.exmenu=b=>{
     <button class="btn ghost" data-act="closesheet">Schliessen</button></div>`);
 };
 ACT.closesheet=closeSheet;
+/* ---------- Coach im Training (Neu im Test «coach», Wissen: docs/coach-wissen.md) ----------
+   Sofort-Hilfe offline aus Regeln + eigenen Daten. Ändert nur offene Sätze des laufenden Trainings. */
+const C_TABU=/hip thrust|kreuzheben|deadlift|rdl\b/i;
+const cEx=b=>{const i=+b.dataset.i,ex=S.active&&S.active.exs[i];return ex?{i,ex}:null;};
+const cSrc=(ev,t)=>`<div class="csrc">${ev?`<span class="ev">${ev}</span>`:''}${esc(t)}</div>`;
+const cBack=i=>`<button class="btn ghost" data-act="coach" data-i="${i}">Zurück</button>`;
+const cLast=ex=>{const d=ex.rows.filter(r=>r.done);return d[d.length-1]||null;};
+const cOpenW=ex=>{const r=ex.rows.find(r=>!r.done)||cLast(ex);return r?num(r.w):0;};
+/* neues Gewicht: pct (0–0.10) in Richtung dir, mindestens ein Schritt, auf den Gewichtsschritt gerundet */
+function cAdj(ex,w,pct,dir){const st=wStep(ex);let n=rnd(w*(1+dir*Math.min(.1,pct)),st);if(dir<0&&n>=w)n=w-st;if(dir>0&&n<=w)n=w+st;return Math.max(0,Math.round(n*100)/100);}
+const cOpen=ex=>ex.rows.some(r=>!r.done);
+ACT.coach=b=>{const c=cEx(b);if(!c)return;const {i,ex}=c;const L=cLast(ex),dn=ex.rows.filter(r=>r.done).length,op=cOpen(ex);
+  openSheet(`<h2>Coach</h2><div class="muted small">${esc(ex.name)} · ${L?`Satz ${dn} von ${ex.rows.length}: ${fmtN(num(L.w))} kg × ${num(L.r)}`:`${ex.sets} × ${ex.repMin===ex.repMax?ex.repMin:ex.repMin+'–'+ex.repMax}`}</div>
+    <div class="cq">
+      ${op?`<button data-act="cschwer" data-i="${i}">Zu schwer<span>Gewicht anpassen</span></button>
+      <button data-act="cleicht" data-i="${i}">Zu leicht<span>Gewicht anpassen</span></button>
+      <button data-act="cbesetzt" data-i="${i}">Gerät besetzt<span>Alternative</span></button>
+      <button data-act="czwickt" data-i="${i}">Zwickt<span>Leichter oder tauschen</span></button>`:''}
+      ${EX_LIB[ex.key]?`<button data-act="exinfo" data-i="${i}">Technik<span>3 Punkte</span></button>`:''}
+      <button data-act="cpause" data-i="${i}">Pause<span>Wie lange?</span></button>
+      <button data-act="csatz" data-i="${i}">Noch ein Satz?<span>Lohnt es sich</span></button>
+    </div>
+    <div class="btnrow"><button class="btn ghost" data-act="closesheet">Schliessen</button></div>`);};
+function cWeight(b,dir){const c=cEx(b);if(!c)return;const {i,ex}=c;let L=cLast(ex);const lo=ex.repMin,hi=ex.repMax;
+  if(L&&!(num(L.r)>0))L=null;
+  const w0=L&&num(L.w)>0?num(L.w):cOpenW(ex);
+  if(!(w0>0)){openSheet(`<h2>${dir<0?'Zu schwer':'Zu leicht'}</h2><p class="muted">Ohne Gewicht: ${dir<0?'Wdh reduzieren oder eine leichtere Variante wählen.':'mehr Wdh, langsamer absenken oder eine schwerere Variante.'}</p><div class="btnrow">${cBack(i)}</div>`);return;}
+  let off=0,why='',rirx=false;
+  if(L){const r=num(L.r);off=dir<0?lo-r:r-hi;if(dir>0&&off<1&&L.rir!=null&&L.rir>=3){off=1;rirx=true;}}
+  if(L&&off<=1&&dir<0&&off>0){openSheet(`<h2>Zu schwer</h2><div class="muted small">${esc(ex.name)} · ${fmtN(w0)} kg × ${num(L.r)} (Ziel ${lo}–${hi})</div>
+    <div class="cans"><span class="eyebrow">Gewicht halten</span><span class="big">${fmtN(w0)} KG</span><p>Nur 1 Wdh unter dem Bereich – dranbleiben, ein paar Wdh weniger sind ok. Nächstes Mal kommt die Wdh.</p></div>
+    ${cSrc('unsicher','Praxisregel · Nähe zum Versagen zählt, nicht das Gewicht')}<div class="btnrow">${cBack(i)}</div>`);return;}
+  if(L&&off<=0&&dir>0){openSheet(`<h2>Zu leicht</h2><div class="muted small">${esc(ex.name)} · ${fmtN(w0)} kg × ${num(L.r)} (Ziel ${lo}–${hi})</div>
+    <div class="cans"><span class="eyebrow">Gewicht halten</span><span class="big">${fmtN(w0)} KG</span><p>${num(L.r)<hi?`Erst die Wdh steigern bis ${hi}, dann kommt mehr Gewicht.`:`Du bist am oberen Ende – ab dem nächsten Training mehr Gewicht.`} Fühlt es sich leicht an: näher ans Limit gehen (1–2 Wdh Reserve).</p></div>
+    ${cSrc('unsicher','Doppelte Progression · Praxisregel')}<div class="btnrow">${cBack(i)}</div>`);return;}
+  if(L&&off<=0){why=num(L.r)>hi?`Du hast sogar ${num(L.r)} Wdh geschafft. Fühlt es sich trotzdem zu schwer an: einen Schritt runter.`:`Du warst im Bereich (${num(L.r)} Wdh). Fühlt es sich trotzdem zu schwer an: einen Schritt runter.`;off=1;}
+  else if(!L)why=dir<0?'Noch kein Satz eingetragen – ein Schritt runter für den Einstieg.':'Noch kein Satz eingetragen – ein Schritt rauf, dann am ersten Satz prüfen.';
+  else if(rirx)why='Noch 3+ Wdh Reserve – so zählt der Satz wenig. Ein Schritt rauf, damit du wieder nahe ans Limit kommst.';
+  else why=dir<0?`${off} Wdh unter dem Bereich → rund ${Math.min(10,off*3)} % leichter, damit du ${lo}–${hi} nahe am Limit schaffst.`:`${off} Wdh über dem Bereich → rund ${Math.min(10,off*3)} % schwerer, damit die Sätze wieder ${lo}–${hi} Wdh nahe am Limit sind.`;
+  const nw=cAdj(ex,w0,L?off*.03:0,dir);
+  openSheet(`<h2>${dir<0?'Zu schwer':'Zu leicht'}</h2><div class="muted small">${esc(ex.name)}${L?` · ${fmtN(w0)} kg × ${num(L.r)} (Ziel ${lo}–${hi})`:''}</div>
+    <div class="cans"><span class="eyebrow">${L?'Restliche Sätze':'Startgewicht'}</span><span class="big">${fmtN(nw)} KG</span><p>${esc(why)}</p></div>
+    ${cSrc('unsicher','Praxisregel 2–4 % pro Wdh, max. 10 % · Nähe zum Versagen: mittel')}
+    <div class="btnrow"><button class="btn" data-act="csetw" data-i="${i}" data-w="${nw}">Auf ${fmtN(nw)} kg setzen</button>${cBack(i)}</div>`);}
+ACT.cschwer=b=>cWeight(b,-1);ACT.cleicht=b=>cWeight(b,1);
+ACT.csetw=b=>{const c=cEx(b);if(!c||!cOpen(c.ex))return;const w=num(b.dataset.w);c.ex.rows.forEach(r=>{if(!r.done)r.w=w;});persist();closeSheet();renderWorkout();updateWk();toast('Offene Sätze auf '+fmtN(w)+' kg');};
+function cAlts(ex){const e=EX_LIB[ex.key],have=new Set(S.active?S.active.exs.map(x=>x.key):[]);
+  return ((e&&e.a)||[]).filter(n=>{const k=exKey(n),x=EX_LIB[k];return !C_TABU.test(n)&&k!==ex.key&&!have.has(k)&&(!x||!e.bp||x.bp.some(b=>e.bp.includes(b)));}).slice(0,3);}
+/* Tauschen ohne Datenverlust: erledigte Sätze bleiben, die Alternative kommt direkt dahinter */
+ACT.cswap=b=>{const c=cEx(b);if(!c)return;const {i,ex}=c,name=b.dataset.name;
+  const nx=buildEx({name,sets:Math.max(1,ex.rows.filter(r=>!r.done).length),repMin:ex.repMin,repMax:ex.repMax,rest:ex.rest,ss:ex.ss});
+  const dn=ex.rows.filter(r=>r.done);
+  if(dn.length){ex.rows=dn;ex.sets=dn.length;S.active.exs.splice(i+1,0,nx);}else S.active.exs[i]=nx;
+  WK_FOCUS=null;LAST_DONE=null;persist();closeSheet();renderWorkout();updateWk();toast('Für heute: '+name);};
+function cAltBtns(i,ex){const a=cAlts(ex);if(!a.length)return '<p class="muted small">Keine passende Alternative in der Bibliothek – über ··· eine Übung hinzufügen.</p>';
+  return `<div class="cq one">${a.map(n=>{const k=exKey(n),h=gymOnly().slice().reverse().find(w=>w.exs.some(x=>x.key===k&&x.rows.some(r=>r.done))),x=h&&h.exs.find(x=>x.key===k),tw=x?Math.max(...x.rows.filter(r=>r.done).map(r=>num(r.w))):0;
+    return `<button data-act="cswap" data-i="${i}" data-name="${esc(n)}">${esc(n)}<span>${tw>0?'Zuletzt '+fmtN(tw)+' kg':'Neu: leicht beginnen, 3 Wdh Reserve'}</span></button>`;}).join('')}</div>`;}
+ACT.cbesetzt=b=>{const c=cEx(b);if(!c)return;const {i,ex}=c;
+  openSheet(`<h2>Gerät besetzt</h2><div class="muted small">${esc(ex.name)} · gleicher Muskel, nur für heute</div>${cAltBtns(i,ex)}${cSrc('','Gleiche Muskelgruppe, ähnliche Belastung')}<div class="btnrow">${cBack(i)}</div>`);};
+ACT.czwickt=b=>{const c=cEx(b);if(!c)return;const {i,ex}=c;const w=cOpenW(ex),nw=w>0?cAdj(ex,w,.1,-1):0;
+  openSheet(`<h2>Zwickt</h2><div class="muted small">${esc(ex.name)} · was willst du tun?</div>
+    <div class="cq one">
+      ${nw>0?`<button data-act="csetw" data-i="${i}" data-w="${nw}">Leichter weitermachen<span>Restliche Sätze ${fmtN(nw)} kg, langsamer, schmerzfreier Bereich</span></button>`:''}
+      ${cAlts(ex).length?`<button data-act="cbesetzt" data-i="${i}">Übung tauschen<span>${esc(cAlts(ex).join(' · '))}</span></button>`:''}
+      <button data-act="cweg" data-i="${i}">Für heute weglassen<span>Übung überspringen, wird für Jarvis notiert</span></button>
+    </div>${cSrc('','Gelenk oder stechend → lieber tauschen oder weglassen.')}<div class="btnrow">${cBack(i)}</div>`);};
+ACT.cweg=b=>{const c=cEx(b);if(!c||!cOpen(c.ex))return;const {ex}=c;
+  if(ex.rows.some(r=>r.done)){ex.rows=ex.rows.filter(r=>r.done);ex.sets=ex.rows.length;}else S.active.exs.splice(c.i,1);
+  S.jarvisNotes=S.jarvisNotes||[];S.jarvisNotes.push({t:Date.now(),text:'Coach: '+ex.name+' wegen Zwicken heute weggelassen',ctx:'im Training: '+S.active.name});
+  if(S.jarvisNotes.length>100)S.jarvisNotes=S.jarvisNotes.slice(-100);WK_FOCUS=null;LAST_DONE=null;
+  persist();savePlan();closeSheet();renderWorkout();updateWk();toast('Für heute weggelassen');};
+ACT.cpause=b=>{const c=cEx(b);if(!c)return;const {i,ex}=c;const big=isCompound(ex),rec=big?150:90,L=cLast(ex);
+  const hard=L&&L.rir!=null&&L.rir<=1;
+  openSheet(`<h2>Wie lange Pause?</h2><div class="muted small">${esc(ex.name)} · eingestellt ${fmtClock(ex.rest)}</div>
+    <div class="cans"><span class="eyebrow">${big?'Grundübung':'Isolation'}</span><span class="big">${big?'2–3 MIN':'1–2 MIN'}</span>
+    <p>${big?'Schwere Grundübung: genug Pause, damit der nächste Satz wieder nahe am Limit geht.':'Über 60 s ist besser als kürzer; ab etwa 90 s bringt längere Pause kaum mehr.'}${hard?' Letzter Satz war am Limit – Pause nicht verkürzen.':''}</p></div>
+    ${cSrc('mittel','Singer et al. 2024, Meta-Analyse Satzpausen')}
+    ${ex.ss?'<p class="muted small">Supersatz: zwischen den beiden Übungen kurz wechseln, die Pause gilt nach dem Paar.</p>':''}
+    <div class="btnrow">${!ex.ss&&(ex.rest<(big?120:60)||ex.rest>(big?180:120))?`<button class="btn" data-act="crest" data-i="${i}" data-s="${rec}">Pause auf ${fmtClock(rec)}</button>`:''}${cBack(i)}</div>`);};
+ACT.crest=b=>{const c=cEx(b);if(!c)return;c.ex.rest=+b.dataset.s;persist();closeSheet();renderWorkout();toast('Pause '+fmtClock(c.ex.rest));};
+function cWeekStart(){const d=new Date();d.setHours(0,0,0,0);return d.getTime()-((d.getDay()+6)%7)*864e5;}
+ACT.csatz=b=>{const c=cEx(b);if(!c)return;const {i,ex}=c;const m=muscleOf(ex.name);
+  const cnt=(arr,grp)=>arr.reduce((a,x)=>{const mm=muscleOf(x.name);if(!mm)return a;const n=x.rows.filter(r=>r.done).length;return a+(mm.p.includes(grp)?n:mm.s.includes(grp)?n/2:0);},0);
+  const wkC=muscleSetsRange(cWeekStart(),Date.now()+1).cnt;
+  /* Hauptmuskeln mit Richtwert; der knappste entscheidet */
+  const cand=(m?m.p:[]).filter(x=>MG_INFO[x]&&MG_INFO[x].lo>0).map(x=>({g:x,today:cnt(S.active.exs,x),week:(wkC[x]||0)+cnt(S.active.exs,x)})).sort((a,b)=>a.week/MG_INFO[a.g].lo-b.week/MG_INFO[b.g].lo);
+  const g=cand.length?cand[0].g:null,I=g&&MG_INFO[g],today=g?cand[0].today:0,week=g?cand[0].week:0;
+  const R=recovery();
+  const d=ex.rows.filter(r=>r.done),drop=d.length>1&&num(d[0].r)>0?1-num(d[d.length-1].r)/num(d[0].r):0;
+  const lo=(I&&I.lo)||10,hi=(I&&I.hi)||20,r5=v=>fmtN(Math.round(v*2)/2);
+  let head,txt;
+  if(!g){head='Nach Gefühl';txt='Für diese Übung habe ich keinen Richtwert. Noch 1–2 Wdh Reserve im letzten Satz? Dann lohnt sich einer.';}
+  else if(R.st==='comeback'){head='Eher nein';txt='Deine Erholung ist heute schwach (Garmin). Lieber Kraft für das nächste Training sparen.';}
+  else if(drop>.3){head='Nein';txt=`Die Wdh sind um ${Math.round(drop*100)} % gefallen – ein weiterer Satz bringt wenig, kostet aber Erholung.`;}
+  else if(week>=hi){head='Nein';txt=`${g}: diese Woche schon ${r5(week)} Sätze (Richtwert ${lo}–${hi}). Mehr bringt kaum noch etwas.`;}
+  else if(today>=8){head='Eher nein';txt=`${g}: heute schon ${r5(today)} harte Sätze. Lieber an einem anderen Tag.`;}
+  else if(week<lo){head='Ja';txt=`${g}: diese Woche erst ${r5(week)} Sätze, Richtwert ${lo}–${hi}. Ein Satz mehr bringt dich näher hin.`;}
+  else {head='Kannst du';txt=`${g}: ${r5(week)} Sätze diese Woche, im Richtwert ${lo}–${hi}. Ein Satz mehr ist ok, nötig ist er nicht.`;}
+  openSheet(`<h2>Noch ein Satz?</h2><div class="muted small">${esc(ex.name)}</div>
+    <div class="cans"><span class="big">${esc(head.toUpperCase())}</span><p>${esc(txt)}</p></div>
+    ${cSrc('mittel','10–20 Sätze pro Muskel und Woche · Pelland et al., Meta-Regression')}
+    <div class="btnrow">${/^(Ja|Kannst)/.test(head)?`<button class="btn" data-act="addset" data-i="${i}">Satz hinzufügen</button>`:''}${cBack(i)}</div>`);};
 /* Geräte-Einstellung pro Übung (z. B. «Sitz 4 · Lehne 2 · Pin 7») */
 ACT.gearedit=b=>{
   const i=+b.dataset.i,ex=S.active&&S.active.exs[i];if(!ex)return;const cur=(S.gear||{})[ex.key]||'';
