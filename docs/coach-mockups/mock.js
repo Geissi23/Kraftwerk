@@ -78,7 +78,7 @@ async function main() {
         <button>Zu schwer<span>Gewicht anpassen</span></button>
         <button>Zu leicht<span>Gewicht anpassen</span></button>
         <button>Gerät besetzt<span>Alternative</span></button>
-        <button>Zieht / tut weh<span>Was jetzt?</span></button>
+        <button>Zwickt<span>Leichter oder tauschen</span></button>
         <button>Technik<span>3 Punkte</span></button>
         <button>Noch ein Satz?<span>Lohnt es sich</span></button>
       </div>
@@ -92,15 +92,13 @@ async function main() {
     await shot('2-zu-schwer');
 
     // 3) Antwort Schmerz
-    await p.evaluate(() => openSheet(`<h2>Zieht / tut weh</h2><div class="muted small">Was spürst du?</div>
-      <div class="amp">
-        <div><span class="dot" style="background:#3DBE6B"></span><span><b>Brennen im Muskel, dumpf müde</b>Normal. Weiter wie geplant.</span></div>
-        <div><span class="dot" style="background:#F2C230"></span><span><b>Leichtes Ziehen im Gelenk (≤ 3 von 10)</b>Gewicht runter, langsamer, schmerzfreier Bewegungsumfang. Wird es stärker → stopp.</span></div>
-        <div><span class="dot" style="background:#E5484D"></span><span><b>Stechend, plötzlich, taub, ausstrahlend</b>Sofort aufhören, Übung heute weglassen. Ärztlich abklären lassen.</span></div>
-        <div><span class="dot" style="background:#E5484D;box-shadow:0 0 0 3px rgba(229,72,77,.3)"></span><span><b>Brustschmerz, Atemnot, Schwindel, Herzrasen</b>Sofort aufhören · Notruf 144.</span></div>
+    await p.evaluate(() => openSheet(`<h2>Zwickt</h2><div class="muted small">Bankdrücken · was willst du tun?</div>
+      <div class="cq" style="grid-template-columns:1fr">
+        <button>Leichter weitermachen<span>Restliche Sätze 62,5 kg (−10 %), langsamer, schmerzfreier Bereich</span></button>
+        <button>Übung tauschen<span>Brustpresse (Maschine) · Kurzhantel-Bankdrücken</span></button>
+        <button>Für heute weglassen<span>Übung überspringen, wird notiert</span></button>
       </div>
-      <div class="btnrow" style="margin-top:12px"><button class="btn">Schonende Alternative zeigen</button></div>
-      <div class="csrc" style="margin-top:8px"><span class="ev">mittel</span>Warnzeichen nach ACSM · Schmerz-Monitoring (übertragen) · kein Arzt-Ersatz</div>`));
+      <div class="csrc" style="margin-top:12px">Gelenk oder stechend → lieber tauschen oder weglassen.</div>`));
     await shot('3-schmerz');
     await ctx.close();
   }

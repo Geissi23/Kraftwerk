@@ -172,6 +172,8 @@ Bei jedem Lauf aktualisieren: `node jarvis/cockpit.js <kraftwerk-daten.json> ind
   **gemeinsam** in die Vorschau (Sammel-Branch `jarvis/vorschau-38-40` = main + #38 + `jarvis/aufwaermen-bereit`, das #39 enthält)
   + ein Push «zum Ausprobieren» → Standard **live**, Frist Mo 30.11. 13:34. Reihenfolge beim Merge: #38, #39, dann #40 auf `main`
   umstellen (Basis ändern, mit main zusammenführen, CI abwarten) und mergen.
+- Coach: «Zieht / tut weh» heisst jetzt «Zwickt» mit 3 Handlungen, ohne Schmerz-Ampel und Notfall-Liste (Janis 29.11.: nicht übertreiben,
+  er unterscheidet Muskelkater und Schmerz selbst). Gilt auch für Coach-Texte: keine Belehrungen.
 - Coach-Mockups (29.11., Janis hat sie im Chat bekommen) → Standard **so bauen**, Frist Mo 30.11. 13:34.
 - Nutzungszähler (neues optionales Feld `use` in der Sicherung: wie oft Fotos, Rückblick, Level, Scheibenrechner usw. geöffnet werden;
   nur Zähler) → Standard **einbauen**, Frist Mo 30.11. 18:34.

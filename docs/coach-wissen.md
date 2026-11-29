@@ -12,7 +12,7 @@ Grundlage für alles, was der Coach sagt: in der App (Sofort-Hilfe im Training) 
 2. **Prüfstatus:** ✔ = Kernaussage am Datum an der Quelle selbst geprüft. ○ = anerkannte Quelle, Angaben noch nicht an der Quelle
    bestätigt (Monats-Check). Neue Studien ersetzen alte nur, wenn sie besser sind (Meta-Analyse > Einzelstudie).
 3. **Grenzen:** keine Diagnosen, keine Medikamente, keine Kalorienpläne (Produkt-Profil: nur Eiweiss). Bei Warnzeichen (siehe
-   Sofort-Hilfe «Zieht / tut weh») immer: aufhören und ärztlich abklären; bei Notfallzeichen sofort Notruf/ärztliche Hilfe.
+   Sofort-Hilfe «Zwickt») tauschen oder weglassen. Janis will keine Belehrung: keine Notfall-Listen in der App, Sicherheit knapp halten.
 4. **Tabu-Übungen** schlägt der Coach nie vor: Hip Thrust, Kreuzheben (auch rumänisches), alles aus MMA.
 5. **Ton:** kurz, direkt, ehrlich. Zahl statt Floskel («Den Beinen fehlen diese Woche 4 harte Sätze», nicht «Gib alles!»).
    Höchstens eine Hauptbotschaft pro Tag.
@@ -47,7 +47,7 @@ Knopf «Coach» pro Übung. Jede Antwort: 1 Satz Handlung + 1 Satz Begründung +
 | **Gerät besetzt** | Bis zu 3 Alternativen aus `EX_LIB[ex].a`, nur gleiche Muskelgruppe (`bp`), ohne Tabu-Liste; Startgewicht aus dem eigenen Verlauf der Alternative, sonst «leicht beginnen, RIR 3». | P1, P7 |
 | **Zu schwer** | Pro fehlender Wdh unter dem Bereich ca. 2–4 % weniger, höchstens 10 % pro Anpassung, auf den Gewichtsschritt gerundet. 1 Wdh darunter → Gewicht halten, weniger Wdh akzeptieren. | Praxisregel (unsicher), P3 |
 | **Zu leicht** | Pro Wdh über dem Bereich ca. 2–4 % mehr (bzw. RIR ≥ 3), höchstens 10 %, auf den Gewichtsschritt gerundet. | Praxisregel (unsicher), P5 |
-| **Zieht / tut weh** | 🟢 Brennen im Muskel, dumpfe Müdigkeit → weiter. 🟡 leichtes Ziehen im Gelenk/Sehne (≤ 3 von 10), wird nicht stärker → Gewicht runter, langsamer, schmerzfreier Bewegungsumfang; muss bis zum nächsten Morgen abklingen und darf über die Woche nicht schlimmer werden, sonst Belastung senken; bleibt es trotz Anpassung 1–2 Wochen → abklären. 🔴 stechend, plötzlich, Taubheit/Kribbeln, ausstrahlend, Schwellung, Knacken mit Schmerz → sofort aufhören, Übung heute weglassen, ärztlich abklären lassen. 🚨 **Notfall:** Brustschmerz/-enge, Atemnot ausser Verhältnis, Schwindel/Ohnmachtsgefühl, Herzrasen/-stolpern, plötzlicher heftigster Kopfschmerz, plötzlicher Kraftverlust oder sichtbare Verformung, cola-farbener Urin mit starker Muskelschwellung nach dem Training → sofort aufhören, Notruf 144 bzw. sofort ärztliche Hilfe. | Q30 ○ (Warnzeichen), Q31 ○ (Schmerz-Monitoring, übertragen, unsicher), Sicherheitsregel |
+| **Zwickt** | Janis kennt den Unterschied zwischen Muskelkater/Brennen und echtem Schmerz selbst (29.11.) → keine Belehrung, keine Ampel. Drei Handlungen: «Leichter weitermachen» (restliche Sätze −10 %, auf den Schritt gerundet, langsamer, schmerzfreier Bereich) · «Übung tauschen» (Alternativen wie bei «Gerät besetzt») · «Für heute weglassen» (Übung überspringen, Notiz für Jarvis). Eine Zeile Hinweis: «Gelenk oder stechend → lieber tauschen oder weglassen.» | Praxisregel; Q31 ○ |
 | **Technik** | Die 3 Punkte aus `EX_LIB[ex].t` + häufigster Fehler `x`. | Übungsbibliothek, P8 |
 | **Wie lange Pause?** | Grundübung 2–3 min, Isolation 1–2 min; in der Regel nicht unter 60 s. War der letzte Satz RIR 0–1, die Pause nicht verkürzen. | P4 |
 | **Noch ein Satz?** | Ja, wenn die Wochensätze des Muskels unter 10 liegen, heute noch keine ~8 harten Sätze für diesen Muskel und der letzte Satz nicht > 30 % Wdh-Verlust gegenüber dem ersten. Nein bei ≥ 20 Wochensätzen oder Erholung heute «schlecht». (Konvention, unsicher.) | P1, P14 |
@@ -112,5 +112,6 @@ Fehlt die Datei oder ist sie kaputt, zeigt die App einfach keinen Coach-Text (ni
 
 - Monats-Check: neue Meta-Analysen zu P1–P16 suchen, ○ an der Quelle prüfen und auf ✔ setzen, Änderungen hier mit Datum.
 - Als Erstes prüfen: Pelland (Sports Med 2026, DOI), Q14/Q15 (Jahrgang/Seiten), Q16, Q23, Q30.
+- 29.11.2026: «Zieht / tut weh» → «Zwickt» mit 3 Handlungen statt Ampel/Notfallliste (Janis: nicht übertreiben, er kennt den Unterschied).
 - 29.11.2026: Erste Fassung; Fach-Review durch separaten Agenten → Notfallzeichen ergänzt, Sicherheitsregel bei Versagen, P1/P3/P10/P13
   entschärft bzw. präzisiert, Quellen korrigiert (ACSM 2026, Pelland veröffentlicht, ROM-Meta-Analyse), P6/P8/P9/P16 neu.
