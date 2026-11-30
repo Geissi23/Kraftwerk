@@ -280,6 +280,13 @@ async function runDevice(browserType, bname, devName, scheme) {
   await p.waitForTimeout(300);
   let synced = null; try { synced = JSON.parse(Buffer.from(puts[puts.length - 1].content, 'base64').toString('utf8')); } catch (e) {}
   ok(synced && synced.data && synced.data.workouts.length === after.n, label + ': Jarvis-Sync überträgt alle Trainings');
+  // Nutzungszähler (30.11.2026): echte Tipps zählen, reisen mit dem Sync, kaputte Werte fallen weg, zwei Geräte → Maximum
+  await p.click('nav [data-tab="stats"]'); await p.click('nav [data-tab="today"]'); await p.waitForTimeout(2200);
+  ok(await p.evaluate(() => S.use.n['tab.stats'] >= 1 && JSON.parse(localStorage.getItem('kraftwerk.v1')).use.n['tab.stats'] === S.use.n['tab.stats']), label + ': Nutzungszähler: Tab mit Ziel, gedrosselt gespeichert');
+  ok(await p.evaluate(() => S.use.n.exmenu >= 1 && /^\d{4}-\d{2}-\d{2}$/.test(S.use.since) && JSON.parse(localStorage.getItem('kraftwerk.v1')).use.n.exmenu === S.use.n.exmenu), label + ': Nutzungszähler zählt Tipps und speichert');
+  ok(synced && synced.data && synced.data.use && synced.data.use.n.exmenu >= 1, label + ': Nutzungszähler reist mit dem Jarvis-Sync');
+  ok(await p.evaluate(() => { const u = normUse({ since: 'x', n: { exmenu: 3, 'B@d': 2, neg: -1, nan: 'a', big: 5e9 } }), m = mergeUse({ since: '2026-12-02', n: { a: 2, b: 5 } }, { since: '2026-11-30', n: { a: 4 } });
+    return u.since === '' && JSON.stringify(u.n) === '{"exmenu":3,"big":1000000}' && m.since === '2026-11-30' && m.n.a === 4 && m.n.b === 5 && !Object.prototype.hasOwnProperty.call(normUse({ n: { constructor: 3 } }).n, 'constructor') && mergeUse({ n: {} }, { n: { tostring: 2 } }).n.tostring === 2 && Object.keys(normUse({ n: Object.fromEntries(Array.from({ length: 400 }, (_, i) => ['k' + i, 1])) }).n).length === 300 && normUse(null).since === '' && normUse([]).n && !Object.keys(normUse('x').n).length; }), label + ': Nutzungszähler prüft Werte, zwei Geräte → grösserer Zähler');
 
   // Backup: Export = Daten, alter Backup ohne neue Felder lädt weiterhin
   const bk = await p.evaluate(() => { ACT.export(); const t = document.getElementById('bk').value; closeSheet(); return t; });
@@ -289,6 +296,7 @@ async function runDevice(browserType, bname, devName, scheme) {
   await p.evaluate(t => { ACT.import(); document.getElementById('bkin').value = t; ACT.doimport(); }, oldBk);
   await p.waitForTimeout(300);
   ok(await p.evaluate(n => S.workouts.length === n && Array.isArray(S.routines), oldWorkouts.length), label + ': altes Backup (ohne neue Felder) lädt');
+  ok(await p.evaluate(() => S.use && S.use.n.exmenu >= 1 && normUse(undefined).since === ''), label + ': altes Backup ohne Nutzungszähler lädt, bisherige Zähler bleiben');
   await p.evaluate(() => { ACT.tab({ dataset: { tab: 'stats' } }); ACT.tab({ dataset: { tab: 'today' } }); }); await p.waitForTimeout(200);
 
   ok(errs.length === 0, label + ': keine Konsolenfehler' + (errs.length ? ' → ' + errs.slice(0, 5).join(' | ') : ''));
