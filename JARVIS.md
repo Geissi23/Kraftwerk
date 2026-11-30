@@ -125,31 +125,26 @@ Bei jedem Lauf aktualisieren: `node jarvis/cockpit.js <kraftwerk-daten.json> ind
 ## Roadmap (Jetzt · Als Nächstes · Später – Jarvis arbeitet nur an «Jetzt», Janis verschiebt sonntags)
 
 - **Jetzt:**
-  0. **Fitnesscoach** (Go 29.11., siehe Abschnitt «Fitnesscoach»): Schritt 1 erledigt 29.11. (Sofort-Lauf): `docs/coach-wissen.md`
-     (P1–P16, Sofort-Hilfe-Regeln, `coach.json`-Format, Fach-Review durch zweiten Agenten), Mockups `docs/coach-mockups/`.
-     **Schritt 2 fertig: PR #41 https://github.com/Geissi23/Kraftwerk/pull/41** (Sofort-Hilfe, Neu im Test «coach», Review-Agent,
-     Befunde behoben). Kommt mit in die Sammel-Vorschau (siehe Offene Fragen).
-     **(b) Split folgt Häufigkeit: PR #42 https://github.com/Geissi23/Kraftwerk/pull/42** (1–2×/Woche → Ganzkörper, ab 3 Rotation,
-     Hysterese 2,25/2,75; Review-Agent: Schwelle war falsch (2 statt 3) – behoben). Mit in die Sammel-Vorschau (#38–#42).
-     «Was ist dran» gab es schon (Rotation nach «am längsten her») → Körper-Punkt 1 damit erledigt.
-     Offen: (a) Tagesform im Training (schlechter Schlaf → 1 Satz weniger), (c) Plan-Vorschläge von Jarvis mit «Übernehmen»
-     (braucht `coach.json`, also zusammen mit Coach-Karte/-Seite), Wochenplan-Vorschlag Montag.
-     **Nächster Bau nach dem Merge 13:34:** Nutzungszähler (Frist 18:34), dann Coach-Karte Übersicht liest `coach.json` (erste Datei
-     liegt seit 30.11. im privaten Repo, mit Tagesbotschaft + Wochenplan).
-     Schritt 2 (erledigt): Sofort-Hilfe im Training bauen (Knopf «Coach» statt ⓘ, 6 Fragen, Antworten offline) → Vorschau. Danach Coach-Karte +
-     Coach-Seite + `coach.json` lesen; dann Coach als Daueraufgabe (erste `coach.json` schreiben).
+  0. **Fitnesscoach** (Go 29.11., siehe Abschnitt «Fitnesscoach»): Schritt 1 (Wissensbasis `docs/coach-wissen.md`, Mockups
+     `docs/coach-mockups/`) und Schritt 2 (Sofort-Hilfe im Training, Neu im Test «coach», PR #41) **live seit Mo 30.11. 13:40**.
+     (b) Split folgt Häufigkeit (PR #42) live. Erste `coach.json` liegt seit 30.11. im privaten Repo (Tagesbotschaft + Wochenplan).
+     **Nächster Bau:** Coach-Karte Übersicht + Coach-Seite lesen `coach.json` (wie `garmin.json`, Jarvis-Sync-Token) → Vorschau.
+     Offen danach: (a) Tagesform im Training (schlechter Schlaf → 1 Satz weniger), (c) Plan-Vorschläge mit «Übernehmen».
   0b. **Körper-Funktionen** (Go 29.11., siehe Eingang): «Was ist dran», Gewicht wöchentlich, Körpermasse monatlich, Wasser entfernen.
-     Gewicht wöchentlich + Körpermasse monatlich: **PR #43 https://github.com/Geissi23/Kraftwerk/pull/43** (Review-Agent, Befunde behoben;
-     gestapelt auf `jarvis/vorschau-38-42`, Basis nach dem Merge von #38–#42 auf `main` umstellen, dann Vorschau). Offen: Wasser entfernen
-     (nach #38, weil dieselbe Karte), Monats-Check mit Kraft + Gewicht deuten (Daueraufgabe 6).
+     Gewicht wöchentlich + Körpermasse monatlich: **PR #43 https://github.com/Geissi23/Kraftwerk/pull/43** auf `main` umgestellt, seit
+     Mo 30.11. 13:50 in der Vorschau → live Di 1.12. 13:34 ohne Einwand. Offen: Wasser entfernen (Go da; nach #43, gleiche Karte),
+     Monats-Check mit Kraft + Gewicht deuten (Daueraufgabe 6, erstmals 1.12.).
   1. **Design v3 Etappe 2 Rest** (Go 26.11.): Aufwärm-Markierung als Datenfeld → PR #39 fertig (Review-Agent, Tests grün).
      Aufwärm-Vorschläge 40/60/80 % hinter «Neu im Test» → PR #40 fertig (auf #39 gestapelt, Review-Agent, Tests grün).
-     Gewichtsschritt PR #37 live seit So 29.11. 13:35. #38–#40 in der Sammel-Vorschau bis Mo 30.11. 13:34 → dann ist Etappe 2 komplett.
+     #37 live 29.11., #39/#40 live 30.11. 13:40 → **Etappe 2 komplett.**
   2. **Nutzung lernen – erste Auswertung:** welche Bereiche (Fotos, Rückblick, Level/Abzeichen, Körpermasse, Notizen, Geräte-Einstellungen,
      Scheibenrechner) werden genutzt? Erste Sicht 27.11.: Körpermasse/Zielgewicht noch nie, Notizen und Geräte-Einstellungen ja,
-     Eiweiss/Wasser erst seit heute live. Fotos, Rückblick, Level, Scheibenrechner hinterlassen keine Spur → Nutzungszähler (Frage offen).
+     Eiweiss/Wasser erst seit 27.11. live.
+     Nutzungszähler (Feld `use`, zählt Tipps pro Knopf): **PR #44 https://github.com/Geissi23/Kraftwerk/pull/44** fertig (Review-Agent,
+     Befunde behoben), Merge im Lauf 18:34 (Frist). Auswertung: `data.use.n` (Schlüssel = `data-act`, `tab.<id>`, `statsub.<id>`; Max-Merge
+     zwischen Geräten → eher zu wenig gezählt, nur für «nie benutzt» verwenden).
      Entfernen-Fragen erst mit genug Daten (frühestens Mitte Dezember).
-  3. ~~Eiweiss-Portionen selbst anlegen~~ → PR #38 fertig (Review-Agent, Tests grün), wartet auf die Vorschau nach #37.
+  3. ~~Eiweiss-Portionen selbst anlegen~~ → PR #38 live 30.11. (Nutzung ab 14.12. prüfen, Eingang Punkt 3).
 - **Als Nächstes:** Körper-Tab Zeitraum-Umschalter wie Mockup · «In den Plan übernehmen» bei der Coach-Empfehlung (ändert den Plan
   per Knopf → nur mit Go) · Cockpit-Muskel-Ampel mit `richtwert` statt 10/20.
 - **Später:** Sprach-Assistent auf einem PC (Janis meldet sich).
@@ -176,11 +171,8 @@ Bei jedem Lauf aktualisieren: `node jarvis/cockpit.js <kraftwerk-daten.json> ind
 
 ## Offene Fragen (Standard gilt ohne Antwort)
 
-- PR #38 Eiweiss-Portionen, #39 Aufwärmsätze, #40 Aufwärmen bereit, #41 Coach im Training, #42 Split nach Häufigkeit: **seit So 29.11.
-  13:40 gemeinsam in der Vorschau** (Branch `jarvis/vorschau-38-42` = main inkl. #37 + alle fünf, Konflikte gelöst, Tests lokal grün)
-  → Standard **live**, Frist Mo 30.11. 13:34. Beim Merge: jeden PR-Branch mit `main` zusammenführen (Konflikte wie im Sammel-Branch:
-  Feldlisten vereinigen, `BETA` beide Einträge, Aufwärmen `step=wStep(ex)` + `wuPct(false)`, Tests aneinanderhängen), CI abwarten, mergen
-  in Reihenfolge #38, #39, #40 (Basis auf main), #41, #42. Am Ende muss `main` inhaltlich gleich dem Sammel-Branch sein (`git diff`).
+- PR #43 Körper-Rhythmus (Gewicht 1×/Woche, Körpermasse am Monatsanfang) in der Vorschau → Standard **live**, Frist Di 1.12. 13:34.
+- «Neu im Test» Aufwärmen bereit + Coach im Training (live seit 30.11.) → Push «behalten oder weg» am Mo 14.12., Standard behalten.
 - **29.11. Janis: «Wie ist es mit den Trainingstipps – werden die Trainings angepasst, wo bringt es am meisten?»** → im Chat beantwortet.
   Vorschläge (Standard + Frist Mo 30.11. 18:34): (a) Coach passt den Plan selbst an statt nur Tipps zu geben, auf 3 Ebenen: pro
   Training (Ziel-Gewicht/Wdh, an Tagesform angepasst), pro Woche (Wochenplan Mo), alle 4–6 Wochen (Block: Wdh-Bereiche, Tausch bei
@@ -191,12 +183,24 @@ Bei jedem Lauf aktualisieren: `node jarvis/cockpit.js <kraftwerk-daten.json> ind
 - Coach: «Zieht / tut weh» heisst jetzt «Zwickt» mit 3 Handlungen, ohne Schmerz-Ampel und Notfall-Liste (Janis 29.11.: nicht übertreiben,
   er unterscheidet Muskelkater und Schmerz selbst). Gilt auch für Coach-Texte: keine Belehrungen.
 - Coach-Mockups: Janis hat zugestimmt («Kann jetzt gebaut werden», 29.11.) → umgesetzt in PR #41.
-- Nutzungszähler (neues optionales Feld `use` in der Sicherung: wie oft Fotos, Rückblick, Level, Scheibenrechner usw. geöffnet werden;
-  nur Zähler) → Standard **einbauen**, Frist Mo 30.11. 18:34.
+- Nutzungszähler (neues optionales Feld `use`, nur Zähler) → Standard **einbauen**, Frist Mo 30.11. 18:34 → PR #44 liegt bereit, Merge 18:34.
 
 ## Tagesprotokoll
 
 Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
+
+### Mo 30.11.2026 – Arbeits-Lauf 13:34
+
+- **Live:** #38 Eiweiss-Portionen, #39 Aufwärmsätze, #40 Aufwärmen bereit (Neu im Test), #41 Coach im Training (Neu im Test), #42 Split
+  nach Häufigkeit. Gemergt über die Zwischenstände des Sammel-Branchs (PR-Branches vorgespult, CI auf allen vier parallel grün,
+  #39 mit #40 zusammen). `main` = Sammel-Branch (Diff leer), Pages veröffentlicht.
+- PR #43 auf `main` umgestellt, `main` hineingeführt, Tests grün → **Vorschau** (Label), live Di 1.12. 13:34 ohne Einwand.
+- PR #44 Nutzungszähler (Review-Agent: Speichern bei jedem Tipp, Zähler gingen beim Import verloren, Prototyp-Schlüssel, keine
+  Schlüssel-Obergrenze – alles behoben). Merge um 18:34 nach Fristablauf.
+- Daueraufgaben: Jarvis-Sync heute 12:35 ok (kein neues Training seit 25.11.), App-Notizen nichts Neues, Garmin-Sync von heute steht noch aus.
+- Push: was live ist + Vorschau #43.
+- Kritischer Blick (Sammel-Vorschau): fünf PRs gleichzeitig live zu schalten ging nur dank sauberer Zwischenstände glatt; für Janis
+  heisst es aber 5 Neuerungen auf einmal. Künftig höchstens 2–3 sichtbare Änderungen pro Vorschau bündeln.
 
 ### Mo 30.11.2026 – Arbeits-Lauf 08:34
 
@@ -214,18 +218,6 @@ Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 - Kritischer Blick (Wochenplan bisher): stand nur hier im Protokoll, das Janis nicht liest – wirkungslos. Ab jetzt zusätzlich in
   `coach.json`, sichtbar sobald die Coach-Karte live ist; das macht die Karte zur nächsten Priorität nach dem Merge.
 
-### So 29.11.2026 – Arbeits-Lauf 18:34
-
-- PR #43 https://github.com/Geissi23/Kraftwerk/pull/43 – Körper-Rhythmus: Gewichts-Karte auf der Übersicht einmal pro Woche (ab Montag,
-  bis eingetragen; × gilt für die Woche), Trend als Wochenmittel im Körper-Tab, Körpermasse-Karte nur am 1.–7. des Monats, ohne Messungen
-  kompakt. Kein neues Datenfeld. Review-Agent: nichts Blockierendes; behoben: kaputter Skip-Wert blendete für immer aus, Gewicht mit
-  Zukunftsdatum, alter Trend ohne Hinweis, «−0 kg», Waage-Symbol auf dem SE weg, Tests (Wochenwechsel, altes Skip-Format) ergänzt.
-  Gestapelt auf die Sammel-Vorschau, damit nicht wieder Konflikte entstehen. Kein Push (nichts live, keine neue Entscheidung).
-- Kritischer Blick (Gewicht-Karte, alt): sie erschien alle 3 Tage und × galt nur für heute – also fast täglich eine Karte über den Kacheln.
-  Für 3 Trainings pro Woche zu laut; jetzt eine Frage pro Woche.
-- Daueraufgaben: Jarvis-Sync zuletzt heute 08:59 (kein Training seit 25.11.; Mo prüfen). Garmin-Sync heute 15:52 ok, HRV ausgeglichen,
-  letzte zwei Nächte ohne Schlafdaten (Uhr nachts nicht getragen?) → **normal**. App-Notizen: keine neuen. Daten aufräumen / Plan: nichts.
-
 ## Backlog
 
 - [ ] Rest von Design v3 Etappe 2 (siehe Roadmap «Jetzt»).
@@ -234,6 +226,9 @@ Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
 ## Log (ältere Einträge im Archiv)
 
+- 2026-11-30 (Arbeits-Lauf 13:34): #38–#42 live, #43 in der Vorschau, PR #44 Nutzungszähler bereit.
+- 2026-11-30 (selbstkritisch, 13:34): Erste Version des Zählers schrieb bei jedem Tipp alle Daten neu und verlor Zähler beim Import –
+  der Review-Agent hat es gefunden. Bei «unsichtbaren» Feldern genauso an Ladepfade und Tempo im Gym denken wie bei sichtbaren.
 - 2026-11-30 (Arbeits-Lauf 08:34): Fristen mit Standard entschieden, Wochenplan KW 49, erste `coach.json`, Cockpit-Zeitstempel.
 - 2026-11-30 (selbstkritisch): Wochenpläne der letzten Wochen standen nur im Protokoll und erreichten Janis nie – Ergebnisse dorthin
   schreiben, wo er sie sieht (App), sonst ist die Daueraufgabe nur Papier.
