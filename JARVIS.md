@@ -128,7 +128,9 @@ Bei jedem Lauf aktualisieren: `node jarvis/cockpit.js <kraftwerk-daten.json> ind
   0. **Fitnesscoach** (Go 29.11., siehe Abschnitt «Fitnesscoach»): Schritt 1 (Wissensbasis `docs/coach-wissen.md`, Mockups
      `docs/coach-mockups/`) und Schritt 2 (Sofort-Hilfe im Training, Neu im Test «coach», PR #41) **live seit Mo 30.11. 13:40**.
      (b) Split folgt Häufigkeit (PR #42) live. Erste `coach.json` liegt seit 30.11. im privaten Repo (Tagesbotschaft + Wochenplan).
-     **Nächster Bau:** Coach-Karte Übersicht + Coach-Seite lesen `coach.json` (wie `garmin.json`, Jarvis-Sync-Token) → Vorschau.
+     Coach-Karte Übersicht + Coach-Seite (lesen `coach.json`, Schalter «Coach»): **PR #45 https://github.com/Geissi23/Kraftwerk/pull/45**
+     fertig (Review-Agent, Befunde behoben) → Vorschau nach dem Merge von #43 (Di 1.12. 13:34), live ohne Einwand 24 h später.
+     Ab jetzt `coach.json` in jedem Lauf pflegen: `heute` gilt nur am Tag von `stand`, `nachrichten` neueste zuerst (art: plan/antwort/lob/tipp/technik/erholung).
      Offen danach: (a) Tagesform im Training (schlechter Schlaf → 1 Satz weniger), (c) Plan-Vorschläge mit «Übernehmen».
   0b. **Körper-Funktionen** (Go 29.11., siehe Eingang): «Was ist dran», Gewicht wöchentlich, Körpermasse monatlich, Wasser entfernen.
      Gewicht wöchentlich + Körpermasse monatlich: **PR #43 https://github.com/Geissi23/Kraftwerk/pull/43** auf `main` umgestellt, seit
@@ -140,8 +142,7 @@ Bei jedem Lauf aktualisieren: `node jarvis/cockpit.js <kraftwerk-daten.json> ind
   2. **Nutzung lernen – erste Auswertung:** welche Bereiche (Fotos, Rückblick, Level/Abzeichen, Körpermasse, Notizen, Geräte-Einstellungen,
      Scheibenrechner) werden genutzt? Erste Sicht 27.11.: Körpermasse/Zielgewicht noch nie, Notizen und Geräte-Einstellungen ja,
      Eiweiss/Wasser erst seit 27.11. live.
-     Nutzungszähler (Feld `use`, zählt Tipps pro Knopf): **PR #44 https://github.com/Geissi23/Kraftwerk/pull/44** fertig (Review-Agent,
-     Befunde behoben), Merge im Lauf 18:34 (Frist). Auswertung: `data.use.n` (Schlüssel = `data-act`, `tab.<id>`, `statsub.<id>`; Max-Merge
+     Nutzungszähler (Feld `use`, zählt Tipps pro Knopf): PR #44 **live seit 30.11. 18:35**. Auswertung: `data.use.n` (Schlüssel = `data-act`, `tab.<id>`, `statsub.<id>`; Max-Merge
      zwischen Geräten → eher zu wenig gezählt, nur für «nie benutzt» verwenden).
      Entfernen-Fragen erst mit genug Daten (frühestens Mitte Dezember).
   3. ~~Eiweiss-Portionen selbst anlegen~~ → PR #38 live 30.11. (Nutzung ab 14.12. prüfen, Eingang Punkt 3).
@@ -185,11 +186,22 @@ Bei jedem Lauf aktualisieren: `node jarvis/cockpit.js <kraftwerk-daten.json> ind
 - Coach: «Zieht / tut weh» heisst jetzt «Zwickt» mit 3 Handlungen, ohne Schmerz-Ampel und Notfall-Liste (Janis 29.11.: nicht übertreiben,
   er unterscheidet Muskelkater und Schmerz selbst). Gilt auch für Coach-Texte: keine Belehrungen.
 - Coach-Mockups: Janis hat zugestimmt («Kann jetzt gebaut werden», 29.11.) → umgesetzt in PR #41.
-- Nutzungszähler (neues optionales Feld `use`, nur Zähler) → Standard **einbauen**, Frist Mo 30.11. 18:34 → PR #44 liegt bereit, Merge 18:34.
 
 ## Tagesprotokoll
 
 Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
+
+### Mo 30.11.2026 – Arbeits-Lauf 18:34
+
+- **Live:** #44 Nutzungszähler (Frist abgelaufen, CI grün, Pages veröffentlicht). Unsichtbar → kein Push.
+- #43 (Vorschau): `main` hineingeführt, Tests grün, Vorschau neu gebaut. Live Di 1.12. 13:34 ohne Einwand.
+- **PR #45** Coach-Karte + Coach-Seite (liest `coach.json`, hinter dem bestehenden Schalter «Coach», kein vierter Schalter). Review-Agent:
+  nichts blockierend; behoben: Schalter-Text nannte nur den Trainings-Knopf, Frage wurde beim Löschen einer alten Notiz zur normalen
+  Notiz, Cache wird beim Start neu geprüft, Knopf «Aktualisieren». Vorschau erst nach #43 (nur ein Vorschau-Pfad).
+- Daueraufgaben: kein neues Training (Sync 12:35), keine neuen App-Notizen, Garmin-Sync heute 15:18 ok. `coach.json` unverändert
+  (Botschaft von heute passt). Cockpit nur im ersten Lauf.
+- Kritischer Blick (Notiz an Jarvis): der Text versprach noch «Arbeits-Lauf Mo, Mi, Fr» – seit 27.11. falsch. Kleine Texte veralten
+  still; bei jeder Änderung der Arbeitsweise die App-Texte mit `grep` prüfen.
 
 ### Mo 30.11.2026 – Arbeits-Lauf 13:34
 
@@ -227,6 +239,10 @@ Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 - [ ] Verwaister Branch `jarvis/ci-test-probe` auf GitHub (Löschen über den Proxy nicht möglich) – Janis kann ihn bei Gelegenheit löschen.
 
 ## Log (ältere Einträge im Archiv)
+
+- 2026-11-30 (Arbeits-Lauf 18:34): #44 live, #43 nachgezogen, PR #45 Coach-Karte + Coach-Seite (Review-Agent, Befunde behoben).
+- 2026-11-30 (selbstkritisch, 18:34): Ich hätte die Coach-Karte fast unter einem Schalter versteckt, dessen Text nur den Trainings-Knopf
+  nennt – Janis hätte beim Ausschalten unwissentlich beides verloren. Schalter-Text bei jeder Erweiterung mitziehen.
 
 - 2026-11-30 (Wochenbericht 17:37): KW 48 ausgewertet (2 von 3 Trainings, seit 25.11. Pause, Erholung normal), Wochenplan KW 49 bestätigt,
   neue Frage: Neuerungen-Stopp bis zum ersten Training mit den Neuheiten (Standard ja, Frist Mi 2.12.).
