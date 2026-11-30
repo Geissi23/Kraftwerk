@@ -114,6 +114,36 @@ async function runDevice(browserType, bname, devName, scheme) {
   await p.click('[data-act="betatog"][data-id="testfunktion"]'); await p.waitForTimeout(150);
   ok(await p.evaluate(() => !betaOn('testfunktion') && JSON.parse(localStorage.getItem('kraftwerk.v1')).beta.testfunktion === false), label + ': Neu im Test ausschalten wird gespeichert');
   await p.evaluate(() => { window.__BETA0 = BETA.filter(b => b.id !== 'testfunktion'); S.beta = {}; BETA.length = 0; persist(); closeSheet(); }); await p.waitForTimeout(200);
+  // Coach-Karte + Coach-Seite (coach.json aus dem Cache, Neu im Test «coach»)
+  if (await p.evaluate(() => (window.__BETA0 || []).some(b => b.id === 'coach'))) {
+    const cc = await p.evaluate(() => {
+      window.__co0 = localStorage.getItem('kraftwerk.coach'); window.__co1 = CO.c;
+      const o = {}, other = S.routines.find(r => r.rot && r.id !== (nextRoutine() || {}).id);
+      const file = { v: 1, stand: new Date().toISOString(), heute: { text: 'Beine sind dran: seit 6 Tagen kein Unterkörper.', warum: 'P2 · Testquelle', ev: 'stark', act: 'start:' + other.id },
+        nachrichten: [{ id: 'a', t: ymd(new Date(Date.now() - 864e5)), art: 'lob', titel: 'Alt', text: 'gestern' }, { id: 'b', t: ymd(new Date()), art: 'plan', titel: 'Woche <b>49</b>', text: 'Mo GK', quelle: 'P13', ev: 'mittel' }, { bad: 1 }, 'x'] };
+      CO.c = Object.assign({ t: Date.now(), repo: GH.repo, err: '' }, coParse(file)); coSave();
+      BETA.push(...window.__BETA0.filter(b => b.id === 'coach')); TAB = 'today'; render();
+      const card = document.querySelector('#main .coachc');
+      o.card = !!card && /Beine sind dran:/.test(card.querySelector('p b').textContent) && !document.querySelector('#main .jmeint:not(.coachc)');
+      o.go = !!card && !!card.querySelector(`[data-act="start"][data-id="${other.id}"]`);
+      o.parse = CO.c.msgs.length === 2 && CO.c.msgs[0].id === 'b';
+      ACT.coachpage(); const sh = document.querySelector('#sheetc');
+      o.page = !!sh.querySelector('[data-coachpg]') && sh.querySelectorAll('.cmsg').length === 2 && !sh.querySelector('.cmsg b b') && /Woche <b>49<\/b>/.test(sh.querySelector('.cmsg b').textContent);
+      o.store = !('coach' in JSON.parse(localStorage.getItem('kraftwerk.v1')));
+      return o; });
+    ok(cc.card, label + ': Coach-Karte «heute» ersetzt «Jarvis meint»');
+    ok(cc.go, label + ': Coach-Karte startet das empfohlene Training');
+    ok(cc.parse, label + ': coach.json wird geprüft (Ungültiges fällt weg, neueste zuerst)');
+    ok(cc.page, label + ': Coach-Seite zeigt Nachrichten (Text escaped)');
+    ok(cc.store, label + ': Coach-Daten nicht im App-Speicher');
+    await p.waitForTimeout(400); await noHScroll('Coach-Seite'); await shot('1b-coach-seite');
+    await p.evaluate(() => { const n = S.jarvisNotes.length; window.__jn = n; window.__GS2 = ghSchedule; window.ghSchedule = () => {}; ACT.coachask(); document.querySelector('#jnin').value = 'Reicht 1× Beine?'; ACT.jnsave(); window.ghSchedule = window.__GS2; });
+    ok(await p.evaluate(() => { const n = S.jarvisNotes[S.jarvisNotes.length - 1]; const r = S.jarvisNotes.length === window.__jn + 1 && n.ctx === 'Frage an den Coach'; S.jarvisNotes.pop(); persist(); return r; }), label + ': Frage an den Coach landet als Notiz');
+    await p.evaluate(() => { closeSheet(); render(); document.querySelector('#main .coachc').scrollIntoView({ block: 'center' }); }); await p.waitForTimeout(150); await noHScroll('Coach-Karte'); await shot('1c-coach-karte');
+    ok(await p.evaluate(() => { CO.c.stand = Date.now() - 864e5 * 1.5; render(); const r = !document.querySelector('#main .coachc'); return r; }), label + ': alte Tagesbotschaft wird nicht gezeigt');
+    ok(await p.evaluate(() => { CO.c.stand = Date.now(); S.beta = { coach: false }; render(); const r = !document.querySelector('#main .coachc') && !document.querySelector('[data-act="coachpage"]'); S.beta = {}; return r; }), label + ': Coach aus → wie bisher');
+    await p.evaluate(() => { BETA.length = 0; if (window.__co0 === null) localStorage.removeItem('kraftwerk.coach'); else localStorage.setItem('kraftwerk.coach', window.__co0); CO.c = window.__co1; render(); window.scrollTo(0, 0); }); await p.waitForTimeout(150);
+  }
   // Eigene Eiweiss-Portionen: anlegen, Knopf zählt, entfernen (danach wie vorher)
   await p.evaluate(() => { const n0 = S.nutri[ymd(new Date())]; window.__n0 = n0 ? JSON.stringify(n0) : null; ACT.gonutri(); }); await p.waitForTimeout(200);
   await p.click('[data-act="nutriedit"]'); await p.waitForTimeout(150);
