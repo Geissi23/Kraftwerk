@@ -172,6 +172,8 @@ Bei jedem Lauf aktualisieren: `node jarvis/cockpit.js <kraftwerk-daten.json> ind
 ## Offene Fragen (Standard gilt ohne Antwort)
 
 - PR #43 Körper-Rhythmus (Gewicht 1×/Woche, Körpermasse am Monatsanfang) in der Vorschau → Standard **live**, Frist Di 1.12. 13:34.
+- **Wochenbericht 30.11.:** Bis Janis ein Training mit den Neuerungen gemacht hat (👍/👎 vorhanden), keine weiteren sichtbaren
+  Neuerungen live – Coach-Karte nur in die Vorschau, #43/#44 laufen wie geplant → Standard **ja**, Frist Mi 2.12. 08:34.
 - «Neu im Test» Aufwärmen bereit + Coach im Training (live seit 30.11.) → Push «behalten oder weg» am Mo 14.12., Standard behalten.
 - **29.11. Janis: «Wie ist es mit den Trainingstipps – werden die Trainings angepasst, wo bringt es am meisten?»** → im Chat beantwortet.
   Vorschläge (Standard + Frist Mo 30.11. 18:34): (a) Coach passt den Plan selbst an statt nur Tipps zu geben, auf 3 Ebenen: pro
@@ -226,6 +228,10 @@ Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
 ## Log (ältere Einträge im Archiv)
 
+- 2026-11-30 (Wochenbericht 17:37): KW 48 ausgewertet (2 von 3 Trainings, seit 25.11. Pause, Erholung normal), Wochenplan KW 49 bestätigt,
+  neue Frage: Neuerungen-Stopp bis zum ersten Training mit den Neuheiten (Standard ja, Frist Mi 2.12.).
+- 2026-11-30 (selbstkritisch, Wochenbericht): 15 PRs in einer Woche, aber kein einziges Training damit – ich baue schneller, als Janis
+  testen kann. Tempo an seine Gym-Tage koppeln, nicht an meine Läufe.
 - 2026-11-30 (Arbeits-Lauf 13:34): #38–#42 live, #43 in der Vorschau, PR #44 Nutzungszähler bereit.
 - 2026-11-30 (selbstkritisch, 13:34): Erste Version des Zählers schrieb bei jedem Tipp alle Daten neu und verlor Zähler beim Import –
   der Review-Agent hat es gefunden. Bei «unsichtbaren» Feldern genauso an Ladepfade und Tempo im Gym denken wie bei sichtbaren.
