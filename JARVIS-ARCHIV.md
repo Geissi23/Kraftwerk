@@ -606,3 +606,30 @@ Erholung unverändert seit dem Morgen, Empfehlung **normal**. Daten aufräumen /
 - Daueraufgaben: Jarvis-Sync zuletzt 27.11. 13:21 (keine neuen Trainings seit 25.11., ok für Fr/Sa). Garmin-Sync gestern 2×, heute noch
   nicht (üblich Nachmittag). Erholung unverändert → **normal**. App-Notizen: keine neuen. Daten aufräumen / Plan pflegen: nichts.
   Cockpit: Daten unverändert (gleiche Prüfsummen) → nur Zeitstempel aktualisiert.
+
+## Aus JARVIS.md verschoben am 30.11.2026
+
+### So 29.11.2026 – Arbeits-Lauf 13:34
+
+- PR #37 https://github.com/Geissi23/Kraftwerk/pull/37 gemergt (Frist ohne Einwand abgelaufen, CI grün), Pages veröffentlicht – der
+  Gewichtsschritt pro Übung ist live. Rückgängig: «PR #37 rückgängig».
+- Sammel-Vorschau #38–#42 steht: https://geissi23.github.io/Kraftwerk/preview/ (Konflikte mit #37 in Feldlisten, `BETA`, Aufwärm-Schritt und
+  Tests gelöst; Tests lokal iPhone 13 hell/dunkel grün, keine Konsolenfehler). Push «zum Ausprobieren». Ohne Einwand live Mo 30.11. 13:34.
+- Kritischer Blick: Fünf PRs, alle aus demselben alten `main`, kollidieren jetzt einzeln mit #37 – das Stapeln verdoppelt die Konfliktarbeit
+  (einmal im Sammel-Branch, nochmals beim Merge). Künftig neue PRs direkt auf dem jeweils neuesten Stand bauen und nach jedem Merge die
+  offenen PR-Branches sofort nachziehen.
+- Daueraufgaben: Jarvis-Sync zuletzt heute 09:59 (kein neues Training seit 25.11.; ab Mo prüfen). Garmin-Sync gestern ok, heute noch nicht
+  (üblich Nachmittag) → **normal**. App-Notizen: keine neuen. Daten aufräumen / Plan pflegen: nichts. Coach-Daueraufgabe startet nach #41 live.
+
+### So 29.11.2026 – Arbeits-Lauf 08:34
+
+- PR #40 https://github.com/Geissi23/Kraftwerk/pull/40 – «Aufwärmen bereit» (erster echter Eintrag in «Neu im Test»): bei der ersten
+  schweren Übung steht die Zeile «W Aufwärmen …» mit 40/60/80 % schon da (wie Mockup 3); Haken = alle als Aufwärmsätze gespeichert,
+  Text = einzeln abhaken. Schalter aus = wie bisher. Basis #39 (gestapelt). Review-Agent: nichts Blockierendes; behoben: Zeile zeigte nach
+  Gewichtsänderung alte Werte (Haken speicherte andere), Haken nur 36 px hoch, Zeile blieb nach dem ersten Arbeitssatz, Test prüfte je
+  nach Plan nichts → feste Fokus-Übung, Gewicht zurückgesetzt, Prozent-/Stangen-/Kurzhantel-Prüfungen. Kein Push (nichts live).
+- Kritischer Blick: Der alte Aufwärm-Vorschlag (P2) brauchte 4 Taps (Pille, Box, 3 Haken) und hinterliess bis #39 keine Spur – darum
+  wissen wir nicht, ob er je genutzt wurde. Mit #39 + #40 ist er messbar (Feld `wu`); nach 2 Wochen Test mit 👍/👎 entscheiden.
+- Daueraufgaben: Jarvis-Sync zuletzt 27.11. 13:21 (kein Training seit 25.11.; Sonntag ok, Mo prüfen). Garmin-Sync gestern ok, HRV
+  ausgeglichen, Schlaf normal → **normal**. App-Notizen: keine neuen. Daten aufräumen / Plan pflegen: nichts. Cockpit: Daten unverändert
+  (gleiche Prüfsumme) → nur Zeitstempel.
