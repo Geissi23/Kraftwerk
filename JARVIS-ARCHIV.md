@@ -609,6 +609,18 @@ Erholung unverändert seit dem Morgen, Empfehlung **normal**. Daten aufräumen /
 
 ## Aus JARVIS.md verschoben am 30.11.2026
 
+### So 29.11.2026 – Arbeits-Lauf 18:34
+
+- PR #43 https://github.com/Geissi23/Kraftwerk/pull/43 – Körper-Rhythmus: Gewichts-Karte auf der Übersicht einmal pro Woche (ab Montag,
+  bis eingetragen; × gilt für die Woche), Trend als Wochenmittel im Körper-Tab, Körpermasse-Karte nur am 1.–7. des Monats, ohne Messungen
+  kompakt. Kein neues Datenfeld. Review-Agent: nichts Blockierendes; behoben: kaputter Skip-Wert blendete für immer aus, Gewicht mit
+  Zukunftsdatum, alter Trend ohne Hinweis, «−0 kg», Waage-Symbol auf dem SE weg, Tests (Wochenwechsel, altes Skip-Format) ergänzt.
+  Gestapelt auf die Sammel-Vorschau, damit nicht wieder Konflikte entstehen. Kein Push (nichts live, keine neue Entscheidung).
+- Kritischer Blick (Gewicht-Karte, alt): sie erschien alle 3 Tage und × galt nur für heute – also fast täglich eine Karte über den Kacheln.
+  Für 3 Trainings pro Woche zu laut; jetzt eine Frage pro Woche.
+- Daueraufgaben: Jarvis-Sync zuletzt heute 08:59 (kein Training seit 25.11.; Mo prüfen). Garmin-Sync heute 15:52 ok, HRV ausgeglichen,
+  letzte zwei Nächte ohne Schlafdaten (Uhr nachts nicht getragen?) → **normal**. App-Notizen: keine neuen. Daten aufräumen / Plan: nichts.
+
 ### So 29.11.2026 – Arbeits-Lauf 13:34
 
 - PR #37 https://github.com/Geissi23/Kraftwerk/pull/37 gemergt (Frist ohne Einwand abgelaufen, CI grün), Pages veröffentlicht – der
