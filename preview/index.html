@@ -112,6 +112,17 @@ h1,h2,h3{font-family:var(--disp);font-style:italic;font-stretch:70%;font-weight:
 .linkbtn{color:inherit;text-align:left;font-weight:600;text-decoration:underline;text-decoration-color:var(--dim);text-underline-offset:3px;min-height:44px}
 .icon{width:44px;height:44px;display:grid;place-items:center;color:var(--fg);font-size:22px;line-height:1;background:var(--s2);--c:8px;border-radius:var(--rad,12px)}
 .icon svg{width:20px;height:20px}
+.icon.coachbtn{width:auto;padding:0 12px;gap:6px;display:flex;align-items:center;font-size:15px;font-weight:600}.icon.coachbtn svg{width:18px;height:18px}
+@media (max-width:389px){.icon.coachbtn{width:44px;padding:0;justify-content:center}.icon.coachbtn span{display:none}}
+.cq{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.cq.one{grid-template-columns:1fr}.cq button:last-child:nth-child(odd){grid-column:1/-1}
+.cq button{min-height:64px;border-radius:12px;background:var(--s2);color:var(--fg);text-align:left;padding:10px 14px;display:flex;flex-direction:column;justify-content:center;gap:2px;font-weight:600;font-size:15px}
+.cq button span{font-weight:400;font-size:12px;color:var(--mut)}
+.cans{border-radius:16px;background:var(--s2);padding:16px;margin-top:12px;display:flex;flex-direction:column;gap:8px}
+.cans .big{font-family:var(--disp);font-style:italic;font-stretch:80%;font-weight:800;font-size:36px;line-height:1}
+.cans p{margin:0;font-size:14px;line-height:1.45}
+.csrc{font-size:12px;color:var(--mut);display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.csrc .ev{font-weight:600;border:1px solid var(--s3);border-radius:6px;padding:1px 6px}
+.hc-why{display:flex;gap:8px;align-items:flex-start;font-size:14px;line-height:1.4;color:var(--mut)}.hc-why .ic{width:16px;height:16px;flex:none;margin-top:2px}
 
 /* flächen */
 .card{background:var(--s1);padding:16px;margin-bottom:12px;border-radius:16px}
@@ -625,6 +636,16 @@ button.sn{background:transparent}
 .wuset .chk{height:44px;background:var(--s2)}
 .wuset.done b,.wuset.done span{opacity:.55;text-decoration:line-through}
 .wuset.done .chk{background:var(--ok-bg);color:var(--ok-t)}
+.wuline{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;margin-top:8px;padding:8px 14px;border-radius:12px;background:var(--s1);color:var(--mut);text-align:left;font-size:14px}
+.wuline .wb,.wuli .wb{font-size:12px;font-weight:600;border:1px solid var(--s3);border-radius:6px;padding:2px 6px}
+.wuline .t{flex:1;min-width:0}
+.wuline.sug{padding-right:6px}.wuline.sug .t{text-align:left;color:inherit;font:inherit;background:none;border:0;padding:0;min-height:44px}
+.wuline.sug .nw{white-space:nowrap}.wuline.sug .chk{flex:none;width:48px;height:44px;border-radius:10px;background:var(--s2)}.wuline.sug .chk svg{width:20px;height:20px;stroke-width:2.6}
+.wuline svg{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.wuline .n,.wuli .n{font-family:var(--disp);font-style:italic;font-stretch:80%;font-weight:700;color:var(--fg)}
+.wuli{display:flex;align-items:center;gap:12px;min-height:48px;border-top:1px solid var(--s2)}
+.wuli:first-of-type{border-top:0}
+.wuli .n{flex:1;font-size:20px}
 .plat{margin-top:8px;background:var(--s1);box-shadow:inset 3px 0 0 var(--warn);color:var(--fg);padding:6px 12px 6px 15px;font-size:14px}
 .plat button.ph{display:flex;width:100%;justify-content:space-between;align-items:center;gap:10px;font-weight:600;color:var(--warn-t);min-height:40px;text-align:left}
 .plat ul{margin:6px 0 6px;padding-left:18px}
@@ -836,7 +857,10 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--fg);backgro
 /* Design v3 Etappe 5: Eiweiss/Wasser, Körpermasse */
 .nb{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}.nbh{display:flex;justify-content:space-between;font-size:14px}.nbh .num{font-size:16px}
 .nbb{height:6px;border-radius:3px;background:var(--s2);overflow:hidden}.nbb i{display:block;height:6px;border-radius:3px}.nbb i.p{background:var(--acc)}.nbb i.w{background:var(--water)}
-.nq{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.nq button{min-height:44px;border-radius:12px;background:var(--s2);font-size:14px;font-weight:600;color:var(--fg)}
+.nq{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.nq.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.nq button{min-height:44px;border-radius:12px;background:var(--s2);font-size:14px;font-weight:600;color:var(--fg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:4px 6px;min-width:0}
+.nq .nqn{font-size:12px;font-weight:500;color:var(--mut);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nprow{display:flex;align-items:center;gap:10px;min-height:44px;border-bottom:1px solid var(--s2)}.nprow span:first-child{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.npadd{display:grid;grid-template-columns:minmax(0,1fr) 64px auto;gap:6px;margin-top:10px}
 .nhint{margin:10px 0 0;font-size:12px;color:var(--dim)}
 .mrow{display:flex;justify-content:space-between;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--s2);font-size:14px}.mrow .num{font-size:16px}.mrow small{font-size:12px;color:var(--mut)}.mrow small.up{color:var(--ok-t)}
 .meas .btn{margin-top:12px}
@@ -900,7 +924,7 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--fg);backgro
    Unter /preview/ läuft eine Test-Version auf derselben Herkunft wie die echte App. Sie liest die echten Daten,
    schreibt aber nur in einen eigenen Namensraum («kraftwerk.preview:…») und nie in die echten Schlüssel.
    Claude-Sync, Jarvis-Sync (Schreiben) und Fotos sind in der Vorschau getrennt bzw. aus. */
-const PREVIEW=/\/preview\/(index\.html)?$/.test(location.pathname),PREVIEW_BUILD='ede25ab'; // PREVIEW_BUILD setzt der Workflow «Vorschau»
+const PREVIEW=/\/preview\/(index\.html)?$/.test(location.pathname),PREVIEW_BUILD='b4dd57e'; // PREVIEW_BUILD setzt der Workflow «Vorschau»
 const LS=(()=>{let ls=null;try{ls=window.localStorage;}catch(e){}
   const dead={getItem:()=>null,setItem:()=>{},removeItem:()=>{}};if(!ls)return dead;if(!PREVIEW)return ls;
   const P='kraftwerk.preview:',G='kraftwerk.preview-del:',M='kraftwerk.preview-meta';
@@ -947,6 +971,7 @@ const ICONS={
  book:'<path d="M4 4h11a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3z"/><path d="M4 17a3 3 0 0 1 3-3h11"/>',
  gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-2.7 1.1V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-2.7-1.1l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.6 1.6 0 0 0 3.6 15H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.1-2.7l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.6 1.6 0 0 0 9.7 4.4V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 2.7 1.1l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0 1.1 2.7H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/>',
  sparkle:'<path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/>',
+ coach:'<path d="M4 5h16v10H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',
  flame:'<path d="M12 21c4 0 7-3 7-7 0-3-2-5-3-7-1 2-2 3-4 3 0-3-1-5-3-7 0 4-4 6-4 11 0 4 3 7 7 7z"/>',
  star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
  search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',
@@ -1006,7 +1031,7 @@ function defaultPlan(){
 }
 function baseState(){
   const p=defaultPlan();
-  return {v:1,pt:0,planVer:PLAN_VER,mode:'normal',goal:3,sound:true,soundVol:1,routines:p.routines,schedules:p.schedules,workouts:[],bodyweight:[],bwTarget:0,deleted:[],active:null,gear:{},jarvisNotes:[],nutri:{},measures:[],heightCm:0,beta:{},fb:[],wstep:{}};
+  return {v:1,pt:0,planVer:PLAN_VER,mode:'normal',goal:3,sound:true,soundVol:1,routines:p.routines,schedules:p.schedules,workouts:[],bodyweight:[],bwTarget:0,deleted:[],active:null,gear:{},jarvisNotes:[],nutri:{},nport:[],measures:[],heightCm:0,beta:{},fb:[],wstep:{}};
 }
 
 /* ---------- plan migration ---------- */
@@ -1048,11 +1073,14 @@ function loadState(){
   }catch(e){}
   return baseState();
 }
+const NPORT_MAX=3;
 let S=loadState();
 /* Optionale Felder (seit 25.11.2026): gear = Geräte-Einstellung pro Übung, jarvisNotes = Notizen an Jarvis */
 function normExtras(){if(!S.gear||typeof S.gear!=='object'||Array.isArray(S.gear))S.gear={};if(!Array.isArray(S.jarvisNotes))S.jarvisNotes=[];
   /* seit 27.11.2026 (Design v3 Etappe 5): nutri, measures, heightCm */
   if(!S.nutri||typeof S.nutri!=='object'||Array.isArray(S.nutri))S.nutri={};if(!Array.isArray(S.measures))S.measures=[];if(typeof S.heightCm!=='number')S.heightCm=0;
+  /* seit 28.11.2026: eigene Eiweiss-Portionen (nport: [{n: Name, g: Gramm}], höchstens 3) */
+  S.nport=(Array.isArray(S.nport)?S.nport:[]).filter(x=>x&&typeof x.n==='string'&&x.n.trim()&&+x.g>=1&&+x.g<=150).slice(0,NPORT_MAX).map(x=>({n:Array.from(x.n.trim()).slice(0,16).join(''),g:Math.round(+x.g)}));
   /* seit 27.11.2026: Schalter «Neu im Test» (beta: {id: true/false}) */
   if(!S.beta||typeof S.beta!=='object'||Array.isArray(S.beta))S.beta={};
   /* seit 27.11.2026: Rückmeldung zu «Neu im Test» nach dem Training (fb: [{t,id,v:1|-1,w}]) */
@@ -1064,7 +1092,7 @@ normExtras();
 /* ---------- Neu im Test (27.11.2026) ----------
    Grosse Neuerungen, die den Ablauf im Gym verändern, trägt Jarvis hier ein (höchstens 3). Standard: an.
    Testphase 2 Wochen ab «since», danach fragt Jarvis «behalten oder weg» und entfernt den Eintrag. */
-const BETA=[]; // Beispiel: {id:'xyz',name:'Kurzer Name',desc:'Was es macht',since:'2026-11-27'}
+const BETA=[{id:'wuauto',name:'Aufwärmen bereit',desc:'Bei der ersten schweren Übung stehen die Aufwärmsätze schon da (40 % × 10, 60 % × 5, 80 % × 2). Haken = alle erledigt.',since:'2026-11-29'},{id:'coach',name:'Coach im Training',desc:'Knopf «Coach» an jeder Übung: zu schwer, zu leicht, Gerät besetzt, zwickt, Technik, Pause, noch ein Satz – Antwort sofort, auch offline.',since:'2026-11-29'}]; // Beispiel: {id:'xyz',name:'Kurzer Name',desc:'Was es macht',since:'2026-11-27'}
 const BETA_DAYS=14;
 const betaOn=id=>{if(!BETA.some(b=>b.id===id))return false;const v=S.beta&&S.beta[id];return typeof v==='boolean'?v:true;};
 /* Nach dem Training: kurz Daumen hoch/runter zu jeder eingeschalteten Neuerung (wertet Jarvis aus) */
@@ -1108,7 +1136,7 @@ function savePlan(){S.pt=Date.now();persist();schedulePush();ghSchedule();}
 
 /* ---------- optional cloud sync (db capability) ---------- */
 const Sync={db:null,base:null,status:'Nur auf diesem Gerät gespeichert',timer:null};
-const planPart=()=>({routines:S.routines,schedules:S.schedules,mode:S.mode,goal:S.goal,sound:S.sound,soundVol:S.soundVol,bodyweight:S.bodyweight,bwTarget:S.bwTarget,deleted:S.deleted,pt:S.pt,planVer:S.planVer,gear:S.gear,jarvisNotes:S.jarvisNotes,nutri:S.nutri,measures:S.measures,heightCm:S.heightCm,beta:S.beta,fb:S.fb,wstep:S.wstep});
+const planPart=()=>({routines:S.routines,schedules:S.schedules,mode:S.mode,goal:S.goal,sound:S.sound,soundVol:S.soundVol,bodyweight:S.bodyweight,bwTarget:S.bwTarget,deleted:S.deleted,pt:S.pt,planVer:S.planVer,gear:S.gear,jarvisNotes:S.jarvisNotes,nutri:S.nutri,nport:S.nport,measures:S.measures,heightCm:S.heightCm,beta:S.beta,fb:S.fb,wstep:S.wstep});
 function schedulePush(){clearTimeout(Sync.timer);Sync.timer=setTimeout(pushPlan,1500);}
 async function pushPlan(){if(!Sync.db)return;try{await Sync.db.doc(Sync.base+'/plan').set({json:JSON.stringify(planPart()),t:Date.now()});}catch(e){}}
 async function pushWorkout(w){if(!Sync.db)return;try{await Sync.db.doc(Sync.base+'/w_'+w.id).set({json:JSON.stringify(w),t:Date.now()});}catch(e){}}
@@ -1129,7 +1157,7 @@ async function syncInit(){
     if(rp){
       S.deleted=[...new Set([...(S.deleted||[]),...(rp.deleted||[])])];
       if((rp.pt||0)>(S.pt||0)){
-        ['routines','schedules','mode','goal','sound','soundVol','bodyweight','bwTarget','pt','planVer','gear','jarvisNotes','nutri','measures','heightCm','beta','fb','wstep'].forEach(k=>{if(rp[k]!==undefined)S[k]=rp[k];});normExtras();
+        ['routines','schedules','mode','goal','sound','soundVol','bodyweight','bwTarget','pt','planVer','gear','jarvisNotes','nutri','nport','measures','heightCm','beta','fb','wstep'].forEach(k=>{if(rp[k]!==undefined)S[k]=rp[k];});normExtras();
         if(!(S.planVer>=PLAN_VER)){migratePlan(S,S.planVer);pushPlan();}
         changed=true;
       }else pushPlan();
@@ -1579,8 +1607,23 @@ function viewTop(){
 const LEGACY_RID={r_ua:'r_k1',r_ub:'r_k1',r_la:'r_k2',r_lb:'r_k2'};
 const ridOf=w=>LEGACY_RID[w.routineId]&&!S.routines.some(r=>r.id===w.routineId)?LEGACY_RID[w.routineId]:w.routineId;
 function routineLast(id){let t=0,n=0;gymOnly().forEach(w=>{if(ridOf(w)===id){n++;if(w.start>t)t=w.start;}});return {t,n};}
+/* Coach (Go Janis 29.11.): Split folgt der echten Häufigkeit. Bei 1–2 Gym-Trainings pro Woche (Schnitt bis 4 Wochen) schlägt die App
+   Ganzkörper vor – so kommt jeder Muskel jede Woche dran. Ab 3 pro Woche: Rotation (am längsten her zuerst).
+   Hysterese 2,25 / 2,75 gegen tägliches Kippen; dazwischen bleibt es beim zuletzt gemachten Typ. */
+function gymFreq(){const G=gymOnly();if(!G.length)return null;const now=Date.now(),first=Math.min(...G.map(w=>w.start));
+  const wk=Math.min(4,Math.max(1,(now-first)/(7*864e5)));return G.filter(w=>w.start>=now-wk*7*864e5).length/wk;}
+function fullBodyRoutine(rot){return rot.find(r=>r.id==='r_k3')||rot.find(r=>/ganzk|full.?body/i.test(r.name))||null;}
+function nextWhy(){const rot=S.routines.filter(r=>r.rot&&r.ex.length);if(rot.length<2)return null;
+  const gk=fullBodyRoutine(rot),f=gymFreq();if(!gk||f==null||f>=2.75)return null;
+  if(f>=2.25){const G=gymOnly(),last=G[G.length-1];if(!last||last.routineId!==gk.id)return null;}
+  const lt=routineLast(gk.id).t,x=Math.floor(f*2)/2;
+  const txt=lt&&Date.now()-lt<36*36e5?'Nächstes Mal wieder Ganzkörper – mit mindestens einem Tag Pause dazwischen.'
+    :f<.5?'Wiedereinstieg: Ganzkörper trifft jeden Muskel auf einmal.'
+    :`Du trainierst zurzeit etwa ${x<1?'1':fmtN(x)}× pro Woche – mit Ganzkörper kommt jeder Muskel jede Woche dran.`;
+  return {r:gk,f,txt};}
 function nextRoutine(){
   const rot=S.routines.filter(r=>r.rot&&r.ex.length);if(!rot.length)return null;
+  const why=nextWhy();if(why)return why.r;
   let best=null,bt=Infinity;rot.forEach(r=>{const t=routineLast(r.id).t;if(t<bt){bt=t;best=r;}});
   return best;
 }
@@ -1638,7 +1681,7 @@ function viewToday(){
       if(bst&&bst.w>0)beat=`<button class="hc-b" data-act="start" data-id="${r.id}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg><span>Heute schlagen: ${esc(first.name.replace(/\s*\(.*\)/,''))} <span class="num">${fmtN(bst.w)} × ${bst.r}</span></span></button>`;}
     hero=`<section class="hcard" aria-label="Nächstes Training"><div class="hc-h"><span class="lb">${today.length?'Heute erledigt · als Nächstes':'Heute dran'}</span>${recLine}</div>
       <div class="hc-m"><span class="hc-n">${esc(r.name)}</span><button class="hc-go" data-act="start" data-id="${r.id}" aria-label="${esc(r.name)} starten">${ic('play')}</button></div>
-      <span class="hc-s">${r.ex.length} Übungen · ${estMin(r)} Min · ${esc(agoText(routineLast(r.id).t).replace('Zuletzt ','zuletzt ').replace('Noch nie','noch nie'))}</span>${beat}</section>`;
+      <span class="hc-s">${r.ex.length} Übungen · ${estMin(r)} Min · ${esc(agoText(routineLast(r.id).t).replace('Zuletzt ','zuletzt ').replace('Noch nie','noch nie'))}</span>${(()=>{const w=nextWhy();return w&&w.r.id===r.id?`<span class="hc-why">${ic('coach')}<span>${esc(w.txt)}</span></span>`:'';})()}${beat}</section>`;
   }else{
     hero=`<section class="hcard"><div class="hc-h"><span class="lb">Los geht's</span></div><span class="hc-n">Bereit?</span><p class="hc-s">Schalte unter «Plan» bei deinen Kern-Trainings «Im Vorschlag» ein.</p></section>`;
   }
@@ -1687,6 +1730,7 @@ function viewPlan(){
   if(nx){const names=nx.ex.map(e=>e.name.replace(/\s*\(.*\)/,''));
     top=`<section class="pnext"><div class="hc-h"><span class="pill-y">Als Nächstes</span><span class="lb">zuletzt ${esc(ago(nx))}</span></div>
       <button class="pn-t" data-act="rsheet" data-id="${nx.id}" aria-label="${esc(nx.name)}: Optionen"><h2>${esc(nx.name)}</h2><span class="hc-s">${meta(nx)} · ${esc(names.slice(0,2).join(', '))}${names.length>2?' …':''}</span></button>
+      ${(()=>{const w=nextWhy();return w&&w.r.id===nx.id?`<span class="hc-why">${ic('coach')}<span>${esc(w.txt)} Ab 3× pro Woche wechseln deine Trainings ab.</span></span>`:'';})()}
       <button class="btn acc full" data-act="start" data-id="${nx.id}">${ic('play')} Starten</button></section>`;}
   const rows=S.routines.filter(r=>!nx||r.id!==nx.id).map(r=>`<button class="prow" data-act="rsheet" data-id="${r.id}"><span class="pr-t"><b>${esc(r.name)}</b><span>${meta(r)} · ${r.rot?esc(ago(r)):'Extra · nur bei guter Erholung'}</span></span><span class="chev" aria-hidden="true">›</span></button>`).join('');
   return viewTop()+pageHead('','Plan',`<button class="btn sm ghost" data-act="newroutine">${ic('plus')} Neu</button>`)+`
@@ -1914,7 +1958,7 @@ ACT.start=b=>{
 };
 ACT.resume=()=>openWorkout();
 ACT.cboff=()=>{const A=S.active;if(!A)return;const r=S.routines.find(x=>x.id===A.routineId);
-  if(r)A.exs=A.exs.map(ex=>{if(ex.rows.some(x=>x.done))return ex;const d=r.ex.find(e=>exKey(e.name)===ex.key);return d?buildEx(d,false):ex;});
+  if(r)A.exs=A.exs.map(ex=>{if(ex.rows.some(x=>x.done))return ex;const d=r.ex.find(e=>exKey(e.name)===ex.key);if(!d)return ex;const n=buildEx(d,false);if(wuList(ex).length)n.wu=wuList(ex);return n;});
   cbSet('');persist();renderWorkout();updateWk();toast('Normale Gewichte geladen');};
 function openWorkout(){$('#wk').classList.add('open');$('#wktitle').textContent=S.active.name;renderWorkout();updateWk();wake();setTimeout(()=>scrollTafel(true),30);}
 ACT.wkclose=()=>{$('#wk').classList.remove('open');render();};
@@ -1996,9 +2040,11 @@ function renderWorkout(){
     return `<div class="ex${isCur?' cur':''}${fin?' fin':''}">
       <div class="exeb"><span class="eyebrow">Übung ${i+1}/${n}${mg?' · '+esc(mg):''} · ${ex.sets} × ${ex.repMin===ex.repMax?ex.repMin:ex.repMin+'–'+ex.repMax} · Pause ${fmtClock(ex.rest)}${!isCur&&!fin?` · ${dn}/${ex.rows.length}`:''}</span>${ex.ss?`<span class="ss">Supersatz ${esc(ex.ss)}</span>`:''}${fin?`<span class="tag ok">${ic('check')} Fertig</span>`:''}</div>
       <div class="exh"><div><h3>${esc(ex.name)}</h3></div>
-      <div class="tools">${EX_LIB[ex.key]?`<button class="icon" data-act="exinfo" data-i="${i}" aria-label="Übungsinfo zu ${esc(ex.name)}">ⓘ</button>`:''}<button class="icon" data-act="exmenu" data-i="${i}" aria-label="Übung-Optionen">⋯</button></div></div>
+      <div class="tools">${betaOn('coach')?`<button class="icon coachbtn" data-act="coach" data-i="${i}" aria-label="Coach zu ${esc(ex.name)}">${ic('coach')}<span>Coach</span></button>`:EX_LIB[ex.key]?`<button class="icon" data-act="exinfo" data-i="${i}" aria-label="Übungsinfo zu ${esc(ex.name)}">ⓘ</button>`:''}<button class="icon" data-act="exmenu" data-i="${i}" aria-label="Übung-Optionen">⋯</button></div></div>
       <div class="goal"${isCur?'':' hidden'}><span class="eyebrow">Ziel heute</span><span class="gv" id="gv${i}">${esc(g.head)}</span>${g.then?`<span class="gthen">${esc(g.then)}</span>`:''}${g.last?`<span class="glast">${esc(g.last)}</span>`:''}</div>
       ${isCur?exExtras(ex,i):''}
+      ${isCur?wuSugRow(ex,i):''}
+      ${wuList(ex).length?`<button class="wuline" data-act="wuedit" data-i="${i}" aria-label="Aufwärmsätze ${esc(ex.name)}: ${esc(wuTxt(ex))}. Ändern"><span class="wb">W</span><span class="t">Aufwärmen <span class="n">${esc(wuTxt(ex))}</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>`:''}
       ${rows}
       <button class="addset" data-act="addset" data-i="${i}">+ Satz</button></div>`;
   }).join('')+`<button class="btn ghost full" style="margin-top:14px" data-act="addex">+ Übung hinzufügen</button>`;
@@ -2039,6 +2085,7 @@ ACT.step=b=>{
 function tafelSync(i,j){
   const A=S.active,ex=A&&A.exs[i];if(!ex)return;
   const gv=$('#gv'+i);if(gv)gv.textContent=goalInfo(ex).head;
+  const sg=$('#wusug'+i);if(sg){const h=wuSugRow(ex,i);if(h)sg.outerHTML=h;else sg.remove();}
   const old=$('#tfpl'),w=num(ex.rows[j].w),html=isBarbell(ex)&&w>0?platesMini(w,i):'';
   if(old){if(html)old.outerHTML=html;else old.remove();}else if(html){const ok=$('#wkbody .tafel .tf-ok');if(ok)ok.insertAdjacentHTML('beforebegin',html);}
 }
@@ -2101,7 +2148,8 @@ ACT.exmenu=b=>{
     <button class="btn ghost" data-act="addset" data-i="${i}">Satz hinzufügen</button>
     <button class="btn ghost" data-act="exrmset" data-i="${i}">Letzten Satz entfernen</button>
     <button class="btn ghost" data-act="exhist" data-i="${i}">Mein Verlauf mit dieser Übung</button>
-    <button class="btn ghost" data-act="wutoggle" data-i="${i}">Aufwärmsätze anzeigen</button>
+    <button class="btn ghost" data-act="wuedit" data-i="${i}">Aufwärmsatz hinzufügen <span class="small muted">· zählt nicht</span></button>
+    <button class="btn ghost" data-act="wutoggle" data-i="${i}">Aufwärm-Vorschlag anzeigen</button>
     <button class="btn ghost" data-act="plates" data-i="${i}">Scheibenrechner</button>
     <button class="btn ghost" data-act="gearedit" data-i="${i}">Geräte-Einstellung${(S.gear||{})[ex.key]?' ändern':' merken'}</button>
     <button class="btn ghost" data-act="wstepedit" data-i="${i}">Gewichtsschritt · ${fmtP(wStep(ex))} kg</button>
@@ -2112,6 +2160,108 @@ ACT.exmenu=b=>{
     <button class="btn ghost" data-act="closesheet">Schliessen</button></div>`);
 };
 ACT.closesheet=closeSheet;
+/* ---------- Coach im Training (Neu im Test «coach», Wissen: docs/coach-wissen.md) ----------
+   Sofort-Hilfe offline aus Regeln + eigenen Daten. Ändert nur offene Sätze des laufenden Trainings. */
+const C_TABU=/hip thrust|kreuzheben|deadlift|rdl\b/i;
+const cEx=b=>{const i=+b.dataset.i,ex=S.active&&S.active.exs[i];return ex?{i,ex}:null;};
+const cSrc=(ev,t)=>`<div class="csrc">${ev?`<span class="ev">${ev}</span>`:''}${esc(t)}</div>`;
+const cBack=i=>`<button class="btn ghost" data-act="coach" data-i="${i}">Zurück</button>`;
+const cLast=ex=>{const d=ex.rows.filter(r=>r.done);return d[d.length-1]||null;};
+const cOpenW=ex=>{const r=ex.rows.find(r=>!r.done)||cLast(ex);return r?num(r.w):0;};
+/* neues Gewicht: pct (0–0.10) in Richtung dir, mindestens ein Schritt, auf den Gewichtsschritt gerundet */
+function cAdj(ex,w,pct,dir){const st=wStep(ex);let n=rnd(w*(1+dir*Math.min(.1,pct)),st);if(dir<0&&n>=w)n=w-st;if(dir>0&&n<=w)n=w+st;return Math.max(0,Math.round(n*100)/100);}
+const cOpen=ex=>ex.rows.some(r=>!r.done);
+ACT.coach=b=>{const c=cEx(b);if(!c)return;const {i,ex}=c;const L=cLast(ex),dn=ex.rows.filter(r=>r.done).length,op=cOpen(ex);
+  openSheet(`<h2>Coach</h2><div class="muted small">${esc(ex.name)} · ${L?`Satz ${dn} von ${ex.rows.length}: ${fmtN(num(L.w))} kg × ${num(L.r)}`:`${ex.sets} × ${ex.repMin===ex.repMax?ex.repMin:ex.repMin+'–'+ex.repMax}`}</div>
+    <div class="cq">
+      ${op?`<button data-act="cschwer" data-i="${i}">Zu schwer<span>Gewicht anpassen</span></button>
+      <button data-act="cleicht" data-i="${i}">Zu leicht<span>Gewicht anpassen</span></button>
+      <button data-act="cbesetzt" data-i="${i}">Gerät besetzt<span>Alternative</span></button>
+      <button data-act="czwickt" data-i="${i}">Zwickt<span>Leichter oder tauschen</span></button>`:''}
+      ${EX_LIB[ex.key]?`<button data-act="exinfo" data-i="${i}">Technik<span>3 Punkte</span></button>`:''}
+      <button data-act="cpause" data-i="${i}">Pause<span>Wie lange?</span></button>
+      <button data-act="csatz" data-i="${i}">Noch ein Satz?<span>Lohnt es sich</span></button>
+    </div>
+    <div class="btnrow"><button class="btn ghost" data-act="closesheet">Schliessen</button></div>`);};
+function cWeight(b,dir){const c=cEx(b);if(!c)return;const {i,ex}=c;let L=cLast(ex);const lo=ex.repMin,hi=ex.repMax;
+  if(L&&!(num(L.r)>0))L=null;
+  const w0=L&&num(L.w)>0?num(L.w):cOpenW(ex);
+  if(!(w0>0)){openSheet(`<h2>${dir<0?'Zu schwer':'Zu leicht'}</h2><p class="muted">Ohne Gewicht: ${dir<0?'Wdh reduzieren oder eine leichtere Variante wählen.':'mehr Wdh, langsamer absenken oder eine schwerere Variante.'}</p><div class="btnrow">${cBack(i)}</div>`);return;}
+  let off=0,why='',rirx=false;
+  if(L){const r=num(L.r);off=dir<0?lo-r:r-hi;if(dir>0&&off<1&&L.rir!=null&&L.rir>=3){off=1;rirx=true;}}
+  if(L&&off<=1&&dir<0&&off>0){openSheet(`<h2>Zu schwer</h2><div class="muted small">${esc(ex.name)} · ${fmtN(w0)} kg × ${num(L.r)} (Ziel ${lo}–${hi})</div>
+    <div class="cans"><span class="eyebrow">Gewicht halten</span><span class="big">${fmtN(w0)} KG</span><p>Nur 1 Wdh unter dem Bereich – dranbleiben, ein paar Wdh weniger sind ok. Nächstes Mal kommt die Wdh.</p></div>
+    ${cSrc('unsicher','Praxisregel · Nähe zum Versagen zählt, nicht das Gewicht')}<div class="btnrow">${cBack(i)}</div>`);return;}
+  if(L&&off<=0&&dir>0){openSheet(`<h2>Zu leicht</h2><div class="muted small">${esc(ex.name)} · ${fmtN(w0)} kg × ${num(L.r)} (Ziel ${lo}–${hi})</div>
+    <div class="cans"><span class="eyebrow">Gewicht halten</span><span class="big">${fmtN(w0)} KG</span><p>${num(L.r)<hi?`Erst die Wdh steigern bis ${hi}, dann kommt mehr Gewicht.`:`Du bist am oberen Ende – ab dem nächsten Training mehr Gewicht.`} Fühlt es sich leicht an: näher ans Limit gehen (1–2 Wdh Reserve).</p></div>
+    ${cSrc('unsicher','Doppelte Progression · Praxisregel')}<div class="btnrow">${cBack(i)}</div>`);return;}
+  if(L&&off<=0){why=num(L.r)>hi?`Du hast sogar ${num(L.r)} Wdh geschafft. Fühlt es sich trotzdem zu schwer an: einen Schritt runter.`:`Du warst im Bereich (${num(L.r)} Wdh). Fühlt es sich trotzdem zu schwer an: einen Schritt runter.`;off=1;}
+  else if(!L)why=dir<0?'Noch kein Satz eingetragen – ein Schritt runter für den Einstieg.':'Noch kein Satz eingetragen – ein Schritt rauf, dann am ersten Satz prüfen.';
+  else if(rirx)why='Noch 3+ Wdh Reserve – so zählt der Satz wenig. Ein Schritt rauf, damit du wieder nahe ans Limit kommst.';
+  else why=dir<0?`${off} Wdh unter dem Bereich → rund ${Math.min(10,off*3)} % leichter, damit du ${lo}–${hi} nahe am Limit schaffst.`:`${off} Wdh über dem Bereich → rund ${Math.min(10,off*3)} % schwerer, damit die Sätze wieder ${lo}–${hi} Wdh nahe am Limit sind.`;
+  const nw=cAdj(ex,w0,L?off*.03:0,dir);
+  openSheet(`<h2>${dir<0?'Zu schwer':'Zu leicht'}</h2><div class="muted small">${esc(ex.name)}${L?` · ${fmtN(w0)} kg × ${num(L.r)} (Ziel ${lo}–${hi})`:''}</div>
+    <div class="cans"><span class="eyebrow">${L?'Restliche Sätze':'Startgewicht'}</span><span class="big">${fmtN(nw)} KG</span><p>${esc(why)}</p></div>
+    ${cSrc('unsicher','Praxisregel 2–4 % pro Wdh, max. 10 % · Nähe zum Versagen: mittel')}
+    <div class="btnrow"><button class="btn" data-act="csetw" data-i="${i}" data-w="${nw}">Auf ${fmtN(nw)} kg setzen</button>${cBack(i)}</div>`);}
+ACT.cschwer=b=>cWeight(b,-1);ACT.cleicht=b=>cWeight(b,1);
+ACT.csetw=b=>{const c=cEx(b);if(!c||!cOpen(c.ex))return;const w=num(b.dataset.w);c.ex.rows.forEach(r=>{if(!r.done)r.w=w;});persist();closeSheet();renderWorkout();updateWk();toast('Offene Sätze auf '+fmtN(w)+' kg');};
+function cAlts(ex){const e=EX_LIB[ex.key],have=new Set(S.active?S.active.exs.map(x=>x.key):[]);
+  return ((e&&e.a)||[]).filter(n=>{const k=exKey(n),x=EX_LIB[k];return !C_TABU.test(n)&&k!==ex.key&&!have.has(k)&&(!x||!e.bp||x.bp.some(b=>e.bp.includes(b)));}).slice(0,3);}
+/* Tauschen ohne Datenverlust: erledigte Sätze bleiben, die Alternative kommt direkt dahinter */
+ACT.cswap=b=>{const c=cEx(b);if(!c)return;const {i,ex}=c,name=b.dataset.name;
+  const nx=buildEx({name,sets:Math.max(1,ex.rows.filter(r=>!r.done).length),repMin:ex.repMin,repMax:ex.repMax,rest:ex.rest,ss:ex.ss});
+  const dn=ex.rows.filter(r=>r.done);
+  if(dn.length){ex.rows=dn;ex.sets=dn.length;S.active.exs.splice(i+1,0,nx);}else S.active.exs[i]=nx;
+  WK_FOCUS=null;LAST_DONE=null;persist();closeSheet();renderWorkout();updateWk();toast('Für heute: '+name);};
+function cAltBtns(i,ex){const a=cAlts(ex);if(!a.length)return '<p class="muted small">Keine passende Alternative in der Bibliothek – über ··· eine Übung hinzufügen.</p>';
+  return `<div class="cq one">${a.map(n=>{const k=exKey(n),h=gymOnly().slice().reverse().find(w=>w.exs.some(x=>x.key===k&&x.rows.some(r=>r.done))),x=h&&h.exs.find(x=>x.key===k),tw=x?Math.max(...x.rows.filter(r=>r.done).map(r=>num(r.w))):0;
+    return `<button data-act="cswap" data-i="${i}" data-name="${esc(n)}">${esc(n)}<span>${tw>0?'Zuletzt '+fmtN(tw)+' kg':'Neu: leicht beginnen, 3 Wdh Reserve'}</span></button>`;}).join('')}</div>`;}
+ACT.cbesetzt=b=>{const c=cEx(b);if(!c)return;const {i,ex}=c;
+  openSheet(`<h2>Gerät besetzt</h2><div class="muted small">${esc(ex.name)} · gleicher Muskel, nur für heute</div>${cAltBtns(i,ex)}${cSrc('','Gleiche Muskelgruppe, ähnliche Belastung')}<div class="btnrow">${cBack(i)}</div>`);};
+ACT.czwickt=b=>{const c=cEx(b);if(!c)return;const {i,ex}=c;const w=cOpenW(ex),nw=w>0?cAdj(ex,w,.1,-1):0;
+  openSheet(`<h2>Zwickt</h2><div class="muted small">${esc(ex.name)} · was willst du tun?</div>
+    <div class="cq one">
+      ${nw>0?`<button data-act="csetw" data-i="${i}" data-w="${nw}">Leichter weitermachen<span>Restliche Sätze ${fmtN(nw)} kg, langsamer, schmerzfreier Bereich</span></button>`:''}
+      ${cAlts(ex).length?`<button data-act="cbesetzt" data-i="${i}">Übung tauschen<span>${esc(cAlts(ex).join(' · '))}</span></button>`:''}
+      <button data-act="cweg" data-i="${i}">Für heute weglassen<span>Übung überspringen, wird für Jarvis notiert</span></button>
+    </div>${cSrc('','Gelenk oder stechend → lieber tauschen oder weglassen.')}<div class="btnrow">${cBack(i)}</div>`);};
+ACT.cweg=b=>{const c=cEx(b);if(!c||!cOpen(c.ex))return;const {ex}=c;
+  if(ex.rows.some(r=>r.done)){ex.rows=ex.rows.filter(r=>r.done);ex.sets=ex.rows.length;}else S.active.exs.splice(c.i,1);
+  S.jarvisNotes=S.jarvisNotes||[];S.jarvisNotes.push({t:Date.now(),text:'Coach: '+ex.name+' wegen Zwicken heute weggelassen',ctx:'im Training: '+S.active.name});
+  if(S.jarvisNotes.length>100)S.jarvisNotes=S.jarvisNotes.slice(-100);WK_FOCUS=null;LAST_DONE=null;
+  persist();savePlan();closeSheet();renderWorkout();updateWk();toast('Für heute weggelassen');};
+ACT.cpause=b=>{const c=cEx(b);if(!c)return;const {i,ex}=c;const big=isCompound(ex),rec=big?150:90,L=cLast(ex);
+  const hard=L&&L.rir!=null&&L.rir<=1;
+  openSheet(`<h2>Wie lange Pause?</h2><div class="muted small">${esc(ex.name)} · eingestellt ${fmtClock(ex.rest)}</div>
+    <div class="cans"><span class="eyebrow">${big?'Grundübung':'Isolation'}</span><span class="big">${big?'2–3 MIN':'1–2 MIN'}</span>
+    <p>${big?'Schwere Grundübung: genug Pause, damit der nächste Satz wieder nahe am Limit geht.':'Über 60 s ist besser als kürzer; ab etwa 90 s bringt längere Pause kaum mehr.'}${hard?' Letzter Satz war am Limit – Pause nicht verkürzen.':''}</p></div>
+    ${cSrc('mittel','Singer et al. 2024, Meta-Analyse Satzpausen')}
+    ${ex.ss?'<p class="muted small">Supersatz: zwischen den beiden Übungen kurz wechseln, die Pause gilt nach dem Paar.</p>':''}
+    <div class="btnrow">${!ex.ss&&(ex.rest<(big?120:60)||ex.rest>(big?180:120))?`<button class="btn" data-act="crest" data-i="${i}" data-s="${rec}">Pause auf ${fmtClock(rec)}</button>`:''}${cBack(i)}</div>`);};
+ACT.crest=b=>{const c=cEx(b);if(!c)return;c.ex.rest=+b.dataset.s;persist();closeSheet();renderWorkout();toast('Pause '+fmtClock(c.ex.rest));};
+function cWeekStart(){const d=new Date();d.setHours(0,0,0,0);return d.getTime()-((d.getDay()+6)%7)*864e5;}
+ACT.csatz=b=>{const c=cEx(b);if(!c)return;const {i,ex}=c;const m=muscleOf(ex.name);
+  const cnt=(arr,grp)=>arr.reduce((a,x)=>{const mm=muscleOf(x.name);if(!mm)return a;const n=x.rows.filter(r=>r.done).length;return a+(mm.p.includes(grp)?n:mm.s.includes(grp)?n/2:0);},0);
+  const wkC=muscleSetsRange(cWeekStart(),Date.now()+1).cnt;
+  /* Hauptmuskeln mit Richtwert; der knappste entscheidet */
+  const cand=(m?m.p:[]).filter(x=>MG_INFO[x]&&MG_INFO[x].lo>0).map(x=>({g:x,today:cnt(S.active.exs,x),week:(wkC[x]||0)+cnt(S.active.exs,x)})).sort((a,b)=>a.week/MG_INFO[a.g].lo-b.week/MG_INFO[b.g].lo);
+  const g=cand.length?cand[0].g:null,I=g&&MG_INFO[g],today=g?cand[0].today:0,week=g?cand[0].week:0;
+  const R=recovery();
+  const d=ex.rows.filter(r=>r.done),drop=d.length>1&&num(d[0].r)>0?1-num(d[d.length-1].r)/num(d[0].r):0;
+  const lo=(I&&I.lo)||10,hi=(I&&I.hi)||20,r5=v=>fmtN(Math.round(v*2)/2);
+  let head,txt;
+  if(!g){head='Nach Gefühl';txt='Für diese Übung habe ich keinen Richtwert. Noch 1–2 Wdh Reserve im letzten Satz? Dann lohnt sich einer.';}
+  else if(R.st==='comeback'){head='Eher nein';txt='Deine Erholung ist heute schwach (Garmin). Lieber Kraft für das nächste Training sparen.';}
+  else if(drop>.3){head='Nein';txt=`Die Wdh sind um ${Math.round(drop*100)} % gefallen – ein weiterer Satz bringt wenig, kostet aber Erholung.`;}
+  else if(week>=hi){head='Nein';txt=`${g}: diese Woche schon ${r5(week)} Sätze (Richtwert ${lo}–${hi}). Mehr bringt kaum noch etwas.`;}
+  else if(today>=8){head='Eher nein';txt=`${g}: heute schon ${r5(today)} harte Sätze. Lieber an einem anderen Tag.`;}
+  else if(week<lo){head='Ja';txt=`${g}: diese Woche erst ${r5(week)} Sätze, Richtwert ${lo}–${hi}. Ein Satz mehr bringt dich näher hin.`;}
+  else {head='Kannst du';txt=`${g}: ${r5(week)} Sätze diese Woche, im Richtwert ${lo}–${hi}. Ein Satz mehr ist ok, nötig ist er nicht.`;}
+  openSheet(`<h2>Noch ein Satz?</h2><div class="muted small">${esc(ex.name)}</div>
+    <div class="cans"><span class="big">${esc(head.toUpperCase())}</span><p>${esc(txt)}</p></div>
+    ${cSrc('mittel','10–20 Sätze pro Muskel und Woche · Pelland et al., Meta-Regression')}
+    <div class="btnrow">${/^(Ja|Kannst)/.test(head)?`<button class="btn" data-act="addset" data-i="${i}">Satz hinzufügen</button>`:''}${cBack(i)}</div>`);};
 /* Geräte-Einstellung pro Übung (z. B. «Sitz 4 · Lehne 2 · Pin 7») */
 ACT.gearedit=b=>{
   const i=+b.dataset.i,ex=S.active&&S.active.exs[i];if(!ex)return;const cur=(S.gear||{})[ex.key]||'';
@@ -2222,26 +2372,66 @@ document.addEventListener('input',e=>{if(e.target.id==='plw'){PL_CUR.w=num(e.tar
 
 /* P2 – Aufwärmsätze */
 const WU={};
-const wuKey=ex=>(S.active?S.active.id:'')+'|'+ex.key;
+const wuKey=ex=>(S.active?S.active.id:'')+'|'+(S.active?S.active.exs.indexOf(ex):'')+'|'+ex.key;
+/* Neu im Test «wuauto»: 40/60/80 % wie Design v3 Mockup 3, sonst bisher 50/70/85 % */
+const wuPct=bb=>betaOn('wuauto')?[[.4,10],[.6,5],[.8,2]]:bb?[[.5,6],[.7,3],[.85,1]]:[[.5,8],[.7,4],[.85,1]];
+/* Vorschlagszeile: nur erste schwere Übung, noch nichts gespeichert, Box zu */
+function wuSugShow(ex,i){if(!betaOn('wuauto')||wuList(ex).length||i!==firstHeavy()||ex.rows.some(r=>r.done))return false;const st=WU[wuKey(ex)];return !(st&&st.open)&&warmupSets(ex).length>0;}
+const wuSugTxt=ex=>warmupSets(ex).map(x=>fmtN(x.w)+' × '+x.r).join(' · ');
+function wuSugRow(ex,i){if(!wuSugShow(ex,i))return '';const t=wuSugTxt(ex),v=warmupSets(ex).map(x=>x.w+'x'+x.r).join(',');
+  return `<div class="wuline sug" id="wusug${i}"><span class="wb">W</span><button class="t" data-act="wutoggle" data-i="${i}" aria-expanded="false" aria-label="Aufwärm-Vorschlag ${esc(ex.name)}: ${esc(t)}. Einzeln abhaken">Aufwärmen <span class="n">${wuSugHtml(ex)}</span></button><button class="chk" data-act="wuall" data-i="${i}" data-v="${v}" aria-label="Alle Aufwärmsätze ${esc(ex.name)} erledigt">${checkSvg}</button></div>`;}
+const wuSugHtml=ex=>warmupSets(ex).map(x=>`<span class="nw">${fmtN(x.w)} × ${x.r}</span>`).join(' · ');
 function warmupSets(ex){
   const W=topW(ex);if(!(W>0))return [];
   const out=[];let prev=0;
   if(isBarbell(ex)){
     const bar=PL.bar;if(W<=bar)return [];
-    out.push({w:bar,r:10,t:'Leere Stange'});prev=bar;
-    [[.5,6],[.7,3],[.85,1]].forEach(([p,r])=>{const w=rnd(W*p,2.5);if(w>prev&&w<W){out.push({w,r,t:Math.round(p*100)+' %'});prev=w;}});
+    if(betaOn('wuauto')){const w0=rnd(W*.4,2.5);if(w0<=bar){out.push({w:bar,r:10,t:'Leere Stange'});prev=bar;}}
+    else{out.push({w:bar,r:10,t:'Leere Stange'});prev=bar;}
+    wuPct(true).forEach(([p,r])=>{const w=rnd(W*p,2.5);if(w>prev&&w<W){out.push({w,r,t:Math.round(p*100)+' %'});prev=w;}});
   }else{
     const step=wStep(ex);
-    [[.5,8],[.7,4],[.85,1]].forEach(([p,r])=>{const w=rnd(W*p,step);if(w>0&&w>prev&&w<W){out.push({w,r,t:Math.round(p*100)+' %'});prev=w;}});
+    wuPct(false).forEach(([p,r])=>{const w=rnd(W*p,step);if(w>0&&w>prev&&w<W){out.push({w,r,t:Math.round(p*100)+' %'});prev=w;}});
   }
   return out;
 }
 const firstHeavy=()=>S.active?S.active.exs.findIndex(isCompound):-1;
+ACT.wuall=b=>{const ex=S.active&&S.active.exs[+b.dataset.i];if(!ex)return;if(b.dataset.v!==warmupSets(ex).map(x=>x.w+'x'+x.r).join(',')){renderWorkout();toast('Vorschlag angepasst – bitte nochmals.');return;}const dn=wuDone(ex);let n=0;
+  warmupSets(ex).forEach((x,j)=>{if(!dn[j]&&wuAdd(ex,x.w,x.r))n++;});if(!n)return;
+  const st=WU[wuKey(ex)];if(st)st.open=false;persist();renderWorkout();toast('Aufgewärmt. Jetzt zählt\'s!');};
 ACT.wutoggle=b=>{const ex=S.active&&S.active.exs[+b.dataset.i];if(!ex)return;if(!warmupSets(ex).length){if(b.closest('#sheet'))closeSheet();toast('Trag zuerst dein Arbeitsgewicht ein.');return;}const k=wuKey(ex);WU[k]=WU[k]||{done:[]};WU[k].open=!WU[k].open;if(b.closest('#sheet'))closeSheet();renderWorkout();};
-ACT.wucheck=b=>{const ex=S.active&&S.active.exs[+b.dataset.i];if(!ex)return;const k=wuKey(ex),j=+b.dataset.j,st=WU[k]=WU[k]||{open:true,done:[]};
-  st.done=st.done.includes(j)?st.done.filter(x=>x!==j):[...st.done,j];
-  const n=warmupSets(ex).length;if(st.done.length>=n&&n){st.open=false;toast('Aufgewärmt. Jetzt zählt\'s!');}
+ACT.wucheck=b=>{const ex=S.active&&S.active.exs[+b.dataset.i];if(!ex)return;const k=wuKey(ex),j=+b.dataset.j,st=WU[k]=WU[k]||{open:true};
+  const x=warmupSets(ex)[j];if(!x)return;
+  if(wuDone(ex)[j]){ex.wu=wuList(ex);for(let m=ex.wu.length-1;m>=0;m--)if(num(ex.wu[m].w)===x.w&&num(ex.wu[m].r)===x.r){ex.wu.splice(m,1);break;}}
+  else if(!wuAdd(ex,x.w,x.r)){toast('Höchstens '+WU_MAX+' Aufwärmsätze.');return;}
+  persist();
+  const dn=wuDone(ex);if(dn.length&&dn.every(Boolean)){st.open=false;toast('Aufgewärmt. Jetzt zählt\'s!');}
   renderWorkout();};
+
+/* Aufwärmsätze speichern (Design v3, Feld ex.wu=[{w,r}], optional): zählen nie als Satz, nicht fürs Volumen, nicht für Rekorde */
+const WU_MAX=6;
+const wuList=ex=>Array.isArray(ex.wu)?ex.wu.filter(x=>x&&num(x.r)>0):[];
+/* Vorschlag j gilt als erledigt, wenn ein (noch nicht zugeordneter) gespeicherter Aufwärmsatz mit gleichem Gewicht und Wdh existiert */
+function wuDone(ex){const pool=wuList(ex).map(y=>[num(y.w),num(y.r)]);return warmupSets(ex).map(x=>{const k=pool.findIndex(y=>y[0]===x.w&&y[1]===x.r);if(k<0)return false;pool.splice(k,1);return true;});}
+function wuAdd(ex,w,r){ex.wu=wuList(ex);if(ex.wu.length>=WU_MAX)return false;ex.wu.push({w:Math.max(0,Math.round(num(w)*100)/100),r:Math.max(1,Math.round(num(r)))});return true;}
+const wuW=w=>num(w)>0?fmtN(num(w))+' kg':'ohne Gewicht';
+const wuTxt=ex=>wuList(ex).map(x=>(num(x.w)>0?fmtN(num(x.w)):'KG')+' × '+num(x.r)).join(' · ');
+function wuSheet(i){
+  const ex=S.active&&S.active.exs[i];if(!ex)return;const l=wuList(ex),W=topW(ex);
+  const dw=l.length?num(l[l.length-1].w):W>0?rnd(W*.5,wStep(ex)):'',dr=l.length?num(l[l.length-1].r):10;
+  openSheet(`<h2>Aufwärmsätze</h2><div class="muted small" style="margin-bottom:8px">${esc(ex.name)} · zählen nicht als Satz, nicht fürs Volumen</div>
+    ${l.length?`<div style="margin-bottom:10px">${l.map((x,k)=>`<div class="wuli"><span class="wb">W</span><span class="n">${wuW(x.w)} × ${num(x.r)}</span><button class="icon" data-act="wudel" data-i="${i}" data-k="${k}" aria-label="Aufwärmsatz ${k+1} löschen">×</button></div>`).join('')}</div>`:''}
+    ${l.length<WU_MAX?`<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><label class="fl">kg<input class="ti" id="wuw" inputmode="decimal" value="${dw!==''?fmtN(dw):''}"></label><label class="fl">Wdh<input class="ti" id="wur" inputmode="numeric" value="${dr}"></label></div>`:`<p class="muted small">Höchstens ${WU_MAX} Aufwärmsätze pro Übung.</p>`}
+    <div class="btnrow">${l.length<WU_MAX?`<button class="btn" data-act="wuadd" data-i="${i}">Aufwärmsatz hinzufügen</button>`:''}<button class="btn ghost" data-act="closesheet">Fertig</button></div>`);
+}
+ACT.wuedit=b=>wuSheet(+b.dataset.i);
+ACT.wuadd=b=>{const i=+b.dataset.i,ex=S.active&&S.active.exs[i];if(!ex)return;const r=num(($('#wur')||{}).value),wv=String(($('#wuw')||{}).value||'').trim();
+  if(!(r>0&&r<=50)){toast('Wiederholungen: 1 bis 50.');return;}
+  if(wv!==''&&!(num(wv)>=0&&/\d/.test(wv))){toast('Gewicht in kg eingeben (leer = ohne Gewicht).');return;}
+  wuAdd(ex,($('#wuw')||{}).value,r);persist();renderWorkout();wuSheet(i);toast('Aufwärmsatz gespeichert');};
+ACT.wudel=b=>{const i=+b.dataset.i,ex=S.active&&S.active.exs[i];if(!ex)return;const l=wuList(ex),x=l[+b.dataset.k];if(!x)return;
+  ex.wu=l.filter((y,k)=>k!==+b.dataset.k);
+  persist();renderWorkout();wuSheet(i);};
 
 /* P4 – Plateau */
 const PLT_OPEN={};
@@ -2284,15 +2474,16 @@ function exExtras(ex,i){
   const pills=[],k=wuKey(ex),st=WU[k];
   const wus=warmupSets(ex);
   const heavy=i===firstHeavy();
-  const showWu=wus.length&&(heavy||(st&&st.open));
-  if(showWu){const d=st?st.done.length:0;pills.push(`<button class="pill${st&&st.open?' on':''}" data-act="wutoggle" data-i="${i}" aria-expanded="${!!(st&&st.open)}">${ic('flame')}Aufwärmen${d?` ${Math.min(d,wus.length)}/${wus.length}`:` · ${wus.length} ${wus.length===1?"Satz":"Sätze"}`}</button>`);}
+  const showWu=wus.length&&(heavy||(st&&st.open))&&!wuSugShow(ex,i);
+  const wdn=wuDone(ex);
+  if(showWu){const d=wdn.filter(Boolean).length;pills.push(`<button class="pill${st&&st.open?' on':''}" data-act="wutoggle" data-i="${i}" aria-expanded="${!!(st&&st.open)}">${ic('flame')}Aufwärmen${d?` ${Math.min(d,wus.length)}/${wus.length}`:` · ${wus.length} ${wus.length===1?"Satz":"Sätze"}`}</button>`);}
   if(isBarbell(ex)&&topW(ex)>0)pills.push(`<button class="pill" data-act="plates" data-i="${i}">${ic('plate')}Scheiben</button>`);
   const gs=(S.gear||{})[ex.key];
   if(gs)pills.unshift(`<button class="pill gearpill" data-act="gearedit" data-i="${i}" aria-label="Geräte-Einstellung ändern: ${esc(gs)}">${ic('gear')}${esc(gs)}</button>`);
   else if(['Maschine','Kabelzug'].includes(gearOf(ex)))pills.push(`<button class="pill" data-act="gearedit" data-i="${i}">${ic('gear')}Einstellung</button>`);
   let wuBox='';
   if(showWu&&st&&st.open){
-    wuBox=`<div class="wu"><div class="wuh">Aufwärmsätze zählen nicht fürs Volumen, keine Pause nötig.</div>${wus.map((x,j)=>{const dn=st.done.includes(j);return `<div class="wuset${dn?' done':''}"><span class="small muted">${esc(x.t)}</span><b>${fmtN(x.w)} kg × ${x.r}</b><button class="chk" data-act="wucheck" data-i="${i}" data-j="${j}" aria-label="Aufwärmsatz ${j+1} abhaken" aria-pressed="${dn}">${checkSvg}</button></div>`;}).join('')}</div>`;
+    wuBox=`<div class="wu"><div class="wuh">Aufwärmsätze zählen nicht fürs Volumen, keine Pause nötig.</div>${wus.map((x,j)=>{const dn=wdn[j];return `<div class="wuset${dn?' done':''}"><span class="small muted">${esc(x.t)}</span><b>${fmtN(x.w)} kg × ${x.r}</b><button class="chk" data-act="wucheck" data-i="${i}" data-j="${j}" aria-label="Aufwärmsatz ${j+1} abhaken" aria-pressed="${dn}">${checkSvg}</button></div>`;}).join('')}</div>`;
   }
   return (pills.length?`<div class="pills">${pills.join('')}</div>`:'')+wuBox+plateauHtml(ex,i);
 }
@@ -2384,13 +2575,29 @@ function nutriCard(){
   const bar=(lab,v,goal,unit,cls)=>`<div class="nb"><div class="nbh"><span>${lab}</span><span class="num">${fmtN(v)} / ${fmtN(goal)} ${unit}</span></div><div class="nbb" role="img" aria-label="${lab}: ${fmtN(v)} von ${fmtN(goal)} ${unit}"><i class="${cls}" style="width:${Math.min(100,v/goal*100).toFixed(1)}%"></i></div></div>`;
   return `<section class="card nutri" id="nutri"><div class="blkh"><h2>Eiweiss &amp; Wasser heute</h2><button class="btn sm ghost" data-act="nutriedit">Ändern</button></div>
     ${bar('Eiweiss',d.p,pg,'g','p')}${bar('Wasser',d.w,WATER_GOAL,'l','w')}
-    <div class="nq"><button data-act="nadd" data-f="p" data-v="10">+ 10 g</button><button data-act="nadd" data-f="p" data-v="25">+ 25 g</button><button data-act="nadd" data-f="w" data-v="0.5">+ 0,5 l</button></div>
+    ${nquick()}
     <p class="nhint">Ziel ${pg} g = rund 1,8 g pro kg Körpergewicht${lastBw()?'':' (ohne Gewicht: 140 g)'}.${n?` Ø letzte 7 Tage: ${Math.round(sum/n)} g (${n} Tag${n===1?'':'e'} erfasst).`:''}</p></section>`;
 }
-ACT.nadd=b=>{nutriAdd(b.dataset.f,+b.dataset.v);const v=b.dataset.f==='p'?`+${b.dataset.v} g Eiweiss`:'+0,5 l Wasser';render();toast(v);};
-ACT.nutriedit=()=>{const d=nutriDay(ymd(new Date()));
-  openSheet(`<h2>Heute korrigieren</h2><label class="fl">Eiweiss (g)<input class="ti" id="nup" inputmode="numeric" value="${d.p||''}" placeholder="0"></label><label class="fl">Wasser (l)<input class="ti" id="nuw" inputmode="decimal" value="${d.w?String(d.w).replace('.',','):''}" placeholder="0"></label>
-    <div class="btnrow"><button class="btn acc" data-act="nutrisave">Speichern</button><button class="btn ghost" data-act="closesheet">Abbrechen</button></div>`);};
+/* Schnellknöpfe: eigene Portionen (Name + Gramm) ersetzen die Standardknöpfe +10/+25 g */
+function nquick(){
+  const P=S.nport||[],btn=(v,top,lab,f='p')=>`<button data-act="nadd" data-f="${f}" data-v="${v}"${top?` data-n="${esc(top)}"`:''}>${top?`<span class="nqn">${esc(top)}</span>`:''}<span>${lab}</span></button>`;
+  const bs=(P.length?P.map(x=>btn(x.g,x.n,'+ '+x.g+' g')):[btn(10,'','+ 10 g'),btn(25,'','+ 25 g')]).concat(btn(0.5,P.length?'Wasser':'','+ 0,5 l','w'));
+  return `<div class="nq${bs.length!==3?' n4':''}">${bs.join('')}</div>`;
+}
+ACT.nadd=b=>{nutriAdd(b.dataset.f,+b.dataset.v);const v=b.dataset.f==='p'?`+${b.dataset.v} g Eiweiss${b.dataset.n?' · '+b.dataset.n:''}`:'+0,5 l Wasser';render();toast(v);};
+function nutriSheet(pv,wv,msg){
+  const P=S.nport||[];
+  const rows=P.map((x,i)=>`<div class="nprow"><span>${esc(x.n)}</span><span class="num">${x.g} g</span><button class="icon" data-act="nportdel" data-i="${i}" aria-label="${esc(x.n)} entfernen">×</button></div>`).join('');
+  openSheet(`<h2>Heute korrigieren</h2><label class="fl">Eiweiss (g)<input class="ti" id="nup" inputmode="numeric" value="${esc(pv)}" placeholder="0"></label><label class="fl">Wasser (l)<input class="ti" id="nuw" inputmode="decimal" value="${esc(wv)}" placeholder="0"></label>
+    <div class="btnrow"><button class="btn acc" data-act="nutrisave">Speichern</button><button class="btn ghost" data-act="closesheet">Abbrechen</button></div>
+    <div class="sec">Eigene Portionen</div>${rows||'<p class="nhint">Noch keine. Sie ersetzen die Knöpfe +10 g und +25 g.</p>'}
+    ${P.length<NPORT_MAX?`<div class="npadd"><input class="ti" id="npn" maxlength="16" placeholder="z. B. Skyr" aria-label="Name der Portion"><input class="ti" id="npg" inputmode="numeric" placeholder="g" aria-label="Gramm Eiweiss"><button class="btn soft" data-act="nportadd">Dazu</button></div>`:'<p class="nhint">Höchstens 3. Entferne eine, um eine neue anzulegen.</p>'}${msg?`<p class="nhint">${esc(msg)}</p>`:''}`);}
+ACT.nutriedit=()=>{const d=nutriDay(ymd(new Date()));nutriSheet(d.p||'',d.w?String(d.w).replace('.',','):'');};
+const nSheetVals=()=>[$('#nup')?$('#nup').value:'',$('#nuw')?$('#nuw').value:''];
+ACT.nportadd=()=>{const n=Array.from(String($('#npn').value||'').trim()).slice(0,16).join(''),g=Math.round(num($('#npg').value));
+  if(!n||!(g>=1&&g<=150)){nutriSheet(...nSheetVals(),'Name und Gramm (1–150) eingeben.');return;}
+  S.nport=(S.nport||[]).concat({n,g}).slice(0,NPORT_MAX);savePlan();render();nutriSheet(...nSheetVals());toast(n+' angelegt');};
+ACT.nportdel=b=>{const i=+b.dataset.i,x=(S.nport||[])[i];if(!x)return;S.nport.splice(i,1);savePlan();render();nutriSheet(...nSheetVals());toast(x.n+' entfernt');};
 ACT.nutrisave=()=>{const p=Math.max(0,Math.round(num($('#nup').value))),w=Math.max(0,Math.round(num(String($('#nuw').value).replace(',','.'))*100)/100),k=ymd(new Date());
   if(p||w)S.nutri[k]={p,w};else delete S.nutri[k];savePlan();closeSheet();render();toast('Gespeichert');};
 const MEAS=[['taille','Taille'],['brust','Brust'],['arm','Oberarm']];
@@ -3118,8 +3325,8 @@ ACT.finishok=()=>{
   const last={};A.exs.forEach(ex=>{last[ex.key]=lastSession(ex.key);});
   const wk=monday(new Date()).getTime(),nth=gymOnly().filter(w=>w.start>=wk).length+1;
   A.end=Date.now();
-  A.exs.forEach(ex=>{ex.rows=ex.rows.filter(r=>r.done).map(r=>{const o={w:num(r.w),r:num(r.r),done:true,pr:r.pr||null};if([1,2,3].includes(r.rir))o.rir=r.rir;return o;});});
-  A.exs=A.exs.filter(ex=>ex.rows.length);
+  A.exs.forEach(ex=>{ex.rows=ex.rows.filter(r=>r.done).map(r=>{const o={w:num(r.w),r:num(r.r),done:true,pr:r.pr||null};if([1,2,3].includes(r.rir))o.rir=r.rir;return o;});const wl=wuList(ex).slice(0,WU_MAX).map(x=>({w:num(x.w),r:num(x.r)}));if(wl.length)ex.wu=wl;else delete ex.wu;});
+  A.exs=A.exs.filter(ex=>ex.rows.length); // bewusst: nur aufgewärmt, kein Arbeitssatz → Übung fällt weg (Aufwärmen zählt nicht)
   A.kind='gym';
   const prList=A.exs.filter(ex=>ex.rows.some(r=>r.pr&&r.pr!=='first')).map(ex=>ex.name);
   A.prs=prList.length;
@@ -3138,7 +3345,7 @@ ACT.wdetail=b=>{
   const w=S.workouts.find(x=>x.id===b.dataset.id);if(!w)return;
   const wc=w.kind!=='mma'?weightCompare(vol(w),w.id):null;
   const body=w.kind==='mma'?'<p class="muted">MMA-Einheit (Technik und Sparring).</p>':`<div class="sum"><div class="stat"><div class="v">${fmtKg(vol(w))}</div><div class="l">Gesamtgewicht kg</div></div><div class="stat"><div class="v">${doneCount(w)}</div><div class="l">Sätze · ${fmtDur(w.end-w.start)}</div></div></div>${wc?`<p class="muted small" style="margin:0 0 12px">${esc(wc)}</p>`:''}`+
-    w.exs.map(ex=>`<div style="margin-bottom:10px"><button class="linkbtn" data-act="exdetail" data-key="${esc(ex.key)}">${esc(ex.name)}</button><div class="small muted">${ex.rows.filter(r=>r.done).map(r=>fmtN(num(r.w))+' × '+num(r.r)+(r.pr&&r.pr!=='first'?' ★':'')).join(' · ')}</div></div>`).join('');
+    w.exs.map(ex=>`<div style="margin-bottom:10px"><button class="linkbtn" data-act="exdetail" data-key="${esc(ex.key)}">${esc(ex.name)}</button><div class="small muted">${wuList(ex).length?'Aufwärmen '+esc(wuTxt(ex))+' · ':''}${ex.rows.filter(r=>r.done).map(r=>fmtN(num(r.w))+' × '+num(r.r)+(r.pr&&r.pr!=='first'?' ★':'')).join(' · ')}</div></div>`).join('');
   openSheet(`<h2>${esc(w.name)}</h2><div class="muted" style="margin-bottom:10px">${fmtDateLong(w.start)}</div>${body}<div class="btnrow"><button class="btn danger" data-act="wdel" data-id="${w.id}">Eintrag löschen</button><button class="btn ghost" data-act="closesheet">Schliessen</button></div>`);
 };
 ACT.wdel=b=>{
