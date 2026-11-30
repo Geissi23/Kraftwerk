@@ -1090,18 +1090,25 @@ function normExtras(){if(!S.gear||typeof S.gear!=='object'||Array.isArray(S.gear
   Object.keys(S.wstep).forEach(k=>{if(![1,1.25,2,2.5,4.5,5,10].includes(+S.wstep[k]))delete S.wstep[k];});
   /* seit 30.11.2026: Nutzungszähler (use: {since:'YYYY-MM-DD', n:{knopf: Anzahl}}), nur Zähler, damit Jarvis Unbenutztes findet */
   S.use=normUse(S.use);}
+const USE_MAX=300;
 function normUse(u){const o={since:'',n:{}};if(!u||typeof u!=='object'||Array.isArray(u))return o;
   if(typeof u.since==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(u.since))o.since=u.since;
-  if(u.n&&typeof u.n==='object'&&!Array.isArray(u.n))Object.keys(u.n).forEach(k=>{const v=Math.floor(+u.n[k]);if(/^[a-z0-9_.]{1,32}$/.test(k)&&v>0)o.n[k]=Math.min(v,1e6);});
+  if(u.n&&typeof u.n==='object'&&!Array.isArray(u.n))Object.keys(u.n).slice(0,USE_MAX).forEach(k=>{const v=Math.floor(+u.n[k]);if(/^[a-z0-9_.]{1,32}$/.test(k)&&!(k in Object.prototype)&&v>0)o.n[k]=Math.min(v,1e6);});
   return o;}
-/* Zwei Geräte: pro Knopf den grösseren Zähler behalten, damit nichts zurückspringt */
-function mergeUse(a,b){a=normUse(a);b=normUse(b);const n=Object.assign({},a.n);Object.keys(b.n).forEach(k=>{n[k]=Math.max(n[k]||0,b.n[k]);});
+/* Zwei Geräte: pro Knopf den grösseren Zähler behalten, damit nichts zurückspringt (zählt bei parallelem Gebrauch eher zu wenig –
+   reicht, um Unbenutztes zu finden; keine absolute Nutzung) */
+function mergeUse(a,b){a=normUse(a);b=normUse(b);const n=Object.assign({},a.n);Object.keys(b.n).forEach(k=>{n[k]=Math.max(Object.prototype.hasOwnProperty.call(n,k)?n[k]:0,b.n[k]);});
   const s=[a.since,b.since].filter(Boolean).sort()[0]||'';return {since:s,n};}
-/* Zählt nur Tipps auf Knöpfe; speichert lokal ohne Sync – der Zähler reist mit dem nächsten normalen Speichern mit */
-function countUse(b){try{const a=b.dataset.act;if(!a||!ACT[a])return;const x=b.dataset.tab||b.dataset.s||'';
+/* Zählt nur Tipps auf Knöpfe (nach dem Handler, also auch nach einem Import); speichert lokal gedrosselt ohne Sync –
+   der Zähler reist mit dem nächsten normalen Speichern mit. Ziel nur bei Tabs und Fortschritt-Unterseiten. */
+let USE_T=0;
+function countUse(b){try{const a=b.dataset.act;if(!a||!ACT[a])return;const x=a==='tab'?b.dataset.tab||'':a==='statsub'?b.dataset.s||'':'';
   const k=(x?a+'.'+x:a).toLowerCase().replace(/[^a-z0-9_.]/g,'').slice(0,32);if(!k)return;
   if(!S.use||!S.use.n)S.use=normUse(S.use);if(!S.use.since)S.use.since=ymd(Date.now());
-  S.use.n[k]=Math.min((S.use.n[k]||0)+1,1e6);persist();}catch(e){}}
+  if(!Object.prototype.hasOwnProperty.call(S.use.n,k)&&Object.keys(S.use.n).length>=USE_MAX)return;
+  S.use.n[k]=Math.min((Object.prototype.hasOwnProperty.call(S.use.n,k)?S.use.n[k]:0)+1,1e6);clearTimeout(USE_T);USE_T=setTimeout(persist,2000);}catch(e){}}
+addEventListener('pagehide',()=>{if(USE_T){clearTimeout(USE_T);USE_T=0;persist();}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&USE_T){clearTimeout(USE_T);USE_T=0;persist();}});
 normExtras();
 /* ---------- Neu im Test (27.11.2026) ----------
    Grosse Neuerungen, die den Ablauf im Gym verändern, trägt Jarvis hier ein (höchstens 3). Standard: an.
@@ -1169,7 +1176,7 @@ async function syncInit(){
       try{if(d.id==='plan')rp=JSON.parse(x.json);else if(d.id.startsWith('w_'))remote[d.id.slice(2)]=JSON.parse(x.json);}catch(e){}});
     let changed=false;
     if(rp){
-      S.deleted=[...new Set([...(S.deleted||[]),...(rp.deleted||[])])];S.use=mergeUse(S.use,rp.use);
+      S.deleted=[...new Set([...(S.deleted||[]),...(rp.deleted||[])])];S.use=mergeUse(S.use,rp.use);persist();
       if((rp.pt||0)>(S.pt||0)){
         ['routines','schedules','mode','goal','sound','soundVol','bodyweight','bwTarget','pt','planVer','gear','jarvisNotes','nutri','nport','measures','heightCm','beta','fb','wstep'].forEach(k=>{if(rp[k]!==undefined)S[k]=rp[k];});normExtras();
         if(!(S.planVer>=PLAN_VER)){migratePlan(S,S.planVer);pushPlan();}
@@ -1480,7 +1487,7 @@ function showExLib(){
 /* ---------- ui state ---------- */
 let TAB='today',PROG_KEY=null;
 const ACT={};
-document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const f=ACT[b.dataset.act];if(f){e.preventDefault();countUse(b);f(b,e);}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const f=ACT[b.dataset.act];if(f){e.preventDefault();f(b,e);countUse(b);}});
 
 /* exercise info / library ACT handlers (defined after ACT exists) */
 ACT.exinfo=b=>{const i=+b.dataset.i,ex=S.active&&S.active.exs[i];if(!ex)return;openExInfo(ex.key,{mode:'workout',i});};
@@ -3065,7 +3072,7 @@ function ghPayload(){
 /* Schutz (26.11.2026): Eine leere App (z. B. neu auf dem Home-Bildschirm) überschreibt nie eine Sicherung mit Trainings. */
 function ghApplyRemote(o){const d=o&&o.data;
   if(!o||o.app!=='kraftwerk'||!d||!Array.isArray(d.workouts)||!Array.isArray(d.routines))throw new Error('Datei ungültig');
-  S=Object.assign(baseState(),d,{active:null,pt:Date.now()});normRot();normExtras();dataFixes();persist();pushPlan();S.workouts.forEach(pushWorkout);}
+  {const u0=S.use;S=Object.assign(baseState(),d,{active:null,pt:Date.now()});S.use=mergeUse(u0,d.use);}normRot();normExtras();dataFixes();persist();pushPlan();S.workouts.forEach(pushWorkout);}
 async function ghPush(manual){
   if(PREVIEW)return manual?ghPreviewLoad():false;
   if(!ghOn()||GH.busy)return false;GH.busy=true;
@@ -3491,7 +3498,7 @@ ACT.doimport=()=>{
   try{
     const o=JSON.parse($('#bkin').value);const d=o.data;
     if(o.app!=='kraftwerk'||!Array.isArray(d.routines)||!Array.isArray(d.workouts))throw 0;
-    S=Object.assign(baseState(),d,{active:null,pt:Date.now()});normRot();normExtras();dataFixes();persist();pushPlan();S.workouts.forEach(pushWorkout);
+    {const u0=S.use;S=Object.assign(baseState(),d,{active:null,pt:Date.now()});S.use=mergeUse(u0,d.use);}normRot();normExtras();dataFixes();persist();pushPlan();S.workouts.forEach(pushWorkout);
     closeSheet();render();toast('Backup wiederhergestellt');
   }catch(e){toast('Das Backup konnte nicht gelesen werden.');}
 };
