@@ -312,7 +312,7 @@ details.more>summary:focus-visible{outline:2px solid var(--fg);outline-offset:2p
 .tcard .ts .ic{width:13px;height:13px}
 /* körpergewicht schnell */
 .bwq{display:flex;align-items:center;gap:6px;padding:10px 10px 10px 14px}
-.bwq .bl{flex:1;display:flex;align-items:center;gap:8px;font-weight:600;color:var(--mut)}
+.bwq .bl{flex:1;min-width:24px;display:flex;align-items:center;gap:8px;font-weight:600;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bwq .num{font-size:28px;min-width:58px;text-align:center}
 .bwq button{width:44px;height:44px;background:var(--s2);color:var(--fg);font-size:22px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;flex:none}
 .bwq button.ok{background:var(--fg);color:var(--bg)}
@@ -871,7 +871,7 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--fg);backgro
 #pvbar{position:fixed;z-index:60;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top) + 4px);background:var(--acc,#FFD400);color:#111;font-size:12px;font-weight:700;padding:4px 12px;border-radius:12px;pointer-events:none;white-space:nowrap}
 /* iPhone SE (320 px): Kalendertage dürfen schmaler als 40 px werden, sonst wird die Seite seitlich verschiebbar (WebKit) */
 @media (max-width:359px){.cal .cd{min-height:0}}
-@media (max-width:359px){.bwq{gap:4px;padding:8px 6px 8px 10px}.bwq .num{min-width:0}}
+@media (max-width:359px){.bwq{gap:4px;padding:8px 6px 8px 10px}.bwq .num{min-width:0}.bwq .num+.muted{display:none}}
 /* Sicherheitsnetz: nichts im Inhalt darf die Seite seitlich verschiebbar machen (clip erzeugt keinen Scroll-Container, sticky bleibt) */
 .wrap{overflow-x:clip}
 </style>
@@ -1728,7 +1728,7 @@ function viewToday(){
   const rest=S.routines.filter(x=>!r||x.id!==r.id);
   const others=rest.length&&!S.active?`<details class="more"><summary>Anderes Training starten<span class="chev" aria-hidden="true">›</span></summary><div class="hscroll">${rest.map(x=>`<button class="tcard" data-act="start" data-id="${x.id}"><span class="dotc">${ic(routineIcon(x),'lg')}</span><span class="tn">${esc(x.name)}</span><span class="ts">${ic('clock')} ${estMin(x)} Min.</span></button>`).join('')}</div></details>`:'';
   void weekVol;void reps;
-  return viewTop()+pageHead(esc(fmtDateLong(now).replace(', ',' · ')),'Übersicht')+hero+bwQuick()+tiles+jcard+reviewTeaser()+others;
+  return viewTop()+pageHead(esc(fmtDateLong(now).replace(', ',' · ')),'Übersicht')+hero+bwQuick()+measQuick()+tiles+jcard+reviewTeaser()+others;
 }
 /* «Jarvis meint»: eine Empfehlung mit Zahl als Begründung (letzte 14 Tage, Muskeln mit Richtwert) */
 function jarvisMeint(){
@@ -1767,6 +1767,9 @@ ACT.rsheet=b=>{const r=S.routines.find(x=>x.id===b.dataset.id);if(!r)return;cons
 let STATS_SUB='tr',HIST_N=8,BW_R='90';
 ACT.histmore=()=>{HIST_N+=15;render();};
 ACT.bwr=b=>{BW_R=b.dataset.r;render();};
+/* Wochenmittel des Körpergewichts: [{w:'JJJJ-MM-TT' (Montag), kg}] aufsteigend */
+function bwWeekMeans(all){const m={};all.forEach(x=>{const k=ymd(monday(new Date(x.d+'T12:00:00')));(m[k]=m[k]||[]).push(x.kg);});
+  return Object.keys(m).sort().map(w=>({w,kg:m[w].reduce((a,b)=>a+b,0)/m[w].length}));}
 function weightCard(){
   const all=[...S.bodyweight].sort((x,y)=>x.d.localeCompare(y.d));
   const head=`<div class="blkh"><h2>Körpergewicht</h2><button class="btn sm ghost" data-act="bwadd">${ic('plus')} Eintragen</button></div>`;
@@ -1777,7 +1780,11 @@ function weightCard(){
   let bwInfo='';
   if(all.length>=2){
     const a=all[0],days=(new Date(la.d)-new Date(a.d))/864e5,dd=la.kg-a.kg;
-    bwInfo=`<div class="muted small" style="margin-top:8px">${dd>=0?'+':''}${fmtN(dd)} kg seit ${fmtDate(a.d)}${days>=7?` (Ø ${(dd/days*7>=0?'+':'')}${fmtN(dd/days*7)} kg/Woche, ideal +0,25 bis +0,4)`:''}</div>`;
+    /* Trend als Wochenmittel (seit 29.11.2026): Mittel der letzten Woche mit Einträgen gegen das Mittel 4 Wochen davor (oder die älteste Woche);
+       nur wenn die letzte Woche höchstens 2 Wochen zurückliegt */
+    const wm=bwWeekMeans(all),wl=wm[wm.length-1],w0=wm.filter(x=>x.w<=ymd(new Date(new Date(wl.w+'T12:00:00').getTime()-28*864e5))).pop()||wm[0];
+    const fresh=wl.w>=ymd(monday(new Date(Date.now()-14*864e5))),nw=fresh?Math.round((new Date(wl.w+'T12:00:00')-new Date(w0.w+'T12:00:00'))/(7*864e5)):0,per=nw?Math.round((wl.kg-w0.kg)/nw*100)/100:0;
+    bwInfo=`<div class="muted small" style="margin-top:8px">${dd>=0?'+':''}${fmtN(dd)} kg seit ${fmtDate(a.d)}${nw?` · Wochenmittel ${per>0?'+':per<0?'−':'±'}${String(Math.abs(per)).replace('.',',')} kg/Woche (${nw} Wo, ideal +0,25 bis +0,4)`:''}</div>`;
   }
   return `<div class="card">${head}
     <div class="kpi1"><span class="num">${fmtN(la.kg)}<small>KG</small></span>${bw.length>1&&f!==la?`<div class="d"><b>${diff>=0?'+':'−'}${fmtN(Math.abs(diff))} kg</b><span class="mono">${span} Tage</span></div>`:''}</div>
@@ -2628,12 +2635,15 @@ function measureCard(){
   const prevOf=f=>{const v=vals(f);return v.length>1?v[v.length-2]:0;};
   const lastOf=f=>{const v=vals(f);return v.length?v[v.length-1]:0;};
   const days=L?Math.round((new Date(ymd(new Date())+'T12:00:00')-new Date(L.d+'T12:00:00'))/864e5):0;
-  const due=!L?'alle 4 Wochen messen':days>=28?'wieder messen':`nächstes Mal in ${28-days} Tag${28-days===1?'':'en'}`;
+  /* seit 29.11.2026: einmal pro Monat (Kalendermonat) statt alle 28 Tage */
+  const nowD=new Date(),mDone=L&&L.d.slice(0,7)===ymd(nowD).slice(0,7);void days;
+  const due=!L?'einmal pro Monat':mDone?`nächstes Mal ab 1. ${MONTHS[(nowD.getMonth()+1)%12]}`:'wieder messen';
+  if(!L&&!S.heightCm)return `<section class="card meas"><div class="blkh"><h2>Körpermasse</h2><button class="btn sm ghost" data-act="measadd">${ic('plus')} Messen</button></div><p class="nhint">Einmal pro Monat: Taille, Brust, Oberarm. Am Monatsanfang fragt die Übersicht.</p></section>`;
   const rows=MEAS.map(([f,lab])=>{const v=lastOf(f),p=prevOf(f),dd=v&&p?Math.round((v-p)*10)/10:null;
     return `<div class="mrow"><span>${lab}</span><span class="num">${v?fmtN(v)+' cm':'–'}${dd!==null?` <small class="${dd>0&&f!=='taille'||dd<0&&f==='taille'?'up':''}">${dd>0?'+':dd<0?'−':'±'}${fmtN(Math.abs(dd))}</small>`:''}</span></div>`;}).join('');
   return `<section class="card meas"><div class="blkh"><h2>Körpermasse</h2><span class="lb">${due}</span></div>${rows}${S.heightCm?`<div class="mrow"><span>Grösse</span><span class="num">${fmtN(S.heightCm)} cm</span></div>`:''}
     ${L?`<p class="nhint">Zuletzt gemessen: ${esc(fmtDate(new Date(L.d+'T12:00:00').getTime()))} · Taille morgens, entspannt, auf Höhe Bauchnabel.</p>`:'<p class="nhint">Taille stabil und Brust/Arm wachsen = sauberer Aufbau. Morgens messen, gleiche Stelle.</p>'}
-    <button class="btn ${L&&days<28?'ghost':'acc'} full" data-act="measadd">${ic('plus')} Messen</button></section>`;
+    <button class="btn ${mDone?'ghost':'acc'} full" data-act="measadd">${ic('plus')} Messen</button></section>`;
 }
 ACT.measadd=()=>{const m=(S.measures||[]).slice().sort((a,b)=>a.d.localeCompare(b.d)),L=m[m.length-1]||{},today=ymd(new Date()),T=m.find(x=>x.d===today)||{};
   openSheet(`<h2>Körpermasse heute</h2><p class="muted small">In Zentimetern. Leer lassen, was du nicht misst.</p>${MEAS.map(([f,lab])=>`<label class="fl">${lab}<input class="ti" id="ms_${f}" inputmode="decimal" value="${T[f]?String(T[f]).replace('.',','):''}" placeholder="${L[f]?String(L[f]).replace('.',','):'cm'}"></label>`).join('')}
@@ -3375,28 +3385,39 @@ ACT.wdel=b=>{
   savePlan();dropWorkoutRemote(id);closeSheet();render();
 };
 
-/* P15: Körpergewicht in 2 Sekunden – Karte auf «Heute», wenn der letzte Eintrag älter als 3 Tage ist */
+/* P15: Körpergewicht in 2 Sekunden – seit 29.11.2026 (Körper-Rhythmus): einmal pro Woche. Die Karte steht ab Montag auf der Übersicht,
+   bis in dieser Woche (Mo–So) ein Gewicht eingetragen oder die Karte für diese Woche weggetippt ist. */
 let BWQ=null;const BWQ_KEY='kraftwerk.bwskip';
 function bwQuick(){
   if(S.active)return '';
-  const today=ymd(new Date());let skip='';try{skip=LS.getItem(BWQ_KEY)||'';}catch(e){}
-  if(skip===today)return '';
-  const last=[...S.bodyweight].sort((a,b)=>a.d.localeCompare(b.d)).pop();
-  if(last&&(new Date(today)-new Date(last.d))/864e5<3)return '';
-  if(!last)return `<div class="card bwq"><div class="bl">${ic('weight')} Körpergewicht</div><button class="ok" style="width:auto;padding:0 16px;font-size:16px" data-act="bwadd">Eintragen</button><button class="x" data-act="bwqskip" aria-label="Heute nicht">×</button></div>`;
+  const wk=ymd(monday(new Date()));let skip='';try{skip=LS.getItem(BWQ_KEY)||'';}catch(e){}
+  if(/^\d{4}-\d\d-\d\d$/.test(skip)&&skip>=wk)return '';
+  const td=ymd(new Date()),last=[...S.bodyweight].filter(x=>x.d<=td).sort((a,b)=>a.d.localeCompare(b.d)).pop();
+  if(last&&last.d>=wk)return '';
+  if(!last)return `<div class="card bwq"><div class="bl">${ic('weight')} Körpergewicht</div><button class="ok" style="width:auto;padding:0 16px;font-size:16px" data-act="bwadd">Eintragen</button><button class="x" data-act="bwqskip" aria-label="Diese Woche nicht">×</button></div>`;
   if(BWQ===null)BWQ=num(last.kg);
-  return `<div class="card bwq"><div class="bl" aria-label="Körpergewicht">${ic('weight')}</div><button data-act="bwqd" data-d="-1" aria-label="0,1 kg weniger">−</button><span class="num" id="bwqv" data-act="bwadd">${fmtN(BWQ)}</span><span class="muted small">kg</span><button data-act="bwqd" data-d="1" aria-label="0,1 kg mehr">+</button><button class="ok" data-act="bwqsave" aria-label="Speichern">${ic('check')}</button><button class="x" data-act="bwqskip" aria-label="Heute nicht">×</button></div>`;
+  return `<div class="card bwq"><div class="bl" aria-label="Körpergewicht der Woche">${ic('weight')}</div><button data-act="bwqd" data-d="-1" aria-label="0,1 kg weniger">−</button><span class="num" id="bwqv" data-act="bwadd">${fmtN(BWQ)}</span><span class="muted small">kg</span><button data-act="bwqd" data-d="1" aria-label="0,1 kg mehr">+</button><button class="ok" data-act="bwqsave" aria-label="Speichern">${ic('check')}</button><button class="x" data-act="bwqskip" aria-label="Diese Woche nicht">×</button></div>`;
 }
+/* Körpermasse: nur am Monatsanfang (1.–7.) einmal auf der Übersicht anbieten, wenn in diesem Monat noch nicht gemessen */
+const MSQ_KEY='kraftwerk.msskip';
+function measQuick(){
+  if(S.active)return '';
+  const now=new Date();if(now.getDate()>7)return '';
+  const mk=ymd(now).slice(0,7);let skip='';try{skip=LS.getItem(MSQ_KEY)||'';}catch(e){}
+  if(skip===mk||(S.measures||[]).some(x=>String(x.d).slice(0,7)===mk))return '';
+  return `<div class="card bwq msq"><div class="bl" aria-label="Körpermasse ${MONTHS[now.getMonth()]}">${ic('body')} Körpermasse</div><button class="ok" style="width:auto;padding:0 16px;font-size:16px" data-act="measadd">Messen</button><button class="x" data-act="msqskip" aria-label="Diesen Monat nicht">×</button></div>`;
+}
+ACT.msqskip=()=>{try{LS.setItem(MSQ_KEY,ymd(new Date()).slice(0,7));}catch(e){}render();};
 ACT.bwqd=b=>{BWQ=Math.round((BWQ+ +b.dataset.d*0.1)*10)/10;const v=$('#bwqv');if(v)v.textContent=fmtN(BWQ);};
 ACT.bwqsave=()=>{const d=ymd(new Date());if(!(BWQ>=30&&BWQ<=250))return;S.bodyweight=S.bodyweight.filter(x=>x.d!==d);S.bodyweight.push({d,kg:BWQ});BWQ=null;savePlan();toast('Gewicht gespeichert');render();};
-ACT.bwqskip=()=>{try{LS.setItem(BWQ_KEY,ymd(new Date()));}catch(e){}render();};
+ACT.bwqskip=()=>{try{LS.setItem(BWQ_KEY,ymd(monday(new Date())));}catch(e){}render();};
 
 /* bodyweight */
 ACT.bwadd=()=>{
   const last=[...S.bodyweight].sort((a,b)=>a.d.localeCompare(b.d)).pop();
   openSheet(`<h2>Körpergewicht</h2><label class="fl">Gewicht in kg<input class="ti" id="bwkg" inputmode="decimal" value="${last?last.kg:''}" placeholder="z. B. 80,5"></label>
     <label class="fl">Datum<input class="ti" type="date" id="bwd" value="${ymd(new Date())}"></label>
-    <div class="muted small">Am besten morgens, nach dem Aufstehen. Wiege dich 2–3 Mal pro Woche.</div>
+    <div class="muted small">Einmal pro Woche reicht: am besten Montagmorgen, nach dem Aufstehen.</div>
     <div class="btnrow"><button class="btn" data-act="bwsave">Speichern</button><button class="btn ghost" data-act="closesheet">Abbrechen</button></div>`);
 };
 ACT.bwsave=()=>{
