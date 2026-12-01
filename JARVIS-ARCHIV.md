@@ -645,3 +645,19 @@ Erholung unverändert seit dem Morgen, Empfehlung **normal**. Daten aufräumen /
 - Daueraufgaben: Jarvis-Sync zuletzt 27.11. 13:21 (kein Training seit 25.11.; Sonntag ok, Mo prüfen). Garmin-Sync gestern ok, HRV
   ausgeglichen, Schlaf normal → **normal**. App-Notizen: keine neuen. Daten aufräumen / Plan pflegen: nichts. Cockpit: Daten unverändert
   (gleiche Prüfsumme) → nur Zeitstempel.
+
+### Mo 30.11.2026 – Arbeits-Lauf 08:34
+
+- Fristen abgelaufen, mit Standard entschieden: Squat-Aufwärmsätze vom 23.11. **bleiben so** · Supersätze **im Wechsel** · P20 Ernährung
+  B–D **nicht umsetzen** (aus «Später» gestrichen).
+- **Wochenplan KW 49** (Rotation «am längsten her», letzte Woche unter dem Ziel, Ganzkörper fehlte): Mo Ganzkörper · Mi Unterkörper ·
+  Fr Oberkörper. Erholung **normal** (HRV am unteren Rand von «ausgeglichen», Schlaf eher kurz; Uhr seit 28.11. nachts nicht getragen).
+- Coach: erste `coach.json` im privaten Repo geschrieben (Tagesbotschaft + Wochenplan). Die App liest sie noch nicht (kommt mit
+  Coach-Karte) – so gibt es beim Bauen echte Daten.
+- Kein Code: Merge #38–#42 ist für 13:34 angesetzt, neue PRs auf altem Stand würden wieder Konflikte erzeugen (Lehre vom 29.11.).
+  Nutzungszähler (Frist 18:34) baue ich darum direkt auf dem neuen `main`.
+- Daueraufgaben: Jarvis-Sync zuletzt 29.11. 09:59, kein Training seit 25.11. (passt zur Pause, kein Sync-Fehler). Garmin-Sync 29.11.
+  ok, heute noch nicht (Nachmittag). App-Notizen: keine neuen (25.11. längst erledigt). Daten aufräumen: nichts. Cockpit: Daten
+  unverändert (gleiche Prüfsumme) → nur Zeitstempel. Kein Push (nichts live, keine neue Entscheidung).
+- Kritischer Blick (Wochenplan bisher): stand nur hier im Protokoll, das Janis nicht liest – wirkungslos. Ab jetzt zusätzlich in
+  `coach.json`, sichtbar sobald die Coach-Karte live ist; das macht die Karte zur nächsten Priorität nach dem Merge.
