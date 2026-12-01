@@ -153,6 +153,13 @@ async function runDevice(browserType, bname, devName, scheme) {
   await p.click('[data-act="nutriedit"]'); await p.waitForTimeout(150);
   await p.click('[data-act="nportdel"][data-i="0"]'); await p.waitForTimeout(150);
   ok(await p.evaluate(() => S.nport.length === 0 && !!document.querySelector('#nutri [data-act="nadd"][data-v="10"]')), label + ': Portion entfernen bringt Standardknöpfe zurück');
+  // Wasser entfernt (1.12.2026): kein Knopf, kein Feld; alter Wasser-Wert bleibt beim Speichern erhalten
+  ok(await p.evaluate(() => !document.querySelector('#nutri [data-f="w"]') && !/Wasser/.test(document.querySelector('#nutri').textContent)), label + ': Eiweiss-Karte ohne Wasser');
+  await p.evaluate(() => { closeSheet(); S.nutri[ymd(new Date())] = { p: 40, w: 1.5 }; persist(); render(); }); await p.waitForTimeout(150);
+  await p.click('[data-act="nutriedit"]'); await p.waitForTimeout(150);
+  ok(await p.evaluate(() => !document.querySelector('#nuw')), label + ': Korrektur-Blatt ohne Wasser-Feld');
+  await p.fill('#nup', '60'); await p.click('[data-act="nutrisave"]'); await p.waitForTimeout(150);
+  ok(await p.evaluate(() => { const d = S.nutri[ymd(new Date())]; return d.p === 60 && d.w === 1.5; }), label + ': alter Wasser-Wert bleibt beim Speichern erhalten');
   await p.evaluate(() => { const k = ymd(new Date()); if (window.__n0) S.nutri[k] = JSON.parse(window.__n0); else delete S.nutri[k]; persist(); closeSheet(); ACT.tab({ dataset: { tab: 'today' } }); }); await p.waitForTimeout(200);
 
   // Training komplett durchklicken

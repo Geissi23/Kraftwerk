@@ -854,10 +854,10 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--fg);backgro
 .lvc{width:44px;height:44px;border-radius:50%;border:3px solid var(--acc);display:grid;place-items:center;font-size:16px;flex:none}
 .lvt{flex:1;display:flex;flex-direction:column;gap:6px;min-width:0}.lvh{display:flex;justify-content:space-between;gap:8px;font-size:14px}.lvh span{color:var(--mut)}
 .lvb{height:5px;border-radius:3px;background:var(--s2);overflow:hidden}.lvb i{display:block;height:5px;background:var(--acc)}
-/* Design v3 Etappe 5: Eiweiss/Wasser, Körpermasse */
+/* Design v3 Etappe 5: Eiweiss, Körpermasse (Wasser seit 1.12.2026 weg) */
 .nb{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}.nbh{display:flex;justify-content:space-between;font-size:14px}.nbh .num{font-size:16px}
 .nbb{height:6px;border-radius:3px;background:var(--s2);overflow:hidden}.nbb i{display:block;height:6px;border-radius:3px}.nbb i.p{background:var(--acc)}.nbb i.w{background:var(--water)}
-.nq{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.nq.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.nq button{min-height:44px;border-radius:12px;background:var(--s2);font-size:14px;font-weight:600;color:var(--fg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:4px 6px;min-width:0}
+.nq{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.nq.n1{grid-template-columns:minmax(0,1fr)}.nq.n2{grid-template-columns:repeat(2,minmax(0,1fr))}.nq button{min-height:44px;border-radius:12px;background:var(--s2);font-size:14px;font-weight:600;color:var(--fg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:4px 6px;min-width:0}
 .nq .nqn{font-size:12px;font-weight:500;color:var(--mut);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .nprow{display:flex;align-items:center;gap:10px;min-height:44px;border-bottom:1px solid var(--s2)}.nprow span:first-child{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .npadd{display:grid;grid-template-columns:minmax(0,1fr) 64px auto;gap:6px;margin-top:10px}
@@ -2589,11 +2589,10 @@ function muscleCard(){
     <span class="mghint">Gruppe antippen: einzelne Muskeln wie Quadrizeps, Beinbeuger, Waden. Gezählt: Hauptmuskel 1 Satz, Hilfsmuskel ½ Satz; Gruppe = Schnitt ihrer Muskeln mit Richtwert.</span></section>`;
 }
 
-/* ---------- Design v3 Etappe 5: Eiweiss & Wasser pro Tag, Körpermasse (Go Janis 26.11.2026) ----------
-   Neue optionale Felder: nutri = {'JJJJ-MM-TT': {p: Gramm Eiweiss, w: Liter Wasser}}, measures = [{d, taille, brust, arm}] in cm, heightCm */
+/* ---------- Design v3 Etappe 5: Eiweiss pro Tag, Körpermasse (Go Janis 26.11.2026) ----------
+   Neue optionale Felder: nutri = {'JJJJ-MM-TT': {p: Gramm Eiweiss, w: Liter Wasser (nur noch alte Werte, seit 1.12.2026 nicht mehr erfasst)}}, measures = [{d, taille, brust, arm}] in cm, heightCm */
 const lastBw=()=>{const a=[...(S.bodyweight||[])].sort((x,y)=>x.d.localeCompare(y.d));return a.length?a[a.length-1].kg:0;};
 const protGoal=()=>{const kg=lastBw();return kg?Math.round(kg*1.8/5)*5:140;};
-const WATER_GOAL=3;
 const nutriDay=k=>(S.nutri&&S.nutri[k])||{p:0,w:0};
 function nutriAdd(f,v){const k=ymd(new Date()),d=Object.assign({p:0,w:0},nutriDay(k));d[f]=Math.max(0,Math.round((d[f]+v)*100)/100);S.nutri[k]=d;
   const keys=Object.keys(S.nutri).sort();if(keys.length>400)keys.slice(0,keys.length-400).forEach(x=>delete S.nutri[x]);savePlan();}
@@ -2601,33 +2600,35 @@ function nutriCard(){
   const k=ymd(new Date()),d=nutriDay(k),pg=protGoal();
   let sum=0,n=0;for(let i=1;i<=7;i++){const x=S.nutri[ymd(new Date(Date.now()-i*864e5))];if(x&&x.p>0){sum+=x.p;n++;}}
   const bar=(lab,v,goal,unit,cls)=>`<div class="nb"><div class="nbh"><span>${lab}</span><span class="num">${fmtN(v)} / ${fmtN(goal)} ${unit}</span></div><div class="nbb" role="img" aria-label="${lab}: ${fmtN(v)} von ${fmtN(goal)} ${unit}"><i class="${cls}" style="width:${Math.min(100,v/goal*100).toFixed(1)}%"></i></div></div>`;
-  return `<section class="card nutri" id="nutri"><div class="blkh"><h2>Eiweiss &amp; Wasser heute</h2><button class="btn sm ghost" data-act="nutriedit">Ändern</button></div>
-    ${bar('Eiweiss',d.p,pg,'g','p')}${bar('Wasser',d.w,WATER_GOAL,'l','w')}
+  return `<section class="card nutri" id="nutri"><div class="blkh"><h2>Eiweiss heute</h2><button class="btn sm ghost" data-act="nutriedit">Ändern</button></div>
+    ${bar('Bisher',d.p,pg,'g','p')}
     ${nquick()}
     <p class="nhint">Ziel ${pg} g = rund 1,8 g pro kg Körpergewicht${lastBw()?'':' (ohne Gewicht: 140 g)'}.${n?` Ø letzte 7 Tage: ${Math.round(sum/n)} g (${n} Tag${n===1?'':'e'} erfasst).`:''}</p></section>`;
 }
 /* Schnellknöpfe: eigene Portionen (Name + Gramm) ersetzen die Standardknöpfe +10/+25 g */
 function nquick(){
   const P=S.nport||[],btn=(v,top,lab,f='p')=>`<button data-act="nadd" data-f="${f}" data-v="${v}"${top?` data-n="${esc(top)}"`:''}>${top?`<span class="nqn">${esc(top)}</span>`:''}<span>${lab}</span></button>`;
-  const bs=(P.length?P.map(x=>btn(x.g,x.n,'+ '+x.g+' g')):[btn(10,'','+ 10 g'),btn(25,'','+ 25 g')]).concat(btn(0.5,P.length?'Wasser':'','+ 0,5 l','w'));
-  return `<div class="nq${bs.length!==3?' n4':''}">${bs.join('')}</div>`;
+  /* seit 1.12.2026 ohne Wasser-Knopf (Go Janis 29.11.); gespeicherte Wasser-Werte bleiben erhalten */
+  const bs=P.length?P.map(x=>btn(x.g,x.n,'+ '+x.g+' g')):[btn(10,'','+ 10 g'),btn(25,'','+ 25 g')];
+  return `<div class="nq n${bs.length}">${bs.join('')}</div>`;
 }
 ACT.nadd=b=>{nutriAdd(b.dataset.f,+b.dataset.v);const v=b.dataset.f==='p'?`+${b.dataset.v} g Eiweiss${b.dataset.n?' · '+b.dataset.n:''}`:'+0,5 l Wasser';render();toast(v);};
-function nutriSheet(pv,wv,msg){
+function nutriSheet(pv,msg){
   const P=S.nport||[];
   const rows=P.map((x,i)=>`<div class="nprow"><span>${esc(x.n)}</span><span class="num">${x.g} g</span><button class="icon" data-act="nportdel" data-i="${i}" aria-label="${esc(x.n)} entfernen">×</button></div>`).join('');
-  openSheet(`<h2>Heute korrigieren</h2><label class="fl">Eiweiss (g)<input class="ti" id="nup" inputmode="numeric" value="${esc(pv)}" placeholder="0"></label><label class="fl">Wasser (l)<input class="ti" id="nuw" inputmode="decimal" value="${esc(wv)}" placeholder="0"></label>
+  openSheet(`<h2>Heute korrigieren</h2><label class="fl">Eiweiss (g)<input class="ti" id="nup" inputmode="numeric" value="${esc(pv)}" placeholder="0"></label>
     <div class="btnrow"><button class="btn acc" data-act="nutrisave">Speichern</button><button class="btn ghost" data-act="closesheet">Abbrechen</button></div>
     <div class="sec">Eigene Portionen</div>${rows||'<p class="nhint">Noch keine. Sie ersetzen die Knöpfe +10 g und +25 g.</p>'}
     ${P.length<NPORT_MAX?`<div class="npadd"><input class="ti" id="npn" maxlength="16" placeholder="z. B. Skyr" aria-label="Name der Portion"><input class="ti" id="npg" inputmode="numeric" placeholder="g" aria-label="Gramm Eiweiss"><button class="btn soft" data-act="nportadd">Dazu</button></div>`:'<p class="nhint">Höchstens 3. Entferne eine, um eine neue anzulegen.</p>'}${msg?`<p class="nhint">${esc(msg)}</p>`:''}`);}
-ACT.nutriedit=()=>{const d=nutriDay(ymd(new Date()));nutriSheet(d.p||'',d.w?String(d.w).replace('.',','):'');};
-const nSheetVals=()=>[$('#nup')?$('#nup').value:'',$('#nuw')?$('#nuw').value:''];
+ACT.nutriedit=()=>{const d=nutriDay(ymd(new Date()));nutriSheet(d.p||'');};
+const nSheetVals=()=>[$('#nup')?$('#nup').value:''];
 ACT.nportadd=()=>{const n=Array.from(String($('#npn').value||'').trim()).slice(0,16).join(''),g=Math.round(num($('#npg').value));
   if(!n||!(g>=1&&g<=150)){nutriSheet(...nSheetVals(),'Name und Gramm (1–150) eingeben.');return;}
   S.nport=(S.nport||[]).concat({n,g}).slice(0,NPORT_MAX);savePlan();render();nutriSheet(...nSheetVals());toast(n+' angelegt');};
 ACT.nportdel=b=>{const i=+b.dataset.i,x=(S.nport||[])[i];if(!x)return;S.nport.splice(i,1);savePlan();render();nutriSheet(...nSheetVals());toast(x.n+' entfernt');};
-ACT.nutrisave=()=>{const p=Math.max(0,Math.round(num($('#nup').value))),w=Math.max(0,Math.round(num(String($('#nuw').value).replace(',','.'))*100)/100),k=ymd(new Date());
-  if(p||w)S.nutri[k]={p,w};else delete S.nutri[k];savePlan();closeSheet();render();toast('Gespeichert');};
+ACT.nutrisave=()=>{const p=Math.max(0,Math.round(num($('#nup').value))),k=ymd(new Date()),o=nutriDay(k);
+  /* Wasser wird nicht mehr erfasst; ein früher gespeicherter Wert bleibt unangetastet */
+  if(p||o.w)S.nutri[k]=Object.assign({},o,{p});else delete S.nutri[k];savePlan();closeSheet();render();toast('Gespeichert');};
 const MEAS=[['taille','Taille'],['brust','Brust'],['arm','Oberarm']];
 function measureCard(){
   const m=(S.measures||[]).slice().sort((a,b)=>a.d.localeCompare(b.d)),L=m[m.length-1];
