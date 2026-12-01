@@ -191,6 +191,14 @@ Bei jedem Lauf aktualisieren: `node jarvis/cockpit.js <kraftwerk-daten.json> ind
 
 Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
+### Di 1.12.2026 – Arbeits-Lauf 18:34 (kurz)
+
+- Nichts Sinnvolles zu tun: kein neues Training, keine neuen App-Notizen, keine PR-Kommentare, CI grün. #45 live Mi 13:34, #46 danach.
+  Bewusst nichts Neues gebaut (Neuerungen-Stopp, Tempo an Gym-Tage koppeln). Kein Push.
+- Sync-Wächter: Garmin-Sync heute noch nicht gelaufen (GitHub verschiebt den Zeitplan um Stunden; ein Lauf 30.11. 19:44 UTC brach ohne
+  Schritte ab – Runner-Problem, nicht das Skript). Fehlt `garmin.json` von heute auch am Mi 08:34 noch → Push an Janis.
+- Kritischer Blick (Notiz-Text): «Mo, Mi, Fr» steht auf `main` noch drin; korrigiert ist es nur in #45 → live Mi mit #45.
+
 ### Di 1.12.2026 – Arbeits-Lauf 13:34
 
 - **Live:** #43 Körper-Rhythmus (Frist abgelaufen, kein Einwand, CI grün, Pages veröffentlicht).
@@ -254,6 +262,9 @@ Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
 ## Log (ältere Einträge im Archiv)
 
+- 2026-12-01 (Arbeits-Lauf 18:34): kurze Prüfung, nichts zu tun; Garmin-Sync von heute fehlt noch (Prüfung Mi 08:34). Kein Push.
+- 2026-12-01 (selbstkritisch, 18:34): Den veralteten Notiz-Text habe ich am 30.11. als «erledigt» notiert, obwohl die Korrektur nur
+  im noch nicht gemergten #45 steckt. «Behoben» erst schreiben, wenn es live ist.
 - 2026-12-01 (Arbeits-Lauf 13:34): #43 live, #45 in der Vorschau, PR #46 Wasser entfernen.
 - 2026-12-01 (selbstkritisch, 13:34): Beim ersten `git checkout` des PR-Branchs (flacher Klon) lief der Merge still auf `main` – nur lokal,
   aber gefährlich. Branches im flachen Klon immer mit vollem Refspec holen und `git branch` prüfen, bevor ich merge.
