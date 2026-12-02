@@ -111,6 +111,33 @@ Ausgelagert am 27.11.2026 (Einrichtung neue Arbeitsweise). Nur zum Nachschlagen;
   PR #22 (Tafel) + PR #23 (alle Screens). Details im Tagesprotokoll 26.11. Feinschliff nur noch nach Janis' Rückmeldung vom iPhone.
 - App-Notizen (`jarvisNotes` im privaten Repo): 2 Notizen vom 25.11. (im Training) → beide erledigt in PR #22. Zuletzt gelesen: 27.11.2026 08:35 (keine neuen).
 
+## Tagesprotokolle 28.11.–30.11.2026
+
+### Mo 30.11.2026 – Arbeits-Lauf 18:34
+
+- **Live:** #44 Nutzungszähler (Frist abgelaufen, CI grün, Pages veröffentlicht). Unsichtbar → kein Push.
+- #43 (Vorschau): `main` hineingeführt, Tests grün, Vorschau neu gebaut. Live Di 1.12. 13:34 ohne Einwand.
+- **PR #45** Coach-Karte + Coach-Seite (liest `coach.json`, hinter dem bestehenden Schalter «Coach», kein vierter Schalter). Review-Agent:
+  nichts blockierend; behoben: Schalter-Text nannte nur den Trainings-Knopf, Frage wurde beim Löschen einer alten Notiz zur normalen
+  Notiz, Cache wird beim Start neu geprüft, Knopf «Aktualisieren». Vorschau erst nach #43 (nur ein Vorschau-Pfad).
+- Daueraufgaben: kein neues Training (Sync 12:35), keine neuen App-Notizen, Garmin-Sync heute 15:18 ok. `coach.json` unverändert
+  (Botschaft von heute passt). Cockpit nur im ersten Lauf.
+- Kritischer Blick (Notiz an Jarvis): der Text versprach noch «Arbeits-Lauf Mo, Mi, Fr» – seit 27.11. falsch. Kleine Texte veralten
+  still; bei jeder Änderung der Arbeitsweise die App-Texte mit `grep` prüfen.
+
+### Mo 30.11.2026 – Arbeits-Lauf 13:34
+
+- **Live:** #38 Eiweiss-Portionen, #39 Aufwärmsätze, #40 Aufwärmen bereit (Neu im Test), #41 Coach im Training (Neu im Test), #42 Split
+  nach Häufigkeit. Gemergt über die Zwischenstände des Sammel-Branchs (PR-Branches vorgespult, CI auf allen vier parallel grün,
+  #39 mit #40 zusammen). `main` = Sammel-Branch (Diff leer), Pages veröffentlicht.
+- PR #43 auf `main` umgestellt, `main` hineingeführt, Tests grün → **Vorschau** (Label), live Di 1.12. 13:34 ohne Einwand.
+- PR #44 Nutzungszähler (Review-Agent: Speichern bei jedem Tipp, Zähler gingen beim Import verloren, Prototyp-Schlüssel, keine
+  Schlüssel-Obergrenze – alles behoben). Merge um 18:34 nach Fristablauf.
+- Daueraufgaben: Jarvis-Sync heute 12:35 ok (kein neues Training seit 25.11.), App-Notizen nichts Neues, Garmin-Sync von heute steht noch aus.
+- Push: was live ist + Vorschau #43.
+- Kritischer Blick (Sammel-Vorschau): fünf PRs gleichzeitig live zu schalten ging nur dank sauberer Zwischenstände glatt; für Janis
+  heisst es aber 5 Neuerungen auf einmal. Künftig höchstens 2–3 sichtbare Änderungen pro Vorschau bündeln.
+
 ## Tagesprotokolle bis 27.11.2026
 
 ### Fr 27.11.2026 – Arbeits-Lauf 13:34
