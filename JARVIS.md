@@ -275,6 +275,8 @@ Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
 ## Log (ältere Einträge im Archiv)
 
+- 2026-12-02 (Arbeits-Lauf 13:34, kurz): nichts zu tun – kein neues Training/Sync seit 30.11., keine neuen App-Notizen, keine
+  PR-Kommentare, CI grün, Garmin-Sync 2.12. ok, `coach.json` 2.12. passt. #45/#46 warten (Stopp). Kein Push.
 - 2026-12-02 (Arbeits-Lauf 08:34): Stopp gilt, #45 bleibt Vorschau, `coach.json` 2.12., Cockpit-Zeitstempel, Garmin ok. Push.
 - 2026-12-02 (selbstkritisch): Zwei offene Fragen widersprachen sich seit dem 1.12. (#45 live Mi 13:34 vs. Stopp «Coach-Karte nur
   Vorschau») und ich habe es gestern zweimal überlesen. Neue Fristen immer gegen die bestehenden offenen Fragen prüfen.
