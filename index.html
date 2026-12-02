@@ -2106,9 +2106,10 @@ function renderWorkout(){
 function dockVis(){
   const d=$('#wkdock');if(!d||!S.active)return;const ok=$('#wkbody .tf-ok');
   if(!ok){d.classList.remove('hid');document.body.classList.remove('tfvis');return;}
-  const r=ok.getBoundingClientRect(),br=$('#wkbody').getBoundingClientRect(),rs=$('#rest');
-  const lim=rs&&rs.classList.contains('on')?Math.min(br.bottom,rs.getBoundingClientRect().top):br.bottom,vis=r.bottom>br.top+20&&r.bottom<lim+4;
-  d.classList.toggle('hid',r.bottom>br.top+20&&r.top<br.bottom-20);document.body.classList.toggle('tfvis',vis);
+  const r=ok.getBoundingClientRect(),br=$('#wkbody').getBoundingClientRect(),rs=$('#rest'),resting=!!rs&&rs.classList.contains('on');
+  /* Grenze = Oberkante der angedockten Leiste (feste Höhe, springt nicht mit tfvis) */
+  const lim=resting?Math.min(br.bottom,innerHeight-rs.offsetHeight):br.bottom,vis=r.bottom>br.top+20&&r.bottom<lim+4;
+  d.classList.toggle('hid',resting?vis:(r.bottom>br.top+20&&r.top<br.bottom-20));document.body.classList.toggle('tfvis',vis);
 }
 document.addEventListener('scroll',e=>{if(e.target&&e.target.id==='wkbody')dockVis();},true);
 document.addEventListener('touchstart',e=>{if(e.target.closest&&e.target.closest('#wkbody'))clearTimeout(scrollTafel.t);},{passive:true,capture:true});
@@ -3519,7 +3520,7 @@ ACT.settings=()=>{
     <div style="margin-bottom:16px"><div class="row2" style="margin-bottom:4px"><div class="t" style="font-weight:600">Lautstärke</div><b id="volv">${Math.round(S.soundVol*100)}%</b></div>
       <input type="range" min="0" max="100" step="5" value="${Math.round(S.soundVol*100)}" data-vol aria-label="Lautstärke Weckton"></div>
     <button class="btn ghost full" style="margin-bottom:16px" data-act="testalarm">Weckton testen (Kopfhörer)</button>
-    <p class="muted" style="margin:-8px 0 16px;font-size:13px">Läuft über deine Musik, ohne sie anzuhalten. Ist das iPhone stumm geschaltet, bleibt er still.</p>
+    <p class="muted" style="margin:-8px 0 16px;font-size:13px">Soll über deine Musik laufen, ohne sie anzuhalten. Ist das iPhone stumm geschaltet, bleibt er still.</p>
     ${betaSection()}
     <button class="item" data-act="ghsheet" style="margin-bottom:12px;background:var(--s2);padding:12px 14px"><div style="display:flex;gap:12px;align-items:center"><span class="ti2" style="width:38px;height:38px;background:var(--s3)">${ic('repeat')}</span><div><div class="t" style="font-weight:600">Jarvis-Sync</div><div class="small muted">${esc(ghStatusText())}</div></div></div><span class="chev">›</span></button>
     <div class="card" style="margin-bottom:12px"><div class="t" style="font-weight:600">Datensicherung</div><div class="small muted">${esc(Sync.status)}. Zusätzlich kannst du alles als Text sichern.</div></div>
