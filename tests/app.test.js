@@ -253,6 +253,8 @@ async function runDevice(browserType, bname, devName, scheme) {
   await confirm();
   ok(await p.evaluate(() => S.active.exs[0].rows[0].done && S.active.exs[0].rows[0].rir === 2), label + ': Satz eingetragen (mit RIR)');
   ok(await p.evaluate(() => document.getElementById('rest').classList.contains('on')), label + ': Pause läuft als Leiste');
+  ok(await p.evaluate(() => { const r = document.getElementById('rest').getBoundingClientRect(); return Math.abs(r.bottom - innerHeight) < 14 && r.left < 1 && getComputedStyle(document.getElementById('wkdock')).display === 'none'; }), label + ': Pause-Leiste unten angedockt, ersetzt den unteren Knopf');
+  ok(await p.evaluate(() => !!document.querySelector('#wkbody .row.just') && /gespeichert/.test(document.querySelector('#restsaved .ok').textContent)), label + ': gespeicherter Satz wird sichtbar bestätigt');
   await shot('5-training-pause');
   await p.click('#rest [data-act="restundo"]'); await p.waitForTimeout(150);
   ok(await p.evaluate(() => !S.active.exs[0].rows[0].done), label + ': Rückgängig öffnet den Satz wieder');
