@@ -129,12 +129,13 @@ Bei jedem Lauf aktualisieren: `node jarvis/cockpit.js <kraftwerk-daten.json> ind
      `docs/coach-mockups/`) und Schritt 2 (Sofort-Hilfe im Training, Neu im Test «coach», PR #41) **live seit Mo 30.11. 13:40**.
      (b) Split folgt Häufigkeit (PR #42) live. Erste `coach.json` liegt seit 30.11. im privaten Repo (Tagesbotschaft + Wochenplan).
      Coach-Karte Übersicht + Coach-Seite (lesen `coach.json`, Schalter «Coach»): **PR #45 https://github.com/Geissi23/Kraftwerk/pull/45**
-     fertig (Review-Agent, Befunde behoben) → **seit Di 1.12. 13:37 in der Vorschau**, live Mi 2.12. 13:34 ohne Einwand.
+     fertig (Review-Agent, Befunde behoben) → **seit Di 1.12. 13:37 in der Vorschau**. Neuerungen-Stopp gilt (Standard 2.12.):
+     live erst nach Janis' erstem Training mit den Neuheiten (oder auf «Coach live» von Janis).
      Ab jetzt `coach.json` in jedem Lauf pflegen: `heute` gilt nur am Tag von `stand`, `nachrichten` neueste zuerst (art: plan/antwort/lob/tipp/technik/erholung).
      Offen danach: (a) Tagesform im Training (schlechter Schlaf → 1 Satz weniger), (c) Plan-Vorschläge mit «Übernehmen».
   0b. **Körper-Funktionen** (Go 29.11., siehe Eingang): «Was ist dran», Gewicht wöchentlich, Körpermasse monatlich, Wasser entfernen.
      Gewicht wöchentlich + Körpermasse monatlich: PR #43 **live seit Di 1.12. 13:35**.
-     Wasser entfernen: **PR #46 https://github.com/Geissi23/Kraftwerk/pull/46** fertig (Daten bleiben) → Vorschau nach #45 (Mi 2.12.),
+     Wasser entfernen: **PR #46 https://github.com/Geissi23/Kraftwerk/pull/46** fertig (Daten bleiben) → Vorschau nach #45 (Stopp),
      Monats-Check mit Kraft + Gewicht deuten: erstmals 1.12. erledigt (Gewicht ohne Trend, nur ein Eintrag).
   1. **Design v3 Etappe 2 Rest** (Go 26.11.): Aufwärm-Markierung als Datenfeld → PR #39 fertig (Review-Agent, Tests grün).
      Aufwärm-Vorschläge 40/60/80 % hinter «Neu im Test» → PR #40 fertig (auf #39 gestapelt, Review-Agent, Tests grün).
@@ -172,9 +173,9 @@ Bei jedem Lauf aktualisieren: `node jarvis/cockpit.js <kraftwerk-daten.json> ind
 
 ## Offene Fragen (Standard gilt ohne Antwort)
 
-- PR #45 Coach-Karte + Coach-Seite in der Vorschau → Standard **live**, Frist Mi 2.12. 13:34.
-- **Wochenbericht 30.11.:** Bis Janis ein Training mit den Neuerungen gemacht hat (👍/👎 vorhanden), keine weiteren sichtbaren
-  Neuerungen live – Coach-Karte nur in die Vorschau, #43/#44 laufen wie geplant → Standard **ja**, Frist Mi 2.12. 08:34.
+- **Neuerungen-Stopp** (Wochenbericht 30.11.): Frist Mi 2.12. 08:34 abgelaufen → **gilt** (Standard ja). Bis zum ersten Training mit
+  den Neuheiten geht nichts Sichtbares live. Folge: PR #45 Coach-Karte bleibt in der Vorschau (ersetzt die alte Frist 13:34), #46 wartet.
+  Push 2.12.: Janis kann mit «Coach live» die Karte vorziehen, Standard: live nach dem ersten Training (Lauf danach).
 - «Neu im Test» Aufwärmen bereit + Coach im Training (live seit 30.11.) → Push «behalten oder weg» am Mo 14.12., Standard behalten.
 - **29.11. Janis: «Wie ist es mit den Trainingstipps – werden die Trainings angepasst, wo bringt es am meisten?»** → im Chat beantwortet.
   Vorschläge (Standard + Frist Mo 30.11. 18:34): (a) Coach passt den Plan selbst an statt nur Tipps zu geben, auf 3 Ebenen: pro
@@ -190,6 +191,18 @@ Bei jedem Lauf aktualisieren: `node jarvis/cockpit.js <kraftwerk-daten.json> ind
 ## Tagesprotokoll
 
 Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
+
+### Mi 2.12.2026 – Arbeits-Lauf 08:34
+
+- Frist Neuerungen-Stopp abgelaufen → gilt. #45 bleibt deshalb in der Vorschau statt um 13:34 live (Widerspruch zwischen den beiden
+  offenen Fragen aufgelöst: der jüngere Entscheid gewinnt). Push mit dieser Änderung + Tagesbotschaft, «Coach live» zieht vor.
+- Sync-Wächter: Garmin-Sync 2.12. 03:37 UTC ok (Prüfung von gestern erledigt). Jarvis-Sync zuletzt 30.11., kein neues Training seit 25.11.
+  (Garmin ohne Aktivität → kein Sync-Problem, sondern Pause). Keine neuen App-Notizen, keine PR-Kommentare, CI grün.
+- Erholung: HRV ausgeglichen, Nacht auf heute mässig erholt → «normal, keine Rekordjagd».
+- Coach: `coach.json` Tagesbotschaft 2.12. (Ganzkörper weiter dran, letzter Satz darf wegfallen).
+- Cockpit: alle vier Datensätze neu erzeugt und mit den hochgeladenen verglichen – identisch → nur Zeitstempel.
+- Kritischer Blick (Coach): Seit 30.11. schreibe ich täglich `coach.json`, aber ohne #45 sieht Janis davon nichts – der Coach ist im
+  Moment Papier (gleicher Fehler wie die Wochenpläne bis 30.11.). Darum die Frage im Push statt still warten.
 
 ### Di 1.12.2026 – Arbeits-Lauf 18:34 (kurz)
 
@@ -261,6 +274,10 @@ Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 - [ ] Verwaister Branch `jarvis/ci-test-probe` auf GitHub (Löschen über den Proxy nicht möglich) – Janis kann ihn bei Gelegenheit löschen.
 
 ## Log (ältere Einträge im Archiv)
+
+- 2026-12-02 (Arbeits-Lauf 08:34): Stopp gilt, #45 bleibt Vorschau, `coach.json` 2.12., Cockpit-Zeitstempel, Garmin ok. Push.
+- 2026-12-02 (selbstkritisch): Zwei offene Fragen widersprachen sich seit dem 1.12. (#45 live Mi 13:34 vs. Stopp «Coach-Karte nur
+  Vorschau») und ich habe es gestern zweimal überlesen. Neue Fristen immer gegen die bestehenden offenen Fragen prüfen.
 
 - 2026-12-01 (Arbeits-Lauf 18:34): kurze Prüfung, nichts zu tun; Garmin-Sync von heute fehlt noch (Prüfung Mi 08:34). Kein Push.
 - 2026-12-01 (selbstkritisch, 18:34): Den veralteten Notiz-Text habe ich am 30.11. als «erledigt» notiert, obwohl die Korrektur nur
