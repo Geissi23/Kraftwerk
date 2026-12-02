@@ -253,6 +253,11 @@ async function runDevice(browserType, bname, devName, scheme) {
   await confirm();
   ok(await p.evaluate(() => S.active.exs[0].rows[0].done && S.active.exs[0].rows[0].rir === 2), label + ': Satz eingetragen (mit RIR)');
   ok(await p.evaluate(() => document.getElementById('rest').classList.contains('on')), label + ': Pause läuft als Leiste');
+  await p.waitForTimeout(900);
+  ok(await p.evaluate(() => { const r = document.getElementById('rest').getBoundingClientRect(); return Math.abs(r.bottom - innerHeight) < 14 && r.left < 1 && getComputedStyle(document.getElementById('wkdock')).display === 'none'; }), label + ': Pause-Leiste unten angedockt, ersetzt den unteren Knopf');
+  await p.evaluate(() => { const b = document.getElementById('wkbody'); b.scrollTop = b.scrollHeight; }); await p.waitForTimeout(250);
+  ok(await p.evaluate(() => { const d = document.getElementById('wkdock'), r = document.getElementById('rest').getBoundingClientRect(); return getComputedStyle(d).display !== 'none' && r.bottom <= d.getBoundingClientRect().top + 2; }), label + ': Tafel ausser Sicht → unterer Knopf bleibt, Leiste darüber');
+  ok(await p.evaluate(() => !!document.querySelector('#wkbody .row.just') && /gespeichert/.test(document.querySelector('#restsaved .ok').textContent)), label + ': gespeicherter Satz wird sichtbar bestätigt');
   await shot('5-training-pause');
   await p.click('#rest [data-act="restundo"]'); await p.waitForTimeout(150);
   ok(await p.evaluate(() => !S.active.exs[0].rows[0].done), label + ': Rückgängig öffnet den Satz wieder');

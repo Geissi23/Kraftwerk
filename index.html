@@ -621,6 +621,13 @@ button.sn{background:transparent}
 .chk{height:48px;background:var(--s1);color:var(--mut);display:grid;place-items:center}
 .chk svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .row.done .chk{background:var(--ok-bg);color:var(--ok-t)}
+/* Notiz Janis 2.12.: Abschluss war zu schnell, um ihn zu sehen */
+.row.just{animation:rowjust 1.4s ease both;border-radius:12px}
+.row.just .chk{animation:chkjust 1.4s ease both}
+@keyframes rowjust{0%,35%{background:var(--ok-bg)}100%{background:transparent}}
+@keyframes chkjust{0%{transform:scale(.6);background:var(--ok);color:var(--bg)}25%{transform:none;background:var(--ok);color:var(--bg)}60%{background:var(--ok);color:var(--bg)}100%{background:var(--ok-bg);color:var(--ok-t)}}
+#rest .rs .ok{color:var(--ok-t);font-weight:600}
+@media (prefers-reduced-motion: reduce){.row.just,.row.just .chk{animation:none}.row.just{background:var(--ok-bg)}}
 .row.pr .inp{color:var(--fg)}
 .prtag{grid-column:2 / 5;font-family:var(--mono);font-size:12px;font-weight:600;color:var(--acc-t)}
 .prtag::before{content:"";display:inline-block;width:7px;height:7px;background:var(--acc);transform:rotate(45deg);margin-right:7px;vertical-align:1px}
@@ -656,7 +663,11 @@ button.sn{background:transparent}
 #rest.on{display:block;animation:restin .22s ease both}
 @keyframes restin{from{transform:translateY(12px);opacity:0}to{transform:none;opacity:1}}
 #wk:not(.open)~#rest{bottom:calc(70px + env(safe-area-inset-bottom,0px))}
-#wk.open~#rest{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+/* Im Training: Pause als feste Leiste am unteren Rand statt schwebender Karte (Notiz Janis 2.12.: «hängt im Bildschirm») */
+#wk.open~#rest{left:0;right:0;bottom:0;max-width:none;border-radius:16px 16px 0 0;padding:10px max(16px,env(safe-area-inset-left,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-right,0px));border-top:1px solid var(--s2)}
+body.resting.tfvis #wkdock{display:none}
+/* Tafel-Knopf nicht im Bild: unterer Knopf bleibt, die Leiste sitzt darüber */
+body.resting:not(.tfvis) #wk.open~#rest{bottom:calc(82px + env(safe-area-inset-bottom,0px));padding-bottom:12px;border-radius:16px}
 #rest .rs{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:var(--mut);margin-bottom:4px}
 #rest .rs[hidden]{display:none}
 #rest .rs button{min-height:44px;padding:0 12px;margin:-10px -4px -10px 0;color:var(--fg);font-size:14px;font-weight:600}
@@ -1963,13 +1974,22 @@ document.addEventListener('input',e=>{
 
 /* ---------- workout ---------- */
 let restState=null,wl=null,AC=null;
-function unlockAudio(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();}catch(e){}}
+/* Ton mischt sich zur Musik (Spotify läuft weiter, wird nur übertönt): Audio-Sitzung «ambient», wo Safari das kennt (Notiz Janis 2.12.) */
+function audioMix(){try{if(navigator.audioSession&&navigator.audioSession.type!=='ambient')navigator.audioSession.type='ambient';}catch(e){}}
+function unlockAudio(){audioMix();try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();}catch(e){}}
+/* Pausen-Ende: prägnanter Doppel-Dreiklang (hell, obertonreich, über Musik hörbar); times=1 bleibt ein kurzer Bestätigungston */
 function beep(times=2){
   if(!S.sound)return;
-  const peak=Math.max(.0001,.3*(S.soundVol??1));
-  try{unlockAudio();for(let i=0;i<times;i++){const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+i*.22;
-    o.frequency.value=i===times-1?1046:784;g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(peak,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+.18);
-    o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+.2);}}catch(e){}
+  const peak=Math.max(.0001,.55*(S.soundVol??1));
+  try{unlockAudio();
+    if(!AC.kwOut){AC.kwOut=AC.createDynamicsCompressor();AC.kwOut.threshold.value=-18;AC.kwOut.ratio.value=6;AC.kwOut.connect(AC.destination);}const out=AC.kwOut;
+    const tone=(t,f,d,typ,m=1)=>{const o=AC.createOscillator(),g=AC.createGain();o.type=typ;o.frequency.value=f;
+      g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(Math.max(.0001,peak*m),t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+d);
+      o.connect(g);g.connect(out);o.start(t);o.stop(t+d+.02);};
+    const t0=AC.currentTime+.02;
+    if(times<3){for(let i=0;i<times;i++)tone(t0+i*.2,i===times-1?1046:784,.16,'triangle');return;}
+    [0,.62].forEach(off=>[[880,0],[1175,.12],[1760,.24]].forEach(([f,dt],k)=>{const d=k===2?.32:.11;tone(t0+off+dt,f,d,'square',.5);tone(t0+off+dt,f*2,d,'triangle',.5);}));
+  }catch(e){}
 }
 async function wake(){try{if('wakeLock' in navigator)wl=await navigator.wakeLock.request('screen');}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S.active&&$('#wk').classList.contains('open'))wake();});
@@ -2058,7 +2078,8 @@ function renderWorkout(){
       const sg=sug&&sug.rowIdx===j?`<div class="sugg">Nächster Satz: ${fmtP(sug.w)} kg (${sug.delta>=0?'+':''}${fmtP(sug.delta)})<button data-act="applysuggest" data-i="${i}">Übernehmen</button></div>`:'';
       if(isCur&&act.j===j)return tafelHtml(ex,i,j)+sg;
       const pr=r.pr&&r.pr!=='first';
-      return `<div class="row ${r.done?'done':''} ${pr?'pr':''}">
+      const just=r.done&&JUST&&!JUST.shown&&JUST.id===A.id&&JUST.i===i&&JUST.j===j&&Date.now()-JUST.t<1500;if(just)JUST.shown=true;
+      return `<div class="row ${r.done?'done':''} ${pr?'pr':''}${just?' just':''}">
         ${r.done?`<button class="sn" data-act="editset" data-i="${i}" data-j="${j}" aria-label="Satz ${j+1} ändern">${j+1}</button>`:`<button class="sn" data-act="focusset" data-i="${i}" data-j="${j}" aria-label="Satz ${j+1} als aktiven Satz anzeigen">${j+1}</button>`}
         <input class="inp" inputmode="decimal" data-i="${i}" data-j="${j}" data-f="w" value="${esc(String(r.w??"").replace(".",","))}" placeholder="kg" aria-label="Gewicht in kg, Satz ${j+1}">
         <input class="inp" inputmode="numeric" data-i="${i}" data-j="${j}" data-f="r" value="${esc(r.r)}" placeholder="Wdh." aria-label="Wiederholungen, Satz ${j+1}">
@@ -2084,22 +2105,30 @@ function renderWorkout(){
 /* Unterer Knopf nur, wenn die gelbe Tafel (mit eigenem Knopf) nicht im Bild ist (Notiz Janis 25.11.) */
 function dockVis(){
   const d=$('#wkdock');if(!d||!S.active)return;const ok=$('#wkbody .tf-ok');
-  if(!ok){d.classList.remove('hid');return;}
-  const r=ok.getBoundingClientRect(),br=$('#wkbody').getBoundingClientRect();
-  d.classList.toggle('hid',r.bottom>br.top+20&&r.top<br.bottom-20);
+  if(!ok){d.classList.remove('hid');document.body.classList.remove('tfvis');return;}
+  const r=ok.getBoundingClientRect(),br=$('#wkbody').getBoundingClientRect(),rs=$('#rest');
+  const lim=rs&&rs.classList.contains('on')?Math.min(br.bottom,rs.getBoundingClientRect().top):br.bottom,vis=r.bottom>br.top+20&&r.bottom<lim+4;
+  d.classList.toggle('hid',r.bottom>br.top+20&&r.top<br.bottom-20);document.body.classList.toggle('tfvis',vis);
 }
 document.addEventListener('scroll',e=>{if(e.target&&e.target.id==='wkbody')dockVis();},true);
-function scrollTafel(top){
+document.addEventListener('touchstart',e=>{if(e.target.closest&&e.target.closest('#wkbody'))clearTimeout(scrollTafel.t);},{passive:true,capture:true});
+function scrollTafel(top,soft){
   const t=$('#wkbody .tafel');if(!t)return;const b=$('#wkbody'),tr=t.getBoundingClientRect(),br=b.getBoundingClientRect();
-  const ex=t.closest('.ex')||t;
-  if(top){b.scrollTop+=ex.getBoundingClientRect().top-br.top-4;dockVis();return;}
+  const ex=t.closest('.ex')||t,sm=soft&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const by=d=>{if(sm)b.scrollTo({top:b.scrollTop+d,behavior:'smooth'});else b.scrollTop+=d;};
+  if(top){by(ex.getBoundingClientRect().top-br.top-4);dockVis();return;}
   const rs=$('#rest'),lim=rs&&rs.classList.contains('on')?Math.min(br.bottom,rs.getBoundingClientRect().top):br.bottom;
-  if(tr.bottom>lim-8&&tr.height<lim-br.top){b.scrollTop+=tr.bottom-lim+12;dockVis();return;}
+  /* Nach dem Abhaken: Tafel ganz zeigen und die eben gespeicherte Zeile möglichst im Bild lassen */
+  const jr=soft&&$('#wkbody .row.just');
+  if(jr&&tr.height<lim-br.top){const lo=tr.bottom-lim+16,hi=Math.min(jr.getBoundingClientRect().top-br.top-8,tr.top-br.top-8);
+    const d=lo<=hi?Math.min(Math.max(0,lo),hi):lo;if(Math.abs(d)>2)by(d);dockVis();return;}
+  if(tr.bottom>lim-8&&tr.height<lim-br.top){by(tr.bottom-lim+12);dockVis();return;}
+  if(rs&&rs.classList.contains('on')&&tr.height>=lim-br.top){by(tr.bottom-lim+12);dockVis();return;}
   if(tr.top<br.top+8||tr.bottom>br.bottom-40)t.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});dockVis();
 }
-ACT.editset=b=>{const A=S.active;if(!A)return;const i=+b.dataset.i,j=+b.dataset.j,r=A.exs[i]&&A.exs[i].rows[j];if(!r)return;
+ACT.editset=b=>{clearTimeout(scrollTafel.t);const A=S.active;if(!A)return;const i=+b.dataset.i,j=+b.dataset.j,r=A.exs[i]&&A.exs[i].rows[j];if(!r)return;
   r.done=false;r.pr=null;stopRest();WK_FOCUS={id:A.id,i,j};persist();renderWorkout();updateWk();scrollTafel();};
-ACT.focusset=b=>{const A=S.active;if(!A)return;WK_FOCUS={id:A.id,i:+b.dataset.i,j:+b.dataset.j};renderWorkout();scrollTafel();};
+ACT.focusset=b=>{clearTimeout(scrollTafel.t);const A=S.active;if(!A)return;WK_FOCUS={id:A.id,i:+b.dataset.i,j:+b.dataset.j};renderWorkout();scrollTafel();};
 ACT.step=b=>{
   const A=S.active;if(!A)return;const i=+b.dataset.i,j=+b.dataset.j,ex=A.exs[i],r=ex&&ex.rows[j];if(!r)return;
   const d=+b.dataset.d,f=b.dataset.f;
@@ -2155,11 +2184,11 @@ ACT.check=b=>{
     const last=i===A.exs.length-1&&ex.rows.every(r=>r.done);
     WK_FOCUS=null;const nx=activeSet(A),nxEx=nx&&nx.i!==i?A.exs[nx.i]:null;
     if(nxEx&&ex.ss&&nxEx.ss===ex.ss&&!(pr&&pr!=='first'))toast(`Supersatz ${ex.ss}: weiter mit ${nxEx.name}`);
-    LAST_DONE={id:A.id,i,j};
+    LAST_DONE={id:A.id,i,j};JUST={id:A.id,i,j,t:Date.now()};
     if(!last&&nx){const ne=A.exs[nx.i],nr=ne.rows[nx.j],rp=ne.repMin===ne.repMax?ne.repMin:ne.repMin+'–'+ne.repMax;
       startRest(ex.rest,nxEx?nxEx.name:ex.name,{saved:`Satz ${j+1} gespeichert · antippen ändert ihn`,next:nx.i===i?'':`Danach: ${ne.name} · Satz ${nx.j+1} · ${ne.sets} × ${rp}${num(nr.w)>0?' · '+fmtN(num(nr.w))+' kg':''}`});}
     else{stopRest();}
-    WK_FOCUS=null;persist();renderWorkout();updateWk();setTimeout(scrollTafel,40);return;
+    WK_FOCUS=null;persist();renderWorkout();updateWk();clearTimeout(scrollTafel.t);scrollTafel.t=setTimeout(()=>{const ae=document.activeElement;if(!S.active||!$('#wk').classList.contains('open')||(ae&&ae.matches&&ae.matches('#wkbody input')))return;scrollTafel(false,true);},matchMedia('(prefers-reduced-motion: reduce)').matches?40:650);return;
   }else{row.done=false;row.pr=null;}
   persist();renderWorkout();updateWk();
 };
@@ -3287,12 +3316,12 @@ gaKick();
 
 /* rest timer */
 /* Design v3: Pause als Leiste unten mit schrumpfendem Strich; rechnet mit Zeitstempeln (stimmt auch nach dem Hintergrund) */
-let LAST_DONE=null;
+let LAST_DONE=null,JUST=null;
 function restFill(f){const e=$('#restfill');if(e)e.style.transform=`scaleX(${Math.max(0,Math.min(1,f))})`;}
 function startRest(sec,name,info){info=info||{};restState={end:Date.now()+sec*1000,total:sec,label:name,fired:false};
-  $('#restsaved').textContent=info.saved||'';$('#rest .rs').hidden=!info.saved;$('#restnext').textContent=info.next||'';
-  $('#rest').className='on';document.body.classList.add('resting');tickRest();}
-function stopRest(){restState=null;$('#rest').className='';document.body.classList.remove('resting');}
+  $('#restsaved').innerHTML=info.saved?`<span class="ok">✓ ${esc(info.saved.split(' · ')[0])}</span>${info.saved.includes(' · ')?' · '+esc(info.saved.split(' · ').slice(1).join(' · ')):''}`:'';$('#rest .rs').hidden=!info.saved;$('#restnext').textContent=info.next||'';
+  $('#rest').className='on';document.body.classList.add('resting');tickRest();dockVis();}
+function stopRest(){clearTimeout(scrollTafel.t);restState=null;$('#rest').className='';document.body.classList.remove('resting');dockVis();}
 ACT.restundo=()=>{const A=S.active,L=LAST_DONE;if(!A||!L||L.id!==A.id)return stopRest();const r=A.exs[L.i]&&A.exs[L.i].rows[L.j];
   if(r){r.done=false;r.pr=null;WK_FOCUS={id:A.id,i:L.i,j:L.j};}LAST_DONE=null;stopRest();persist();renderWorkout();updateWk();scrollTafel();};
 function tickRest(){
@@ -3490,6 +3519,7 @@ ACT.settings=()=>{
     <div style="margin-bottom:16px"><div class="row2" style="margin-bottom:4px"><div class="t" style="font-weight:600">Lautstärke</div><b id="volv">${Math.round(S.soundVol*100)}%</b></div>
       <input type="range" min="0" max="100" step="5" value="${Math.round(S.soundVol*100)}" data-vol aria-label="Lautstärke Weckton"></div>
     <button class="btn ghost full" style="margin-bottom:16px" data-act="testalarm">Weckton testen (Kopfhörer)</button>
+    <p class="muted" style="margin:-8px 0 16px;font-size:13px">Läuft über deine Musik, ohne sie anzuhalten. Ist das iPhone stumm geschaltet, bleibt er still.</p>
     ${betaSection()}
     <button class="item" data-act="ghsheet" style="margin-bottom:12px;background:var(--s2);padding:12px 14px"><div style="display:flex;gap:12px;align-items:center"><span class="ti2" style="width:38px;height:38px;background:var(--s3)">${ic('repeat')}</span><div><div class="t" style="font-weight:600">Jarvis-Sync</div><div class="small muted">${esc(ghStatusText())}</div></div></div><span class="chev">›</span></button>
     <div class="card" style="margin-bottom:12px"><div class="t" style="font-weight:600">Datensicherung</div><div class="small muted">${esc(Sync.status)}. Zusätzlich kannst du alles als Text sichern.</div></div>
