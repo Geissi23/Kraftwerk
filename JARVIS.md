@@ -208,6 +208,8 @@ Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
   (mischt mit Spotify), Pausen-Ende zweimal steigender Dreiklang, Hinweis zum Stummschalter in den Einstellungen.
   Review-Agent: 2 blockierend (Knopf hinter der Leiste unerreichbar auf dem SE, Scroll-Timer ohne Abbruch) + Kontrast/Kompressor → behoben.
   CI grün (Chromium + WebKit), Pages veröffentlicht. **Testen:** nächstes Training – Pause, Abhaken, Ton mit Musik.
+- **Live: PR #48** (Bugfix zu #47, Nachprüfung Review-Agent): lag «Bestätigen» halb hinter der Leiste, fehlten beide Knöpfe → behoben,
+  Test dafür (schlägt auf dem alten Stand fehl). Offen aus dem Review (nicht blockierend): Leiste bei offener Tastatur, Supersatz-Pause mit Ton.
 - Unsicher: ob Safari vorher wirklich Spotify unterbrochen hat oder der Ton nur zu leise war, kann ich nur am Gerät prüfen.
 - Neuerungen-Stopp: Training läuft → #45 Coach-Karte geht im nächsten Lauf nach dem gespeicherten Training live (Standard), dann #46.
 - Coach: `coach.json` – Tagesbotschaft abends (Beine als Nächstes) + Antwort auf die Notizen. Garmin-Sync 2.12. ok.
@@ -272,7 +274,7 @@ Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
 ## Log (ältere Einträge im Archiv)
 
-- 2026-12-02 (Arbeits-Lauf 18:34): PR #47 live (Pause unten, Satz-Bestätigung, Ton) aus 3 Gym-Notizen, Frage Supersätze, `coach.json`. Push.
+- 2026-12-02 (Arbeits-Lauf 18:34): PR #47 live (Pause unten, Satz-Bestätigung, Ton) aus 3 Gym-Notizen, #48 Nachbesserung, Frage Supersätze, `coach.json`. Push.
 - 2026-12-02 (selbstkritisch, 18:34): `git push` im Daten-Repo lief still ins Leere (losgelöster HEAD aus einem alten Klon) – erst
   `git status` hat es gezeigt. Nach jedem Push `origin/main` prüfen. Und «umgesetzt» stand in `coach.json` kurz vor dem Merge.
 - 2026-12-02 (Arbeits-Lauf 13:34, kurz): nichts zu tun – kein neues Training/Sync seit 30.11., keine neuen App-Notizen, keine
