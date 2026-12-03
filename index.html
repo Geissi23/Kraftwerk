@@ -809,6 +809,12 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--fg);backgro
 .jmeint{border:1px solid var(--s2);border-radius:16px;padding:16px;display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}
 .jmeint .jb{width:28px;height:28px;flex:none;border-radius:8px;background:var(--s2);display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--acc-t)}
 .jmeint>div{display:flex;flex-direction:column;gap:3px}.jmeint p{margin:0;font-size:14px;line-height:1.4}
+/* Coach (coach.json): Karte «Coach · heute» + Coach-Seite mit Nachrichten */
+.coachc>div{flex:1;min-width:0}.coachc .csrc{margin-top:6px}.coachc .cbtns{display:flex;gap:8px;margin-top:10px}.coachc .cbtns .btn{flex:1;min-width:0}.coachc .cbtns .btn.ghost{flex:none}
+.cmsg{border-top:1px solid var(--s2);padding:14px 0;display:flex;flex-direction:column;gap:6px}
+.cmsg .h{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:var(--mut)}
+.cmsg .h .ev{font-weight:600;border:1px solid var(--s3);border-radius:6px;padding:1px 6px;font-size:12px;flex:none}
+.cmsg b{font-size:16px;line-height:1.3}.cmsg p{margin:0;font-size:14px;line-height:1.45}.cmsg .csrc{margin-top:2px}
 .pill-y{font-size:12px;font-weight:600;color:var(--on-acc);background:var(--acc);border-radius:6px;padding:3px 8px}
 .pn-t{display:flex;flex-direction:column;gap:4px;text-align:left;color:inherit}
 .pn-t h2{font-family:var(--body);font-style:normal;font-stretch:100%;text-transform:none;font-size:24px;font-weight:700;line-height:1.15}
@@ -1124,7 +1130,7 @@ normExtras();
 /* ---------- Neu im Test (27.11.2026) ----------
    Grosse Neuerungen, die den Ablauf im Gym verändern, trägt Jarvis hier ein (höchstens 3). Standard: an.
    Testphase 2 Wochen ab «since», danach fragt Jarvis «behalten oder weg» und entfernt den Eintrag. */
-const BETA=[{id:'wuauto',name:'Aufwärmen bereit',desc:'Bei der ersten schweren Übung stehen die Aufwärmsätze schon da (40 % × 10, 60 % × 5, 80 % × 2). Haken = alle erledigt.',since:'2026-11-29'},{id:'coach',name:'Coach im Training',desc:'Knopf «Coach» an jeder Übung: zu schwer, zu leicht, Gerät besetzt, zwickt, Technik, Pause, noch ein Satz – Antwort sofort, auch offline.',since:'2026-11-29'}]; // Beispiel: {id:'xyz',name:'Kurzer Name',desc:'Was es macht',since:'2026-11-27'}
+const BETA=[{id:'wuauto',name:'Aufwärmen bereit',desc:'Bei der ersten schweren Übung stehen die Aufwärmsätze schon da (40 % × 10, 60 % × 5, 80 % × 2). Haken = alle erledigt.',since:'2026-11-29'},{id:'coach',name:'Coach',desc:'Knopf «Coach» an jeder Übung: zu schwer, zu leicht, Gerät besetzt, zwickt, Technik, Pause, noch ein Satz – Antwort sofort, auch offline. Dazu die Coach-Karte auf der Übersicht und die Coach-Seite mit Nachrichten von Jarvis.',since:'2026-11-29'}]; // Beispiel: {id:'xyz',name:'Kurzer Name',desc:'Was es macht',since:'2026-11-27'}
 const BETA_DAYS=14;
 const betaOn=id=>{if(!BETA.some(b=>b.id===id))return false;const v=S.beta&&S.beta[id];return typeof v==='boolean'?v:true;};
 /* Nach dem Training: kurz Daumen hoch/runter zu jeder eingeschalteten Neuerung (wertet Jarvis aus) */
@@ -1734,8 +1740,8 @@ function viewToday(){
     ${tile('Schlaf',sleepV,sleepSub,R.st==='setup'?'ghsheet':'recov')}
     ${tile('Eiweiss heute',fmtN(nutriDay(ymd(now)).p)+' g','Ziel '+protGoal()+' g','gonutri','')}
   </section>`;
-  const jm=jarvisMeint();
-  const jcard=jm?`<section class="jmeint"><span class="jb" aria-hidden="true">J</span><div><span class="lb">Jarvis meint</span><p>${jm}</p></div></section>`:'';
+  const jm=jarvisMeint(),ch=coachCard(r);
+  const jcard=ch?ch:jm?`<section class="jmeint"><span class="jb" aria-hidden="true">J</span><div><span class="lb">Jarvis meint</span><p>${jm}</p></div></section>`:'';
   const rest=S.routines.filter(x=>!r||x.id!==r.id);
   const others=rest.length&&!S.active?`<details class="more"><summary>Anderes Training starten<span class="chev" aria-hidden="true">›</span></summary><div class="hscroll">${rest.map(x=>`<button class="tcard" data-act="start" data-id="${x.id}"><span class="dotc">${ic(routineIcon(x),'lg')}</span><span class="tn">${esc(x.name)}</span><span class="ts">${ic('clock')} ${estMin(x)} Min.</span></button>`).join('')}</div></details>`:'';
   void weekVol;void reps;
@@ -1767,7 +1773,7 @@ function viewPlan(){
   const rows=S.routines.filter(r=>!nx||r.id!==nx.id).map(r=>`<button class="prow" data-act="rsheet" data-id="${r.id}"><span class="pr-t"><b>${esc(r.name)}</b><span>${meta(r)} · ${r.rot?esc(ago(r)):'Extra · nur bei guter Erholung'}</span></span><span class="chev" aria-hidden="true">›</span></button>`).join('');
   return viewTop()+pageHead('','Plan',`<button class="btn sm ghost" data-act="newroutine">${ic('plus')} Neu</button>`)+`
     ${top}${rows}${!S.routines.length?'<div class="empty">Noch keine Trainings.</div>':''}
-    <div class="plinks"><button data-act="gorec">Meine Übungen &amp; Rekorde<span aria-hidden="true">›</span></button><button data-act="exlib">Übungsbibliothek<span aria-hidden="true">›</span></button><button data-act="settings">Einstellungen<span aria-hidden="true">›</span></button></div>
+    <div class="plinks">${coachLinkOn()?`<button data-act="coachpage">Coach<span aria-hidden="true">›</span></button>`:''}<button data-act="gorec">Meine Übungen &amp; Rekorde<span aria-hidden="true">›</span></button><button data-act="exlib">Übungsbibliothek<span aria-hidden="true">›</span></button><button data-act="settings">Einstellungen<span aria-hidden="true">›</span></button></div>
     <p class="phint">Tippen öffnet das Training: dort Starten, Bearbeiten, Kopieren.</p>`;
 }
 ACT.rsheet=b=>{const r=S.routines.find(x=>x.id===b.dataset.id);if(!r)return;const sets=r.ex.reduce((a,e)=>a+e.sets,0);
@@ -2343,9 +2349,10 @@ ACT.wstepedit=b=>{
 ACT.wstepset=b=>{const ex=S.active&&S.active.exs[+b.dataset.i];if(!ex)return;const v=+b.dataset.v;
   if(v>0&&v!==wStepStd(ex))S.wstep[ex.key]=v;else delete S.wstep[ex.key];savePlan();closeSheet();renderWorkout();toast('Schritt '+fmtP(wStep(ex))+' kg');};
 /* P16: Notiz an Jarvis (geht mit dem Jarvis-Sync ins private Repo) */
-ACT.jnote=()=>{
+let JN_CTX='';
+ACT.jnote=(b,ctx)=>{JN_CTX=typeof ctx==='string'?ctx:'';
   const list=(S.jarvisNotes||[]).slice().sort((a,b)=>b.t-a.t).slice(0,5);
-  openSheet(`<h2>Notiz an Jarvis</h2><p class="muted small">Bug, Wunsch oder Idee, in ein paar Worten. Jarvis liest sie beim nächsten Arbeits-Lauf (Mo, Mi, Fr).${ghOn()?'':' <b>Jarvis-Sync ist nicht eingerichtet</b>, die Notiz bleibt vorerst auf dem iPhone.'}</p>
+  openSheet(`<h2>${JN_CTX?esc(JN_CTX):'Notiz an Jarvis'}</h2><p class="muted small">${JN_CTX?'Deine Frage in ein paar Worten. Die Antwort steht nach dem nächsten Jarvis-Lauf (3× täglich) auf der Coach-Seite.':'Bug, Wunsch oder Idee, in ein paar Worten. Jarvis liest sie beim nächsten Arbeits-Lauf (3× täglich).'}${ghOn()?'':' <b>Jarvis-Sync ist nicht eingerichtet</b>, die Notiz bleibt vorerst auf dem iPhone.'}</p>
     <textarea class="ti" id="jnin" maxlength="1000" rows="4" placeholder="z. B. Pausen-Ton zu leise, Gewicht beim Beinbeuger springt"></textarea>
     <div class="btnrow"><button class="btn" data-act="jnsave">Senden</button><button class="btn ghost" data-act="closesheet">Abbrechen</button></div>
     ${list.length?`<div class="h3" style="margin-top:14px">Zuletzt gesendet</div>${list.map(n=>`<div class="jn"><p>${esc(n.text)}<span class="small muted">${esc(fmtDate(n.t))}${n.ctx?' · '+esc(n.ctx):''}</span></p><button class="icon" data-act="jndel" data-t="${n.t}" aria-label="Notiz löschen">×</button></div>`).join('')}`:''}`);
@@ -2353,9 +2360,10 @@ ACT.jnote=()=>{
 };
 ACT.jnsave=()=>{const v=($('#jnin').value||'').trim().slice(0,1000);if(!v){toast('Bitte kurz etwas eintippen.');return;}
   const n={t:Date.now(),text:v};if(S.active&&$('#wk').classList.contains('open'))n.ctx='im Training: '+S.active.name;
+  if(JN_CTX)n.ctx=JN_CTX+(n.ctx?' · '+n.ctx:'');
   S.jarvisNotes.push(n);if(S.jarvisNotes.length>100)S.jarvisNotes=S.jarvisNotes.slice(-100);
-  savePlan();ghSchedule(800);closeSheet();toast(ghOn()?'Notiz an Jarvis gesendet':'Notiz gespeichert',true);};
-ACT.jndel=b=>{const t=+b.dataset.t;S.jarvisNotes=S.jarvisNotes.filter(n=>n.t!==t);savePlan();ACT.jnote();};
+  const q=!!JN_CTX;JN_CTX='';savePlan();ghSchedule(800);closeSheet();toast(ghOn()?(q?'Frage an den Coach gesendet':'Notiz an Jarvis gesendet'):'Notiz gespeichert',true);};
+ACT.jndel=b=>{const t=+b.dataset.t;S.jarvisNotes=S.jarvisNotes.filter(n=>n.t!==t);savePlan();ACT.jnote(null,JN_CTX);};
 ACT.exrmset=b=>{const ex=S.active.exs[+b.dataset.i];if(ex.rows.length>1)ex.rows.pop();persist();closeSheet();renderWorkout();updateWk();};
 ACT.exlater=b=>{const i=+b.dataset.i,a=S.active.exs;if(i<a.length-1){a.push(a.splice(i,1)[0]);}WK_FOCUS=null;persist();closeSheet();renderWorkout();scrollTafel();};
 ACT.exup=b=>{const i=+b.dataset.i,a=S.active.exs;if(i>0){[a[i-1],a[i]]=[a[i],a[i-1]];}persist();closeSheet();renderWorkout();};
@@ -3318,6 +3326,88 @@ ACT.recov=()=>{TAB='stats';STATS_SUB='body';render();window.scrollTo(0,0);};
 ACT.garminreload=()=>{if(!ghOn()){ghSheet();return;}toast('Garmin-Daten werden geladen…');gaFetch(true);};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)gaKick();});
 gaKick();
+
+/* ---------- Coach: Nachrichten von Jarvis (Neu im Test «coach») ----------
+   Liest coach.json (schreibt Jarvis in seinen Arbeits-Läufen) nur lesend aus demselben privaten Repo wie
+   garmin.json. Zwischengespeichert unter eigenem Schlüssel – nie im App-State S, nicht im Backup oder Sync.
+   Format: {v, stand, heute:{text, warum, ev, act:'start:<routinen-id>'}, nachrichten:[{id,t,art,titel,text,quelle,ev}]} */
+const CO_KEY='kraftwerk.coach',CO_FILE='coach.json',CO_MAX_AGE=3600e3,CO_RETRY=15*60e3;
+const CO={c:null,busy:false};
+const coSave=()=>{try{LS.setItem(CO_KEY,JSON.stringify(CO.c));}catch(e){}};
+const coStr=(v,n)=>typeof v==='string'?v.trim().slice(0,n):'';
+const coEv=v=>v==='stark'||v==='mittel'||v==='unsicher'?v:'';
+function coParse(o){
+  o=o&&typeof o==='object'?o:{};
+  const h=o.heute&&typeof o.heute==='object'?{text:coStr(o.heute.text,300),warum:coStr(o.heute.warum,160),ev:coEv(o.heute.ev),act:coStr(o.heute.act,60)}:null;
+  const msgs=(Array.isArray(o.nachrichten)?o.nachrichten:[]).filter(m=>m&&typeof m==='object')
+    .map(m=>({id:coStr(m.id,40),t:gaDay(m.t)||'',art:coStr(m.art,20),titel:coStr(m.titel,120),text:coStr(m.text,800),quelle:coStr(m.quelle,160),ev:coEv(m.ev)}))
+    .filter(m=>m.titel||m.text).sort((a,b)=>b.t.localeCompare(a.t)).slice(0,30);
+  const st=Date.parse(o.stand);
+  return {stand:isFinite(st)?st:null,heute:h&&h.text?h:null,msgs};
+}
+/* Cache beim Start nochmals prüfen (gleiche Regeln wie die Datei) */
+try{const c=JSON.parse(LS.getItem(CO_KEY)||'null');if(c&&typeof c==='object'&&typeof c.repo==='string'){
+  const p=coParse({stand:c.stand?new Date(c.stand).toISOString():null,heute:c.heute,nachrichten:c.msgs});
+  CO.c={t:+c.t||0,repo:c.repo,err:coStr(c.err,200),stand:p.stand,heute:p.heute,msgs:p.msgs};}}catch(e){CO.c=null;}
+const coStale=()=>!CO.c||CO.c.repo!==GH.repo||!CO.c.t||Date.now()-CO.c.t>(CO.c.err?CO_RETRY:CO_MAX_AGE);
+async function coFetch(force){
+  if(!ghOn()||CO.busy)return;
+  if(!force&&!coStale())return;
+  CO.busy=true;
+  try{
+    const r=await ghApi('/contents/'+CO_FILE,{allow404:true,accept:'application/vnd.github.raw+json'});
+    if(r.status===404)CO.c={t:Date.now(),repo:GH.repo,stand:null,heute:null,msgs:[],err:''};
+    else if(!r.ok)throw new Error('Laden fehlgeschlagen ('+r.status+')');
+    else{let o=JSON.parse(await r.text());
+      if(o&&o.encoding==='base64'&&typeof o.content==='string')o=JSON.parse(ghFromB64(o.content));
+      if(!o||typeof o!=='object')throw new Error('Datei ungültig');
+      CO.c=Object.assign({t:Date.now(),repo:GH.repo,err:''},coParse(o));}
+  }catch(e){
+    const old=CO.c&&CO.c.repo===GH.repo?CO.c:{stand:null,heute:null,msgs:[]};
+    CO.c=Object.assign({},old,{t:Date.now(),repo:GH.repo,err:(e&&e.message)||'Keine Verbindung'});
+  }finally{CO.busy=false;coSave();}
+  if(TAB==='today')render();
+  if($('#sheetbg').classList.contains('open')&&$('#sheetc [data-coachpg]'))ACT.coachpage();
+}
+const coKick=()=>{try{if(betaOn('coach')&&ghOn()&&!CO.busy&&coStale())setTimeout(()=>coFetch(false),0);}catch(e){}};
+const coData=()=>ghOn()&&CO.c&&CO.c.repo===GH.repo?CO.c:null;
+const coachLinkOn=()=>betaOn('coach')&&ghOn();
+/* Tagesbotschaft nur, wenn sie von heute ist – eine alte Botschaft wäre falsch (z. B. «Beine sind dran» nach dem Beintraining). */
+function coachToday(){const c=coData();if(!c||!c.heute||!c.stand||ymd(c.stand)!==ymd(new Date()))return null;return c.heute;}
+function coachCard(hero){
+  if(!betaOn('coach'))return '';
+  coKick();
+  const h=coachToday();if(!h)return '';
+  const m=/^(.{3,48}?[:.!])\s+(.+)$/.exec(h.text);
+  const txt=m?`<b>${esc(m[1])}</b> ${esc(m[2])}`:esc(h.text);
+  const am=/^start:(.+)$/.exec(h.act||''),rt=am&&!S.active?S.routines.find(x=>x.id===am[1]):null;
+  const go=rt&&(!hero||hero.id!==rt.id)?`<button class="btn sm" data-act="start" data-id="${esc(rt.id)}">${esc(rt.name)} starten</button>`:'';
+  return `<section class="jmeint coachc"><span class="jb" aria-hidden="true">C</span><div><span class="lb">Coach · heute</span><p>${txt}</p>${h.warum||h.ev?cSrc(h.ev,h.warum):''}
+    <div class="cbtns">${go}<button class="btn sm ghost" data-act="coachpage">Mehr</button></div></div></section>`;
+}
+const CO_ART={plan:'Plan',antwort:'Antwort auf deine Notiz',lob:'Lob',tipp:'Tipp',technik:'Technik',erholung:'Erholung'};
+function coDayLabel(d){
+  if(!d)return '';const t=new Date(d+'T12:00:00'),now=new Date(),diff=Math.round((new Date(ymd(now)+'T12:00:00')-t)/864e5);
+  return diff===0?'heute':diff===1?'gestern':diff>1&&diff<7?DAYS[t.getDay()]:fmtDate(t.getTime());
+}
+ACT.coachpage=()=>{
+  if(!ghOn()){ghSheet();return;}
+  coKick();
+  const c=coData();
+  const stand=c&&c.stand?(ymd(c.stand)===ymd(new Date())?'heute '+pad(new Date(c.stand).getHours())+':'+pad(new Date(c.stand).getMinutes()):gaStand(c.stand)):'';
+  const msgs=c?c.msgs.slice(0,15):[];
+  const list=msgs.map(m=>`<div class="cmsg"><div class="h"><span>${esc(CO_ART[m.art]||'Coach')}${m.t?' · '+esc(coDayLabel(m.t)):''}</span>${m.ev?`<span class="ev">${esc(m.ev)}</span>`:''}</div>${m.titel?`<b>${esc(m.titel)}</b>`:''}${m.text?`<p>${esc(m.text)}</p>`:''}${m.quelle?`<span class="csrc">${esc(m.quelle)}</span>`:''}</div>`).join('');
+  const empty=!c?'Wird geladen…':'Noch keine Nachrichten. Jarvis schreibt hier nach seinen Läufen.';
+  openSheet(`<h2 data-coachpg>Coach</h2><div class="muted small" style="margin-bottom:4px">Jarvis wertet deine Trainings 3× täglich aus${stand?' · Stand '+esc(stand):''}${c&&c.err?` · <span style="color:var(--bad-t)">${esc(c.err)}</span>`:''}</div>
+    ${list||`<div class="cmsg"><p class="muted">${empty}</p></div>`}
+    <div class="btnrow" style="margin-top:8px"><button class="btn" data-act="coachask">Frage an den Coach</button></div>
+    <div class="muted small" style="text-align:center;margin-top:8px">Antwort im nächsten Jarvis-Lauf (spätestens ~5 h)</div>
+    <div class="rcf"><span></span><button class="linkbtn" data-act="coachreload">Aktualisieren</button></div>`);
+  $('#sheet').classList.add('full');
+};
+ACT.coachreload=()=>{if(!ghOn()){ghSheet();return;}toast('Coach wird geladen…');coFetch(true);};
+ACT.coachask=()=>{ACT.jnote(null,'Frage an den Coach');};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)coKick();});
 
 /* rest timer */
 /* Design v3: Pause als Leiste unten mit schrumpfendem Strich; rechnet mit Zeitstempeln (stimmt auch nach dem Hintergrund) */
