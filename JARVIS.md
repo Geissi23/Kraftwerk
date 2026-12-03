@@ -155,8 +155,8 @@ Bei jedem Lauf aktualisieren: `node jarvis/cockpit.js <kraftwerk-daten.json> ind
 
 - **2.12. App-Notizen im Training (Oberkörper, 18:14–18:41):** (1) Pausenzeit «hängt im Bildschirm», (2) Satz-Abschluss kaum sichtbar,
   Übergang zu schnell, (3) prägnanter Ton am Pausen-Ende, Spotify nicht unterbrechen → **erledigt in PR #47, live 2.12. 19:05**.
-  (4) «Seated Row springt nach dem 1. Satz zur nächsten Übung» → das ist der Supersatz-Wechsel (zweite Meldung nach 25.11., trotz
-  Hinweis «im Wechsel») → offene Frage «Supersätze» unten. (5) «Die eine Stange ist 7.5kg» → **erledigt in PR #49, live 3.12.**
+  (4) «Seated Row springt nach dem 1. Satz zur nächsten Übung» (Supersatz-Wechsel) → **Supersätze aus dem Standard-Plan, PR #51 live
+  3.12. 18:40** (Frist ohne Einwand). (5) «Die eine Stange ist 7.5kg» → **erledigt in PR #49, live 3.12.**
 - **29.11. Frage von Janis (Lauf-Chat):** «Machen Eiweiss-Tracker, Gewicht etc. so Sinn? Was kann man rausholen, fehlt etwas, das dem
   Nutzer weiterhilft?» → beantwortet im Chat. **Go von Janis 29.11.: «Kann so umgesetzt werden»** – alle 6 Punkte wie unten (Wasser: Go zum Entfernen gilt mit).
   1. «Was ist dran»: Übersicht schlägt das Training vor, das am längsten fehlt (Muskel-Balance), statt fester Reihenfolge → **bauen** (Vorschau).
@@ -177,10 +177,6 @@ Bei jedem Lauf aktualisieren: `node jarvis/cockpit.js <kraftwerk-daten.json> ind
 
 ## Offene Fragen (Standard gilt ohne Antwort)
 
-- **Supersätze** (Push 2.12. abends): Janis hat den Wechsel Seated Row ↔ Lateral Raise zweimal als Fehler gemeldet. Vorschlag: Supersätze
-  aus dem Plan nehmen (jede Übung Satz für Satz fertig, Pausen 90 s statt 60 s), Plan-Update per PR, eigene Anpassungen bleiben.
-  **Ohne Antwort mache ich das am Do 3.12. 18:34** (live vor dem nächsten Training). Vorbereitet: **PR #51
-  https://github.com/Geissi23/Kraftwerk/pull/51** (Plan v6, eigene Anpassungen bleiben) → Merge im Lauf 18:34.
 - **Wasser entfernen** (PR #46, Vorschau seit 3.12. 08:45): **ohne Einwand live am Fr 4.12. 08:34.**
 - «Neu im Test» Aufwärmen bereit + Coach im Training (live seit 30.11.) → Push «behalten oder weg» am Mo 14.12., Standard behalten.
 - **29.11. Janis: «Wie ist es mit den Trainingstipps – werden die Trainings angepasst, wo bringt es am meisten?»** → im Chat beantwortet.
@@ -197,6 +193,14 @@ Bei jedem Lauf aktualisieren: `node jarvis/cockpit.js <kraftwerk-daten.json> ind
 ## Tagesprotokoll
 
 Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
+
+### Do 3.12.2026 – Arbeits-Lauf 18:34
+
+- **Live: PR #51 https://github.com/Geissi23/Kraftwerk/pull/51** Plan v6 ohne Supersätze, Pause 90 s (Frist abgelaufen, kein Einwand,
+  CI grün, Pages veröffentlicht). **Testen:** Fr Training – Seated Row Satz für Satz. Rückgängig: PR #51 zurücksetzen.
+- PR #46 (Wasser) auf neues `main` nachgezogen → live Fr 08:34.
+- Keine neuen App-Notizen, kein neues Training, keine PR-Kommentare. `coach.json`: Nachricht «Keine Supersätze mehr».
+- Kritischer Blick (Plan-Editor Supersatz): bleibt, Standard ändert sich nur; nach dem Fr-Training prüfen, ob die 90-s-Pause das Training spürbar verlängert.
 
 ### Do 3.12.2026 – Arbeits-Lauf 13:34
 
@@ -297,6 +301,8 @@ Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
 ## Log (ältere Einträge im Archiv)
 
+- 2026-12-03 (Arbeits-Lauf 18:34): PR #51 live (Supersätze raus), #46 nachgezogen, `coach.json`. Push.
+- 2026-12-03 (selbstkritisch, 18:34): Die Supersatz-Frage hat zwei Meldungen gebraucht – beim ersten Mal hätte ich fragen statt beschriften sollen.
 - 2026-12-03 (Arbeits-Lauf 13:34): PR #51 Supersätze raus vorbereitet (Merge 18:34 nach Frist). Kein Push.
 - 2026-12-03 (selbstkritisch, 13:34): Der Daten-Klon stand wieder auf losgelöstem HEAD – diesmal vor dem Lesen bemerkt. Zu Beginn
   beide Repos immer mit `checkout -B main origin/main` holen.
