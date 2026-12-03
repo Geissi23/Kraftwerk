@@ -621,6 +621,13 @@ button.sn{background:transparent}
 .chk{height:48px;background:var(--s1);color:var(--mut);display:grid;place-items:center}
 .chk svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .row.done .chk{background:var(--ok-bg);color:var(--ok-t)}
+/* Notiz Janis 2.12.: Abschluss war zu schnell, um ihn zu sehen */
+.row.just{animation:rowjust 1.4s ease both;border-radius:12px}
+.row.just .chk{animation:chkjust 1.4s ease both}
+@keyframes rowjust{0%,35%{background:var(--ok-bg)}100%{background:transparent}}
+@keyframes chkjust{0%{transform:scale(.6);background:var(--ok);color:var(--bg)}25%{transform:none;background:var(--ok);color:var(--bg)}60%{background:var(--ok);color:var(--bg)}100%{background:var(--ok-bg);color:var(--ok-t)}}
+#rest .rs .ok{color:var(--ok-t);font-weight:600}
+@media (prefers-reduced-motion: reduce){.row.just,.row.just .chk{animation:none}.row.just{background:var(--ok-bg)}}
 .row.pr .inp{color:var(--fg)}
 .prtag{grid-column:2 / 5;font-family:var(--mono);font-size:12px;font-weight:600;color:var(--acc-t)}
 .prtag::before{content:"";display:inline-block;width:7px;height:7px;background:var(--acc);transform:rotate(45deg);margin-right:7px;vertical-align:1px}
@@ -656,7 +663,11 @@ button.sn{background:transparent}
 #rest.on{display:block;animation:restin .22s ease both}
 @keyframes restin{from{transform:translateY(12px);opacity:0}to{transform:none;opacity:1}}
 #wk:not(.open)~#rest{bottom:calc(70px + env(safe-area-inset-bottom,0px))}
-#wk.open~#rest{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+/* Im Training: Pause als feste Leiste am unteren Rand statt schwebender Karte (Notiz Janis 2.12.: «hängt im Bildschirm») */
+#wk.open~#rest{left:0;right:0;bottom:0;max-width:none;border-radius:16px 16px 0 0;padding:10px max(16px,env(safe-area-inset-left,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-right,0px));border-top:1px solid var(--s2)}
+body.resting.tfvis #wkdock{display:none}
+/* Tafel-Knopf nicht im Bild: unterer Knopf bleibt, die Leiste sitzt darüber */
+body.resting:not(.tfvis) #wk.open~#rest{bottom:calc(82px + env(safe-area-inset-bottom,0px));padding-bottom:12px;border-radius:16px}
 #rest .rs{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:var(--mut);margin-bottom:4px}
 #rest .rs[hidden]{display:none}
 #rest .rs button{min-height:44px;padding:0 12px;margin:-10px -4px -10px 0;color:var(--fg);font-size:14px;font-weight:600}
@@ -798,6 +809,12 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--fg);backgro
 .jmeint{border:1px solid var(--s2);border-radius:16px;padding:16px;display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}
 .jmeint .jb{width:28px;height:28px;flex:none;border-radius:8px;background:var(--s2);display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--acc-t)}
 .jmeint>div{display:flex;flex-direction:column;gap:3px}.jmeint p{margin:0;font-size:14px;line-height:1.4}
+/* Coach (coach.json): Karte «Coach · heute» + Coach-Seite mit Nachrichten */
+.coachc>div{flex:1;min-width:0}.coachc .csrc{margin-top:6px}.coachc .cbtns{display:flex;gap:8px;margin-top:10px}.coachc .cbtns .btn{flex:1;min-width:0}.coachc .cbtns .btn.ghost{flex:none}
+.cmsg{border-top:1px solid var(--s2);padding:14px 0;display:flex;flex-direction:column;gap:6px}
+.cmsg .h{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:var(--mut)}
+.cmsg .h .ev{font-weight:600;border:1px solid var(--s3);border-radius:6px;padding:1px 6px;font-size:12px;flex:none}
+.cmsg b{font-size:16px;line-height:1.3}.cmsg p{margin:0;font-size:14px;line-height:1.45}.cmsg .csrc{margin-top:2px}
 .pill-y{font-size:12px;font-weight:600;color:var(--on-acc);background:var(--acc);border-radius:6px;padding:3px 8px}
 .pn-t{display:flex;flex-direction:column;gap:4px;text-align:left;color:inherit}
 .pn-t h2{font-family:var(--body);font-style:normal;font-stretch:100%;text-transform:none;font-size:24px;font-weight:700;line-height:1.15}
@@ -1113,7 +1130,7 @@ normExtras();
 /* ---------- Neu im Test (27.11.2026) ----------
    Grosse Neuerungen, die den Ablauf im Gym verändern, trägt Jarvis hier ein (höchstens 3). Standard: an.
    Testphase 2 Wochen ab «since», danach fragt Jarvis «behalten oder weg» und entfernt den Eintrag. */
-const BETA=[{id:'wuauto',name:'Aufwärmen bereit',desc:'Bei der ersten schweren Übung stehen die Aufwärmsätze schon da (40 % × 10, 60 % × 5, 80 % × 2). Haken = alle erledigt.',since:'2026-11-29'},{id:'coach',name:'Coach im Training',desc:'Knopf «Coach» an jeder Übung: zu schwer, zu leicht, Gerät besetzt, zwickt, Technik, Pause, noch ein Satz – Antwort sofort, auch offline.',since:'2026-11-29'}]; // Beispiel: {id:'xyz',name:'Kurzer Name',desc:'Was es macht',since:'2026-11-27'}
+const BETA=[{id:'wuauto',name:'Aufwärmen bereit',desc:'Bei der ersten schweren Übung stehen die Aufwärmsätze schon da (40 % × 10, 60 % × 5, 80 % × 2). Haken = alle erledigt.',since:'2026-11-29'},{id:'coach',name:'Coach',desc:'Knopf «Coach» an jeder Übung: zu schwer, zu leicht, Gerät besetzt, zwickt, Technik, Pause, noch ein Satz – Antwort sofort, auch offline. Dazu die Coach-Karte auf der Übersicht und die Coach-Seite mit Nachrichten von Jarvis.',since:'2026-11-29'}]; // Beispiel: {id:'xyz',name:'Kurzer Name',desc:'Was es macht',since:'2026-11-27'}
 const BETA_DAYS=14;
 const betaOn=id=>{if(!BETA.some(b=>b.id===id))return false;const v=S.beta&&S.beta[id];return typeof v==='boolean'?v:true;};
 /* Nach dem Training: kurz Daumen hoch/runter zu jeder eingeschalteten Neuerung (wertet Jarvis aus) */
@@ -1723,8 +1740,8 @@ function viewToday(){
     ${tile('Schlaf',sleepV,sleepSub,R.st==='setup'?'ghsheet':'recov')}
     ${tile('Eiweiss heute',fmtN(nutriDay(ymd(now)).p)+' g','Ziel '+protGoal()+' g','gonutri','')}
   </section>`;
-  const jm=jarvisMeint();
-  const jcard=jm?`<section class="jmeint"><span class="jb" aria-hidden="true">J</span><div><span class="lb">Jarvis meint</span><p>${jm}</p></div></section>`:'';
+  const jm=jarvisMeint(),ch=coachCard(r);
+  const jcard=ch?ch:jm?`<section class="jmeint"><span class="jb" aria-hidden="true">J</span><div><span class="lb">Jarvis meint</span><p>${jm}</p></div></section>`:'';
   const rest=S.routines.filter(x=>!r||x.id!==r.id);
   const others=rest.length&&!S.active?`<details class="more"><summary>Anderes Training starten<span class="chev" aria-hidden="true">›</span></summary><div class="hscroll">${rest.map(x=>`<button class="tcard" data-act="start" data-id="${x.id}"><span class="dotc">${ic(routineIcon(x),'lg')}</span><span class="tn">${esc(x.name)}</span><span class="ts">${ic('clock')} ${estMin(x)} Min.</span></button>`).join('')}</div></details>`:'';
   void weekVol;void reps;
@@ -1756,7 +1773,7 @@ function viewPlan(){
   const rows=S.routines.filter(r=>!nx||r.id!==nx.id).map(r=>`<button class="prow" data-act="rsheet" data-id="${r.id}"><span class="pr-t"><b>${esc(r.name)}</b><span>${meta(r)} · ${r.rot?esc(ago(r)):'Extra · nur bei guter Erholung'}</span></span><span class="chev" aria-hidden="true">›</span></button>`).join('');
   return viewTop()+pageHead('','Plan',`<button class="btn sm ghost" data-act="newroutine">${ic('plus')} Neu</button>`)+`
     ${top}${rows}${!S.routines.length?'<div class="empty">Noch keine Trainings.</div>':''}
-    <div class="plinks"><button data-act="gorec">Meine Übungen &amp; Rekorde<span aria-hidden="true">›</span></button><button data-act="exlib">Übungsbibliothek<span aria-hidden="true">›</span></button><button data-act="settings">Einstellungen<span aria-hidden="true">›</span></button></div>
+    <div class="plinks">${coachLinkOn()?`<button data-act="coachpage">Coach<span aria-hidden="true">›</span></button>`:''}<button data-act="gorec">Meine Übungen &amp; Rekorde<span aria-hidden="true">›</span></button><button data-act="exlib">Übungsbibliothek<span aria-hidden="true">›</span></button><button data-act="settings">Einstellungen<span aria-hidden="true">›</span></button></div>
     <p class="phint">Tippen öffnet das Training: dort Starten, Bearbeiten, Kopieren.</p>`;
 }
 ACT.rsheet=b=>{const r=S.routines.find(x=>x.id===b.dataset.id);if(!r)return;const sets=r.ex.reduce((a,e)=>a+e.sets,0);
@@ -1963,13 +1980,22 @@ document.addEventListener('input',e=>{
 
 /* ---------- workout ---------- */
 let restState=null,wl=null,AC=null;
-function unlockAudio(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();}catch(e){}}
+/* Ton mischt sich zur Musik (Spotify läuft weiter, wird nur übertönt): Audio-Sitzung «ambient», wo Safari das kennt (Notiz Janis 2.12.) */
+function audioMix(){try{if(navigator.audioSession&&navigator.audioSession.type!=='ambient')navigator.audioSession.type='ambient';}catch(e){}}
+function unlockAudio(){audioMix();try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();}catch(e){}}
+/* Pausen-Ende: prägnanter Doppel-Dreiklang (hell, obertonreich, über Musik hörbar); times=1 bleibt ein kurzer Bestätigungston */
 function beep(times=2){
   if(!S.sound)return;
-  const peak=Math.max(.0001,.3*(S.soundVol??1));
-  try{unlockAudio();for(let i=0;i<times;i++){const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+i*.22;
-    o.frequency.value=i===times-1?1046:784;g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(peak,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+.18);
-    o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+.2);}}catch(e){}
+  const peak=Math.max(.0001,.55*(S.soundVol??1));
+  try{unlockAudio();
+    if(!AC.kwOut){AC.kwOut=AC.createDynamicsCompressor();AC.kwOut.threshold.value=-18;AC.kwOut.ratio.value=6;AC.kwOut.connect(AC.destination);}const out=AC.kwOut;
+    const tone=(t,f,d,typ,m=1)=>{const o=AC.createOscillator(),g=AC.createGain();o.type=typ;o.frequency.value=f;
+      g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(Math.max(.0001,peak*m),t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+d);
+      o.connect(g);g.connect(out);o.start(t);o.stop(t+d+.02);};
+    const t0=AC.currentTime+.02;
+    if(times<3){for(let i=0;i<times;i++)tone(t0+i*.2,i===times-1?1046:784,.16,'triangle');return;}
+    [0,.62].forEach(off=>[[880,0],[1175,.12],[1760,.24]].forEach(([f,dt],k)=>{const d=k===2?.32:.11;tone(t0+off+dt,f,d,'square',.5);tone(t0+off+dt,f*2,d,'triangle',.5);}));
+  }catch(e){}
 }
 async function wake(){try{if('wakeLock' in navigator)wl=await navigator.wakeLock.request('screen');}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S.active&&$('#wk').classList.contains('open'))wake();});
@@ -2058,7 +2084,8 @@ function renderWorkout(){
       const sg=sug&&sug.rowIdx===j?`<div class="sugg">Nächster Satz: ${fmtP(sug.w)} kg (${sug.delta>=0?'+':''}${fmtP(sug.delta)})<button data-act="applysuggest" data-i="${i}">Übernehmen</button></div>`:'';
       if(isCur&&act.j===j)return tafelHtml(ex,i,j)+sg;
       const pr=r.pr&&r.pr!=='first';
-      return `<div class="row ${r.done?'done':''} ${pr?'pr':''}">
+      const just=r.done&&JUST&&!JUST.shown&&JUST.id===A.id&&JUST.i===i&&JUST.j===j&&Date.now()-JUST.t<1500;if(just)JUST.shown=true;
+      return `<div class="row ${r.done?'done':''} ${pr?'pr':''}${just?' just':''}">
         ${r.done?`<button class="sn" data-act="editset" data-i="${i}" data-j="${j}" aria-label="Satz ${j+1} ändern">${j+1}</button>`:`<button class="sn" data-act="focusset" data-i="${i}" data-j="${j}" aria-label="Satz ${j+1} als aktiven Satz anzeigen">${j+1}</button>`}
         <input class="inp" inputmode="decimal" data-i="${i}" data-j="${j}" data-f="w" value="${esc(String(r.w??"").replace(".",","))}" placeholder="kg" aria-label="Gewicht in kg, Satz ${j+1}">
         <input class="inp" inputmode="numeric" data-i="${i}" data-j="${j}" data-f="r" value="${esc(r.r)}" placeholder="Wdh." aria-label="Wiederholungen, Satz ${j+1}">
@@ -2084,22 +2111,31 @@ function renderWorkout(){
 /* Unterer Knopf nur, wenn die gelbe Tafel (mit eigenem Knopf) nicht im Bild ist (Notiz Janis 25.11.) */
 function dockVis(){
   const d=$('#wkdock');if(!d||!S.active)return;const ok=$('#wkbody .tf-ok');
-  if(!ok){d.classList.remove('hid');return;}
-  const r=ok.getBoundingClientRect(),br=$('#wkbody').getBoundingClientRect();
-  d.classList.toggle('hid',r.bottom>br.top+20&&r.top<br.bottom-20);
+  if(!ok){d.classList.remove('hid');document.body.classList.remove('tfvis');return;}
+  const r=ok.getBoundingClientRect(),br=$('#wkbody').getBoundingClientRect(),rs=$('#rest'),resting=!!rs&&rs.classList.contains('on');
+  /* Grenze = Oberkante der angedockten Leiste (feste Höhe, springt nicht mit tfvis) */
+  const lim=resting?Math.min(br.bottom,innerHeight-rs.offsetHeight):br.bottom,vis=r.bottom>br.top+20&&r.bottom<lim+4;
+  d.classList.toggle('hid',resting?vis:(r.bottom>br.top+20&&r.top<br.bottom-20));document.body.classList.toggle('tfvis',vis);
 }
 document.addEventListener('scroll',e=>{if(e.target&&e.target.id==='wkbody')dockVis();},true);
-function scrollTafel(top){
+document.addEventListener('touchstart',e=>{if(e.target.closest&&e.target.closest('#wkbody'))clearTimeout(scrollTafel.t);},{passive:true,capture:true});
+function scrollTafel(top,soft){
   const t=$('#wkbody .tafel');if(!t)return;const b=$('#wkbody'),tr=t.getBoundingClientRect(),br=b.getBoundingClientRect();
-  const ex=t.closest('.ex')||t;
-  if(top){b.scrollTop+=ex.getBoundingClientRect().top-br.top-4;dockVis();return;}
+  const ex=t.closest('.ex')||t,sm=soft&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const by=d=>{if(sm)b.scrollTo({top:b.scrollTop+d,behavior:'smooth'});else b.scrollTop+=d;};
+  if(top){by(ex.getBoundingClientRect().top-br.top-4);dockVis();return;}
   const rs=$('#rest'),lim=rs&&rs.classList.contains('on')?Math.min(br.bottom,rs.getBoundingClientRect().top):br.bottom;
-  if(tr.bottom>lim-8&&tr.height<lim-br.top){b.scrollTop+=tr.bottom-lim+12;dockVis();return;}
+  /* Nach dem Abhaken: Tafel ganz zeigen und die eben gespeicherte Zeile möglichst im Bild lassen */
+  const jr=soft&&$('#wkbody .row.just');
+  if(jr&&tr.height<lim-br.top){const lo=tr.bottom-lim+16,hi=Math.min(jr.getBoundingClientRect().top-br.top-8,tr.top-br.top-8);
+    const d=lo<=hi?Math.min(Math.max(0,lo),hi):lo;if(Math.abs(d)>2)by(d);dockVis();return;}
+  if(tr.bottom>lim-8&&tr.height<lim-br.top){by(tr.bottom-lim+12);dockVis();return;}
+  if(rs&&rs.classList.contains('on')&&tr.height>=lim-br.top){by(tr.bottom-lim+12);dockVis();return;}
   if(tr.top<br.top+8||tr.bottom>br.bottom-40)t.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});dockVis();
 }
-ACT.editset=b=>{const A=S.active;if(!A)return;const i=+b.dataset.i,j=+b.dataset.j,r=A.exs[i]&&A.exs[i].rows[j];if(!r)return;
+ACT.editset=b=>{clearTimeout(scrollTafel.t);const A=S.active;if(!A)return;const i=+b.dataset.i,j=+b.dataset.j,r=A.exs[i]&&A.exs[i].rows[j];if(!r)return;
   r.done=false;r.pr=null;stopRest();WK_FOCUS={id:A.id,i,j};persist();renderWorkout();updateWk();scrollTafel();};
-ACT.focusset=b=>{const A=S.active;if(!A)return;WK_FOCUS={id:A.id,i:+b.dataset.i,j:+b.dataset.j};renderWorkout();scrollTafel();};
+ACT.focusset=b=>{clearTimeout(scrollTafel.t);const A=S.active;if(!A)return;WK_FOCUS={id:A.id,i:+b.dataset.i,j:+b.dataset.j};renderWorkout();scrollTafel();};
 ACT.step=b=>{
   const A=S.active;if(!A)return;const i=+b.dataset.i,j=+b.dataset.j,ex=A.exs[i],r=ex&&ex.rows[j];if(!r)return;
   const d=+b.dataset.d,f=b.dataset.f;
@@ -2155,11 +2191,11 @@ ACT.check=b=>{
     const last=i===A.exs.length-1&&ex.rows.every(r=>r.done);
     WK_FOCUS=null;const nx=activeSet(A),nxEx=nx&&nx.i!==i?A.exs[nx.i]:null;
     if(nxEx&&ex.ss&&nxEx.ss===ex.ss&&!(pr&&pr!=='first'))toast(`Supersatz ${ex.ss}: weiter mit ${nxEx.name}`);
-    LAST_DONE={id:A.id,i,j};
+    LAST_DONE={id:A.id,i,j};JUST={id:A.id,i,j,t:Date.now()};
     if(!last&&nx){const ne=A.exs[nx.i],nr=ne.rows[nx.j],rp=ne.repMin===ne.repMax?ne.repMin:ne.repMin+'–'+ne.repMax;
       startRest(ex.rest,nxEx?nxEx.name:ex.name,{saved:`Satz ${j+1} gespeichert · antippen ändert ihn`,next:nx.i===i?'':`Danach: ${ne.name} · Satz ${nx.j+1} · ${ne.sets} × ${rp}${num(nr.w)>0?' · '+fmtN(num(nr.w))+' kg':''}`});}
     else{stopRest();}
-    WK_FOCUS=null;persist();renderWorkout();updateWk();setTimeout(scrollTafel,40);return;
+    WK_FOCUS=null;persist();renderWorkout();updateWk();clearTimeout(scrollTafel.t);scrollTafel.t=setTimeout(()=>{const ae=document.activeElement;if(!S.active||!$('#wk').classList.contains('open')||(ae&&ae.matches&&ae.matches('#wkbody input')))return;scrollTafel(false,true);},matchMedia('(prefers-reduced-motion: reduce)').matches?40:650);return;
   }else{row.done=false;row.pr=null;}
   persist();renderWorkout();updateWk();
 };
@@ -2313,9 +2349,10 @@ ACT.wstepedit=b=>{
 ACT.wstepset=b=>{const ex=S.active&&S.active.exs[+b.dataset.i];if(!ex)return;const v=+b.dataset.v;
   if(v>0&&v!==wStepStd(ex))S.wstep[ex.key]=v;else delete S.wstep[ex.key];savePlan();closeSheet();renderWorkout();toast('Schritt '+fmtP(wStep(ex))+' kg');};
 /* P16: Notiz an Jarvis (geht mit dem Jarvis-Sync ins private Repo) */
-ACT.jnote=()=>{
+let JN_CTX='';
+ACT.jnote=(b,ctx)=>{JN_CTX=typeof ctx==='string'?ctx:'';
   const list=(S.jarvisNotes||[]).slice().sort((a,b)=>b.t-a.t).slice(0,5);
-  openSheet(`<h2>Notiz an Jarvis</h2><p class="muted small">Bug, Wunsch oder Idee, in ein paar Worten. Jarvis liest sie beim nächsten Arbeits-Lauf (Mo, Mi, Fr).${ghOn()?'':' <b>Jarvis-Sync ist nicht eingerichtet</b>, die Notiz bleibt vorerst auf dem iPhone.'}</p>
+  openSheet(`<h2>${JN_CTX?esc(JN_CTX):'Notiz an Jarvis'}</h2><p class="muted small">${JN_CTX?'Deine Frage in ein paar Worten. Die Antwort steht nach dem nächsten Jarvis-Lauf (3× täglich) auf der Coach-Seite.':'Bug, Wunsch oder Idee, in ein paar Worten. Jarvis liest sie beim nächsten Arbeits-Lauf (3× täglich).'}${ghOn()?'':' <b>Jarvis-Sync ist nicht eingerichtet</b>, die Notiz bleibt vorerst auf dem iPhone.'}</p>
     <textarea class="ti" id="jnin" maxlength="1000" rows="4" placeholder="z. B. Pausen-Ton zu leise, Gewicht beim Beinbeuger springt"></textarea>
     <div class="btnrow"><button class="btn" data-act="jnsave">Senden</button><button class="btn ghost" data-act="closesheet">Abbrechen</button></div>
     ${list.length?`<div class="h3" style="margin-top:14px">Zuletzt gesendet</div>${list.map(n=>`<div class="jn"><p>${esc(n.text)}<span class="small muted">${esc(fmtDate(n.t))}${n.ctx?' · '+esc(n.ctx):''}</span></p><button class="icon" data-act="jndel" data-t="${n.t}" aria-label="Notiz löschen">×</button></div>`).join('')}`:''}`);
@@ -2323,9 +2360,10 @@ ACT.jnote=()=>{
 };
 ACT.jnsave=()=>{const v=($('#jnin').value||'').trim().slice(0,1000);if(!v){toast('Bitte kurz etwas eintippen.');return;}
   const n={t:Date.now(),text:v};if(S.active&&$('#wk').classList.contains('open'))n.ctx='im Training: '+S.active.name;
+  if(JN_CTX)n.ctx=JN_CTX+(n.ctx?' · '+n.ctx:'');
   S.jarvisNotes.push(n);if(S.jarvisNotes.length>100)S.jarvisNotes=S.jarvisNotes.slice(-100);
-  savePlan();ghSchedule(800);closeSheet();toast(ghOn()?'Notiz an Jarvis gesendet':'Notiz gespeichert',true);};
-ACT.jndel=b=>{const t=+b.dataset.t;S.jarvisNotes=S.jarvisNotes.filter(n=>n.t!==t);savePlan();ACT.jnote();};
+  const q=!!JN_CTX;JN_CTX='';savePlan();ghSchedule(800);closeSheet();toast(ghOn()?(q?'Frage an den Coach gesendet':'Notiz an Jarvis gesendet'):'Notiz gespeichert',true);};
+ACT.jndel=b=>{const t=+b.dataset.t;S.jarvisNotes=S.jarvisNotes.filter(n=>n.t!==t);savePlan();ACT.jnote(null,JN_CTX);};
 ACT.exrmset=b=>{const ex=S.active.exs[+b.dataset.i];if(ex.rows.length>1)ex.rows.pop();persist();closeSheet();renderWorkout();updateWk();};
 ACT.exlater=b=>{const i=+b.dataset.i,a=S.active.exs;if(i<a.length-1){a.push(a.splice(i,1)[0]);}WK_FOCUS=null;persist();closeSheet();renderWorkout();scrollTafel();};
 ACT.exup=b=>{const i=+b.dataset.i,a=S.active.exs;if(i>0){[a[i-1],a[i]]=[a[i],a[i-1]];}persist();closeSheet();renderWorkout();};
@@ -3286,14 +3324,96 @@ ACT.garminreload=()=>{if(!ghOn()){ghSheet();return;}toast('Garmin-Daten werden g
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)gaKick();});
 gaKick();
 
+/* ---------- Coach: Nachrichten von Jarvis (Neu im Test «coach») ----------
+   Liest coach.json (schreibt Jarvis in seinen Arbeits-Läufen) nur lesend aus demselben privaten Repo wie
+   garmin.json. Zwischengespeichert unter eigenem Schlüssel – nie im App-State S, nicht im Backup oder Sync.
+   Format: {v, stand, heute:{text, warum, ev, act:'start:<routinen-id>'}, nachrichten:[{id,t,art,titel,text,quelle,ev}]} */
+const CO_KEY='kraftwerk.coach',CO_FILE='coach.json',CO_MAX_AGE=3600e3,CO_RETRY=15*60e3;
+const CO={c:null,busy:false};
+const coSave=()=>{try{LS.setItem(CO_KEY,JSON.stringify(CO.c));}catch(e){}};
+const coStr=(v,n)=>typeof v==='string'?v.trim().slice(0,n):'';
+const coEv=v=>v==='stark'||v==='mittel'||v==='unsicher'?v:'';
+function coParse(o){
+  o=o&&typeof o==='object'?o:{};
+  const h=o.heute&&typeof o.heute==='object'?{text:coStr(o.heute.text,300),warum:coStr(o.heute.warum,160),ev:coEv(o.heute.ev),act:coStr(o.heute.act,60)}:null;
+  const msgs=(Array.isArray(o.nachrichten)?o.nachrichten:[]).filter(m=>m&&typeof m==='object')
+    .map(m=>({id:coStr(m.id,40),t:gaDay(m.t)||'',art:coStr(m.art,20),titel:coStr(m.titel,120),text:coStr(m.text,800),quelle:coStr(m.quelle,160),ev:coEv(m.ev)}))
+    .filter(m=>m.titel||m.text).sort((a,b)=>b.t.localeCompare(a.t)).slice(0,30);
+  const st=Date.parse(o.stand);
+  return {stand:isFinite(st)?st:null,heute:h&&h.text?h:null,msgs};
+}
+/* Cache beim Start nochmals prüfen (gleiche Regeln wie die Datei) */
+try{const c=JSON.parse(LS.getItem(CO_KEY)||'null');if(c&&typeof c==='object'&&typeof c.repo==='string'){
+  const p=coParse({stand:c.stand?new Date(c.stand).toISOString():null,heute:c.heute,nachrichten:c.msgs});
+  CO.c={t:+c.t||0,repo:c.repo,err:coStr(c.err,200),stand:p.stand,heute:p.heute,msgs:p.msgs};}}catch(e){CO.c=null;}
+const coStale=()=>!CO.c||CO.c.repo!==GH.repo||!CO.c.t||Date.now()-CO.c.t>(CO.c.err?CO_RETRY:CO_MAX_AGE);
+async function coFetch(force){
+  if(!ghOn()||CO.busy)return;
+  if(!force&&!coStale())return;
+  CO.busy=true;
+  try{
+    const r=await ghApi('/contents/'+CO_FILE,{allow404:true,accept:'application/vnd.github.raw+json'});
+    if(r.status===404)CO.c={t:Date.now(),repo:GH.repo,stand:null,heute:null,msgs:[],err:''};
+    else if(!r.ok)throw new Error('Laden fehlgeschlagen ('+r.status+')');
+    else{let o=JSON.parse(await r.text());
+      if(o&&o.encoding==='base64'&&typeof o.content==='string')o=JSON.parse(ghFromB64(o.content));
+      if(!o||typeof o!=='object')throw new Error('Datei ungültig');
+      CO.c=Object.assign({t:Date.now(),repo:GH.repo,err:''},coParse(o));}
+  }catch(e){
+    const old=CO.c&&CO.c.repo===GH.repo?CO.c:{stand:null,heute:null,msgs:[]};
+    CO.c=Object.assign({},old,{t:Date.now(),repo:GH.repo,err:(e&&e.message)||'Keine Verbindung'});
+  }finally{CO.busy=false;coSave();}
+  if(TAB==='today')render();
+  if($('#sheetbg').classList.contains('open')&&$('#sheetc [data-coachpg]'))ACT.coachpage();
+}
+const coKick=()=>{try{if(betaOn('coach')&&ghOn()&&!CO.busy&&coStale())setTimeout(()=>coFetch(false),0);}catch(e){}};
+const coData=()=>ghOn()&&CO.c&&CO.c.repo===GH.repo?CO.c:null;
+const coachLinkOn=()=>betaOn('coach')&&ghOn();
+/* Tagesbotschaft nur, wenn sie von heute ist – eine alte Botschaft wäre falsch (z. B. «Beine sind dran» nach dem Beintraining). */
+function coachToday(){const c=coData();if(!c||!c.heute||!c.stand||ymd(c.stand)!==ymd(new Date()))return null;return c.heute;}
+function coachCard(hero){
+  if(!betaOn('coach'))return '';
+  coKick();
+  const h=coachToday();if(!h)return '';
+  const m=/^(.{3,48}?[:.!])\s+(.+)$/.exec(h.text);
+  const txt=m?`<b>${esc(m[1])}</b> ${esc(m[2])}`:esc(h.text);
+  const am=/^start:(.+)$/.exec(h.act||''),rt=am&&!S.active?S.routines.find(x=>x.id===am[1]):null;
+  const go=rt&&(!hero||hero.id!==rt.id)?`<button class="btn sm" data-act="start" data-id="${esc(rt.id)}">${esc(rt.name)} starten</button>`:'';
+  return `<section class="jmeint coachc"><span class="jb" aria-hidden="true">C</span><div><span class="lb">Coach · heute</span><p>${txt}</p>${h.warum||h.ev?cSrc(h.ev,h.warum):''}
+    <div class="cbtns">${go}<button class="btn sm ghost" data-act="coachpage">Mehr</button></div></div></section>`;
+}
+const CO_ART={plan:'Plan',antwort:'Antwort auf deine Notiz',lob:'Lob',tipp:'Tipp',technik:'Technik',erholung:'Erholung'};
+function coDayLabel(d){
+  if(!d)return '';const t=new Date(d+'T12:00:00'),now=new Date(),diff=Math.round((new Date(ymd(now)+'T12:00:00')-t)/864e5);
+  return diff===0?'heute':diff===1?'gestern':diff>1&&diff<7?DAYS[t.getDay()]:fmtDate(t.getTime());
+}
+ACT.coachpage=()=>{
+  if(!ghOn()){ghSheet();return;}
+  coKick();
+  const c=coData();
+  const stand=c&&c.stand?(ymd(c.stand)===ymd(new Date())?'heute '+pad(new Date(c.stand).getHours())+':'+pad(new Date(c.stand).getMinutes()):gaStand(c.stand)):'';
+  const msgs=c?c.msgs.slice(0,15):[];
+  const list=msgs.map(m=>`<div class="cmsg"><div class="h"><span>${esc(CO_ART[m.art]||'Coach')}${m.t?' · '+esc(coDayLabel(m.t)):''}</span>${m.ev?`<span class="ev">${esc(m.ev)}</span>`:''}</div>${m.titel?`<b>${esc(m.titel)}</b>`:''}${m.text?`<p>${esc(m.text)}</p>`:''}${m.quelle?`<span class="csrc">${esc(m.quelle)}</span>`:''}</div>`).join('');
+  const empty=!c?'Wird geladen…':'Noch keine Nachrichten. Jarvis schreibt hier nach seinen Läufen.';
+  openSheet(`<h2 data-coachpg>Coach</h2><div class="muted small" style="margin-bottom:4px">Jarvis wertet deine Trainings 3× täglich aus${stand?' · Stand '+esc(stand):''}${c&&c.err?` · <span style="color:var(--bad-t)">${esc(c.err)}</span>`:''}</div>
+    ${list||`<div class="cmsg"><p class="muted">${empty}</p></div>`}
+    <div class="btnrow" style="margin-top:8px"><button class="btn" data-act="coachask">Frage an den Coach</button></div>
+    <div class="muted small" style="text-align:center;margin-top:8px">Antwort im nächsten Jarvis-Lauf (spätestens ~5 h)</div>
+    <div class="rcf"><span></span><button class="linkbtn" data-act="coachreload">Aktualisieren</button></div>`);
+  $('#sheet').classList.add('full');
+};
+ACT.coachreload=()=>{if(!ghOn()){ghSheet();return;}toast('Coach wird geladen…');coFetch(true);};
+ACT.coachask=()=>{ACT.jnote(null,'Frage an den Coach');};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)coKick();});
+
 /* rest timer */
 /* Design v3: Pause als Leiste unten mit schrumpfendem Strich; rechnet mit Zeitstempeln (stimmt auch nach dem Hintergrund) */
-let LAST_DONE=null;
+let LAST_DONE=null,JUST=null;
 function restFill(f){const e=$('#restfill');if(e)e.style.transform=`scaleX(${Math.max(0,Math.min(1,f))})`;}
 function startRest(sec,name,info){info=info||{};restState={end:Date.now()+sec*1000,total:sec,label:name,fired:false};
-  $('#restsaved').textContent=info.saved||'';$('#rest .rs').hidden=!info.saved;$('#restnext').textContent=info.next||'';
-  $('#rest').className='on';document.body.classList.add('resting');tickRest();}
-function stopRest(){restState=null;$('#rest').className='';document.body.classList.remove('resting');}
+  $('#restsaved').innerHTML=info.saved?`<span class="ok">✓ ${esc(info.saved.split(' · ')[0])}</span>${info.saved.includes(' · ')?' · '+esc(info.saved.split(' · ').slice(1).join(' · ')):''}`:'';$('#rest .rs').hidden=!info.saved;$('#restnext').textContent=info.next||'';
+  $('#rest').className='on';document.body.classList.add('resting');tickRest();dockVis();}
+function stopRest(){clearTimeout(scrollTafel.t);restState=null;$('#rest').className='';document.body.classList.remove('resting');dockVis();}
 ACT.restundo=()=>{const A=S.active,L=LAST_DONE;if(!A||!L||L.id!==A.id)return stopRest();const r=A.exs[L.i]&&A.exs[L.i].rows[L.j];
   if(r){r.done=false;r.pr=null;WK_FOCUS={id:A.id,i:L.i,j:L.j};}LAST_DONE=null;stopRest();persist();renderWorkout();updateWk();scrollTafel();};
 function tickRest(){
@@ -3491,6 +3611,7 @@ ACT.settings=()=>{
     <div style="margin-bottom:16px"><div class="row2" style="margin-bottom:4px"><div class="t" style="font-weight:600">Lautstärke</div><b id="volv">${Math.round(S.soundVol*100)}%</b></div>
       <input type="range" min="0" max="100" step="5" value="${Math.round(S.soundVol*100)}" data-vol aria-label="Lautstärke Weckton"></div>
     <button class="btn ghost full" style="margin-bottom:16px" data-act="testalarm">Weckton testen (Kopfhörer)</button>
+    <p class="muted" style="margin:-8px 0 16px;font-size:13px">Soll über deine Musik laufen, ohne sie anzuhalten. Ist das iPhone stumm geschaltet, bleibt er still.</p>
     ${betaSection()}
     <button class="item" data-act="ghsheet" style="margin-bottom:12px;background:var(--s2);padding:12px 14px"><div style="display:flex;gap:12px;align-items:center"><span class="ti2" style="width:38px;height:38px;background:var(--s3)">${ic('repeat')}</span><div><div class="t" style="font-weight:600">Jarvis-Sync</div><div class="small muted">${esc(ghStatusText())}</div></div></div><span class="chev">›</span></button>
     <div class="card" style="margin-bottom:12px"><div class="t" style="font-weight:600">Datensicherung</div><div class="small muted">${esc(Sync.status)}. Zusätzlich kannst du alles als Text sichern.</div></div>
