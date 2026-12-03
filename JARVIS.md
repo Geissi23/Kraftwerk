@@ -129,12 +129,13 @@ Bei jedem Lauf aktualisieren: `node jarvis/cockpit.js <kraftwerk-daten.json> ind
      `docs/coach-mockups/`) und Schritt 2 (Sofort-Hilfe im Training, Neu im Test «coach», PR #41) **live seit Mo 30.11. 13:40**.
      (b) Split folgt Häufigkeit (PR #42) live. Erste `coach.json` liegt seit 30.11. im privaten Repo (Tagesbotschaft + Wochenplan).
      Coach-Karte Übersicht + Coach-Seite (lesen `coach.json`, Schalter «Coach»): **PR #45 https://github.com/Geissi23/Kraftwerk/pull/45**
-     fertig (Review-Agent, Befunde behoben) → Vorschau nach dem Merge von #43 (Di 1.12. 13:34), live ohne Einwand 24 h später.
+     fertig (Review-Agent, Befunde behoben) → **seit Di 1.12. 13:37 in der Vorschau**. Neuerungen-Stopp gilt (Standard 2.12.):
+     live erst nach Janis' erstem Training mit den Neuheiten (oder auf «Coach live» von Janis).
      Ab jetzt `coach.json` in jedem Lauf pflegen: `heute` gilt nur am Tag von `stand`, `nachrichten` neueste zuerst (art: plan/antwort/lob/tipp/technik/erholung).
      Offen danach: (a) Tagesform im Training (schlechter Schlaf → 1 Satz weniger), (c) Plan-Vorschläge mit «Übernehmen».
   0b. **Körper-Funktionen** (Go 29.11., siehe Eingang): «Was ist dran», Gewicht wöchentlich, Körpermasse monatlich, Wasser entfernen.
-     Gewicht wöchentlich + Körpermasse monatlich: **PR #43 https://github.com/Geissi23/Kraftwerk/pull/43** auf `main` umgestellt, seit
-     Mo 30.11. 13:50 in der Vorschau → live Di 1.12. 13:34 ohne Einwand. Offen: Wasser entfernen (Go da; nach #43, gleiche Karte),
+     Gewicht wöchentlich + Körpermasse monatlich: PR #43 **live seit Di 1.12. 13:35**.
+     Wasser entfernen: **PR #46 https://github.com/Geissi23/Kraftwerk/pull/46** fertig (Daten bleiben) → Vorschau nach #45 (Stopp),
      Monats-Check mit Kraft + Gewicht deuten: erstmals 1.12. erledigt (Gewicht ohne Trend, nur ein Eintrag).
   1. **Design v3 Etappe 2 Rest** (Go 26.11.): Aufwärm-Markierung als Datenfeld → PR #39 fertig (Review-Agent, Tests grün).
      Aufwärm-Vorschläge 40/60/80 % hinter «Neu im Test» → PR #40 fertig (auf #39 gestapelt, Review-Agent, Tests grün).
@@ -152,6 +153,10 @@ Bei jedem Lauf aktualisieren: `node jarvis/cockpit.js <kraftwerk-daten.json> ind
 
 ## Eingang
 
+- **2.12. App-Notizen im Training (Oberkörper, 18:14–18:41):** (1) Pausenzeit «hängt im Bildschirm», (2) Satz-Abschluss kaum sichtbar,
+  Übergang zu schnell, (3) prägnanter Ton am Pausen-Ende, Spotify nicht unterbrechen → **erledigt in PR #47, live 2.12. 19:05**.
+  (4) «Seated Row springt nach dem 1. Satz zur nächsten Übung» → das ist der Supersatz-Wechsel (zweite Meldung nach 25.11., trotz
+  Hinweis «im Wechsel») → offene Frage «Supersätze» unten.
 - **29.11. Frage von Janis (Lauf-Chat):** «Machen Eiweiss-Tracker, Gewicht etc. so Sinn? Was kann man rausholen, fehlt etwas, das dem
   Nutzer weiterhilft?» → beantwortet im Chat. **Go von Janis 29.11.: «Kann so umgesetzt werden»** – alle 6 Punkte wie unten (Wasser: Go zum Entfernen gilt mit).
   1. «Was ist dran»: Übersicht schlägt das Training vor, das am längsten fehlt (Muskel-Balance), statt fester Reihenfolge → **bauen** (Vorschau).
@@ -172,9 +177,12 @@ Bei jedem Lauf aktualisieren: `node jarvis/cockpit.js <kraftwerk-daten.json> ind
 
 ## Offene Fragen (Standard gilt ohne Antwort)
 
-- PR #43 Körper-Rhythmus (Gewicht 1×/Woche, Körpermasse am Monatsanfang) in der Vorschau → Standard **live**, Frist Di 1.12. 13:34.
-- **Wochenbericht 30.11.:** Bis Janis ein Training mit den Neuerungen gemacht hat (👍/👎 vorhanden), keine weiteren sichtbaren
-  Neuerungen live – Coach-Karte nur in die Vorschau, #43/#44 laufen wie geplant → Standard **ja**, Frist Mi 2.12. 08:34.
+- **Supersätze** (Push 2.12. abends): Janis hat den Wechsel Seated Row ↔ Lateral Raise zweimal als Fehler gemeldet. Vorschlag: Supersätze
+  aus dem Plan nehmen (jede Übung Satz für Satz fertig, Pausen 90 s statt 60 s), Plan-Update per PR, eigene Anpassungen bleiben.
+  **Ohne Antwort mache ich das am Do 3.12. 18:34** (live vor dem nächsten Training).
+- **Neuerungen-Stopp** (Wochenbericht 30.11.): Frist Mi 2.12. 08:34 abgelaufen → **gilt** (Standard ja). Bis zum ersten Training mit
+  den Neuheiten geht nichts Sichtbares live. Folge: PR #45 Coach-Karte bleibt in der Vorschau (ersetzt die alte Frist 13:34), #46 wartet.
+  Push 2.12.: Janis kann mit «Coach live» die Karte vorziehen, Standard: live nach dem ersten Training (Lauf danach).
 - «Neu im Test» Aufwärmen bereit + Coach im Training (live seit 30.11.) → Push «behalten oder weg» am Mo 14.12., Standard behalten.
 - **29.11. Janis: «Wie ist es mit den Trainingstipps – werden die Trainings angepasst, wo bringt es am meisten?»** → im Chat beantwortet.
   Vorschläge (Standard + Frist Mo 30.11. 18:34): (a) Coach passt den Plan selbst an statt nur Tipps zu geben, auf 3 Ebenen: pro
@@ -190,6 +198,55 @@ Bei jedem Lauf aktualisieren: `node jarvis/cockpit.js <kraftwerk-daten.json> ind
 ## Tagesprotokoll
 
 Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
+
+### Mi 2.12.2026 – Arbeits-Lauf 18:34
+
+- Janis trainiert gerade (Oberkörper, Training noch nicht abgeschlossen synchronisiert) und hat 4 Notizen geschickt.
+- **Live: PR #47 https://github.com/Geissi23/Kraftwerk/pull/47** (als Bugfix, direkt): Pause im Training als feste Leiste unten (ersetzt
+  den unteren Knopf; ist die Tafel ausser Sicht, bleibt der Knopf und die Leiste sitzt darüber), gespeicherter Satz leuchtet grün, Haken
+  springt, «✓ Satz N gespeichert» grün in der Leiste, Scroll erst nach 0,65 s sanft und abbrechbar. Ton: Audio-Sitzung `ambient`
+  (mischt mit Spotify), Pausen-Ende zweimal steigender Dreiklang, Hinweis zum Stummschalter in den Einstellungen.
+  Review-Agent: 2 blockierend (Knopf hinter der Leiste unerreichbar auf dem SE, Scroll-Timer ohne Abbruch) + Kontrast/Kompressor → behoben.
+  CI grün (Chromium + WebKit), Pages veröffentlicht. **Testen:** nächstes Training – Pause, Abhaken, Ton mit Musik.
+- **Live: PR #48** (Bugfix zu #47, Nachprüfung Review-Agent): lag «Bestätigen» halb hinter der Leiste, fehlten beide Knöpfe → behoben,
+  Test dafür (schlägt auf dem alten Stand fehl). Offen aus dem Review (nicht blockierend): Leiste bei offener Tastatur, Supersatz-Pause mit Ton.
+- Unsicher: ob Safari vorher wirklich Spotify unterbrochen hat oder der Ton nur zu leise war, kann ich nur am Gerät prüfen.
+- Neuerungen-Stopp: Training läuft → #45 Coach-Karte geht im nächsten Lauf nach dem gespeicherten Training live (Standard), dann #46.
+- Coach: `coach.json` – Tagesbotschaft abends (Beine als Nächstes) + Antwort auf die Notizen. Garmin-Sync 2.12. ok.
+- Kritischer Blick (Supersatz-Anzeige, PR #22): Der Hinweis «im Wechsel» hat nicht gereicht – zweite gleiche Meldung. Beschriften
+  löst kein Verhaltensproblem; die Frage ist, ob Janis Supersätze überhaupt will.
+
+### Mi 2.12.2026 – Arbeits-Lauf 08:34
+
+- Frist Neuerungen-Stopp abgelaufen → gilt. #45 bleibt deshalb in der Vorschau statt um 13:34 live (Widerspruch zwischen den beiden
+  offenen Fragen aufgelöst: der jüngere Entscheid gewinnt). Push mit dieser Änderung + Tagesbotschaft, «Coach live» zieht vor.
+- Sync-Wächter: Garmin-Sync 2.12. 03:37 UTC ok (Prüfung von gestern erledigt). Jarvis-Sync zuletzt 30.11., kein neues Training seit 25.11.
+  (Garmin ohne Aktivität → kein Sync-Problem, sondern Pause). Keine neuen App-Notizen, keine PR-Kommentare, CI grün.
+- Erholung: HRV ausgeglichen, Nacht auf heute mässig erholt → «normal, keine Rekordjagd».
+- Coach: `coach.json` Tagesbotschaft 2.12. (Ganzkörper weiter dran, letzter Satz darf wegfallen).
+- Cockpit: alle vier Datensätze neu erzeugt und mit den hochgeladenen verglichen – identisch → nur Zeitstempel.
+- Kritischer Blick (Coach): Seit 30.11. schreibe ich täglich `coach.json`, aber ohne #45 sieht Janis davon nichts – der Coach ist im
+  Moment Papier (gleicher Fehler wie die Wochenpläne bis 30.11.). Darum die Frage im Push statt still warten.
+
+### Di 1.12.2026 – Arbeits-Lauf 18:34 (kurz)
+
+- Nichts Sinnvolles zu tun: kein neues Training, keine neuen App-Notizen, keine PR-Kommentare, CI grün. #45 live Mi 13:34, #46 danach.
+  Bewusst nichts Neues gebaut (Neuerungen-Stopp, Tempo an Gym-Tage koppeln). Kein Push.
+- Sync-Wächter: Garmin-Sync heute noch nicht gelaufen (GitHub verschiebt den Zeitplan um Stunden; ein Lauf 30.11. 19:44 UTC brach ohne
+  Schritte ab – Runner-Problem, nicht das Skript). Fehlt `garmin.json` von heute auch am Mi 08:34 noch → Push an Janis.
+- Kritischer Blick (Notiz-Text): «Mo, Mi, Fr» steht auf `main` noch drin; korrigiert ist es nur in #45 → live Mi mit #45.
+
+### Di 1.12.2026 – Arbeits-Lauf 13:34
+
+- **Live:** #43 Körper-Rhythmus (Frist abgelaufen, kein Einwand, CI grün, Pages veröffentlicht).
+- #45 Coach-Karte: `main` hineingeführt, Tests grün → **Vorschau** (Label). Live Mi 2.12. 13:34 ohne Einwand.
+- **PR #46** Wasser entfernen: Karte «Eiweiss heute» ohne Wasser-Balken/-Knopf/-Feld, alte Wasser-Werte bleiben (Test dafür).
+  Klein, kein Review-Agent; wartet wegen Neuerungen-Stopp und einer Vorschau auf #45.
+- Daueraufgaben: kein neues Training seit 25.11. (Sync 30.11. 12:35), keine neuen App-Notizen, Garmin-Sync von heute steht noch aus.
+  `coach.json` unverändert (Tagesbotschaft 1.12. passt).
+- Push: #43 live + #45 zum Ausprobieren.
+- Kritischer Blick (Eiweiss-Karte): nach dem Entfernen von Wasser stand «Eiweiss heute» über einem Balken «Eiweiss» – doppelt. Erst im
+  Screenshot gesehen; Balken heisst jetzt «Bisher». Beim Entfernen immer prüfen, was übrig bleibt, nicht nur was weg ist.
 
 ### Di 1.12.2026 – Arbeits-Lauf 08:34 (Monats-Check November)
 
@@ -209,31 +266,6 @@ Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 - Kritischer Blick (Cockpit): die Zeile «gleiche Prüfsumme → nur Zeitstempel» von gestern stimmt nur, solange kein Datum im Spiel ist –
   der Muskel-Datensatz hängt am heutigen Datum und war darum still veraltet. Immer neu erzeugen und vergleichen, nie annehmen.
 
-### Mo 30.11.2026 – Arbeits-Lauf 18:34
-
-- **Live:** #44 Nutzungszähler (Frist abgelaufen, CI grün, Pages veröffentlicht). Unsichtbar → kein Push.
-- #43 (Vorschau): `main` hineingeführt, Tests grün, Vorschau neu gebaut. Live Di 1.12. 13:34 ohne Einwand.
-- **PR #45** Coach-Karte + Coach-Seite (liest `coach.json`, hinter dem bestehenden Schalter «Coach», kein vierter Schalter). Review-Agent:
-  nichts blockierend; behoben: Schalter-Text nannte nur den Trainings-Knopf, Frage wurde beim Löschen einer alten Notiz zur normalen
-  Notiz, Cache wird beim Start neu geprüft, Knopf «Aktualisieren». Vorschau erst nach #43 (nur ein Vorschau-Pfad).
-- Daueraufgaben: kein neues Training (Sync 12:35), keine neuen App-Notizen, Garmin-Sync heute 15:18 ok. `coach.json` unverändert
-  (Botschaft von heute passt). Cockpit nur im ersten Lauf.
-- Kritischer Blick (Notiz an Jarvis): der Text versprach noch «Arbeits-Lauf Mo, Mi, Fr» – seit 27.11. falsch. Kleine Texte veralten
-  still; bei jeder Änderung der Arbeitsweise die App-Texte mit `grep` prüfen.
-
-### Mo 30.11.2026 – Arbeits-Lauf 13:34
-
-- **Live:** #38 Eiweiss-Portionen, #39 Aufwärmsätze, #40 Aufwärmen bereit (Neu im Test), #41 Coach im Training (Neu im Test), #42 Split
-  nach Häufigkeit. Gemergt über die Zwischenstände des Sammel-Branchs (PR-Branches vorgespult, CI auf allen vier parallel grün,
-  #39 mit #40 zusammen). `main` = Sammel-Branch (Diff leer), Pages veröffentlicht.
-- PR #43 auf `main` umgestellt, `main` hineingeführt, Tests grün → **Vorschau** (Label), live Di 1.12. 13:34 ohne Einwand.
-- PR #44 Nutzungszähler (Review-Agent: Speichern bei jedem Tipp, Zähler gingen beim Import verloren, Prototyp-Schlüssel, keine
-  Schlüssel-Obergrenze – alles behoben). Merge um 18:34 nach Fristablauf.
-- Daueraufgaben: Jarvis-Sync heute 12:35 ok (kein neues Training seit 25.11.), App-Notizen nichts Neues, Garmin-Sync von heute steht noch aus.
-- Push: was live ist + Vorschau #43.
-- Kritischer Blick (Sammel-Vorschau): fünf PRs gleichzeitig live zu schalten ging nur dank sauberer Zwischenstände glatt; für Janis
-  heisst es aber 5 Neuerungen auf einmal. Künftig höchstens 2–3 sichtbare Änderungen pro Vorschau bündeln.
-
 ## Backlog
 
 - [ ] Rest von Design v3 Etappe 2 (siehe Roadmap «Jetzt»).
@@ -242,6 +274,21 @@ Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
 ## Log (ältere Einträge im Archiv)
 
+- 2026-12-02 (Arbeits-Lauf 18:34): PR #47 live (Pause unten, Satz-Bestätigung, Ton) aus 3 Gym-Notizen, #48 Nachbesserung, Frage Supersätze, `coach.json`. Push.
+- 2026-12-02 (selbstkritisch, 18:34): `git push` im Daten-Repo lief still ins Leere (losgelöster HEAD aus einem alten Klon) – erst
+  `git status` hat es gezeigt. Nach jedem Push `origin/main` prüfen. Und «umgesetzt» stand in `coach.json` kurz vor dem Merge.
+- 2026-12-02 (Arbeits-Lauf 13:34, kurz): nichts zu tun – kein neues Training/Sync seit 30.11., keine neuen App-Notizen, keine
+  PR-Kommentare, CI grün, Garmin-Sync 2.12. ok, `coach.json` 2.12. passt. #45/#46 warten (Stopp). Kein Push.
+- 2026-12-02 (Arbeits-Lauf 08:34): Stopp gilt, #45 bleibt Vorschau, `coach.json` 2.12., Cockpit-Zeitstempel, Garmin ok. Push.
+- 2026-12-02 (selbstkritisch): Zwei offene Fragen widersprachen sich seit dem 1.12. (#45 live Mi 13:34 vs. Stopp «Coach-Karte nur
+  Vorschau») und ich habe es gestern zweimal überlesen. Neue Fristen immer gegen die bestehenden offenen Fragen prüfen.
+
+- 2026-12-01 (Arbeits-Lauf 18:34): kurze Prüfung, nichts zu tun; Garmin-Sync von heute fehlt noch (Prüfung Mi 08:34). Kein Push.
+- 2026-12-01 (selbstkritisch, 18:34): Den veralteten Notiz-Text habe ich am 30.11. als «erledigt» notiert, obwohl die Korrektur nur
+  im noch nicht gemergten #45 steckt. «Behoben» erst schreiben, wenn es live ist.
+- 2026-12-01 (Arbeits-Lauf 13:34): #43 live, #45 in der Vorschau, PR #46 Wasser entfernen.
+- 2026-12-01 (selbstkritisch, 13:34): Beim ersten `git checkout` des PR-Branchs (flacher Klon) lief der Merge still auf `main` – nur lokal,
+  aber gefährlich. Branches im flachen Klon immer mit vollem Refspec holen und `git branch` prüfen, bevor ich merge.
 - 2026-12-01 (Arbeits-Lauf 08:34): Monats-Check November (Plan bleibt, Regelmässigkeit als Hebel), `coach.json` 1.12., Cockpit.
 - 2026-12-01 (selbstkritisch): Gestern das Cockpit nur mit Zeitstempel versehen, obwohl ein Datensatz vom Tagesdatum abhängt – der
   Muskel-Datensatz war einen Tag alt. Und das Cockpit nannte noch «Mo, Mi, Fr»; derselbe veraltete Text wie in der App, erst heute gesehen.
