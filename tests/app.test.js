@@ -171,6 +171,17 @@ async function runDevice(browserType, bname, devName, scheme) {
   await p.click('#sheet [data-act="wstepset"][data-v="0"]'); await p.waitForTimeout(200);
   ok(await p.evaluate(() => !(S.active.exs[0].key in S.wstep) && wStep(S.active.exs[0]) === wStepStd(S.active.exs[0])), label + ': Gewichtsschritt zurück auf Standard');
   await p.evaluate(w => { S.active.exs[0].rows[0].w = w; renderWorkout(); persist(); }, w00);
+  // Stange pro Übung (7,5 kg): Wahl gilt nur für diese Übung, bleibt gespeichert, Rechner rechnet damit
+  const st = await p.evaluate(() => { const A = S.active, b = A.exs.findIndex(isBarbell), i = b < 0 ? 0 : b;
+    const keep = A.exs[i].rows.map(r => r.w); A.exs[i].rows.forEach(r => { r.w = 27.5; }); renderWorkout(); PL_CUR = { w: 27.5, i }; openPlates(); return { i, keep }; });
+  if (!st.skip) {
+    await p.waitForTimeout(150);
+    ok(await p.locator('#sheet [data-act="plbar"]').count() === 4, label + ': Stange: vier Grössen inkl. 7,5 kg');
+    await p.click('#sheet [data-act="plbar"][data-b="7.5"]'); await p.waitForTimeout(200);
+    ok(await p.evaluate(i => { const c = JSON.parse(localStorage.getItem('kraftwerk.plates')); const ex = S.active.exs[i], other = { key: 'zz-andere-uebung' };
+      return c.ex[ex.key] === 7.5 && c.bar === 20 && barOf(ex) === 7.5 && barOf(other) === 20 && /Pro Seite: <b>10 kg/.test(document.querySelector('#plout').innerHTML) && (!document.querySelector('#tfpl') || /Stange 7,5/.test(document.querySelector('#tfpl').textContent)); }, st.i), label + ': Stange 7,5 kg gilt nur für diese Übung und rechnet richtig');
+    await p.evaluate(o => { const ex = S.active.exs[o.i]; delete PL.ex[ex.key]; plSave(); closeSheet(); ex.rows.forEach((r, k) => { r.w = o.keep[k]; }); renderWorkout(); persist(); }, st); await p.waitForTimeout(150);
+  }
   // Neu im Test «Aufwärmen bereit»: Vorschlagszeile bei der ersten schweren Übung, Haken speichert alle (zählen nicht)
   if (await p.evaluate(() => (window.__BETA0 || []).some(b => b.id === 'wuauto'))) {
     const calc = await p.evaluate(() => { const mk = (key, w) => ({ key, name: key, rows: [{ w, r: 8 }] }); const f = (key, w) => warmupSets(mk(key, w)).map(x => x.w + 'x' + x.r).join(',');
