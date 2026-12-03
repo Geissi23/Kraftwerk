@@ -179,7 +179,8 @@ Bei jedem Lauf aktualisieren: `node jarvis/cockpit.js <kraftwerk-daten.json> ind
 
 - **Supersätze** (Push 2.12. abends): Janis hat den Wechsel Seated Row ↔ Lateral Raise zweimal als Fehler gemeldet. Vorschlag: Supersätze
   aus dem Plan nehmen (jede Übung Satz für Satz fertig, Pausen 90 s statt 60 s), Plan-Update per PR, eigene Anpassungen bleiben.
-  **Ohne Antwort mache ich das am Do 3.12. 18:34** (live vor dem nächsten Training).
+  **Ohne Antwort mache ich das am Do 3.12. 18:34** (live vor dem nächsten Training). Vorbereitet: **PR #51
+  https://github.com/Geissi23/Kraftwerk/pull/51** (Plan v6, eigene Anpassungen bleiben) → Merge im Lauf 18:34.
 - **Wasser entfernen** (PR #46, Vorschau seit 3.12. 08:45): **ohne Einwand live am Fr 4.12. 08:34.**
 - «Neu im Test» Aufwärmen bereit + Coach im Training (live seit 30.11.) → Push «behalten oder weg» am Mo 14.12., Standard behalten.
 - **29.11. Janis: «Wie ist es mit den Trainingstipps – werden die Trainings angepasst, wo bringt es am meisten?»** → im Chat beantwortet.
@@ -196,6 +197,14 @@ Bei jedem Lauf aktualisieren: `node jarvis/cockpit.js <kraftwerk-daten.json> ind
 ## Tagesprotokoll
 
 Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
+
+### Do 3.12.2026 – Arbeits-Lauf 13:34
+
+- Keine neuen App-Notizen, kein neues Training seit 2.12., keine PR-Kommentare. Garmin-Sync 3.12. ok (zweimal gelaufen).
+- **PR #51** Supersätze aus dem Standard-Plan vorbereitet (Plan v6, Pause 60 → 90 s, nur wo noch Standard; Test mit eigenen
+  Anpassungen, lokal am echten Plan nur gelesen geprüft). Merge im Lauf 18:34, wenn bis dahin kein Einwand (Frist der offenen Frage).
+- `coach.json` unverändert (Tagesbotschaft 3.12. passt); Supersatz-Änderung erst nach dem Merge erklären. Kein Push.
+- Kritischer Blick (Supersatz-Funktion im Editor): bleibt – wer Supersätze will, setzt Buchstaben selbst; nur der Standard ändert sich.
 
 ### Do 3.12.2026 – Arbeits-Lauf 08:34
 
@@ -288,6 +297,9 @@ Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
 ## Log (ältere Einträge im Archiv)
 
+- 2026-12-03 (Arbeits-Lauf 13:34): PR #51 Supersätze raus vorbereitet (Merge 18:34 nach Frist). Kein Push.
+- 2026-12-03 (selbstkritisch, 13:34): Der Daten-Klon stand wieder auf losgelöstem HEAD – diesmal vor dem Lesen bemerkt. Zu Beginn
+  beide Repos immer mit `checkout -B main origin/main` holen.
 - 2026-12-03 (Arbeits-Lauf 08:34): #45 live (Stopp erfüllt), #49 Stange 7,5 kg, #50 Blatt-Titel SE, #46 in der Vorschau, Coach, Cockpit. Push.
 - 2026-12-03 (selbstkritisch): Mein Sheet-Test prüfte nur das Dokument, nicht das Blatt selbst – darum fiel der seitlich verschiebbare
   Scheibenrechner auf dem SE nie auf. Scroll-Container einzeln prüfen, nicht nur `documentElement`.
