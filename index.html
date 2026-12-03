@@ -1021,29 +1021,29 @@ function niceStep(x){if(!(x>0))return 1;const e=Math.pow(10,Math.floor(Math.log1
 
 /* ---------- default plan ---------- */
 const LIB=['Schrägbankdrücken (Kurzhantel)','Schrägbankdrücken (Langhantel)','Chest Press (Maschine)','Chest Fly','Triceps Pushdown (Kabel)','Triceps Extension (Kabel)','Triceps Extension (Langhantel)','Dips','Squat (Langhantel)','Squat (Maschine)','Leg Press','Bulgarian Split Squat','Seated Leg Curl (Maschine)','Leg Extension (Maschine)','Wadenheben stehend','Wadenheben sitzend','Hip Thrust','Rumänisches Kreuzheben','Hip Abductor (Maschine)','Hip Adductor (Maschine)','Lat Pulldown (Kabel)','Lat Pulldown (enger Griff)','Seated Row (Kabel)','Rudern vorgebeugt (Langhantel)','Klimmzüge','Einarmiges Kurzhantelrudern','Preacher Curl (Langhantel)','Incline Curl (Kurzhantel)','Hammer Curl (Kabel)','Hammer Curl (Kurzhantel)','Overhead Press (Langhantel)','Schulterdrücken (Kurzhantel)','Lateral Raise (Maschine)','Lateral Raise (Kurzhantel)','Face Pulls','Reverse Fly (Maschine)','Cable Crunch','Hanging Leg Raises','Pallof Press'];
-const PLAN_VER=5;
+const PLAN_VER=6;
 const OLD_DEFAULT_IDS=['r_ua','r_la','r_ub','r_lb'];
 function defaultPlan(){
   const ex=(name,sets,a,b,rest,ss='')=>({id:uid(),name,sets,repMin:a,repMax:b,rest,ss});
   const routines=[
     {id:'r_k1',name:'Oberkörper',ex:[
       ex('Bankdrücken (Langhantel)',4,6,8,120),ex('Lat Pulldown (Kabel)',3,8,10,90),
-      ex('Schrägbankdrücken (Maschine)',3,8,10,90),ex('Seated Row (Kabel)',3,10,12,60,'A'),
-      ex('Lateral Raise (Maschine)',3,12,15,60,'A'),ex('Bizeps-Curl (Langhantel)',2,8,10,60,'B'),
-      ex('Triceps Extension (Kabel)',2,10,12,60,'B')]},
+      ex('Schrägbankdrücken (Maschine)',3,8,10,90),ex('Seated Row (Kabel)',3,10,12,90),
+      ex('Lateral Raise (Maschine)',3,12,15,90),ex('Bizeps-Curl (Langhantel)',2,8,10,90),
+      ex('Triceps Extension (Kabel)',2,10,12,90)]},
     {id:'r_k2',name:'Unterkörper',ex:[
       ex('Squat (Maschine)',4,5,7,120),ex('Leg Press',3,10,12,90),
-      ex('Seated Leg Curl (Maschine)',4,10,12,60,'A'),ex('Leg Extension (Maschine)',3,12,15,60,'A'),
+      ex('Seated Leg Curl (Maschine)',4,10,12,90),ex('Leg Extension (Maschine)',3,12,15,90),
       ex('Wadenheben sitzend',4,10,15,45),ex('Reverse Crunch',3,12,15,45)]},
     {id:'r_k3',name:'Ganzkörper',ex:[
       ex('Bulgarian Split Squat',3,8,10,90),ex('Chest Press (Maschine)',3,8,12,90),
-      ex('Lat Pulldown (enger Griff)',3,10,12,90),ex('Reverse Fly (Maschine)',3,12,15,60,'A'),
-      ex('Seated Row (Kabel)',3,10,12,60,'A'),ex('Sit-up',3,12,15,45,'B'),
-      ex('Liegender Beinbeuger (Maschine)',3,10,12,60,'B')]},
+      ex('Lat Pulldown (enger Griff)',3,10,12,90),ex('Reverse Fly (Maschine)',3,12,15,90),
+      ex('Seated Row (Kabel)',3,10,12,90),ex('Sit-up',3,12,15,45),
+      ex('Liegender Beinbeuger (Maschine)',3,10,12,90)]},
     {id:'r_bonus',name:'Bonus: Schultern & Arme',ex:[
-      ex('Schrägbankdrücken (Maschine)',3,10,12,90),ex('Lateral Raise (Maschine)',3,12,15,60,'A'),
-      ex('Face Pulls',3,15,15,60,'A'),ex('Bizeps-Curl (Langhantel)',3,10,12,60,'B'),
-      ex('Triceps Extension (Kabel)',3,10,12,60,'B'),ex('Wadenheben sitzend',3,12,15,45)]}
+      ex('Schrägbankdrücken (Maschine)',3,10,12,90),ex('Lateral Raise (Maschine)',3,12,15,90),
+      ex('Face Pulls',3,15,15,90),ex('Bizeps-Curl (Langhantel)',3,10,12,90),
+      ex('Triceps Extension (Kabel)',3,10,12,90),ex('Wadenheben sitzend',3,12,15,45)]}
   ];
   const schedules={normal:{1:'r_k1',2:'',3:'r_k2',4:'',5:'r_k3',6:'r_bonus',0:''}};
   return {routines,schedules};
@@ -1062,13 +1062,21 @@ const PLAN_SWAPS={
   4:{r_k3:[['Russian Twist',{name:'Liegender Beinbeuger (Maschine)',sets:3,repMin:10,repMax:12,rest:60}],
            ['Chest Fly',{name:'Reverse Fly (Maschine)',sets:3,repMin:12,repMax:15,rest:60}],
            ['Leg Press',{name:'Bulgarian Split Squat',sets:3,repMin:8,repMax:10,rest:90}]]},
-  5:{r_k2:[['Squat (Langhantel)',{name:'Squat (Maschine)'}]]}
+  5:{r_k2:[['Squat (Langhantel)',{name:'Squat (Maschine)'}]]},
+  /* v6 (3.12.2026): Supersätze aus dem Standard-Plan, jede Übung Satz für Satz; Pause 60 → 90 s.
+     Nur wo Buchstabe und Pause noch dem Standard entsprechen (eigene Anpassungen bleiben). */
+  6:Object.fromEntries(Object.entries({
+    r_k1:[['Seated Row (Kabel)','A'],['Lateral Raise (Maschine)','A'],['Bizeps-Curl (Langhantel)','B'],['Triceps Extension (Kabel)','B']],
+    r_k2:[['Seated Leg Curl (Maschine)','A'],['Leg Extension (Maschine)','A']],
+    r_k3:[['Reverse Fly (Maschine)','A'],['Seated Row (Kabel)','A'],['Sit-up','B',45],['Liegender Beinbeuger (Maschine)','B']],
+    r_bonus:[['Lateral Raise (Maschine)','A'],['Face Pulls','A'],['Bizeps-Curl (Langhantel)','B'],['Triceps Extension (Kabel)','B']]
+  }).map(([rid,l])=>[rid,l.flatMap(([n,ss,rest=60])=>[[n,{ss:''},{ss}],...(rest===60?[[n,{rest:90},{ss:'',rest:60}]]:[])])]))
 };
 function migratePlan(st,fromVer){
   if((fromVer||0)>=3&&Array.isArray(st.routines)){
     for(let v=fromVer+1;v<=PLAN_VER;v++){const sw=PLAN_SWAPS[v];if(!sw)continue;
       Object.entries(sw).forEach(([rid,list])=>{const r=st.routines.find(x=>x.id===rid);if(!r||!Array.isArray(r.ex))return;
-        list.forEach(([from,to])=>{const e=r.ex.find(x=>x.name===from);if(e)Object.assign(e,to);});});}
+        list.forEach(([from,to,when])=>{const e=r.ex.find(x=>x.name===from);if(e&&(!when||Object.entries(when).every(([k,v])=>(e[k]||(k==='ss'?'':e[k]))===v)))Object.assign(e,to);});});}
     st.planVer=PLAN_VER;st.pt=Date.now();return;
   }
   const p=defaultPlan();

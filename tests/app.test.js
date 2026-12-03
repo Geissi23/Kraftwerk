@@ -113,6 +113,27 @@ async function runDevice(browserType, bname, devName, scheme) {
   ok(kr.due && kr.done && kr.skip && kr.oldSkip && kr.oldSkip2 && kr.bad && kr.future && kr.sun && kr.mon, label + ': Gewicht: Karte bis zum Eintrag dieser Woche, × gilt für die Woche' + JSON.stringify(kr));
   ok(kr.mean, label + ': Gewicht: Trend als Wochenmittel');
   ok(kr.mq && kr.mqDone && kr.mqSkip && kr.mqLate, label + ': Körpermasse nur am Monatsanfang (1.–7.), einmal pro Monat');
+  // Plan v6: Supersätze aus dem Standard-Plan, eigene Anpassungen bleiben
+  const mg = await p.evaluate(() => {
+    const st = { planVer: 5, routines: JSON.parse(JSON.stringify(defaultPlan().routines)), workouts: [{ id: 'w', exs: [{ name: 'Seated Row (Kabel)', ss: 'A', rest: 60 }] }] };
+    const set = (rid, n, o) => Object.assign(st.routines.find(r => r.id === rid).ex.find(e => e.name === n), o);
+    [['r_k1', 'Seated Row (Kabel)', 'A'], ['r_k1', 'Lateral Raise (Maschine)', 'A'], ['r_k1', 'Bizeps-Curl (Langhantel)', 'B'], ['r_k1', 'Triceps Extension (Kabel)', 'B'],
+     ['r_k2', 'Seated Leg Curl (Maschine)', 'A'], ['r_k2', 'Leg Extension (Maschine)', 'A'], ['r_k3', 'Reverse Fly (Maschine)', 'A'], ['r_k3', 'Seated Row (Kabel)', 'A'],
+     ['r_k3', 'Liegender Beinbeuger (Maschine)', 'B'], ['r_bonus', 'Lateral Raise (Maschine)', 'A'], ['r_bonus', 'Face Pulls', 'A'],
+     ['r_bonus', 'Bizeps-Curl (Langhantel)', 'B'], ['r_bonus', 'Triceps Extension (Kabel)', 'B']].forEach(([r, n, ss]) => set(r, n, { ss, rest: 60 }));
+    set('r_k3', 'Sit-up', { ss: 'B', rest: 45 });
+    set('r_k1', 'Bizeps-Curl (Langhantel)', { rest: 75 });            // eigene Pause bleibt
+    set('r_bonus', 'Face Pulls', { ss: 'C' }); set('r_bonus', 'Lateral Raise (Maschine)', { ss: 'C' }); // eigener Supersatz bleibt
+    st.routines.push({ id: 'eigen', name: 'Eigen', ex: [{ name: 'Seated Row (Kabel)', ss: 'A', rest: 60 }] });
+    migratePlan(st, 5);
+    const g = (rid, n) => st.routines.find(r => r.id === rid).ex.find(e => e.name === n);
+    const std = st.routines.filter(r => r.id !== 'eigen').flatMap(r => r.ex).filter(e => !(['Face Pulls', 'Lateral Raise (Maschine)'].includes(e.name) && e.ss === 'C'));
+    return { ver: st.planVer === 6, noSs: std.every(e => !e.ss), rest: g('r_k1', 'Seated Row (Kabel)').rest === 90 && g('r_k3', 'Liegender Beinbeuger (Maschine)').rest === 90 && g('r_k3', 'Sit-up').rest === 45,
+      own: g('r_k1', 'Bizeps-Curl (Langhantel)').rest === 75 && g('r_bonus', 'Face Pulls').ss === 'C' && g('r_bonus', 'Face Pulls').rest === 60 && st.routines.find(r => r.id === 'eigen').ex[0].ss === 'A',
+      hist: st.workouts[0].exs[0].ss === 'A', def: defaultPlan().routines.every(r => r.ex.every(e => !e.ss)) };
+  });
+  ok(mg.ver && mg.noSs && mg.rest && mg.hist && mg.def, label + ': Plan v6: Supersätze raus, Pause 90 s, Verlauf unverändert ' + JSON.stringify(mg));
+  ok(mg.own, label + ': Plan v6: eigene Pausen, eigene Supersätze und eigene Trainings bleiben');
   const shot = async n => { if (OUT) await p.screenshot({ path: path.join(OUT, `${bname}-${devName.replace(/\s/g, '')}-${scheme}-${n}.png`) }); };
 
   // Alle Screens
