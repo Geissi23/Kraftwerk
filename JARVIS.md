@@ -128,14 +128,14 @@ Bei jedem Lauf aktualisieren: `node jarvis/cockpit.js <kraftwerk-daten.json> ind
   0. **Fitnesscoach** (Go 29.11., siehe Abschnitt «Fitnesscoach»): Schritt 1 (Wissensbasis `docs/coach-wissen.md`, Mockups
      `docs/coach-mockups/`) und Schritt 2 (Sofort-Hilfe im Training, Neu im Test «coach», PR #41) **live seit Mo 30.11. 13:40**.
      (b) Split folgt Häufigkeit (PR #42) live. Erste `coach.json` liegt seit 30.11. im privaten Repo (Tagesbotschaft + Wochenplan).
-     Coach-Karte Übersicht + Coach-Seite (lesen `coach.json`, Schalter «Coach»): **PR #45 https://github.com/Geissi23/Kraftwerk/pull/45**
-     fertig (Review-Agent, Befunde behoben) → **seit Di 1.12. 13:37 in der Vorschau**. Neuerungen-Stopp gilt (Standard 2.12.):
-     live erst nach Janis' erstem Training mit den Neuheiten (oder auf «Coach live» von Janis).
+     Coach-Karte Übersicht + Coach-Seite (lesen `coach.json`, Schalter «Coach»): **PR #45 live seit Do 3.12. 08:45**
+     (Neuerungen-Stopp erfüllt: erstes Training mit den Neuheiten am 2.12., 👍 zu Aufwärmen bereit und Coach).
      Ab jetzt `coach.json` in jedem Lauf pflegen: `heute` gilt nur am Tag von `stand`, `nachrichten` neueste zuerst (art: plan/antwort/lob/tipp/technik/erholung).
      Offen danach: (a) Tagesform im Training (schlechter Schlaf → 1 Satz weniger), (c) Plan-Vorschläge mit «Übernehmen».
   0b. **Körper-Funktionen** (Go 29.11., siehe Eingang): «Was ist dran», Gewicht wöchentlich, Körpermasse monatlich, Wasser entfernen.
      Gewicht wöchentlich + Körpermasse monatlich: PR #43 **live seit Di 1.12. 13:35**.
-     Wasser entfernen: **PR #46 https://github.com/Geissi23/Kraftwerk/pull/46** fertig (Daten bleiben) → Vorschau nach #45 (Stopp),
+     Wasser entfernen: **PR #46 https://github.com/Geissi23/Kraftwerk/pull/46** (Daten bleiben) **in der Vorschau seit Do 3.12. 08:45**
+     → live Fr 4.12. 08:34 ohne Einwand.
      Monats-Check mit Kraft + Gewicht deuten: erstmals 1.12. erledigt (Gewicht ohne Trend, nur ein Eintrag).
   1. **Design v3 Etappe 2 Rest** (Go 26.11.): Aufwärm-Markierung als Datenfeld → PR #39 fertig (Review-Agent, Tests grün).
      Aufwärm-Vorschläge 40/60/80 % hinter «Neu im Test» → PR #40 fertig (auf #39 gestapelt, Review-Agent, Tests grün).
@@ -156,7 +156,7 @@ Bei jedem Lauf aktualisieren: `node jarvis/cockpit.js <kraftwerk-daten.json> ind
 - **2.12. App-Notizen im Training (Oberkörper, 18:14–18:41):** (1) Pausenzeit «hängt im Bildschirm», (2) Satz-Abschluss kaum sichtbar,
   Übergang zu schnell, (3) prägnanter Ton am Pausen-Ende, Spotify nicht unterbrechen → **erledigt in PR #47, live 2.12. 19:05**.
   (4) «Seated Row springt nach dem 1. Satz zur nächsten Übung» → das ist der Supersatz-Wechsel (zweite Meldung nach 25.11., trotz
-  Hinweis «im Wechsel») → offene Frage «Supersätze» unten.
+  Hinweis «im Wechsel») → offene Frage «Supersätze» unten. (5) «Die eine Stange ist 7.5kg» → **erledigt in PR #49, live 3.12.**
 - **29.11. Frage von Janis (Lauf-Chat):** «Machen Eiweiss-Tracker, Gewicht etc. so Sinn? Was kann man rausholen, fehlt etwas, das dem
   Nutzer weiterhilft?» → beantwortet im Chat. **Go von Janis 29.11.: «Kann so umgesetzt werden»** – alle 6 Punkte wie unten (Wasser: Go zum Entfernen gilt mit).
   1. «Was ist dran»: Übersicht schlägt das Training vor, das am längsten fehlt (Muskel-Balance), statt fester Reihenfolge → **bauen** (Vorschau).
@@ -180,9 +180,7 @@ Bei jedem Lauf aktualisieren: `node jarvis/cockpit.js <kraftwerk-daten.json> ind
 - **Supersätze** (Push 2.12. abends): Janis hat den Wechsel Seated Row ↔ Lateral Raise zweimal als Fehler gemeldet. Vorschlag: Supersätze
   aus dem Plan nehmen (jede Übung Satz für Satz fertig, Pausen 90 s statt 60 s), Plan-Update per PR, eigene Anpassungen bleiben.
   **Ohne Antwort mache ich das am Do 3.12. 18:34** (live vor dem nächsten Training).
-- **Neuerungen-Stopp** (Wochenbericht 30.11.): Frist Mi 2.12. 08:34 abgelaufen → **gilt** (Standard ja). Bis zum ersten Training mit
-  den Neuheiten geht nichts Sichtbares live. Folge: PR #45 Coach-Karte bleibt in der Vorschau (ersetzt die alte Frist 13:34), #46 wartet.
-  Push 2.12.: Janis kann mit «Coach live» die Karte vorziehen, Standard: live nach dem ersten Training (Lauf danach).
+- **Wasser entfernen** (PR #46, Vorschau seit 3.12. 08:45): **ohne Einwand live am Fr 4.12. 08:34.**
 - «Neu im Test» Aufwärmen bereit + Coach im Training (live seit 30.11.) → Push «behalten oder weg» am Mo 14.12., Standard behalten.
 - **29.11. Janis: «Wie ist es mit den Trainingstipps – werden die Trainings angepasst, wo bringt es am meisten?»** → im Chat beantwortet.
   Vorschläge (Standard + Frist Mo 30.11. 18:34): (a) Coach passt den Plan selbst an statt nur Tipps zu geben, auf 3 Ebenen: pro
@@ -198,6 +196,22 @@ Bei jedem Lauf aktualisieren: `node jarvis/cockpit.js <kraftwerk-daten.json> ind
 ## Tagesprotokoll
 
 Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
+
+### Do 3.12.2026 – Arbeits-Lauf 08:34
+
+- Training 2.12. (Oberkörper) gespeichert und synchronisiert, 👍 zu «Aufwärmen bereit» und «Coach». Neuerungen-Stopp damit erfüllt.
+- **Live: PR #45** Coach-Karte + Coach-Seite (main nachgezogen, CI grün, Pages veröffentlicht). **Testen:** Übersicht › Coach-Karte.
+- **Live: PR #49 https://github.com/Geissi23/Kraftwerk/pull/49** Scheibenrechner: Stange 7,5 kg, Wahl pro Übung (nur lokal, kein neues
+  Datenfeld), Aufwärmsätze rechnen mit der Stange der Übung. Aus der 5. Notiz vom 2.12. (im Lauf 18:34 noch nicht synchronisiert).
+- **Live: PR #50** (Bugfix, beim Prüfen von #49 gefunden): Titel «Scheibenrechner» auf dem SE breiter als das Blatt → Blatt scrollte
+  seitlich (auch vorher auf `main`). 28 px bis 360 px Breite, Test schlägt auf dem alten Stand fehl.
+- **Vorschau: PR #46** Wasser entfernen → live Fr 08:34 ohne Einwand.
+- Supersätze: Frist heute 18:34 bleibt (Standard: aus dem Plan nehmen, live vor dem nächsten Training am Fr).
+- Coach: `coach.json` – Tagesbotschaft 3.12. (Ruhetag, Fr Unterkörper), Lob zum Training, Antwort Stange 7,5 kg (erst nach dem Merge).
+- Erholung: Ruhepuls leicht höher, Body Battery hat sich über Nacht kaum aufgeladen → Ruhetag passt, Fr «normal».
+- Cockpit: alle vier Datensätze neu (neues Training), alte Assets gelöscht.
+- Kritischer Blick (Scheibenrechner, genutzt im Training 2.12.): behalten; feste Stange für alle Übungen passte nicht zur Curl-Stange,
+  und das Blatt war auf dem SE seitlich verschiebbar – beides seit dem ersten Einbau unbemerkt.
 
 ### Mi 2.12.2026 – Arbeits-Lauf 18:34
 
@@ -273,6 +287,10 @@ Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 - [ ] Verwaister Branch `jarvis/ci-test-probe` auf GitHub (Löschen über den Proxy nicht möglich) – Janis kann ihn bei Gelegenheit löschen.
 
 ## Log (ältere Einträge im Archiv)
+
+- 2026-12-03 (Arbeits-Lauf 08:34): #45 live (Stopp erfüllt), #49 Stange 7,5 kg, #50 Blatt-Titel SE, #46 in der Vorschau, Coach, Cockpit. Push.
+- 2026-12-03 (selbstkritisch): Mein Sheet-Test prüfte nur das Dokument, nicht das Blatt selbst – darum fiel der seitlich verschiebbare
+  Scheibenrechner auf dem SE nie auf. Scroll-Container einzeln prüfen, nicht nur `documentElement`.
 
 - 2026-12-02 (Arbeits-Lauf 18:34): PR #47 live (Pause unten, Satz-Bestätigung, Ton) aus 3 Gym-Notizen, #48 Nachbesserung, Frage Supersätze, `coach.json`. Push.
 - 2026-12-02 (selbstkritisch, 18:34): `git push` im Daten-Repo lief still ins Leere (losgelöster HEAD aus einem alten Klon) – erst
