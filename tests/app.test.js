@@ -201,6 +201,8 @@ async function runDevice(browserType, bname, devName, scheme) {
   await p.click('#sheet [data-act="wstepset"][data-v="0"]'); await p.waitForTimeout(200);
   ok(await p.evaluate(() => !(S.active.exs[0].key in S.wstep) && wStep(S.active.exs[0]) === wStepStd(S.active.exs[0])), label + ': Gewichtsschritt zurück auf Standard');
   await p.evaluate(w => { S.active.exs[0].rows[0].w = w; renderWorkout(); persist(); }, w00);
+  // Blätter dürfen nicht seitlich scrollen (langer Titel «Scheibenrechner» auf dem SE)
+  ok(await p.evaluate(() => { PL_CUR = { w: 60, i: 0 }; openPlates(); const sh = document.querySelector('#sheet'), r = sh.scrollWidth <= sh.clientWidth + 1; closeSheet(); return r; }), label + ': Scheibenrechner-Blatt ohne seitliches Scrollen');
   // Neu im Test «Aufwärmen bereit»: Vorschlagszeile bei der ersten schweren Übung, Haken speichert alle (zählen nicht)
   if (await p.evaluate(() => (window.__BETA0 || []).some(b => b.id === 'wuauto'))) {
     const calc = await p.evaluate(() => { const mk = (key, w) => ({ key, name: key, rows: [{ w, r: 8 }] }); const f = (key, w) => warmupSets(mk(key, w)).map(x => x.w + 'x' + x.r).join(',');
