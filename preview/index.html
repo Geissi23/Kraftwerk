@@ -711,6 +711,8 @@ body.resting #wkbody{padding-bottom:240px}
 #sheet.snap{transition:transform .22s ease;animation:none}
 .grab{width:40px;height:4px;background:var(--s3);margin:4px auto 14px}
 #sheet h2{font-size:36px;font-weight:900;margin-bottom:12px;line-height:1}
+@media (max-width:360px){#sheet h2{font-size:28px}}
+#sheet h2{overflow-wrap:anywhere}
 #sheet .card{background:var(--s2)}
 #sheet .stat,#sheet .seg,#sheet .ti,#sheet select,#sheet .icon,#sheet .exalt .sw button,#sheet .exfilter button:not(.on),#sheet .edbtns button,#sheet .stepper button,#sheet .plchips button:not(.on),#sheet .phth,#sheet .phsil,#sheet .btn.ghost,#sheet .btn.soft,#sheet .pill{background:var(--s2)}
 #sheet .exph img,#sheet .exph .ph{background:var(--s2)}
@@ -941,7 +943,7 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--fg);backgro
    Unter /preview/ läuft eine Test-Version auf derselben Herkunft wie die echte App. Sie liest die echten Daten,
    schreibt aber nur in einen eigenen Namensraum («kraftwerk.preview:…») und nie in die echten Schlüssel.
    Claude-Sync, Jarvis-Sync (Schreiben) und Fotos sind in der Vorschau getrennt bzw. aus. */
-const PREVIEW=/\/preview\/(index\.html)?$/.test(location.pathname),PREVIEW_BUILD='d4b532f'; // PREVIEW_BUILD setzt der Workflow «Vorschau»
+const PREVIEW=/\/preview\/(index\.html)?$/.test(location.pathname),PREVIEW_BUILD='811ca9a'; // PREVIEW_BUILD setzt der Workflow «Vorschau»
 const LS=(()=>{let ls=null;try{ls=window.localStorage;}catch(e){}
   const dead={getItem:()=>null,setItem:()=>{},removeItem:()=>{}};if(!ls)return dead;if(!PREVIEW)return ls;
   const P='kraftwerk.preview:',G='kraftwerk.preview-del:',M='kraftwerk.preview-meta';
@@ -1019,29 +1021,29 @@ function niceStep(x){if(!(x>0))return 1;const e=Math.pow(10,Math.floor(Math.log1
 
 /* ---------- default plan ---------- */
 const LIB=['Schrägbankdrücken (Kurzhantel)','Schrägbankdrücken (Langhantel)','Chest Press (Maschine)','Chest Fly','Triceps Pushdown (Kabel)','Triceps Extension (Kabel)','Triceps Extension (Langhantel)','Dips','Squat (Langhantel)','Squat (Maschine)','Leg Press','Bulgarian Split Squat','Seated Leg Curl (Maschine)','Leg Extension (Maschine)','Wadenheben stehend','Wadenheben sitzend','Hip Thrust','Rumänisches Kreuzheben','Hip Abductor (Maschine)','Hip Adductor (Maschine)','Lat Pulldown (Kabel)','Lat Pulldown (enger Griff)','Seated Row (Kabel)','Rudern vorgebeugt (Langhantel)','Klimmzüge','Einarmiges Kurzhantelrudern','Preacher Curl (Langhantel)','Incline Curl (Kurzhantel)','Hammer Curl (Kabel)','Hammer Curl (Kurzhantel)','Overhead Press (Langhantel)','Schulterdrücken (Kurzhantel)','Lateral Raise (Maschine)','Lateral Raise (Kurzhantel)','Face Pulls','Reverse Fly (Maschine)','Cable Crunch','Hanging Leg Raises','Pallof Press'];
-const PLAN_VER=5;
+const PLAN_VER=6;
 const OLD_DEFAULT_IDS=['r_ua','r_la','r_ub','r_lb'];
 function defaultPlan(){
   const ex=(name,sets,a,b,rest,ss='')=>({id:uid(),name,sets,repMin:a,repMax:b,rest,ss});
   const routines=[
     {id:'r_k1',name:'Oberkörper',ex:[
       ex('Bankdrücken (Langhantel)',4,6,8,120),ex('Lat Pulldown (Kabel)',3,8,10,90),
-      ex('Schrägbankdrücken (Maschine)',3,8,10,90),ex('Seated Row (Kabel)',3,10,12,60,'A'),
-      ex('Lateral Raise (Maschine)',3,12,15,60,'A'),ex('Bizeps-Curl (Langhantel)',2,8,10,60,'B'),
-      ex('Triceps Extension (Kabel)',2,10,12,60,'B')]},
+      ex('Schrägbankdrücken (Maschine)',3,8,10,90),ex('Seated Row (Kabel)',3,10,12,90),
+      ex('Lateral Raise (Maschine)',3,12,15,90),ex('Bizeps-Curl (Langhantel)',2,8,10,90),
+      ex('Triceps Extension (Kabel)',2,10,12,90)]},
     {id:'r_k2',name:'Unterkörper',ex:[
       ex('Squat (Maschine)',4,5,7,120),ex('Leg Press',3,10,12,90),
-      ex('Seated Leg Curl (Maschine)',4,10,12,60,'A'),ex('Leg Extension (Maschine)',3,12,15,60,'A'),
+      ex('Seated Leg Curl (Maschine)',4,10,12,90),ex('Leg Extension (Maschine)',3,12,15,90),
       ex('Wadenheben sitzend',4,10,15,45),ex('Reverse Crunch',3,12,15,45)]},
     {id:'r_k3',name:'Ganzkörper',ex:[
       ex('Bulgarian Split Squat',3,8,10,90),ex('Chest Press (Maschine)',3,8,12,90),
-      ex('Lat Pulldown (enger Griff)',3,10,12,90),ex('Reverse Fly (Maschine)',3,12,15,60,'A'),
-      ex('Seated Row (Kabel)',3,10,12,60,'A'),ex('Sit-up',3,12,15,45,'B'),
-      ex('Liegender Beinbeuger (Maschine)',3,10,12,60,'B')]},
+      ex('Lat Pulldown (enger Griff)',3,10,12,90),ex('Reverse Fly (Maschine)',3,12,15,90),
+      ex('Seated Row (Kabel)',3,10,12,90),ex('Sit-up',3,12,15,45),
+      ex('Liegender Beinbeuger (Maschine)',3,10,12,90)]},
     {id:'r_bonus',name:'Bonus: Schultern & Arme',ex:[
-      ex('Schrägbankdrücken (Maschine)',3,10,12,90),ex('Lateral Raise (Maschine)',3,12,15,60,'A'),
-      ex('Face Pulls',3,15,15,60,'A'),ex('Bizeps-Curl (Langhantel)',3,10,12,60,'B'),
-      ex('Triceps Extension (Kabel)',3,10,12,60,'B'),ex('Wadenheben sitzend',3,12,15,45)]}
+      ex('Schrägbankdrücken (Maschine)',3,10,12,90),ex('Lateral Raise (Maschine)',3,12,15,90),
+      ex('Face Pulls',3,15,15,90),ex('Bizeps-Curl (Langhantel)',3,10,12,90),
+      ex('Triceps Extension (Kabel)',3,10,12,90),ex('Wadenheben sitzend',3,12,15,45)]}
   ];
   const schedules={normal:{1:'r_k1',2:'',3:'r_k2',4:'',5:'r_k3',6:'r_bonus',0:''}};
   return {routines,schedules};
@@ -1060,13 +1062,21 @@ const PLAN_SWAPS={
   4:{r_k3:[['Russian Twist',{name:'Liegender Beinbeuger (Maschine)',sets:3,repMin:10,repMax:12,rest:60}],
            ['Chest Fly',{name:'Reverse Fly (Maschine)',sets:3,repMin:12,repMax:15,rest:60}],
            ['Leg Press',{name:'Bulgarian Split Squat',sets:3,repMin:8,repMax:10,rest:90}]]},
-  5:{r_k2:[['Squat (Langhantel)',{name:'Squat (Maschine)'}]]}
+  5:{r_k2:[['Squat (Langhantel)',{name:'Squat (Maschine)'}]]},
+  /* v6 (3.12.2026): Supersätze aus dem Standard-Plan, jede Übung Satz für Satz; Pause 60 → 90 s.
+     Nur wo Buchstabe und Pause noch dem Standard entsprechen (eigene Anpassungen bleiben). */
+  6:Object.fromEntries(Object.entries({
+    r_k1:[['Seated Row (Kabel)','A'],['Lateral Raise (Maschine)','A'],['Bizeps-Curl (Langhantel)','B'],['Triceps Extension (Kabel)','B']],
+    r_k2:[['Seated Leg Curl (Maschine)','A'],['Leg Extension (Maschine)','A']],
+    r_k3:[['Reverse Fly (Maschine)','A'],['Seated Row (Kabel)','A'],['Sit-up','B',45],['Liegender Beinbeuger (Maschine)','B']],
+    r_bonus:[['Lateral Raise (Maschine)','A'],['Face Pulls','A'],['Bizeps-Curl (Langhantel)','B'],['Triceps Extension (Kabel)','B']]
+  }).map(([rid,l])=>[rid,l.flatMap(([n,ss,rest=60])=>[[n,{ss:''},{ss}],...(rest===60?[[n,{rest:90},{ss:'',rest:60}]]:[])])]))
 };
 function migratePlan(st,fromVer){
   if((fromVer||0)>=3&&Array.isArray(st.routines)){
     for(let v=fromVer+1;v<=PLAN_VER;v++){const sw=PLAN_SWAPS[v];if(!sw)continue;
       Object.entries(sw).forEach(([rid,list])=>{const r=st.routines.find(x=>x.id===rid);if(!r||!Array.isArray(r.ex))return;
-        list.forEach(([from,to])=>{const e=r.ex.find(x=>x.name===from);if(e)Object.assign(e,to);});});}
+        list.forEach(([from,to,when])=>{const e=r.ex.find(x=>x.name===from);if(e&&(!when||Object.entries(when).every(([k,v])=>(e[k]||(k==='ss'?'':e[k]))===v)))Object.assign(e,to);});});}
     st.planVer=PLAN_VER;st.pt=Date.now();return;
   }
   const p=defaultPlan();
@@ -2048,10 +2058,10 @@ function goalInfo(ex){
   return {head,then,last};
 }
 function platesMini(w,i){
-  const r=plateCalc(w),H={25:28,20:26,15:23,10:20,5:15,2.5:12,1.25:10};
+  const bar=barOf(S.active&&S.active.exs[i]),r=plateCalc(w,bar),H={25:28,20:26,15:23,10:20,5:15,2.5:12,1.25:10};
   let x=12,rects='<rect class="br" x="0" y="12" width="130" height="4"/><rect class="br" x="4" y="8" width="5" height="12"/>';
   r.out.slice(0,12).forEach(p=>{const h=H[p]||12,wd=p>=15?9:p>=5?6:4;rects+=`<rect class="${p>=10?'pl':'pl2'}" x="${x}" y="${14-h/2}" width="${wd}" height="${h}"/>`;x+=wd+2;});
-  const txt=r.under?`Leichter als die Stange (${PL.bar} kg)`:!r.out.length?`Nur die Stange (${PL.bar} kg)`:`Je Seite ${r.out.map(fmtP).join(' + ')} · Stange ${PL.bar}`+(r.rest>0?` · Rest ${fmtP(r.rest)}`:'');
+  const txt=r.under?`Leichter als die Stange (${fmtP(bar)} kg)`:!r.out.length?`Nur die Stange (${fmtP(bar)} kg)`:`Je Seite ${r.out.map(fmtP).join(' + ')} · Stange ${fmtP(bar)}`+(r.rest>0?` · Rest ${fmtP(r.rest)}`:'');
   return `<button class="plates" id="tfpl" data-act="plates" data-i="${i}" aria-label="Scheibenrechner öffnen. ${esc(txt)}"><svg width="96" height="28" viewBox="0 0 130 28" aria-hidden="true">${rects}</svg><span class="mono">${esc(txt)}</span></button>`;
 }
 /* Design v3: RIR pro Satz (freiwillig). Gespeichert als optionales Feld rir: 1 = «0–1», 2 = «2», 3 = «3+» */
@@ -2394,12 +2404,15 @@ const rnd=(w,step)=>Math.round(w/step)*step;
 /* P5 – Scheiben */
 const fmtP=n=>String(Math.round(n*100)/100).replace('.',',');
 const PL_KEY='kraftwerk.plates',PL_ALL=[25,20,15,10,5,2.5,1.25];
-const PL={bar:20,plates:PL_ALL.slice()};
-try{const c=JSON.parse(LS.getItem(PL_KEY)||'{}');if([20,15,10].includes(c.bar))PL.bar=c.bar;if(Array.isArray(c.plates)){const p=c.plates.filter(x=>PL_ALL.includes(x));if(p.length)PL.plates=p;}}catch(e){}
+/* Stange pro Übung (Janis 2.12.: eine Stange wiegt 7,5 kg). PL.ex = {Übungs-key: kg}, nur lokal; ohne Eintrag gilt PL.bar */
+const PL_BARS=[20,15,10,7.5];
+const PL={bar:20,plates:PL_ALL.slice(),ex:{}};
+try{const c=JSON.parse(LS.getItem(PL_KEY)||'{}');if(PL_BARS.includes(c.bar))PL.bar=c.bar;if(c.ex&&typeof c.ex==='object')Object.keys(c.ex).forEach(k=>{if(PL_BARS.includes(c.ex[k]))PL.ex[k]=c.ex[k];});if(Array.isArray(c.plates)){const p=c.plates.filter(x=>PL_ALL.includes(x));if(p.length)PL.plates=p;}}catch(e){}
 const plSave=()=>{try{LS.setItem(PL_KEY,JSON.stringify(PL));}catch(e){}};
-function plateCalc(total){
-  let side=(total-PL.bar)/2;const out=[];
-  if(!(side>0))return {out,rest:Math.max(0,side),under:total<PL.bar};
+const barOf=ex=>ex&&PL_BARS.includes(PL.ex[ex.key])?PL.ex[ex.key]:PL.bar;
+function plateCalc(total,bar=PL.bar){
+  let side=(total-bar)/2;const out=[];
+  if(!(side>0))return {out,rest:Math.max(0,side),under:total<bar};
   [...PL.plates].sort((a,b)=>b-a).forEach(p=>{while(side>=p-1e-9){out.push(p);side-=p;}});
   return {out,rest:Math.round(side*1000)/1000,under:false};
 }
@@ -2407,12 +2420,12 @@ const PL_STYLE={25:['var(--fg)',100,'var(--bg)'],20:['var(--fg)',94,'var(--bg)']
 const PL_W={25:18,20:17,15:15,10:13,5:10,2.5:8,1.25:7};
 let PL_CUR={w:0,i:-1};
 function platesHtml(){
-  const w=PL_CUR.w,r=plateCalc(w);
+  const bar=barOf(S.active&&S.active.exs[PL_CUR.i]),w=PL_CUR.w,r=plateCalc(w,bar);
   const viz=`<div class="pbar" aria-hidden="true"><div class="sl"></div>${r.out.slice().reverse().map(p=>{const st=PL_STYLE[p];return `<div class="pl" style="width:${PL_W[p]}px;height:${st[1]}%;background:${st[0]};color:${st[2]}">${p>=10?`<span>${fmtP(p)}</span>`:''}</div>`;}).join('')}<div class="col"></div></div>`;
   let txt;
   if(!(w>0))txt='Gib ein Gewicht ein.';
-  else if(r.under)txt=`Weniger als die Stange (${PL.bar} kg).`;
-  else if(!r.out.length)txt=`Nur die Stange (${PL.bar} kg).`;
+  else if(r.under)txt=`Weniger als die Stange (${fmtP(bar)} kg).`;
+  else if(!r.out.length)txt=`Nur die Stange (${fmtP(bar)} kg).`;
   else txt=`Pro Seite: <b>${r.out.map(fmtP).join(' + ')} kg</b>`+(r.rest>0?`<div class="small" style="color:var(--bad-t);margin-top:4px">Rest ${fmtP(r.rest)} kg pro Seite geht mit deinen Scheiben nicht auf.</div>`:'');
   return viz+`<div style="margin-bottom:14px">${txt}</div>`;
 }
@@ -2424,7 +2437,7 @@ function openPlates(){
     ${ws.length>1?`<div class="plchips" role="group" aria-label="Gewichte aus diesem Training">${ws.map(x=>`<button data-act="plpick" data-w="${x}" class="${x===PL_CUR.w?'on':''}">${fmtN(x)} kg</button>`).join('')}</div>`:''}
     <div id="plout">${platesHtml()}</div>
     <div class="t" style="font-weight:600;margin-bottom:6px">Stange</div>
-    <div class="seg" role="group" aria-label="Stangengewicht">${[20,15,10].map(b=>`<button class="${PL.bar===b?'on':''}" data-act="plbar" data-b="${b}">${b} kg</button>`).join('')}</div>
+    <div class="seg" role="group" aria-label="Stangengewicht" style="grid-template-columns:repeat(4,1fr)">${PL_BARS.map(b=>`<button class="${barOf(ex)===b?'on':''}" data-act="plbar" data-b="${b}">${fmtP(b)} kg</button>`).join('')}</div>
     <div class="t" style="font-weight:600;margin-bottom:6px">Vorhandene Scheiben</div>
     <div class="plchips" role="group" aria-label="Vorhandene Scheiben">${PL_ALL.map(p=>`<button class="${PL.plates.includes(p)?'on':''}" data-act="plplate" data-p="${p}" aria-pressed="${PL.plates.includes(p)}">${fmtP(p)}</button>`).join('')}</div>
     <div class="btnrow"><button class="btn" data-act="closesheet">Fertig</button></div>`);
@@ -2432,7 +2445,8 @@ function openPlates(){
 const plRefresh=()=>{const o=$('#plout');if(o)o.innerHTML=platesHtml();document.querySelectorAll('[data-act=plpick]').forEach(b=>b.classList.toggle('on',+b.dataset.w===PL_CUR.w));};
 ACT.plates=b=>{const i=+b.dataset.i,ex=S.active&&S.active.exs[i];PL_CUR={w:ex?topW(ex):0,i};openPlates();};
 ACT.plpick=b=>{PL_CUR.w=+b.dataset.w;const inp=$('#plw');if(inp)inp.value=fmtN(PL_CUR.w);plRefresh();};
-ACT.plbar=b=>{PL.bar=+b.dataset.b;plSave();b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));plRefresh();};
+ACT.plbar=b=>{const v=+b.dataset.b,ex=S.active&&S.active.exs[PL_CUR.i];if(ex)PL.ex[ex.key]=v;else PL.bar=v;plSave();b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));plRefresh();
+  if(ex)renderWorkout();};
 ACT.plplate=b=>{const p=+b.dataset.p,has=PL.plates.includes(p);if(has&&PL.plates.length===1)return;PL.plates=has?PL.plates.filter(x=>x!==p):[...PL.plates,p];plSave();b.classList.toggle('on',!has);b.setAttribute('aria-pressed',!has);plRefresh();};
 document.addEventListener('input',e=>{if(e.target.id==='plw'){PL_CUR.w=num(e.target.value);plRefresh();}});
 
@@ -2451,7 +2465,7 @@ function warmupSets(ex){
   const W=topW(ex);if(!(W>0))return [];
   const out=[];let prev=0;
   if(isBarbell(ex)){
-    const bar=PL.bar;if(W<=bar)return [];
+    const bar=barOf(ex);if(W<=bar)return [];
     if(betaOn('wuauto')){const w0=rnd(W*.4,2.5);if(w0<=bar){out.push({w:bar,r:10,t:'Leere Stange'});prev=bar;}}
     else{out.push({w:bar,r:10,t:'Leere Stange'});prev=bar;}
     wuPct(true).forEach(([p,r])=>{const w=rnd(W*p,2.5);if(w>prev&&w<W){out.push({w,r,t:Math.round(p*100)+' %'});prev=w;}});
