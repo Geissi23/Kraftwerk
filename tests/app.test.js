@@ -212,6 +212,8 @@ async function runDevice(browserType, bname, devName, scheme) {
       return c.ex[ex.key] === 7.5 && c.bar === 20 && barOf(ex) === 7.5 && barOf(other) === 20 && /Pro Seite: <b>10 kg/.test(document.querySelector('#plout').innerHTML) && (!document.querySelector('#tfpl') || /Stange 7,5/.test(document.querySelector('#tfpl').textContent)); }, st.i), label + ': Stange 7,5 kg gilt nur für diese Übung und rechnet richtig');
     await p.evaluate(o => { const ex = S.active.exs[o.i]; delete PL.ex[ex.key]; plSave(); closeSheet(); ex.rows.forEach((r, k) => { r.w = o.keep[k]; }); renderWorkout(); persist(); }, st); await p.waitForTimeout(150);
   }
+  // Blätter dürfen nicht seitlich scrollen (langer Titel «Scheibenrechner» auf dem SE)
+  ok(await p.evaluate(() => { PL_CUR = { w: 60, i: 0 }; openPlates(); const sh = document.querySelector('#sheet'), r = sh.scrollWidth <= sh.clientWidth + 1; closeSheet(); return r; }), label + ': Scheibenrechner-Blatt ohne seitliches Scrollen');
   // Neu im Test «Aufwärmen bereit»: Vorschlagszeile bei der ersten schweren Übung, Haken speichert alle (zählen nicht)
   if (await p.evaluate(() => (window.__BETA0 || []).some(b => b.id === 'wuauto'))) {
     const calc = await p.evaluate(() => { const mk = (key, w) => ({ key, name: key, rows: [{ w, r: 8 }] }); const f = (key, w) => warmupSets(mk(key, w)).map(x => x.w + 'x' + x.r).join(',');
