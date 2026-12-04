@@ -111,6 +111,46 @@ Ausgelagert am 27.11.2026 (Einrichtung neue Arbeitsweise). Nur zum Nachschlagen;
   PR #22 (Tafel) + PR #23 (alle Screens). Details im Tagesprotokoll 26.11. Feinschliff nur noch nach Janis' Rückmeldung vom iPhone.
 - App-Notizen (`jarvisNotes` im privaten Repo): 2 Notizen vom 25.11. (im Training) → beide erledigt in PR #22. Zuletzt gelesen: 27.11.2026 08:35 (keine neuen).
 
+## Tagesprotokolle 1.12.2026
+
+### Di 1.12.2026 – Arbeits-Lauf 18:34 (kurz)
+
+- Nichts Sinnvolles zu tun: kein neues Training, keine neuen App-Notizen, keine PR-Kommentare, CI grün. #45 live Mi 13:34, #46 danach.
+  Bewusst nichts Neues gebaut (Neuerungen-Stopp, Tempo an Gym-Tage koppeln). Kein Push.
+- Sync-Wächter: Garmin-Sync heute noch nicht gelaufen (GitHub verschiebt den Zeitplan um Stunden; ein Lauf 30.11. 19:44 UTC brach ohne
+  Schritte ab – Runner-Problem, nicht das Skript). Fehlt `garmin.json` von heute auch am Mi 08:34 noch → Push an Janis.
+- Kritischer Blick (Notiz-Text): «Mo, Mi, Fr» steht auf `main` noch drin; korrigiert ist es nur in #45 → live Mi mit #45.
+
+### Di 1.12.2026 – Arbeits-Lauf 13:34
+
+- **Live:** #43 Körper-Rhythmus (Frist abgelaufen, kein Einwand, CI grün, Pages veröffentlicht).
+- #45 Coach-Karte: `main` hineingeführt, Tests grün → **Vorschau** (Label). Live Mi 2.12. 13:34 ohne Einwand.
+- **PR #46** Wasser entfernen: Karte «Eiweiss heute» ohne Wasser-Balken/-Knopf/-Feld, alte Wasser-Werte bleiben (Test dafür).
+  Klein, kein Review-Agent; wartet wegen Neuerungen-Stopp und einer Vorschau auf #45.
+- Daueraufgaben: kein neues Training seit 25.11. (Sync 30.11. 12:35), keine neuen App-Notizen, Garmin-Sync von heute steht noch aus.
+  `coach.json` unverändert (Tagesbotschaft 1.12. passt).
+- Push: #43 live + #45 zum Ausprobieren.
+- Kritischer Blick (Eiweiss-Karte): nach dem Entfernen von Wasser stand «Eiweiss heute» über einem Balken «Eiweiss» – doppelt. Erst im
+  Screenshot gesehen; Balken heisst jetzt «Bisher». Beim Entfernen immer prüfen, was übrig bleibt, nicht nur was weg ist.
+
+### Di 1.12.2026 – Arbeits-Lauf 08:34 (Monats-Check November)
+
+- **Monats-Check November** (Zahlen nur privat in `coach.json`): Trainings weit unter dem Ziel, eine Lücke von drei Wochen in der
+  Monatsmitte. Kraft: Beine nach der Pause unter dem Septemberstand, Rudern auf Bestwert, Schulterdrücken war im Oktober ein Plateau
+  (Übung nicht mehr im Plan), Schrägbank seit Oktober flach. Körpergewicht: nur ein Eintrag → kein Trend (#43 fragt ab heute wöchentlich).
+  Erholung: HRV ausgeglichen, Schlaf im Schnitt eher kurz, Uhr seit 28.11. nachts nicht getragen. Nutzung: Eiweiss, Körpermasse und
+  👍/👎 bisher nie, Notizen ja.
+  **Plan Vorher → Nachher: keine Änderung** (OK/UK/GK, Wdh-Bereiche bleiben). Begründung: zu wenige Trainings für eine Plateau-Aussage;
+  der Hebel ist Regelmässigkeit (P13). Nächster Plan-Check nach 4 Wochen mit ≥ 2 Trainings pro Woche.
+- Coach: `coach.json` – Tagesbotschaft 1.12. (Ganzkörper heute/morgen, gestern kein Training) + Nachricht «Rückblick November».
+- Wissensbasis: Preprint zu Frequenz (betrifft P2) notiert, erst nach Veröffentlichung übernehmen.
+- Cockpit: Muskel-Datensatz neu (8-Wochen-Fenster verschoben), übrige nur Zeitstempel; veraltete Angabe «Mo, Mi, Fr» korrigiert.
+- Daueraufgaben: Jarvis-Sync 30.11. 12:35, kein neues Training seit 25.11.; keine neuen App-Notizen; Garmin-Sync 30.11. ok
+  (heute steht noch aus). Daten aufräumen: nichts.
+- Kein Code: #43 geht um 13:34 live, Wasser entfernen baue ich danach auf dem neuen `main` (gleiche Karte, sonst Konflikte). Kein Push.
+- Kritischer Blick (Cockpit): die Zeile «gleiche Prüfsumme → nur Zeitstempel» von gestern stimmt nur, solange kein Datum im Spiel ist –
+  der Muskel-Datensatz hängt am heutigen Datum und war darum still veraltet. Immer neu erzeugen und vergleichen, nie annehmen.
+
 ## Tagesprotokolle 28.11.–30.11.2026
 
 ### Mo 30.11.2026 – Arbeits-Lauf 18:34

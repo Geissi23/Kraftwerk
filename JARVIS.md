@@ -134,8 +134,7 @@ Bei jedem Lauf aktualisieren: `node jarvis/cockpit.js <kraftwerk-daten.json> ind
      Offen danach: (a) Tagesform im Training (schlechter Schlaf → 1 Satz weniger), (c) Plan-Vorschläge mit «Übernehmen».
   0b. **Körper-Funktionen** (Go 29.11., siehe Eingang): «Was ist dran», Gewicht wöchentlich, Körpermasse monatlich, Wasser entfernen.
      Gewicht wöchentlich + Körpermasse monatlich: PR #43 **live seit Di 1.12. 13:35**.
-     Wasser entfernen: **PR #46 https://github.com/Geissi23/Kraftwerk/pull/46** (Daten bleiben) **in der Vorschau seit Do 3.12. 08:45**
-     → live Fr 4.12. 08:34 ohne Einwand.
+     Wasser entfernen: PR #46 (Daten bleiben) **live seit Fr 4.12. 08:35** → Körper-Funktionen bis auf «Was ist dran» erledigt.
      Monats-Check mit Kraft + Gewicht deuten: erstmals 1.12. erledigt (Gewicht ohne Trend, nur ein Eintrag).
   1. **Design v3 Etappe 2 Rest** (Go 26.11.): Aufwärm-Markierung als Datenfeld → PR #39 fertig (Review-Agent, Tests grün).
      Aufwärm-Vorschläge 40/60/80 % hinter «Neu im Test» → PR #40 fertig (auf #39 gestapelt, Review-Agent, Tests grün).
@@ -177,7 +176,6 @@ Bei jedem Lauf aktualisieren: `node jarvis/cockpit.js <kraftwerk-daten.json> ind
 
 ## Offene Fragen (Standard gilt ohne Antwort)
 
-- **Wasser entfernen** (PR #46, Vorschau seit 3.12. 08:45): **ohne Einwand live am Fr 4.12. 08:34.**
 - «Neu im Test» Aufwärmen bereit + Coach im Training (live seit 30.11.) → Push «behalten oder weg» am Mo 14.12., Standard behalten.
 - **29.11. Janis: «Wie ist es mit den Trainingstipps – werden die Trainings angepasst, wo bringt es am meisten?»** → im Chat beantwortet.
   Vorschläge (Standard + Frist Mo 30.11. 18:34): (a) Coach passt den Plan selbst an statt nur Tipps zu geben, auf 3 Ebenen: pro
@@ -193,6 +191,17 @@ Bei jedem Lauf aktualisieren: `node jarvis/cockpit.js <kraftwerk-daten.json> ind
 ## Tagesprotokoll
 
 Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
+
+### Fr 4.12.2026 – Arbeits-Lauf 08:34
+
+- **Live: PR #46 https://github.com/Geissi23/Kraftwerk/pull/46** Wasser aus der Eiweiss-Karte (Frist abgelaufen, kein Einwand, CI grün,
+  Pages veröffentlicht; alte Wasser-Werte bleiben gespeichert). Vorschau auf `main` zurückgesetzt. Rückgängig: PR #46 zurücksetzen.
+- Keine neuen App-Notizen, kein neues Training seit 2.12., keine PR-Kommentare. Garmin-Sync 4.12. ok.
+- Erholung: HRV ausgeglichen, Schlaf ok, Ruhepuls wieder normal → «normal». Heute Unterkörper (erstes Training mit Plan v6).
+- Coach: `coach.json` – Tagesbotschaft 4.12. (Unterkörper, Gewichte vom letzten Mal) + Nachricht «Wasser ist raus».
+- Cockpit: alle vier Datensätze neu erzeugt und verglichen – identisch → nur Zeitstempel.
+- Kritischer Blick (Eiweiss-Karte nach #46): Code sauber, nur ungenutzte Wasser-Farbe im CSS übrig – harmlos, beim nächsten
+  Eiweiss-PR mit entfernen. Eiweiss-Nutzung selbst erst am 14.12. bewerten.
 
 ### Do 3.12.2026 – Arbeits-Lauf 18:34
 
@@ -255,44 +264,6 @@ Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 - Kritischer Blick (Coach): Seit 30.11. schreibe ich täglich `coach.json`, aber ohne #45 sieht Janis davon nichts – der Coach ist im
   Moment Papier (gleicher Fehler wie die Wochenpläne bis 30.11.). Darum die Frage im Push statt still warten.
 
-### Di 1.12.2026 – Arbeits-Lauf 18:34 (kurz)
-
-- Nichts Sinnvolles zu tun: kein neues Training, keine neuen App-Notizen, keine PR-Kommentare, CI grün. #45 live Mi 13:34, #46 danach.
-  Bewusst nichts Neues gebaut (Neuerungen-Stopp, Tempo an Gym-Tage koppeln). Kein Push.
-- Sync-Wächter: Garmin-Sync heute noch nicht gelaufen (GitHub verschiebt den Zeitplan um Stunden; ein Lauf 30.11. 19:44 UTC brach ohne
-  Schritte ab – Runner-Problem, nicht das Skript). Fehlt `garmin.json` von heute auch am Mi 08:34 noch → Push an Janis.
-- Kritischer Blick (Notiz-Text): «Mo, Mi, Fr» steht auf `main` noch drin; korrigiert ist es nur in #45 → live Mi mit #45.
-
-### Di 1.12.2026 – Arbeits-Lauf 13:34
-
-- **Live:** #43 Körper-Rhythmus (Frist abgelaufen, kein Einwand, CI grün, Pages veröffentlicht).
-- #45 Coach-Karte: `main` hineingeführt, Tests grün → **Vorschau** (Label). Live Mi 2.12. 13:34 ohne Einwand.
-- **PR #46** Wasser entfernen: Karte «Eiweiss heute» ohne Wasser-Balken/-Knopf/-Feld, alte Wasser-Werte bleiben (Test dafür).
-  Klein, kein Review-Agent; wartet wegen Neuerungen-Stopp und einer Vorschau auf #45.
-- Daueraufgaben: kein neues Training seit 25.11. (Sync 30.11. 12:35), keine neuen App-Notizen, Garmin-Sync von heute steht noch aus.
-  `coach.json` unverändert (Tagesbotschaft 1.12. passt).
-- Push: #43 live + #45 zum Ausprobieren.
-- Kritischer Blick (Eiweiss-Karte): nach dem Entfernen von Wasser stand «Eiweiss heute» über einem Balken «Eiweiss» – doppelt. Erst im
-  Screenshot gesehen; Balken heisst jetzt «Bisher». Beim Entfernen immer prüfen, was übrig bleibt, nicht nur was weg ist.
-
-### Di 1.12.2026 – Arbeits-Lauf 08:34 (Monats-Check November)
-
-- **Monats-Check November** (Zahlen nur privat in `coach.json`): Trainings weit unter dem Ziel, eine Lücke von drei Wochen in der
-  Monatsmitte. Kraft: Beine nach der Pause unter dem Septemberstand, Rudern auf Bestwert, Schulterdrücken war im Oktober ein Plateau
-  (Übung nicht mehr im Plan), Schrägbank seit Oktober flach. Körpergewicht: nur ein Eintrag → kein Trend (#43 fragt ab heute wöchentlich).
-  Erholung: HRV ausgeglichen, Schlaf im Schnitt eher kurz, Uhr seit 28.11. nachts nicht getragen. Nutzung: Eiweiss, Körpermasse und
-  👍/👎 bisher nie, Notizen ja.
-  **Plan Vorher → Nachher: keine Änderung** (OK/UK/GK, Wdh-Bereiche bleiben). Begründung: zu wenige Trainings für eine Plateau-Aussage;
-  der Hebel ist Regelmässigkeit (P13). Nächster Plan-Check nach 4 Wochen mit ≥ 2 Trainings pro Woche.
-- Coach: `coach.json` – Tagesbotschaft 1.12. (Ganzkörper heute/morgen, gestern kein Training) + Nachricht «Rückblick November».
-- Wissensbasis: Preprint zu Frequenz (betrifft P2) notiert, erst nach Veröffentlichung übernehmen.
-- Cockpit: Muskel-Datensatz neu (8-Wochen-Fenster verschoben), übrige nur Zeitstempel; veraltete Angabe «Mo, Mi, Fr» korrigiert.
-- Daueraufgaben: Jarvis-Sync 30.11. 12:35, kein neues Training seit 25.11.; keine neuen App-Notizen; Garmin-Sync 30.11. ok
-  (heute steht noch aus). Daten aufräumen: nichts.
-- Kein Code: #43 geht um 13:34 live, Wasser entfernen baue ich danach auf dem neuen `main` (gleiche Karte, sonst Konflikte). Kein Push.
-- Kritischer Blick (Cockpit): die Zeile «gleiche Prüfsumme → nur Zeitstempel» von gestern stimmt nur, solange kein Datum im Spiel ist –
-  der Muskel-Datensatz hängt am heutigen Datum und war darum still veraltet. Immer neu erzeugen und vergleichen, nie annehmen.
-
 ## Backlog
 
 - [ ] Rest von Design v3 Etappe 2 (siehe Roadmap «Jetzt»).
@@ -300,6 +271,10 @@ Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 - [ ] Verwaister Branch `jarvis/ci-test-probe` auf GitHub (Löschen über den Proxy nicht möglich) – Janis kann ihn bei Gelegenheit löschen.
 
 ## Log (ältere Einträge im Archiv)
+
+- 2026-12-04 (Arbeits-Lauf 08:34): PR #46 live (Wasser weg), Vorschau zurückgesetzt, `coach.json`, Cockpit-Zeitstempel. Push.
+- 2026-12-04 (selbstkritisch): Der Code-Klon stand wieder auf losgelöstem HEAD (Vorschau-Commit) – die Regel «zu Beginn
+  `checkout -B main origin/main`» gilt für beide Repos und gehört in den ersten Befehl, nicht in den zweiten.
 
 - 2026-12-03 (Arbeits-Lauf 18:34): PR #51 live (Supersätze raus), #46 nachgezogen, `coach.json`. Push.
 - 2026-12-03 (selbstkritisch, 18:34): Die Supersatz-Frage hat zwei Meldungen gebraucht – beim ersten Mal hätte ich fragen statt beschriften sollen.
