@@ -134,7 +134,9 @@ Bei jedem Lauf aktualisieren: `node jarvis/cockpit.js <kraftwerk-daten.json> ind
      Offen danach: (a) Tagesform im Training (schlechter Schlaf → 1 Satz weniger), (c) Plan-Vorschläge mit «Übernehmen».
   0b. **Körper-Funktionen** (Go 29.11., siehe Eingang): «Was ist dran», Gewicht wöchentlich, Körpermasse monatlich, Wasser entfernen.
      Gewicht wöchentlich + Körpermasse monatlich: PR #43 **live seit Di 1.12. 13:35**.
-     Wasser entfernen: PR #46 (Daten bleiben) **live seit Fr 4.12. 08:35** → Körper-Funktionen bis auf «Was ist dran» erledigt.
+     Wasser entfernen: PR #46 (Daten bleiben) **live seit Fr 4.12. 08:35**.
+     «Was ist dran»: geprüft 4.12. 13:34 – `nextRoutine()` wählt schon das Kern-Training, das am längsten fehlt (plus Ganzkörper bei
+     seltenem Training, PR #42); bei 3 Kern-Trainings deckt das die Muskel-Balance → **kein Bau nötig, Körper-Funktionen erledigt.**
      Monats-Check mit Kraft + Gewicht deuten: erstmals 1.12. erledigt (Gewicht ohne Trend, nur ein Eintrag).
   1. **Design v3 Etappe 2 Rest** (Go 26.11.): Aufwärm-Markierung als Datenfeld → PR #39 fertig (Review-Agent, Tests grün).
      Aufwärm-Vorschläge 40/60/80 % hinter «Neu im Test» → PR #40 fertig (auf #39 gestapelt, Review-Agent, Tests grün).
@@ -191,6 +193,13 @@ Bei jedem Lauf aktualisieren: `node jarvis/cockpit.js <kraftwerk-daten.json> ind
 ## Tagesprotokoll
 
 Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
+
+### Fr 4.12.2026 – Arbeits-Lauf 13:34
+
+- Keine neuen App-Notizen, kein neues Training seit 2.12. (Unterkörper heute noch offen), keine offenen PRs/Kommentare, CI und Pages grün.
+- Roadmap 0b «Was ist dran» geprüft: steckt schon in `nextRoutine()` (längste Lücke zuerst) → als erledigt markiert, kein PR.
+- `coach.json` 4.12. passt, Cockpit heute schon aktualisiert. Bewusst nichts Neues gebaut: Janis trainiert heute zum ersten Mal mit
+  Plan v6 und Pause unten – erst seine Rückmeldung abwarten. Kein Push.
 
 ### Fr 4.12.2026 – Arbeits-Lauf 08:34
 
@@ -271,6 +280,10 @@ Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 - [ ] Verwaister Branch `jarvis/ci-test-probe` auf GitHub (Löschen über den Proxy nicht möglich) – Janis kann ihn bei Gelegenheit löschen.
 
 ## Log (ältere Einträge im Archiv)
+
+- 2026-12-04 (Arbeits-Lauf 13:34, kurz): nichts Neues; «Was ist dran» war schon gebaut → Roadmap bereinigt. Kein Push.
+- 2026-12-04 (selbstkritisch, 13:34): «Was ist dran» stand fünf Tage als offen auf der Roadmap, obwohl die Logik längst existierte –
+  vor dem Eintragen einer Aufgabe kurz im Code nachsehen.
 
 - 2026-12-04 (Arbeits-Lauf 08:34): PR #46 live (Wasser weg), Vorschau zurückgesetzt, `coach.json`, Cockpit-Zeitstempel. Push.
 - 2026-12-04 (selbstkritisch): Der Code-Klon stand wieder auf losgelöstem HEAD (Vorschau-Commit) – die Regel «zu Beginn
