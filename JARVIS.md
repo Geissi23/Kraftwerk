@@ -281,6 +281,8 @@ Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
 ## Log (ältere Einträge im Archiv)
 
+- 2026-12-04 (Arbeits-Lauf 18:34, kurz): kein Training/Sync seit 2.12., keine Notizen, PRs oder Kommentare, CI/Pages grün,
+  Garmin-Sync ok (keine Aktivität heute), `coach.json` gilt. Unterkörper offen → Plan v6 erst nach dem nächsten Training bewerten. Kein Push.
 - 2026-12-04 (Arbeits-Lauf 13:34, kurz): nichts Neues; «Was ist dran» war schon gebaut → Roadmap bereinigt. Kein Push.
 - 2026-12-04 (selbstkritisch, 13:34): «Was ist dran» stand fünf Tage als offen auf der Roadmap, obwohl die Logik längst existierte –
   vor dem Eintragen einer Aufgabe kurz im Code nachsehen.
