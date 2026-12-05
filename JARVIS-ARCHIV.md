@@ -111,6 +111,40 @@ Ausgelagert am 27.11.2026 (Einrichtung neue Arbeitsweise). Nur zum Nachschlagen;
   PR #22 (Tafel) + PR #23 (alle Screens). Details im Tagesprotokoll 26.11. Feinschliff nur noch nach Janis' Rückmeldung vom iPhone.
 - App-Notizen (`jarvisNotes` im privaten Repo): 2 Notizen vom 25.11. (im Training) → beide erledigt in PR #22. Zuletzt gelesen: 27.11.2026 08:35 (keine neuen).
 
+## Tagesprotokolle 3.12.2026
+
+### Do 3.12.2026 – Arbeits-Lauf 18:34
+
+- **Live: PR #51 https://github.com/Geissi23/Kraftwerk/pull/51** Plan v6 ohne Supersätze, Pause 90 s (Frist abgelaufen, kein Einwand,
+  CI grün, Pages veröffentlicht). **Testen:** Fr Training – Seated Row Satz für Satz. Rückgängig: PR #51 zurücksetzen.
+- PR #46 (Wasser) auf neues `main` nachgezogen → live Fr 08:34.
+- Keine neuen App-Notizen, kein neues Training, keine PR-Kommentare. `coach.json`: Nachricht «Keine Supersätze mehr».
+- Kritischer Blick (Plan-Editor Supersatz): bleibt, Standard ändert sich nur; nach dem Fr-Training prüfen, ob die 90-s-Pause das Training spürbar verlängert.
+
+### Do 3.12.2026 – Arbeits-Lauf 13:34
+
+- Keine neuen App-Notizen, kein neues Training seit 2.12., keine PR-Kommentare. Garmin-Sync 3.12. ok (zweimal gelaufen).
+- **PR #51** Supersätze aus dem Standard-Plan vorbereitet (Plan v6, Pause 60 → 90 s, nur wo noch Standard; Test mit eigenen
+  Anpassungen, lokal am echten Plan nur gelesen geprüft). Merge im Lauf 18:34, wenn bis dahin kein Einwand (Frist der offenen Frage).
+- `coach.json` unverändert (Tagesbotschaft 3.12. passt); Supersatz-Änderung erst nach dem Merge erklären. Kein Push.
+- Kritischer Blick (Supersatz-Funktion im Editor): bleibt – wer Supersätze will, setzt Buchstaben selbst; nur der Standard ändert sich.
+
+### Do 3.12.2026 – Arbeits-Lauf 08:34
+
+- Training 2.12. (Oberkörper) gespeichert und synchronisiert, 👍 zu «Aufwärmen bereit» und «Coach». Neuerungen-Stopp damit erfüllt.
+- **Live: PR #45** Coach-Karte + Coach-Seite (main nachgezogen, CI grün, Pages veröffentlicht). **Testen:** Übersicht › Coach-Karte.
+- **Live: PR #49 https://github.com/Geissi23/Kraftwerk/pull/49** Scheibenrechner: Stange 7,5 kg, Wahl pro Übung (nur lokal, kein neues
+  Datenfeld), Aufwärmsätze rechnen mit der Stange der Übung. Aus der 5. Notiz vom 2.12. (im Lauf 18:34 noch nicht synchronisiert).
+- **Live: PR #50** (Bugfix, beim Prüfen von #49 gefunden): Titel «Scheibenrechner» auf dem SE breiter als das Blatt → Blatt scrollte
+  seitlich (auch vorher auf `main`). 28 px bis 360 px Breite, Test schlägt auf dem alten Stand fehl.
+- **Vorschau: PR #46** Wasser entfernen → live Fr 08:34 ohne Einwand.
+- Supersätze: Frist heute 18:34 bleibt (Standard: aus dem Plan nehmen, live vor dem nächsten Training am Fr).
+- Coach: `coach.json` – Tagesbotschaft 3.12. (Ruhetag, Fr Unterkörper), Lob zum Training, Antwort Stange 7,5 kg (erst nach dem Merge).
+- Erholung: Ruhepuls leicht höher, Body Battery hat sich über Nacht kaum aufgeladen → Ruhetag passt, Fr «normal».
+- Cockpit: alle vier Datensätze neu (neues Training), alte Assets gelöscht.
+- Kritischer Blick (Scheibenrechner, genutzt im Training 2.12.): behalten; feste Stange für alle Übungen passte nicht zur Curl-Stange,
+  und das Blatt war auf dem SE seitlich verschiebbar – beides seit dem ersten Einbau unbemerkt.
+
 ## Tagesprotokolle 2.12.2026
 
 ### Mi 2.12.2026 – Arbeits-Lauf 18:34

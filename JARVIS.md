@@ -131,6 +131,7 @@ Bei jedem Lauf aktualisieren: `node jarvis/cockpit.js <kraftwerk-daten.json> ind
      Coach-Karte Übersicht + Coach-Seite (lesen `coach.json`, Schalter «Coach»): **PR #45 live seit Do 3.12. 08:45**
      (Neuerungen-Stopp erfüllt: erstes Training mit den Neuheiten am 2.12., 👍 zu Aufwärmen bereit und Coach).
      Ab jetzt `coach.json` in jedem Lauf pflegen: `heute` gilt nur am Tag von `stand`, `nachrichten` neueste zuerst (art: plan/antwort/lob/tipp/technik/erholung).
+     **Regel (5.12.):** Training in `heute` immer gleich wie die App (`nextWhy()`/`nextRoutine()`: unter ~2,25 Trainings/Woche Ganzkörper) – vorher nachrechnen.
      Offen danach: (a) Tagesform im Training (schlechter Schlaf → 1 Satz weniger), (c) Plan-Vorschläge mit «Übernehmen».
   0b. **Körper-Funktionen** (Go 29.11., siehe Eingang): «Was ist dran», Gewicht wöchentlich, Körpermasse monatlich, Wasser entfernen.
      Gewicht wöchentlich + Körpermasse monatlich: PR #43 **live seit Di 1.12. 13:35**.
@@ -194,6 +195,16 @@ Bei jedem Lauf aktualisieren: `node jarvis/cockpit.js <kraftwerk-daten.json> ind
 
 Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
+### Sa 5.12.2026 – Arbeits-Lauf 18:34
+
+- Neues Training heute 13:32 (Ganzkörper, synchronisiert 14:26). Plan v6 im Gym bestätigt: Seated Row Satz für Satz, 90 s Pause, kein Sprung.
+  2 von 7 Übungen ausgelassen (Reverse Fly, Beinbeuger) – einmalig, beobachten. Keine neuen Notizen/👍👎, keine PRs/Kommentare, Pages grün.
+- **Fehler gefunden:** `coach.json` empfahl seit 4.12. Unterkörper, die App («Was ist dran», Split nach Häufigkeit #42) aber Ganzkörper –
+  Janis folgte der App. `coach.json` korrigiert (heute erledigt, Mo wieder Ganzkörper), Nachricht mit Erklärung + Lob. Regel unter Roadmap 0 ergänzt.
+- Erholung: HRV ausgeglichen, Schlaf der letzten Nacht noch nicht synchronisiert → «normal». Cockpit: morgen im ersten Lauf (neues Training).
+- Kritischer Blick (Plan v6 ohne Supersätze): Ziel erfüllt; Dauer mit 5 Übungen knapp unter 1 h – falls Ganzkörper wiederholt gekürzt wird,
+  im Wochenplan Mo 7 → 6 Übungen erwägen. Kein Push.
+
 ### Sa 5.12.2026 – Arbeits-Lauf 13:34 (kurz)
 
 - Sync-Wächter: Jarvis-Sync heute 13:24 ok – App geöffnet, Plan v6 auf dem Gerät sauber migriert (keine Supersätze, Pause 90 s,
@@ -226,38 +237,6 @@ Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 - Kritischer Blick (Eiweiss-Karte nach #46): Code sauber, nur ungenutzte Wasser-Farbe im CSS übrig – harmlos, beim nächsten
   Eiweiss-PR mit entfernen. Eiweiss-Nutzung selbst erst am 14.12. bewerten.
 
-### Do 3.12.2026 – Arbeits-Lauf 18:34
-
-- **Live: PR #51 https://github.com/Geissi23/Kraftwerk/pull/51** Plan v6 ohne Supersätze, Pause 90 s (Frist abgelaufen, kein Einwand,
-  CI grün, Pages veröffentlicht). **Testen:** Fr Training – Seated Row Satz für Satz. Rückgängig: PR #51 zurücksetzen.
-- PR #46 (Wasser) auf neues `main` nachgezogen → live Fr 08:34.
-- Keine neuen App-Notizen, kein neues Training, keine PR-Kommentare. `coach.json`: Nachricht «Keine Supersätze mehr».
-- Kritischer Blick (Plan-Editor Supersatz): bleibt, Standard ändert sich nur; nach dem Fr-Training prüfen, ob die 90-s-Pause das Training spürbar verlängert.
-
-### Do 3.12.2026 – Arbeits-Lauf 13:34
-
-- Keine neuen App-Notizen, kein neues Training seit 2.12., keine PR-Kommentare. Garmin-Sync 3.12. ok (zweimal gelaufen).
-- **PR #51** Supersätze aus dem Standard-Plan vorbereitet (Plan v6, Pause 60 → 90 s, nur wo noch Standard; Test mit eigenen
-  Anpassungen, lokal am echten Plan nur gelesen geprüft). Merge im Lauf 18:34, wenn bis dahin kein Einwand (Frist der offenen Frage).
-- `coach.json` unverändert (Tagesbotschaft 3.12. passt); Supersatz-Änderung erst nach dem Merge erklären. Kein Push.
-- Kritischer Blick (Supersatz-Funktion im Editor): bleibt – wer Supersätze will, setzt Buchstaben selbst; nur der Standard ändert sich.
-
-### Do 3.12.2026 – Arbeits-Lauf 08:34
-
-- Training 2.12. (Oberkörper) gespeichert und synchronisiert, 👍 zu «Aufwärmen bereit» und «Coach». Neuerungen-Stopp damit erfüllt.
-- **Live: PR #45** Coach-Karte + Coach-Seite (main nachgezogen, CI grün, Pages veröffentlicht). **Testen:** Übersicht › Coach-Karte.
-- **Live: PR #49 https://github.com/Geissi23/Kraftwerk/pull/49** Scheibenrechner: Stange 7,5 kg, Wahl pro Übung (nur lokal, kein neues
-  Datenfeld), Aufwärmsätze rechnen mit der Stange der Übung. Aus der 5. Notiz vom 2.12. (im Lauf 18:34 noch nicht synchronisiert).
-- **Live: PR #50** (Bugfix, beim Prüfen von #49 gefunden): Titel «Scheibenrechner» auf dem SE breiter als das Blatt → Blatt scrollte
-  seitlich (auch vorher auf `main`). 28 px bis 360 px Breite, Test schlägt auf dem alten Stand fehl.
-- **Vorschau: PR #46** Wasser entfernen → live Fr 08:34 ohne Einwand.
-- Supersätze: Frist heute 18:34 bleibt (Standard: aus dem Plan nehmen, live vor dem nächsten Training am Fr).
-- Coach: `coach.json` – Tagesbotschaft 3.12. (Ruhetag, Fr Unterkörper), Lob zum Training, Antwort Stange 7,5 kg (erst nach dem Merge).
-- Erholung: Ruhepuls leicht höher, Body Battery hat sich über Nacht kaum aufgeladen → Ruhetag passt, Fr «normal».
-- Cockpit: alle vier Datensätze neu (neues Training), alte Assets gelöscht.
-- Kritischer Blick (Scheibenrechner, genutzt im Training 2.12.): behalten; feste Stange für alle Übungen passte nicht zur Curl-Stange,
-  und das Blatt war auf dem SE seitlich verschiebbar – beides seit dem ersten Einbau unbemerkt.
-
 ## Backlog
 
 - [ ] Rest von Design v3 Etappe 2 (siehe Roadmap «Jetzt»).
@@ -266,6 +245,9 @@ Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
 ## Log (ältere Einträge im Archiv)
 
+- 2026-12-05 (Arbeits-Lauf 18:34): Ganzkörper-Training ausgewertet, `coach.json` an die App angeglichen, Protokolle 3.12. archiviert. Kein Push.
+- 2026-12-05 (selbstkritisch, 18:34): Zwei Tage «Unterkörper» als Tagesbotschaft, während die App nach meiner eigenen Regel (#42) Ganzkörper
+  vorschlug – ich habe die Empfehlung aus dem Wochenplan abgeschrieben statt aus dem Code nachgerechnet. Zwei Stimmen, die sich widersprechen, kosten Vertrauen.
 - 2026-12-05 (Arbeits-Lauf 13:34, kurz): Sync ok, Plan v6 auf dem Gerät migriert, sonst nichts zu tun. Kein Push.
 - 2026-12-05 (Arbeits-Lauf 08:34, kurz): kein Training seit 2.12., `coach.json` 5.12., Cockpit-Zeitstempel, Protokolle 2.12. archiviert. Kein Push.
 - 2026-12-05 (selbstkritisch): Die Tagesbotschaft vom 4.12. hat das Training angekündigt, das dann ausfiel – sie gilt aber nur einen
