@@ -194,6 +194,12 @@ Bei jedem Lauf aktualisieren: `node jarvis/cockpit.js <kraftwerk-daten.json> ind
 
 Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
+### Sa 5.12.2026 – Arbeits-Lauf 13:34 (kurz)
+
+- Sync-Wächter: Jarvis-Sync heute 13:24 ok – App geöffnet, Plan v6 auf dem Gerät sauber migriert (keine Supersätze, Pause 90 s,
+  eigene Abweichungen erhalten). Noch kein neues Training, keine neuen Notizen, keine PRs/Kommentare, Pages grün.
+- `coach.json` 5.12. («heute oder morgen») passt weiter, Garmin-Sync von heute folgt am Nachmittag. Kein Push.
+
 ### Sa 5.12.2026 – Arbeits-Lauf 08:34 (kurz)
 
 - Kein Training seit 2.12. (Unterkörper vom Fr ausgefallen), keine neuen App-Notizen, keine offenen PRs/Kommentare, CI und Pages grün.
@@ -260,6 +266,7 @@ Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
 ## Log (ältere Einträge im Archiv)
 
+- 2026-12-05 (Arbeits-Lauf 13:34, kurz): Sync ok, Plan v6 auf dem Gerät migriert, sonst nichts zu tun. Kein Push.
 - 2026-12-05 (Arbeits-Lauf 08:34, kurz): kein Training seit 2.12., `coach.json` 5.12., Cockpit-Zeitstempel, Protokolle 2.12. archiviert. Kein Push.
 - 2026-12-05 (selbstkritisch): Die Tagesbotschaft vom 4.12. hat das Training angekündigt, das dann ausfiel – sie gilt aber nur einen
   Tag; besser wäre, sie offen für «heute oder morgen» zu formulieren, wenn das Wochenende Spielraum lässt.
