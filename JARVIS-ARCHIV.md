@@ -111,6 +111,37 @@ Ausgelagert am 27.11.2026 (Einrichtung neue Arbeitsweise). Nur zum Nachschlagen;
   PR #22 (Tafel) + PR #23 (alle Screens). Details im Tagesprotokoll 26.11. Feinschliff nur noch nach Janis' Rückmeldung vom iPhone.
 - App-Notizen (`jarvisNotes` im privaten Repo): 2 Notizen vom 25.11. (im Training) → beide erledigt in PR #22. Zuletzt gelesen: 27.11.2026 08:35 (keine neuen).
 
+## Tagesprotokolle 2.12.2026
+
+### Mi 2.12.2026 – Arbeits-Lauf 18:34
+
+- Janis trainiert gerade (Oberkörper, Training noch nicht abgeschlossen synchronisiert) und hat 4 Notizen geschickt.
+- **Live: PR #47 https://github.com/Geissi23/Kraftwerk/pull/47** (als Bugfix, direkt): Pause im Training als feste Leiste unten (ersetzt
+  den unteren Knopf; ist die Tafel ausser Sicht, bleibt der Knopf und die Leiste sitzt darüber), gespeicherter Satz leuchtet grün, Haken
+  springt, «✓ Satz N gespeichert» grün in der Leiste, Scroll erst nach 0,65 s sanft und abbrechbar. Ton: Audio-Sitzung `ambient`
+  (mischt mit Spotify), Pausen-Ende zweimal steigender Dreiklang, Hinweis zum Stummschalter in den Einstellungen.
+  Review-Agent: 2 blockierend (Knopf hinter der Leiste unerreichbar auf dem SE, Scroll-Timer ohne Abbruch) + Kontrast/Kompressor → behoben.
+  CI grün (Chromium + WebKit), Pages veröffentlicht. **Testen:** nächstes Training – Pause, Abhaken, Ton mit Musik.
+- **Live: PR #48** (Bugfix zu #47, Nachprüfung Review-Agent): lag «Bestätigen» halb hinter der Leiste, fehlten beide Knöpfe → behoben,
+  Test dafür (schlägt auf dem alten Stand fehl). Offen aus dem Review (nicht blockierend): Leiste bei offener Tastatur, Supersatz-Pause mit Ton.
+- Unsicher: ob Safari vorher wirklich Spotify unterbrochen hat oder der Ton nur zu leise war, kann ich nur am Gerät prüfen.
+- Neuerungen-Stopp: Training läuft → #45 Coach-Karte geht im nächsten Lauf nach dem gespeicherten Training live (Standard), dann #46.
+- Coach: `coach.json` – Tagesbotschaft abends (Beine als Nächstes) + Antwort auf die Notizen. Garmin-Sync 2.12. ok.
+- Kritischer Blick (Supersatz-Anzeige, PR #22): Der Hinweis «im Wechsel» hat nicht gereicht – zweite gleiche Meldung. Beschriften
+  löst kein Verhaltensproblem; die Frage ist, ob Janis Supersätze überhaupt will.
+
+### Mi 2.12.2026 – Arbeits-Lauf 08:34
+
+- Frist Neuerungen-Stopp abgelaufen → gilt. #45 bleibt deshalb in der Vorschau statt um 13:34 live (Widerspruch zwischen den beiden
+  offenen Fragen aufgelöst: der jüngere Entscheid gewinnt). Push mit dieser Änderung + Tagesbotschaft, «Coach live» zieht vor.
+- Sync-Wächter: Garmin-Sync 2.12. 03:37 UTC ok (Prüfung von gestern erledigt). Jarvis-Sync zuletzt 30.11., kein neues Training seit 25.11.
+  (Garmin ohne Aktivität → kein Sync-Problem, sondern Pause). Keine neuen App-Notizen, keine PR-Kommentare, CI grün.
+- Erholung: HRV ausgeglichen, Nacht auf heute mässig erholt → «normal, keine Rekordjagd».
+- Coach: `coach.json` Tagesbotschaft 2.12. (Ganzkörper weiter dran, letzter Satz darf wegfallen).
+- Cockpit: alle vier Datensätze neu erzeugt und mit den hochgeladenen verglichen – identisch → nur Zeitstempel.
+- Kritischer Blick (Coach): Seit 30.11. schreibe ich täglich `coach.json`, aber ohne #45 sieht Janis davon nichts – der Coach ist im
+  Moment Papier (gleicher Fehler wie die Wochenpläne bis 30.11.). Darum die Frage im Push statt still warten.
+
 ## Tagesprotokolle 1.12.2026
 
 ### Di 1.12.2026 – Arbeits-Lauf 18:34 (kurz)
