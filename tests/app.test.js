@@ -128,12 +128,29 @@ async function runDevice(browserType, bname, devName, scheme) {
     migratePlan(st, 5);
     const g = (rid, n) => st.routines.find(r => r.id === rid).ex.find(e => e.name === n);
     const std = st.routines.filter(r => r.id !== 'eigen').flatMap(r => r.ex).filter(e => !(['Face Pulls', 'Lateral Raise (Maschine)'].includes(e.name) && e.ss === 'C'));
-    return { ver: st.planVer === 6, noSs: std.every(e => !e.ss), rest: g('r_k1', 'Seated Row (Kabel)').rest === 90 && g('r_k3', 'Liegender Beinbeuger (Maschine)').rest === 90 && g('r_k3', 'Sit-up').rest === 45,
+    return { ver: st.planVer === PLAN_VER, noSs: std.every(e => !e.ss), rest: g('r_k1', 'Seated Row (Kabel)').rest === 90 && g('r_k3', 'Liegender Beinbeuger (Maschine)').rest === 90 && g('r_k3', 'Sit-up').rest === 45,
       own: g('r_k1', 'Bizeps-Curl (Langhantel)').rest === 75 && g('r_bonus', 'Face Pulls').ss === 'C' && g('r_bonus', 'Face Pulls').rest === 60 && st.routines.find(r => r.id === 'eigen').ex[0].ss === 'A',
       hist: st.workouts[0].exs[0].ss === 'A', def: defaultPlan().routines.every(r => r.ex.every(e => !e.ss)) };
   });
   ok(mg.ver && mg.noSs && mg.rest && mg.hist && mg.def, label + ': Plan v6: Supersätze raus, Pause 90 s, Verlauf unverändert ' + JSON.stringify(mg));
   ok(mg.own, label + ': Plan v6: eigene Pausen, eigene Supersätze und eigene Trainings bleiben');
+  // Plan v7: Bonus echtes Schultern & Arme (Schrägbank → Schulterdrücken, Wadenheben → Hammer Curl)
+  const m7 = await p.evaluate(() => {
+    const old = () => ({ id: 'r_bonus', name: 'Bonus: Schultern & Arme', ex: [
+      { id: 'a', name: 'Schrägbankdrücken (Maschine)', sets: 3, repMin: 10, repMax: 12, rest: 90, ss: '' }, { id: 'b', name: 'Face Pulls', sets: 3, repMin: 15, repMax: 15, rest: 90, ss: '' },
+      { id: 'c', name: 'Wadenheben sitzend', sets: 3, repMin: 12, repMax: 15, rest: 45, ss: '' }] });
+    const st = { planVer: 6, routines: [old(), { id: 'r_k2', name: 'Unterkörper', ex: [{ id: 'w', name: 'Wadenheben sitzend', sets: 4, repMin: 10, repMax: 15, rest: 45, ss: '' }] }],
+      workouts: [{ id: 'w1', exs: [{ name: 'Wadenheben sitzend' }] }] };
+    migratePlan(st, 6);
+    const b = st.routines[0].ex, own = { planVer: 6, routines: [{ id: 'r_bonus', ex: [{ id: 'x', name: 'Konzentrationscurl', sets: 2 }] }] };
+    migratePlan(own, 6);
+    const d = defaultPlan().routines.find(r => r.id === 'r_bonus').ex.map(e => e.name);
+    return { ver: st.planVer === 7, swap: b[0].name === 'Schulterdrücken (Kurzhantel)' && b[0].repMin === 8 && b[0].id === 'a' && b[2].name === 'Hammer Curl (Kurzhantel)' && b[2].rest === 90 && b[1].name === 'Face Pulls',
+      keep: st.routines[1].ex[0].name === 'Wadenheben sitzend' && st.workouts[0].exs[0].name === 'Wadenheben sitzend' && own.routines[0].ex[0].name === 'Konzentrationscurl',
+      def: !d.includes('Wadenheben sitzend') && !d.includes('Schrägbankdrücken (Maschine)') && d.includes('Hammer Curl (Kurzhantel)') && d.includes('Schulterdrücken (Kurzhantel)') };
+  });
+  ok(m7.ver && m7.swap && m7.def, label + ': Plan v7: Bonus Schultern & Arme ' + JSON.stringify(m7));
+  ok(m7.keep, label + ': Plan v7: Unterkörper, Verlauf und eigene Übungen bleiben');
   const shot = async n => { if (OUT) await p.screenshot({ path: path.join(OUT, `${bname}-${devName.replace(/\s/g, '')}-${scheme}-${n}.png`) }); };
 
   // Alle Screens
