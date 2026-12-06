@@ -111,6 +111,26 @@ Ausgelagert am 27.11.2026 (Einrichtung neue Arbeitsweise). Nur zum Nachschlagen;
   PR #22 (Tafel) + PR #23 (alle Screens). Details im Tagesprotokoll 26.11. Feinschliff nur noch nach Janis' Rückmeldung vom iPhone.
 - App-Notizen (`jarvisNotes` im privaten Repo): 2 Notizen vom 25.11. (im Training) → beide erledigt in PR #22. Zuletzt gelesen: 27.11.2026 08:35 (keine neuen).
 
+## Tagesprotokolle 4.12.2026
+
+### Fr 4.12.2026 – Arbeits-Lauf 13:34
+
+- Keine neuen App-Notizen, kein neues Training seit 2.12. (Unterkörper heute noch offen), keine offenen PRs/Kommentare, CI und Pages grün.
+- Roadmap 0b «Was ist dran» geprüft: steckt schon in `nextRoutine()` (längste Lücke zuerst) → als erledigt markiert, kein PR.
+- `coach.json` 4.12. passt, Cockpit heute schon aktualisiert. Bewusst nichts Neues gebaut: Janis trainiert heute zum ersten Mal mit
+  Plan v6 und Pause unten – erst seine Rückmeldung abwarten. Kein Push.
+
+### Fr 4.12.2026 – Arbeits-Lauf 08:34
+
+- **Live: PR #46 https://github.com/Geissi23/Kraftwerk/pull/46** Wasser aus der Eiweiss-Karte (Frist abgelaufen, kein Einwand, CI grün,
+  Pages veröffentlicht; alte Wasser-Werte bleiben gespeichert). Vorschau auf `main` zurückgesetzt. Rückgängig: PR #46 zurücksetzen.
+- Keine neuen App-Notizen, kein neues Training seit 2.12., keine PR-Kommentare. Garmin-Sync 4.12. ok.
+- Erholung: HRV ausgeglichen, Schlaf ok, Ruhepuls wieder normal → «normal». Heute Unterkörper (erstes Training mit Plan v6).
+- Coach: `coach.json` – Tagesbotschaft 4.12. (Unterkörper, Gewichte vom letzten Mal) + Nachricht «Wasser ist raus».
+- Cockpit: alle vier Datensätze neu erzeugt und verglichen – identisch → nur Zeitstempel.
+- Kritischer Blick (Eiweiss-Karte nach #46): Code sauber, nur ungenutzte Wasser-Farbe im CSS übrig – harmlos, beim nächsten
+  Eiweiss-PR mit entfernen. Eiweiss-Nutzung selbst erst am 14.12. bewerten.
+
 ## Tagesprotokolle 3.12.2026
 
 ### Do 3.12.2026 – Arbeits-Lauf 18:34

@@ -195,6 +195,16 @@ Bei jedem Lauf aktualisieren: `node jarvis/cockpit.js <kraftwerk-daten.json> ind
 
 Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
+### So 6.12.2026 – Arbeits-Lauf 08:34 (kurz)
+
+- Kein neues Training seit 5.12., keine neuen App-Notizen oder 👍/👎, keine offenen PRs/Kommentare, Pages grün. Garmin-Sync 5.12. ok
+  (6.12. folgt später). Erholung → «normal», heute Ruhetag.
+- Split nachgerechnet (`gymFreq()` ≈ 1/Woche → `nextWhy()` Ganzkörper): `coach.json` 6.12. «Ruhetag, morgen Ganzkörper» mit Latzug- und
+  Split-Squat-Ziel. Cockpit mit dem Ganzkörper-Training vom 5.12. aktualisiert (neue Assets, alte gelöscht).
+- Kritischer Blick (Coach-Seite, PR #45, Nutzungszähler seit 2.12.): `coachpage` noch nie getippt, im Training dagegen `coach` 6×,
+  «Gerät besetzt» 3×. Die Sofort-Hilfe trägt, die Seite (noch) nicht – am 14.12. mit der Beta-Frage bewerten; wenn weiter 0, Coach-Seite
+  auf die Karte reduzieren (Entfernen nur mit Go). Bewusst nichts gebaut (Plan v6 erst 1× im Gym). Kein Push.
+
 ### Sa 5.12.2026 – Arbeits-Lauf 18:34
 
 - Neues Training heute 13:32 (Ganzkörper, synchronisiert 14:26). Plan v6 im Gym bestätigt: Seated Row Satz für Satz, 90 s Pause, kein Sprung.
@@ -219,24 +229,6 @@ Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 - Kritischer Blick (Coach im Training, Nutzung 2.12.): «Gerät besetzt» zweimal getippt, einmal getauscht, Coach-Knopf mehrfach → wird im Gym
   wirklich genutzt, behalten. Bewusst nichts Neues gebaut (Plan v6 noch ungetestet). Kein Push.
 
-### Fr 4.12.2026 – Arbeits-Lauf 13:34
-
-- Keine neuen App-Notizen, kein neues Training seit 2.12. (Unterkörper heute noch offen), keine offenen PRs/Kommentare, CI und Pages grün.
-- Roadmap 0b «Was ist dran» geprüft: steckt schon in `nextRoutine()` (längste Lücke zuerst) → als erledigt markiert, kein PR.
-- `coach.json` 4.12. passt, Cockpit heute schon aktualisiert. Bewusst nichts Neues gebaut: Janis trainiert heute zum ersten Mal mit
-  Plan v6 und Pause unten – erst seine Rückmeldung abwarten. Kein Push.
-
-### Fr 4.12.2026 – Arbeits-Lauf 08:34
-
-- **Live: PR #46 https://github.com/Geissi23/Kraftwerk/pull/46** Wasser aus der Eiweiss-Karte (Frist abgelaufen, kein Einwand, CI grün,
-  Pages veröffentlicht; alte Wasser-Werte bleiben gespeichert). Vorschau auf `main` zurückgesetzt. Rückgängig: PR #46 zurücksetzen.
-- Keine neuen App-Notizen, kein neues Training seit 2.12., keine PR-Kommentare. Garmin-Sync 4.12. ok.
-- Erholung: HRV ausgeglichen, Schlaf ok, Ruhepuls wieder normal → «normal». Heute Unterkörper (erstes Training mit Plan v6).
-- Coach: `coach.json` – Tagesbotschaft 4.12. (Unterkörper, Gewichte vom letzten Mal) + Nachricht «Wasser ist raus».
-- Cockpit: alle vier Datensätze neu erzeugt und verglichen – identisch → nur Zeitstempel.
-- Kritischer Blick (Eiweiss-Karte nach #46): Code sauber, nur ungenutzte Wasser-Farbe im CSS übrig – harmlos, beim nächsten
-  Eiweiss-PR mit entfernen. Eiweiss-Nutzung selbst erst am 14.12. bewerten.
-
 ## Backlog
 
 - [ ] Rest von Design v3 Etappe 2 (siehe Roadmap «Jetzt»).
@@ -244,6 +236,10 @@ Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 - [ ] Verwaister Branch `jarvis/ci-test-probe` auf GitHub (Löschen über den Proxy nicht möglich) – Janis kann ihn bei Gelegenheit löschen.
 
 ## Log (ältere Einträge im Archiv)
+
+- 2026-12-06 (Arbeits-Lauf 08:34, kurz): `coach.json` 6.12., Cockpit aktualisiert, Protokolle 4.12. archiviert. Kein Push.
+- 2026-12-06 (selbstkritisch): Die Coach-Seite habe ich als Teil von #45 gebaut, ohne zu prüfen, ob Janis überhaupt eine zweite Coach-Ansicht
+  braucht – drei Tage Nutzungsdaten sagen bisher nein. Nächstes Mal zuerst die kleinste Form bauen und mit dem Zähler belegen.
 
 - 2026-12-05 (Arbeits-Lauf 18:34): Ganzkörper-Training ausgewertet, `coach.json` an die App angeglichen, Protokolle 3.12. archiviert. Kein Push.
 - 2026-12-05 (selbstkritisch, 18:34): Zwei Tage «Unterkörper» als Tagesbotschaft, während die App nach meiner eigenen Regel (#42) Ganzkörper
