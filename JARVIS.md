@@ -158,6 +158,7 @@ Bei jedem Lauf aktualisieren: `node jarvis/cockpit.js <kraftwerk-daten.json> ind
 - **6.12. Janis (Lauf-Chat):** Diese Woche Oberkörper + Ganzkörper, Beine mit Muskelkater – «was heute trainieren?» → beantwortet:
   Bonus Schultern & Arme ohne Wadenheben/Schrägbank (4 Übungen), Ganzkörper Di/Mi wenn die Beine frei sind. `coach.json` 6.12. angepasst.
   Nächster Lauf: Training auswerten, Wochenplan Mo danach ausrichten (nicht stur «Mo Ganzkörper»).
+  Rückfrage «warum nicht Oberkörper?» beantwortet (Brust/Rücken gestern hart) → **Janis: «Dann mache ich Schultern und Arme»**.
 - **6.12. Frage von Janis (Lauf-Chat):** «Das Schulter & Arm Programm ist mehr ein Ganzkörperprogramm oder nicht?» → beantwortet: kein
   Ganzkörper (keine Oberschenkel, kein Latzug/Rudern, kein Rumpf), aber zwei Fremdkörper: Schrägbankdrücken (v. a. Brust) und Wadenheben.
   Vorschlag (Standard, Frist Mo 7.12. 08:34): Bonus zu echtem Schultern & Arme machen – Schrägbankdrücken → Schulterdrücken (Kurzhantel),
