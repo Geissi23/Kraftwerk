@@ -155,6 +155,10 @@ Bei jedem Lauf aktualisieren: `node jarvis/cockpit.js <kraftwerk-daten.json> ind
 
 ## Eingang
 
+- **6.12. Frage von Janis (Lauf-Chat):** «Das Schulter & Arm Programm ist mehr ein Ganzkörperprogramm oder nicht?» → beantwortet: kein
+  Ganzkörper (keine Oberschenkel, kein Latzug/Rudern, kein Rumpf), aber zwei Fremdkörper: Schrägbankdrücken (v. a. Brust) und Wadenheben.
+  Vorschlag (Standard, Frist Mo 7.12. 08:34): Bonus zu echtem Schultern & Arme machen – Schrägbankdrücken → Schulterdrücken (Kurzhantel),
+  Wadenheben → Hammer Curl (Kurzhantel); Rest bleibt. Per Plan-Update-PR, Janis' eigene Anpassungen bleiben. Bonus bisher nie gemacht.
 - **2.12. App-Notizen im Training (Oberkörper, 18:14–18:41):** (1) Pausenzeit «hängt im Bildschirm», (2) Satz-Abschluss kaum sichtbar,
   Übergang zu schnell, (3) prägnanter Ton am Pausen-Ende, Spotify nicht unterbrechen → **erledigt in PR #47, live 2.12. 19:05**.
   (4) «Seated Row springt nach dem 1. Satz zur nächsten Übung» (Supersatz-Wechsel) → **Supersätze aus dem Standard-Plan, PR #51 live
