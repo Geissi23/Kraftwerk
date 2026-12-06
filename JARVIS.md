@@ -162,6 +162,7 @@ Bei jedem Lauf aktualisieren: `node jarvis/cockpit.js <kraftwerk-daten.json> ind
   Ganzkörper (keine Oberschenkel, kein Latzug/Rudern, kein Rumpf), aber zwei Fremdkörper: Schrägbankdrücken (v. a. Brust) und Wadenheben.
   Vorschlag (Standard, Frist Mo 7.12. 08:34): Bonus zu echtem Schultern & Arme machen – Schrägbankdrücken → Schulterdrücken (Kurzhantel),
   Wadenheben → Hammer Curl (Kurzhantel); Rest bleibt. Per Plan-Update-PR, Janis' eigene Anpassungen bleiben. Bonus bisher nie gemacht.
+  → **PR #52 (Plan v7) bereit, Tests lokal grün; Merge Mo 7.12. 08:34 ohne Einwand.**
 - **2.12. App-Notizen im Training (Oberkörper, 18:14–18:41):** (1) Pausenzeit «hängt im Bildschirm», (2) Satz-Abschluss kaum sichtbar,
   Übergang zu schnell, (3) prägnanter Ton am Pausen-Ende, Spotify nicht unterbrechen → **erledigt in PR #47, live 2.12. 19:05**.
   (4) «Seated Row springt nach dem 1. Satz zur nächsten Übung» (Supersatz-Wechsel) → **Supersätze aus dem Standard-Plan, PR #51 live
@@ -202,6 +203,13 @@ Bei jedem Lauf aktualisieren: `node jarvis/cockpit.js <kraftwerk-daten.json> ind
 
 Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
+### So 6.12.2026 – Arbeits-Lauf 13:34 (kurz)
+
+- Seit dem Morgen: Janis' Chat-Fragen (Bonus-Inhalt, Training heute) waren schon beantwortet, `coach.json` angepasst. Sync 13:15 ok
+  (App geöffnet), noch kein Training heute, keine neuen Notizen/👍👎, keine offenen PRs/Kommentare, Pages grün.
+- Bonus-Vorschlag vorbereitet: **PR #52 Plan v7** (Schrägbankdrücken → Schulterdrücken KH 3×8–10, Wadenheben → Hammer Curl KH 3×10–12,
+  gezielter Tausch nur im Bonus, Verlauf bleibt, neuer Test). Merge Mo 08:34 nach Frist. Kein Push (Frage steht schon offen).
+
 ### So 6.12.2026 – Arbeits-Lauf 08:34 (kurz)
 
 - Kein neues Training seit 5.12., keine neuen App-Notizen oder 👍/👎, keine offenen PRs/Kommentare, Pages grün. Garmin-Sync 5.12. ok
@@ -222,20 +230,6 @@ Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 - Kritischer Blick (Plan v6 ohne Supersätze): Ziel erfüllt; Dauer mit 5 Übungen knapp unter 1 h – falls Ganzkörper wiederholt gekürzt wird,
   im Wochenplan Mo 7 → 6 Übungen erwägen. Kein Push.
 
-### Sa 5.12.2026 – Arbeits-Lauf 13:34 (kurz)
-
-- Sync-Wächter: Jarvis-Sync heute 13:24 ok – App geöffnet, Plan v6 auf dem Gerät sauber migriert (keine Supersätze, Pause 90 s,
-  eigene Abweichungen erhalten). Noch kein neues Training, keine neuen Notizen, keine PRs/Kommentare, Pages grün.
-- `coach.json` 5.12. («heute oder morgen») passt weiter, Garmin-Sync von heute folgt am Nachmittag. Kein Push.
-
-### Sa 5.12.2026 – Arbeits-Lauf 08:34 (kurz)
-
-- Kein Training seit 2.12. (Unterkörper vom Fr ausgefallen), keine neuen App-Notizen, keine offenen PRs/Kommentare, CI und Pages grün.
-- Garmin-Sync 4.12. ok (Nacht auf heute noch nicht da). Erholung: Schlaf ok, Stress tief → «normal».
-- Coach: `coach.json` Tagesbotschaft 5.12. (Unterkörper weiter dran, heute oder morgen). Cockpit: Datensätze neu erzeugt – identisch → nur Zeitstempel.
-- Kritischer Blick (Coach im Training, Nutzung 2.12.): «Gerät besetzt» zweimal getippt, einmal getauscht, Coach-Knopf mehrfach → wird im Gym
-  wirklich genutzt, behalten. Bewusst nichts Neues gebaut (Plan v6 noch ungetestet). Kein Push.
-
 ## Backlog
 
 - [ ] Rest von Design v3 Etappe 2 (siehe Roadmap «Jetzt»).
@@ -244,6 +238,7 @@ Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
 ## Log (ältere Einträge im Archiv)
 
+- 2026-12-06 (Arbeits-Lauf 13:34, kurz): PR #52 Plan v7 (Bonus Schultern & Arme) vorbereitet, Merge Mo nach Frist. Kein Push.
 - 2026-12-06 (Arbeits-Lauf 08:34, kurz): `coach.json` 6.12., Cockpit aktualisiert, Protokolle 4.12. archiviert. Kein Push.
 - 2026-12-06 (selbstkritisch): Die Coach-Seite habe ich als Teil von #45 gebaut, ohne zu prüfen, ob Janis überhaupt eine zweite Coach-Ansicht
   braucht – drei Tage Nutzungsdaten sagen bisher nein. Nächstes Mal zuerst die kleinste Form bauen und mit dem Zähler belegen.

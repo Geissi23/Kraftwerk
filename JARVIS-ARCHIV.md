@@ -111,6 +111,22 @@ Ausgelagert am 27.11.2026 (Einrichtung neue Arbeitsweise). Nur zum Nachschlagen;
   PR #22 (Tafel) + PR #23 (alle Screens). Details im Tagesprotokoll 26.11. Feinschliff nur noch nach Janis' Rückmeldung vom iPhone.
 - App-Notizen (`jarvisNotes` im privaten Repo): 2 Notizen vom 25.11. (im Training) → beide erledigt in PR #22. Zuletzt gelesen: 27.11.2026 08:35 (keine neuen).
 
+## Tagesprotokolle 5.12.2026 (Vormittag)
+
+### Sa 5.12.2026 – Arbeits-Lauf 13:34 (kurz)
+
+- Sync-Wächter: Jarvis-Sync heute 13:24 ok – App geöffnet, Plan v6 auf dem Gerät sauber migriert (keine Supersätze, Pause 90 s,
+  eigene Abweichungen erhalten). Noch kein neues Training, keine neuen Notizen, keine PRs/Kommentare, Pages grün.
+- `coach.json` 5.12. («heute oder morgen») passt weiter, Garmin-Sync von heute folgt am Nachmittag. Kein Push.
+
+### Sa 5.12.2026 – Arbeits-Lauf 08:34 (kurz)
+
+- Kein Training seit 2.12. (Unterkörper vom Fr ausgefallen), keine neuen App-Notizen, keine offenen PRs/Kommentare, CI und Pages grün.
+- Garmin-Sync 4.12. ok (Nacht auf heute noch nicht da). Erholung: Schlaf ok, Stress tief → «normal».
+- Coach: `coach.json` Tagesbotschaft 5.12. (Unterkörper weiter dran, heute oder morgen). Cockpit: Datensätze neu erzeugt – identisch → nur Zeitstempel.
+- Kritischer Blick (Coach im Training, Nutzung 2.12.): «Gerät besetzt» zweimal getippt, einmal getauscht, Coach-Knopf mehrfach → wird im Gym
+  wirklich genutzt, behalten. Bewusst nichts Neues gebaut (Plan v6 noch ungetestet). Kein Push.
+
 ## Tagesprotokolle 4.12.2026
 
 ### Fr 4.12.2026 – Arbeits-Lauf 13:34
