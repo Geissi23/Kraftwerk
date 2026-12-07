@@ -186,10 +186,7 @@ Bei jedem Lauf aktualisieren: `node jarvis/cockpit.js <kraftwerk-daten.json> ind
 
 ## Offene Fragen (Standard gilt ohne Antwort)
 
-- **7.12. (Wochenbericht) Waden im Ganzkörper-Tag:** Seit Plan v7 (#52) stehen Waden nur noch im Unterkörper-Tag, den die App bei seltenem
-  Training nicht vorschlägt. Vorschlag: Ganzkörper Sit-up 3 → 2 Sätze, dafür Wadenheben sitzend 2×10–15 am Schluss (Plan-Update, eigene
-  Anpassungen bleiben). **Standard ja, Frist Mi 9.12. 13:34** → dann bauen, testen, mergen (vor dem Training am Do).
-- «Neu im Test» Aufwärmen bereit + Coach im Training (live seit 30.11.) → Push «behalten oder weg» am Mo 14.12., Standard behalten.
+- Waden im Ganzkörper-Tag und «Neu im Test» (Aufwärmen bereit, Coach): **entschieden 7.12. (Janis: «Alles ok»)**, siehe Eingang.
 - **29.11. Janis: «Wie ist es mit den Trainingstipps – werden die Trainings angepasst, wo bringt es am meisten?»** → im Chat beantwortet.
   Vorschläge (Standard + Frist Mo 30.11. 18:34): (a) Coach passt den Plan selbst an statt nur Tipps zu geben, auf 3 Ebenen: pro
   Training (Ziel-Gewicht/Wdh, an Tagesform angepasst), pro Woche (Wochenplan Mo), alle 4–6 Wochen (Block: Wdh-Bereiche, Tausch bei
