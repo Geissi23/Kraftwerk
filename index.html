@@ -2252,7 +2252,7 @@ ACT.exmenu=b=>{
 ACT.closesheet=closeSheet;
 /* ---------- Coach im Training (Neu im Test «coach», Wissen: docs/coach-wissen.md) ----------
    Sofort-Hilfe offline aus Regeln + eigenen Daten. Ändert nur offene Sätze des laufenden Trainings. */
-const C_TABU=/hip thrust|kreuzheben|deadlift|rdl\b/i;
+const C_TABU=/hip[\s-]*thrust|kreuzheben|deadlift|rdl\b/i;
 const cEx=b=>{const i=+b.dataset.i,ex=S.active&&S.active.exs[i];return ex?{i,ex}:null;};
 const cSrc=(ev,t)=>`<div class="csrc">${ev?`<span class="ev">${ev}</span>`:''}${esc(t)}</div>`;
 const cBack=i=>`<button class="btn ghost" data-act="coach" data-i="${i}">Zurück</button>`;
@@ -3368,11 +3368,12 @@ const coEv=v=>v==='stark'||v==='mittel'||v==='unsicher'?v:'';
 /* Plan-Vorschlag: {id:'v…', titel, text, quelle, ev, aend:[{r:<Training>, ex:<Übung>, neu:{name?,sets?,repMin?,repMax?,rest?}}]}.
    Ohne «ex» kommt die Übung neu dazu. Ungültiges → ganzer Vorschlag fällt weg (nie halb übernehmen). */
 function cvParse(v){
-  if(!v||typeof v!=='object'||!CV_ID.test(v.id||'')||!Array.isArray(v.aend)||!v.aend.length||v.aend.length>4)return null;
+  if(!v||typeof v!=='object'||typeof v.id!=='string'||!CV_ID.test(v.id)||!Array.isArray(v.aend)||!v.aend.length||v.aend.length>4)return null;
   const LIM={sets:[1,8],repMin:[1,30],repMax:[1,30],rest:[15,300]},aend=[];
   for(const a of v.aend){
     if(!a||typeof a!=='object'||!a.neu||typeof a.neu!=='object')return null;
     const r=coStr(a.r,40),ex=coStr(a.ex,80),neu={},n=coStr(a.neu.name,80);
+    if((a.ex!==undefined&&!ex)||(a.neu.name!==undefined&&!n))return null;
     if(n){if(C_TABU.test(n))return null;neu.name=n;}
     for(const k in LIM)if(a.neu[k]!==undefined){const x=a.neu[k];if(!Number.isInteger(x)||x<LIM[k][0]||x>LIM[k][1])return null;neu[k]=x;}
     if(!r||!Object.keys(neu).length||(!ex&&!['name','sets','repMin','repMax','rest'].every(k=>k in neu)))return null;
@@ -3439,29 +3440,35 @@ function cvApply(v,routines){
     const old=e?Object.assign({},e):null,t=e||{id:uid(),ss:''};Object.assign(t,a.neu);
     if(t.repMin>t.repMax)return null;if(!e)r.ex.push(t);
     const ch=!old||['name','sets','repMin','repMax','rest'].some(k=>old[k]!==t[k]);if(!ch)return null;
-    const rest=old&&old.rest!==t.rest;
+    const rest=!old||old.rest!==t.rest;
     diff.push({r:r.name,a:old?`${old.name} · ${f(old)}${rest?` · Pause ${old.rest} s`:''}`:'',b:`${t.name} · ${f(t)}${rest?` · Pause ${t.rest} s`:''}`});}
   return {rs,diff};
 }
-/* Rückgängig gilt bis zum nächsten Start der App und nur, solange der Plan seither unverändert ist */
+/* Rückgängig gilt bis zum nächsten Start der App oder Vorschlag und nur, solange der Plan seither unverändert ist.
+   Die ersten 700 ms zählen nicht: nach «Übernehmen» kann «Rückgängig» genau unter dem Finger liegen (Doppeltipp). */
 let CV_UNDO=null;
+const cvOpen=()=>{const c=coData(),v=c&&c.vor;return v&&!S.coachApplied[v.id]?v:null;};
 function coachPlanCard(){
   if(!betaOn('coach')||S.active)return '';
   const box=(lb,body,btns)=>`<section class="jmeint coachc coachv"><span class="jb" aria-hidden="true">C</span><div><span class="lb">${lb}</span>${body}<div class="cbtns">${btns}</div></div></section>`;
-  if(CV_UNDO&&S.coachApplied[CV_UNDO.id]===1&&JSON.stringify(S.routines)===CV_UNDO.after)
-    return box('Plan angepasst',`<p>${esc(CV_UNDO.titel)}</p>`,`<button class="btn sm ghost" data-act="cvundo">Rückgängig</button>`);
-  const c=coData(),v=c&&c.vor;if(!v||S.coachApplied[v.id])return '';
-  const x=cvApply(v,S.routines);if(!x)return '';
-  return box('Coach · Vorschlag für deinen Plan',`<p><b>${esc(v.titel)}</b>${v.text?' '+esc(v.text):''}</p>
-    <div class="cvd">${x.diff.map(d=>`<div><span class="lb">${esc(d.r)}</span>${d.a?`<s>${esc(d.a)}</s>`:''}<b>${d.a?'':'+ '}${esc(d.b)}</b></div>`).join('')}</div>${v.quelle||v.ev?cSrc(v.ev,v.quelle):''}`,
+  const v=cvOpen(),x=v&&cvApply(v,S.routines),u=CV_UNDO;
+  if(x)return box('Coach · Vorschlag für deinen Plan',`<p><b>${esc(v.titel)}</b>${v.text?' '+esc(v.text):''}</p>
+    <div class="cvd">${x.diff.map(d=>`<div><span class="lb">${esc(d.r)}</span>${d.a?`<s><span class="vh">Bisher: </span>${esc(d.a)}</s>`:''}<b><span class="vh">Neu: </span>${d.a?'':'+ '}${esc(d.b)}</b></div>`).join('')}</div>${v.quelle||v.ev?cSrc(v.ev,v.quelle):''}`,
     `<button class="btn sm" data-act="cvyes" data-id="${esc(v.id)}">Übernehmen</button><button class="btn sm ghost" data-act="cvno" data-id="${esc(v.id)}">Nein</button>`);
+  if(u&&S.coachApplied[u.id]===u.v&&JSON.stringify(S.routines)===u.after)
+    return box(u.v===1?'Plan angepasst':'Vorschlag abgelehnt',`<p>${esc(u.titel)}</p>`,`<button class="btn sm ghost" data-act="cvundo">Rückgängig</button>`);
+  return '';
 }
-const cvOpen=id=>{const c=coData(),v=c&&c.vor;return v&&v.id===id&&!S.coachApplied[v.id]?v:null;};
-ACT.cvyes=b=>{const v=cvOpen(b.dataset.id),x=v&&!S.active&&cvApply(v,S.routines);if(!x){render();return;}
-  const before=JSON.stringify(S.routines);S.routines=x.rs;S.coachApplied[v.id]=1;CV_UNDO={id:v.id,titel:v.titel,before,after:JSON.stringify(S.routines)};
-  savePlan();render();toast('Plan angepasst');};
-ACT.cvno=b=>{const v=cvOpen(b.dataset.id);if(v){S.coachApplied[v.id]=-1;savePlan();toast('Plan bleibt, wie er ist');}render();};
-ACT.cvundo=()=>{const u=CV_UNDO;CV_UNDO=null;if(u&&JSON.stringify(S.routines)===u.after){S.routines=JSON.parse(u.before);S.coachApplied[u.id]=-1;savePlan();toast('Plan wie vorher');}render();};
+function cvAnswer(id,val){
+  const v=cvOpen(),x=v&&v.id===id&&!S.active&&cvApply(v,S.routines);if(!x){render();return;}
+  const before=JSON.stringify(S.routines);if(val===1)S.routines=x.rs;S.coachApplied[v.id]=val;
+  CV_UNDO={id:v.id,v:val,titel:v.titel,before,after:JSON.stringify(S.routines),t:Date.now()};
+  savePlan();render();toast(val===1?'Plan angepasst':'Plan bleibt, wie er ist');}
+ACT.cvyes=b=>cvAnswer(b.dataset.id,1);
+ACT.cvno=b=>cvAnswer(b.dataset.id,-1);
+/* Danach steht der Vorschlag wieder offen da */
+ACT.cvundo=()=>{const u=CV_UNDO;if(u&&Date.now()-u.t<700)return;CV_UNDO=null;
+  if(u&&JSON.stringify(S.routines)===u.after){S.routines=JSON.parse(u.before);delete S.coachApplied[u.id];savePlan();toast('Rückgängig gemacht');}render();};
 const CO_ART={plan:'Plan',antwort:'Antwort auf deine Notiz',lob:'Lob',tipp:'Tipp',technik:'Technik',erholung:'Erholung'};
 function coDayLabel(d){
   if(!d)return '';const t=new Date(d+'T12:00:00'),now=new Date(),diff=Math.round((new Date(ymd(now)+'T12:00:00')-t)/864e5);
