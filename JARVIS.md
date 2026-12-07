@@ -156,6 +156,10 @@ Bei jedem Lauf aktualisieren: `node jarvis/cockpit.js <kraftwerk-daten.json> ind
 
 ## Eingang
 
+- **7.12. Janis (Wochenbericht-Chat): «Alles ok»** → Go für beide Fragen aus dem Wochenbericht vom 7.12.:
+  (1) Waden im Ganzkörper-Tag: Sit-up 3 → 2 Sätze, Wadenheben sitzend 2×10–15 am Schluss → **im nächsten Arbeits-Lauf bauen**, Frist
+  nicht mehr abwarten. (2) «Aufwärmen bereit» und «Coach» **behalten** → Schalter nach Ablauf der Testphase am Mo 14.12. entfernen,
+  Code bleibt, keine weitere Rückfrage.
 - **6.12. Janis (Lauf-Chat): «Dann mache ich Schultern und Arme»** → Training ist noch nicht synchronisiert (letzter App-Sync 6.12. 13:15).
   Sobald es da ist: auswerten. Übrige Einträge vom 6.12. erledigt (PR #52 live, Wochenplan) → Archiv.
 - **2.12. App-Notizen im Training (Oberkörper, 18:14–18:41):** (1) Pausenzeit «hängt im Bildschirm», (2) Satz-Abschluss kaum sichtbar,
