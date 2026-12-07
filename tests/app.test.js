@@ -17,6 +17,10 @@ function syntaxCheck() {
   const src = fs.readFileSync(HTML, 'utf8');
   const scripts = [...src.matchAll(/<script(?![^>]*src=)[^>]*>([\s\S]*?)<\/script>/g)].map(m => m[1]);
   ok(scripts.length > 0, 'Inline-Skript gefunden');
+  // Gleicher Funktionsname zweimal: die zweite überschreibt die erste still (7.12.2026: coachCard)
+  const names = scripts.flatMap(s => [...s.matchAll(/^(?:(?:async )?function\*? (\w+)|(ACT\.\w+)=)/gm)].map(m => m[1] || m[2]));
+  const dup = [...new Set(names.filter((n, i) => names.indexOf(n) !== i))];
+  ok(names.length > 100 && !dup.length, 'Keine doppelten Funktionsnamen' + (dup.length ? ': ' + dup.join(', ') : ''));
   const tmp = path.join(require('os').tmpdir(), 'kraftwerk-syntax.js');
   scripts.forEach((s, i) => {
     fs.writeFileSync(tmp, s);
@@ -86,6 +90,14 @@ async function runDevice(browserType, bname, devName, scheme) {
   ok(sp.hi && sp.three, label + ': Coach: ab 3×/Woche Rotation (am längsten her)');
   ok(sp.lo && sp.dom, label + ': Coach: 1×/Woche → Ganzkörper mit Begründung');
   ok(sp.none && sp.noGk, label + ': Coach: ohne Trainings / ohne Ganzkörper in der Rotation keine Regel');
+  // Fortschritt › Training: Coach-Empfehlung (eigene Zahlen), nicht die Tagesbotschaft der Übersicht
+  const ce = await p.evaluate(() => { const t = TAB, d = document.createElement('div'), off = S.beta; let o;
+    try { d.innerHTML = coachTipCard(); o = { tip: !!d.querySelector('.coach .ctip') };
+      S.beta = { ...off, coach: false }; d.innerHTML = coachTipCard(); o.beta = !!d.querySelector('.coach .ctip'); S.beta = off;
+      TAB = 'stats'; render(); const el = document.querySelectorAll('section.coach .ctip'); o.dom = el.length > 0 && !document.querySelector('.coachc'); }
+    finally { S.beta = off; TAB = t; render(); }
+    return o; });
+  ok(ce.tip && ce.beta && ce.dom, label + ': Fortschritt zeigt die Coach-Empfehlung ' + JSON.stringify(ce));
   // Körper-Rhythmus: Gewicht einmal pro Woche, Körpermasse am Monatsanfang (feste Uhrzeit: Mi 2.12.2026)
   const kr = await p.evaluate(() => { const RD = Date, T = new RD(2026, 11, 2, 9).getTime(), BW = S.bodyweight, MS = S.measures, HC = S.heightCm, o = {}; S.heightCm = 0;
     const keep = ['kraftwerk.bwskip', 'kraftwerk.msskip'].map(k => [k, localStorage.getItem(k)]);

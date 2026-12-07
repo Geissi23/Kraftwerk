@@ -1850,7 +1850,7 @@ function trainingPane(){
     <details class="more" data-g="__cal"${MG_OPEN.has('__cal')?' open':''}><summary>Monatsansicht &amp; alle Trainings<span class="chev" aria-hidden="true">›</span></summary>${calendarCard(true)}${histHtml}</details></section>`;
   const now=new Date(),pm=new Date(now.getFullYear(),now.getMonth()-1,1);
   const rev=`<button class="revs" data-act="review" data-y="${pm.getFullYear()}" data-m="${pm.getMonth()}"><span class="ri">${ic('sparkle','lg')}</span><span style="flex:1"><b>Monats-Rückblick</b><span>${MONTHS[pm.getMonth()]} ansehen</span></span><span class="chev" aria-hidden="true">›</span></button>`;
-  return pchips([['w','Woche'],['m','Monat'],['y','Jahr'],['a','Gesamt']],STAT_P,'statp','p','Zeitraum')+nav+kpi+cal+muscleCard()+coachCard()+moreNumbers()+rev;
+  return pchips([['w','Woche'],['m','Monat'],['y','Jahr'],['a','Gesamt']],STAT_P,'statp','p','Zeitraum')+nav+kpi+cal+muscleCard()+coachTipCard()+moreNumbers()+rev;
 }
 function yearCount(y){return gymOnly().filter(w=>new Date(w.start).getFullYear()===y).length;}
 /* Jahreskalender: 53 Wochen × 7 Tage, gelb = Training */
@@ -1883,7 +1883,7 @@ function coachTips(){
   if(!out.length)out.push({k:'Weiter so',c:'ok',t:`Alle Muskeln mit Richtwert liegen in den letzten 4 Wochen im Ziel, ${n4} Trainings. Stark.`});
   return out;
 }
-function coachCard(){
+function coachTipCard(){
   const t=coachTips(),f=t[0],rest=t.slice(1);
   const tip=x=>`<div class="ctip"><span class="ck ${x.c}">${esc(x.k)}</span><span>${x.t}</span></div>`;
   return `<section class="coach"><div class="ch"><span class="jb" aria-hidden="true">J</span><b class="cht">Coach-Empfehlung</b></div>${tip(f)}
