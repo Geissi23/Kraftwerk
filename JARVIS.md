@@ -182,6 +182,9 @@ Bei jedem Lauf aktualisieren: `node jarvis/cockpit.js <kraftwerk-daten.json> ind
 
 ## Offene Fragen (Standard gilt ohne Antwort)
 
+- **7.12. (Wochenbericht) Waden im Ganzkörper-Tag:** Seit Plan v7 (#52) stehen Waden nur noch im Unterkörper-Tag, den die App bei seltenem
+  Training nicht vorschlägt. Vorschlag: Ganzkörper Sit-up 3 → 2 Sätze, dafür Wadenheben sitzend 2×10–15 am Schluss (Plan-Update, eigene
+  Anpassungen bleiben). **Standard ja, Frist Mi 9.12. 13:34** → dann bauen, testen, mergen (vor dem Training am Do).
 - «Neu im Test» Aufwärmen bereit + Coach im Training (live seit 30.11.) → Push «behalten oder weg» am Mo 14.12., Standard behalten.
 - **29.11. Janis: «Wie ist es mit den Trainingstipps – werden die Trainings angepasst, wo bringt es am meisten?»** → im Chat beantwortet.
   Vorschläge (Standard + Frist Mo 30.11. 18:34): (a) Coach passt den Plan selbst an statt nur Tipps zu geben, auf 3 Ebenen: pro
@@ -237,6 +240,11 @@ Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
 ## Log (ältere Einträge im Archiv)
 
+- 2026-12-07 (Wochenbericht 17:37): KW 49 ausgewertet, Wochenplan KW 50 bestätigt (wie `coach.json`), neue Frage Waden (Frist Mi 9.12. 13:34).
+  Garmin liefert seit dem Sync von heute 16:08 wieder Schlaf/HRV/Ruhepuls (zwei Tage fehlen) → Erholung wieder beurteilbar, Coach im
+  nächsten Lauf nachziehen. Sonntags-Training weiterhin nicht synchronisiert. Push.
+- 2026-12-07 (selbstkritisch, Wochenbericht): Mit #52 habe ich die Waden aus dem Bonus genommen, ohne zu prüfen, wo sie sonst noch vorkommen.
+  Vor jedem Übungstausch die Muskel-Abdeckung der Trainings nachrechnen, die die App tatsächlich vorschlägt.
 - 2026-12-07 (Arbeits-Lauf 13:34): #52 Plan v7, #53 Coach-Empfehlung zurück, #54 Plateau nach Pause live; Wochenplan KW 50, `coach.json`, Cockpit. Push.
 - 2026-12-07 (selbstkritisch): Mit #45 habe ich eine bestehende Karte gelöscht, ohne es zu merken – vier Tage lang, trotz Review-Agent und grüner
   Tests. Die Tests prüften nur das Neue. Bei neuen Funktionen zuerst nach dem Namen suchen, und jede bestehende Karte braucht einen Test.
