@@ -1021,7 +1021,7 @@ function niceStep(x){if(!(x>0))return 1;const e=Math.pow(10,Math.floor(Math.log1
 
 /* ---------- default plan ---------- */
 const LIB=['Schrägbankdrücken (Kurzhantel)','Schrägbankdrücken (Langhantel)','Chest Press (Maschine)','Chest Fly','Triceps Pushdown (Kabel)','Triceps Extension (Kabel)','Triceps Extension (Langhantel)','Dips','Squat (Langhantel)','Squat (Maschine)','Leg Press','Bulgarian Split Squat','Seated Leg Curl (Maschine)','Leg Extension (Maschine)','Wadenheben stehend','Wadenheben sitzend','Hip Thrust','Rumänisches Kreuzheben','Hip Abductor (Maschine)','Hip Adductor (Maschine)','Lat Pulldown (Kabel)','Lat Pulldown (enger Griff)','Seated Row (Kabel)','Rudern vorgebeugt (Langhantel)','Klimmzüge','Einarmiges Kurzhantelrudern','Preacher Curl (Langhantel)','Incline Curl (Kurzhantel)','Hammer Curl (Kabel)','Hammer Curl (Kurzhantel)','Overhead Press (Langhantel)','Schulterdrücken (Kurzhantel)','Lateral Raise (Maschine)','Lateral Raise (Kurzhantel)','Face Pulls','Reverse Fly (Maschine)','Cable Crunch','Hanging Leg Raises','Pallof Press'];
-const PLAN_VER=6;
+const PLAN_VER=7;
 const OLD_DEFAULT_IDS=['r_ua','r_la','r_ub','r_lb'];
 function defaultPlan(){
   const ex=(name,sets,a,b,rest,ss='')=>({id:uid(),name,sets,repMin:a,repMax:b,rest,ss});
@@ -1041,9 +1041,9 @@ function defaultPlan(){
       ex('Seated Row (Kabel)',3,10,12,90),ex('Sit-up',3,12,15,45),
       ex('Liegender Beinbeuger (Maschine)',3,10,12,90)]},
     {id:'r_bonus',name:'Bonus: Schultern & Arme',ex:[
-      ex('Schrägbankdrücken (Maschine)',3,10,12,90),ex('Lateral Raise (Maschine)',3,12,15,90),
+      ex('Schulterdrücken (Kurzhantel)',3,8,10,90),ex('Lateral Raise (Maschine)',3,12,15,90),
       ex('Face Pulls',3,15,15,90),ex('Bizeps-Curl (Langhantel)',3,10,12,90),
-      ex('Triceps Extension (Kabel)',3,10,12,90),ex('Wadenheben sitzend',3,12,15,45)]}
+      ex('Triceps Extension (Kabel)',3,10,12,90),ex('Hammer Curl (Kurzhantel)',3,10,12,90)]}
   ];
   const schedules={normal:{1:'r_k1',2:'',3:'r_k2',4:'',5:'r_k3',6:'r_bonus',0:''}};
   return {routines,schedules};
@@ -1070,7 +1070,11 @@ const PLAN_SWAPS={
     r_k2:[['Seated Leg Curl (Maschine)','A'],['Leg Extension (Maschine)','A']],
     r_k3:[['Reverse Fly (Maschine)','A'],['Seated Row (Kabel)','A'],['Sit-up','B',45],['Liegender Beinbeuger (Maschine)','B']],
     r_bonus:[['Lateral Raise (Maschine)','A'],['Face Pulls','A'],['Bizeps-Curl (Langhantel)','B'],['Triceps Extension (Kabel)','B']]
-  }).map(([rid,l])=>[rid,l.flatMap(([n,ss,rest=60])=>[[n,{ss:''},{ss}],...(rest===60?[[n,{rest:90},{ss:'',rest:60}]]:[])])]))
+  }).map(([rid,l])=>[rid,l.flatMap(([n,ss,rest=60])=>[[n,{ss:''},{ss}],...(rest===60?[[n,{rest:90},{ss:'',rest:60}]]:[])])])),
+  /* v7 (7.12.2026): Bonus wird echtes Schultern & Arme – Schrägbankdrücken (Brust) → Schulterdrücken,
+     Wadenheben → Hammer Curl. Nur wenn die Übung noch im Bonus steht; Verlauf bleibt unter dem alten Namen. */
+  7:{r_bonus:[['Schrägbankdrücken (Maschine)',{name:'Schulterdrücken (Kurzhantel)',sets:3,repMin:8,repMax:10,rest:90}],
+              ['Wadenheben sitzend',{name:'Hammer Curl (Kurzhantel)',sets:3,repMin:10,repMax:12,rest:90}]]}
 };
 function migratePlan(st,fromVer){
   if((fromVer||0)>=3&&Array.isArray(st.routines)){
