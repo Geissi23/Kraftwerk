@@ -156,6 +156,11 @@ Bei jedem Lauf aktualisieren: `node jarvis/cockpit.js <kraftwerk-daten.json> ind
 
 ## Eingang
 
+- **7.12. Janis (Lauf-Chat):** «Es zeigt, dass ich letztes Mal eine Wdh mehr geschafft habe, stellt aber automatisch eine Wdh zurück. Warum?» →
+  beantwortet. Ursache: `buildEx()` kappt die Vorgabe am oberen Ende des Bereichs (`Math.min(letzte+1, repMax)`), auch wenn der Satz letztes Mal
+  darüber lag. **Im nächsten Arbeits-Lauf als Bugfix direkt live (vor dem Training am 8.12.):** Vorgabe nie unter dem letzten Mal, also
+  `Math.max(letzte, Math.min(letzte+1, repMax))`; Zieltext mitziehen, Test ergänzen. Comeback und Gewichtserhöhung (Wdh zurück auf `repMin`) bleiben.
+  Dabei gesehen: Übungen ohne Gewicht (Reverse Crunch, Sit-up) schlagen nach «alle am Limit» 1 kg vor → dort stattdessen mehr Wdh vorgeben.
 - **Termin Mo 14.12.:** «Aufwärmen bereit» und «Coach» **behalten** (Janis 7.12.: «Alles ok») → Schalter entfernen, Code bleibt, keine Rückfrage.
 - **29.11. Frage von Janis (Lauf-Chat):** «Machen Eiweiss-Tracker, Gewicht etc. so Sinn? Was kann man rausholen, fehlt etwas, das dem
   Nutzer weiterhilft?» → beantwortet im Chat. **Go von Janis 29.11.: «Kann so umgesetzt werden»** – alle 6 Punkte wie unten (Wasser: Go zum Entfernen gilt mit).
