@@ -65,13 +65,19 @@ Fehlt die Datei oder ist sie kaputt, zeigt die App einfach keinen Coach-Text (ni
   "nachrichten": [
     { "id": "n1", "t": "2026-11-29", "art": "tipp|lob|plan|antwort|warnung", "titel": "…", "text": "…", "quelle": "P12", "ev": "stark", "zuNotiz": "<t der App-Notiz, nur bei art=antwort>" }
   ],
-  "uebung": { "<exKey>": { "hinweis": "…", "quelle": "P11" } }
+  "uebung": { "<exKey>": { "hinweis": "…", "quelle": "P11" } },
+  "vorschlag": { "id": "v1", "titel": "…", "text": "…", "quelle": "…", "ev": "", "aend": [
+    { "r": "<routineId>", "ex": "<Übung im Plan>", "neu": { "name": "…", "sets": 3, "repMin": 8, "repMax": 10, "rest": 90 } } ] }
 }
 ```
 
 - `heute`: eine Hauptbotschaft für die Übersicht (ersetzt «Jarvis meint», wenn vorhanden). `act` optional (Training starten).
 - `nachrichten`: höchstens 20, neueste zuerst; ältere fallen weg. `antwort` beantwortet eine App-Notiz (`zuNotiz` = deren `t`).
 - `uebung`: persönliche Hinweise pro Übung (z. B. Plateau), erscheinen in der Sofort-Hilfe.
+- `vorschlag`: höchstens ein offener Plan-Vorschlag, erscheint auf der Übersicht mit «Übernehmen» / «Nein». `neu` enthält nur, was sich
+  ändert; ohne `ex` kommt die Übung am Schluss dazu (dann alle Felder). Jeder neue Vorschlag braucht eine neue `id` (`v2`, `v3` …).
+  Passt er nicht mehr zum Plan, zeigt ihn die App nicht. Die Antwort steht in `data.coachApplied` (`1` übernommen, `-1` abgelehnt);
+  danach `vorschlag` entfernen und einen abgelehnten nicht wiederholen.
 - Nur Texte, keine Rohdaten. `v` erhöhen, wenn sich das Format ändert; die App ignoriert unbekannte Felder.
 
 ## Quellen
