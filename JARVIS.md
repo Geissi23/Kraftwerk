@@ -132,6 +132,7 @@ Bei jedem Lauf aktualisieren: `node jarvis/cockpit.js <kraftwerk-daten.json> ind
      (Neuerungen-Stopp erfüllt: erstes Training mit den Neuheiten am 2.12., 👍 zu Aufwärmen bereit und Coach).
      Ab jetzt `coach.json` in jedem Lauf pflegen: `heute` gilt nur am Tag von `stand`, `nachrichten` neueste zuerst (art: plan/antwort/lob/tipp/technik/erholung).
      **Regel (5.12.):** Training in `heute` immer gleich wie die App (`nextWhy()`/`nextRoutine()`: unter ~2,25 Trainings/Woche Ganzkörper) – vorher nachrechnen.
+     Als Nächstes dran: (c), über die Vorschau.
      Offen danach: (a) Tagesform im Training (schlechter Schlaf → 1 Satz weniger), (c) Plan-Vorschläge mit «Übernehmen».
   0b. **Körper-Funktionen** (Go 29.11., siehe Eingang): «Was ist dran», Gewicht wöchentlich, Körpermasse monatlich, Wasser entfernen.
      Gewicht wöchentlich + Körpermasse monatlich: PR #43 **live seit Di 1.12. 13:35**.
@@ -155,15 +156,8 @@ Bei jedem Lauf aktualisieren: `node jarvis/cockpit.js <kraftwerk-daten.json> ind
 
 ## Eingang
 
-- **6.12. Janis (Lauf-Chat):** Diese Woche Oberkörper + Ganzkörper, Beine mit Muskelkater – «was heute trainieren?» → beantwortet:
-  Bonus Schultern & Arme ohne Wadenheben/Schrägbank (4 Übungen), Ganzkörper Di/Mi wenn die Beine frei sind. `coach.json` 6.12. angepasst.
-  Nächster Lauf: Training auswerten, Wochenplan Mo danach ausrichten (nicht stur «Mo Ganzkörper»).
-  Rückfrage «warum nicht Oberkörper?» beantwortet (Brust/Rücken gestern hart) → **Janis: «Dann mache ich Schultern und Arme»**.
-- **6.12. Frage von Janis (Lauf-Chat):** «Das Schulter & Arm Programm ist mehr ein Ganzkörperprogramm oder nicht?» → beantwortet: kein
-  Ganzkörper (keine Oberschenkel, kein Latzug/Rudern, kein Rumpf), aber zwei Fremdkörper: Schrägbankdrücken (v. a. Brust) und Wadenheben.
-  Vorschlag (Standard, Frist Mo 7.12. 08:34): Bonus zu echtem Schultern & Arme machen – Schrägbankdrücken → Schulterdrücken (Kurzhantel),
-  Wadenheben → Hammer Curl (Kurzhantel); Rest bleibt. Per Plan-Update-PR, Janis' eigene Anpassungen bleiben. Bonus bisher nie gemacht.
-  → **PR #52 (Plan v7) bereit, Tests lokal grün; Merge Mo 7.12. 08:34 ohne Einwand.**
+- **6.12. Janis (Lauf-Chat): «Dann mache ich Schultern und Arme»** → Training ist noch nicht synchronisiert (letzter App-Sync 6.12. 13:15).
+  Sobald es da ist: auswerten. Übrige Einträge vom 6.12. erledigt (PR #52 live, Wochenplan) → Archiv.
 - **2.12. App-Notizen im Training (Oberkörper, 18:14–18:41):** (1) Pausenzeit «hängt im Bildschirm», (2) Satz-Abschluss kaum sichtbar,
   Übergang zu schnell, (3) prägnanter Ton am Pausen-Ende, Spotify nicht unterbrechen → **erledigt in PR #47, live 2.12. 19:05**.
   (4) «Seated Row springt nach dem 1. Satz zur nächsten Übung» (Supersatz-Wechsel) → **Supersätze aus dem Standard-Plan, PR #51 live
@@ -204,6 +198,20 @@ Bei jedem Lauf aktualisieren: `node jarvis/cockpit.js <kraftwerk-daten.json> ind
 
 Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
+### Mo 7.12.2026 – Arbeits-Lauf 13:34 (erster Lauf des Tages, vom 08:34-Lauf gibt es keine Spur)
+
+- **Live:** [PR #52](https://github.com/Geissi23/Kraftwerk/pull/52) Plan v7 (Frist 08:34 ohne Einwand abgelaufen). Vorher → Nachher im Bonus:
+  Schrägbankdrücken → Schulterdrücken (Kurzhantel) 3×8–10, Wadenheben → Hammer Curl (Kurzhantel) 3×10–12.
+- **Live:** [PR #53](https://github.com/Geissi23/Kraftwerk/pull/53) Bugfix: «Coach-Empfehlung» unter Fortschritt › Training fehlte seit #45 (3.12.),
+  weil zwei Funktionen `coachCard` hiessen. Neuer Test findet doppelte Funktionsnamen.
+- **Live:** [PR #54](https://github.com/Geissi23/Kraftwerk/pull/54) Bugfix: Plateau-Meldung vergleicht nach einer Pause über 14 Tage nur noch mit den
+  Trainings seither (riet vorher zu weniger Gewicht, während der Coach zu mehr riet).
+- **Wochenplan KW 50** in `coach.json`: Di · Do · Sa Ganzkörper (Split nachgerechnet: `nextRoutine()` = Ganzkörper), Di auf Mi, falls die Beine
+  noch müde sind. Heute Pause und wiegen.
+- **Sync-Wächter:** Garmin-Automatik läuft, liefert aber seit dem Abend des 4.12. keine Werte (Uhr nicht getragen oder nicht mit Garmin Connect
+  synchronisiert) → Erholung nicht beurteilbar, im Push erwähnt. Keine neuen App-Notizen, 👍/👎 oder Kommentare.
+- Cockpit: Daten identisch (Prüfsummen verglichen), nur Zeitstempel. Testen: Fortschritt › Training nach unten; Plan › Bonus. Keine neuen Fragen.
+
 ### So 6.12.2026 – Arbeits-Lauf 13:34 (kurz)
 
 - Seit dem Morgen: Janis' Chat-Fragen (Bonus-Inhalt, Training heute) waren schon beantwortet, `coach.json` angepasst. Sync 13:15 ok
@@ -221,16 +229,6 @@ Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
   «Gerät besetzt» 3×. Die Sofort-Hilfe trägt, die Seite (noch) nicht – am 14.12. mit der Beta-Frage bewerten; wenn weiter 0, Coach-Seite
   auf die Karte reduzieren (Entfernen nur mit Go). Bewusst nichts gebaut (Plan v6 erst 1× im Gym). Kein Push.
 
-### Sa 5.12.2026 – Arbeits-Lauf 18:34
-
-- Neues Training heute 13:32 (Ganzkörper, synchronisiert 14:26). Plan v6 im Gym bestätigt: Seated Row Satz für Satz, 90 s Pause, kein Sprung.
-  2 von 7 Übungen ausgelassen (Reverse Fly, Beinbeuger) – einmalig, beobachten. Keine neuen Notizen/👍👎, keine PRs/Kommentare, Pages grün.
-- **Fehler gefunden:** `coach.json` empfahl seit 4.12. Unterkörper, die App («Was ist dran», Split nach Häufigkeit #42) aber Ganzkörper –
-  Janis folgte der App. `coach.json` korrigiert (heute erledigt, Mo wieder Ganzkörper), Nachricht mit Erklärung + Lob. Regel unter Roadmap 0 ergänzt.
-- Erholung: HRV ausgeglichen, Schlaf der letzten Nacht noch nicht synchronisiert → «normal». Cockpit: morgen im ersten Lauf (neues Training).
-- Kritischer Blick (Plan v6 ohne Supersätze): Ziel erfüllt; Dauer mit 5 Übungen knapp unter 1 h – falls Ganzkörper wiederholt gekürzt wird,
-  im Wochenplan Mo 7 → 6 Übungen erwägen. Kein Push.
-
 ## Backlog
 
 - [ ] Rest von Design v3 Etappe 2 (siehe Roadmap «Jetzt»).
@@ -238,6 +236,10 @@ Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 - [ ] Verwaister Branch `jarvis/ci-test-probe` auf GitHub (Löschen über den Proxy nicht möglich) – Janis kann ihn bei Gelegenheit löschen.
 
 ## Log (ältere Einträge im Archiv)
+
+- 2026-12-07 (Arbeits-Lauf 13:34): #52 Plan v7, #53 Coach-Empfehlung zurück, #54 Plateau nach Pause live; Wochenplan KW 50, `coach.json`, Cockpit. Push.
+- 2026-12-07 (selbstkritisch): Mit #45 habe ich eine bestehende Karte gelöscht, ohne es zu merken – vier Tage lang, trotz Review-Agent und grüner
+  Tests. Die Tests prüften nur das Neue. Bei neuen Funktionen zuerst nach dem Namen suchen, und jede bestehende Karte braucht einen Test.
 
 - 2026-12-06 (Arbeits-Lauf 18:34, kurz): seit 13:15 kein App-Sync, das angekündigte Schultern-&-Arme-Training ist noch nicht in den Daten →
   Auswertung Mo 08:34. Keine neuen Notizen/Kommentare, PR #52 grün und mergebar (Frist Mo 08:34), Garmin-Automatik ok, aber ohne Schlaf-/HRV-Werte

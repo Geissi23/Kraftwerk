@@ -111,6 +111,30 @@ Ausgelagert am 27.11.2026 (Einrichtung neue Arbeitsweise). Nur zum Nachschlagen;
   PR #22 (Tafel) + PR #23 (alle Screens). Details im Tagesprotokoll 26.11. Feinschliff nur noch nach Janis' Rückmeldung vom iPhone.
 - App-Notizen (`jarvisNotes` im privaten Repo): 2 Notizen vom 25.11. (im Training) → beide erledigt in PR #22. Zuletzt gelesen: 27.11.2026 08:35 (keine neuen).
 
+## Eingang 6.12.2026 (erledigt)
+
+- **6.12. Janis (Lauf-Chat):** Diese Woche Oberkörper + Ganzkörper, Beine mit Muskelkater – «was heute trainieren?» → beantwortet:
+  Bonus Schultern & Arme ohne Wadenheben/Schrägbank (4 Übungen), Ganzkörper Di/Mi wenn die Beine frei sind. `coach.json` 6.12. angepasst.
+  Nächster Lauf: Training auswerten, Wochenplan Mo danach ausrichten (nicht stur «Mo Ganzkörper»).
+  Rückfrage «warum nicht Oberkörper?» beantwortet (Brust/Rücken gestern hart) → **Janis: «Dann mache ich Schultern und Arme»**.
+- **6.12. Frage von Janis (Lauf-Chat):** «Das Schulter & Arm Programm ist mehr ein Ganzkörperprogramm oder nicht?» → beantwortet: kein
+  Ganzkörper (keine Oberschenkel, kein Latzug/Rudern, kein Rumpf), aber zwei Fremdkörper: Schrägbankdrücken (v. a. Brust) und Wadenheben.
+  Vorschlag (Standard, Frist Mo 7.12. 08:34): Bonus zu echtem Schultern & Arme machen – Schrägbankdrücken → Schulterdrücken (Kurzhantel),
+  Wadenheben → Hammer Curl (Kurzhantel); Rest bleibt. Per Plan-Update-PR, Janis' eigene Anpassungen bleiben. Bonus bisher nie gemacht.
+  → **PR #52 (Plan v7) bereit, Tests lokal grün; Merge Mo 7.12. 08:34 ohne Einwand.**
+
+## Tagesprotokolle 5.12.2026 (Abend)
+
+### Sa 5.12.2026 – Arbeits-Lauf 18:34
+
+- Neues Training heute 13:32 (Ganzkörper, synchronisiert 14:26). Plan v6 im Gym bestätigt: Seated Row Satz für Satz, 90 s Pause, kein Sprung.
+  2 von 7 Übungen ausgelassen (Reverse Fly, Beinbeuger) – einmalig, beobachten. Keine neuen Notizen/👍👎, keine PRs/Kommentare, Pages grün.
+- **Fehler gefunden:** `coach.json` empfahl seit 4.12. Unterkörper, die App («Was ist dran», Split nach Häufigkeit #42) aber Ganzkörper –
+  Janis folgte der App. `coach.json` korrigiert (heute erledigt, Mo wieder Ganzkörper), Nachricht mit Erklärung + Lob. Regel unter Roadmap 0 ergänzt.
+- Erholung: HRV ausgeglichen, Schlaf der letzten Nacht noch nicht synchronisiert → «normal». Cockpit: morgen im ersten Lauf (neues Training).
+- Kritischer Blick (Plan v6 ohne Supersätze): Ziel erfüllt; Dauer mit 5 Übungen knapp unter 1 h – falls Ganzkörper wiederholt gekürzt wird,
+  im Wochenplan Mo 7 → 6 Übungen erwägen. Kein Push.
+
 ## Tagesprotokolle 5.12.2026 (Vormittag)
 
 ### Sa 5.12.2026 – Arbeits-Lauf 13:34 (kurz)
