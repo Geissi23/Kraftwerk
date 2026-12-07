@@ -2519,9 +2519,11 @@ ACT.wudel=b=>{const i=+b.dataset.i,ex=S.active&&S.active.exs[i];if(!ex)return;co
 
 /* P4 – Plateau */
 const PLT_OPEN={};
+/* Nach einer Trainingspause über 14 Tage zählt neu: Werte von vor der Pause sind kein Plateau, sondern Wiedereinstieg. */
+function sinceBreak(){const G=gymOnly();let k=0;for(let i=1;i<G.length;i++)if(G[i].start-G[i-1].start>14*864e5)k=i;return G.slice(k);}
 function plateauInfo(ex){
   const ses=[];
-  gymOnly().forEach(w=>{const x=w.exs.find(e=>e.key===ex.key);if(!x)return;const rows=x.rows.filter(r=>r.done);if(!rows.length)return;
+  sinceBreak().forEach(w=>{const x=w.exs.find(e=>e.key===ex.key);if(!x)return;const rows=x.rows.filter(r=>r.done);if(!rows.length)return;
     const anyW=rows.some(r=>num(r.w)>0);
     ses.push({bw:!anyW,best:anyW?Math.max(...rows.map(r=>e1(num(r.w),num(r.r)))):Math.max(...rows.map(r=>num(r.r))),top:Math.max(...rows.map(r=>num(r.w))),t:w.start});});
   if(ses.length<4)return null;

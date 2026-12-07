@@ -98,6 +98,15 @@ async function runDevice(browserType, bname, devName, scheme) {
     finally { S.beta = off; TAB = t; render(); }
     return o; });
   ok(ce.tip && ce.beta && ce.dom, label + ': Fortschritt zeigt die Coach-Empfehlung ' + JSON.stringify(ce));
+  // Plateau: nach einer Pause über 14 Tage zählen nur die Trainings seither
+  const pl = await p.evaluate(() => { const W = S.workouts, now = Date.now(), o = {};
+    const mk = (d, w) => ({ id: 'pl' + d, routineId: 'r_k1', name: 'T', kind: 'gym', start: now - d * 864e5, end: now - d * 864e5 + 3e6, prs: 0, exs: [{ key: 'pltest', name: 'Pltest', sets: 1, repMin: 8, repMax: 10, rows: [{ w, r: 8, done: true }] }] });
+    try { S.workouts = [mk(20, 80), mk(15, 70), mk(10, 70), mk(5, 70)]; const a = plateauInfo({ key: 'pltest' }); o.real = !!a && a.streak === 3;
+      S.workouts = [mk(40, 80), mk(15, 70), mk(10, 70), mk(5, 70)]; o.pause = plateauInfo({ key: 'pltest' }) === null;
+      S.workouts = [mk(50, 80), mk(20, 72), mk(15, 70), mk(10, 70), mk(5, 70)]; const b = plateauInfo({ key: 'pltest' }); o.after = !!b && b.streak === 3 && b.top === 70;
+      S.workouts = []; o.none = plateauInfo({ key: 'pltest' }) === null; } finally { S.workouts = W; render(); }
+    return o; });
+  ok(pl.real && pl.pause && pl.after && pl.none, label + ': Plateau zählt nach einer Pause neu ' + JSON.stringify(pl));
   // Körper-Rhythmus: Gewicht einmal pro Woche, Körpermasse am Monatsanfang (feste Uhrzeit: Mi 2.12.2026)
   const kr = await p.evaluate(() => { const RD = Date, T = new RD(2026, 11, 2, 9).getTime(), BW = S.bodyweight, MS = S.measures, HC = S.heightCm, o = {}; S.heightCm = 0;
     const keep = ['kraftwerk.bwskip', 'kraftwerk.msskip'].map(k => [k, localStorage.getItem(k)]);
