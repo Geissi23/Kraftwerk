@@ -1021,7 +1021,7 @@ function niceStep(x){if(!(x>0))return 1;const e=Math.pow(10,Math.floor(Math.log1
 
 /* ---------- default plan ---------- */
 const LIB=['Schrägbankdrücken (Kurzhantel)','Schrägbankdrücken (Langhantel)','Chest Press (Maschine)','Chest Fly','Triceps Pushdown (Kabel)','Triceps Extension (Kabel)','Triceps Extension (Langhantel)','Dips','Squat (Langhantel)','Squat (Maschine)','Leg Press','Bulgarian Split Squat','Seated Leg Curl (Maschine)','Leg Extension (Maschine)','Wadenheben stehend','Wadenheben sitzend','Hip Thrust','Rumänisches Kreuzheben','Hip Abductor (Maschine)','Hip Adductor (Maschine)','Lat Pulldown (Kabel)','Lat Pulldown (enger Griff)','Seated Row (Kabel)','Rudern vorgebeugt (Langhantel)','Klimmzüge','Einarmiges Kurzhantelrudern','Preacher Curl (Langhantel)','Incline Curl (Kurzhantel)','Hammer Curl (Kabel)','Hammer Curl (Kurzhantel)','Overhead Press (Langhantel)','Schulterdrücken (Kurzhantel)','Lateral Raise (Maschine)','Lateral Raise (Kurzhantel)','Face Pulls','Reverse Fly (Maschine)','Cable Crunch','Hanging Leg Raises','Pallof Press'];
-const PLAN_VER=7;
+const PLAN_VER=8;
 const OLD_DEFAULT_IDS=['r_ua','r_la','r_ub','r_lb'];
 function defaultPlan(){
   const ex=(name,sets,a,b,rest,ss='')=>({id:uid(),name,sets,repMin:a,repMax:b,rest,ss});
@@ -1038,8 +1038,8 @@ function defaultPlan(){
     {id:'r_k3',name:'Ganzkörper',ex:[
       ex('Bulgarian Split Squat',3,8,10,90),ex('Chest Press (Maschine)',3,8,12,90),
       ex('Lat Pulldown (enger Griff)',3,10,12,90),ex('Reverse Fly (Maschine)',3,12,15,90),
-      ex('Seated Row (Kabel)',3,10,12,90),ex('Sit-up',3,12,15,45),
-      ex('Liegender Beinbeuger (Maschine)',3,10,12,90)]},
+      ex('Seated Row (Kabel)',3,10,12,90),ex('Sit-up',2,12,15,45),
+      ex('Liegender Beinbeuger (Maschine)',3,10,12,90),ex('Wadenheben sitzend',2,10,15,45)]},
     {id:'r_bonus',name:'Bonus: Schultern & Arme',ex:[
       ex('Schulterdrücken (Kurzhantel)',3,8,10,90),ex('Lateral Raise (Maschine)',3,12,15,90),
       ex('Face Pulls',3,15,15,90),ex('Bizeps-Curl (Langhantel)',3,10,12,90),
@@ -1074,13 +1074,21 @@ const PLAN_SWAPS={
   /* v7 (7.12.2026): Bonus wird echtes Schultern & Arme – Schrägbankdrücken (Brust) → Schulterdrücken,
      Wadenheben → Hammer Curl. Nur wenn die Übung noch im Bonus steht; Verlauf bleibt unter dem alten Namen. */
   7:{r_bonus:[['Schrägbankdrücken (Maschine)',{name:'Schulterdrücken (Kurzhantel)',sets:3,repMin:8,repMax:10,rest:90}],
-              ['Wadenheben sitzend',{name:'Hammer Curl (Kurzhantel)',sets:3,repMin:10,repMax:12,rest:90}]]}
+              ['Wadenheben sitzend',{name:'Hammer Curl (Kurzhantel)',sets:3,repMin:10,repMax:12,rest:90}]]},
+  /* v8 (7.12.2026): Waden auch im Ganzkörper (siehe PLAN_ADDS), dafür Sit-up 3 → 2 Sätze (nur wenn noch 3). */
+  8:{r_k3:[['Sit-up',{sets:2},{sets:3}]]}
+};
+/* Neue Übung am Schluss eines Standard-Trainings. Nur wenn dort noch keine Übung mit «unless» im Namen steht. */
+const PLAN_ADDS={
+  8:{r_k3:[{unless:'wadenheben',ex:{name:'Wadenheben sitzend',sets:2,repMin:10,repMax:15,rest:45,ss:''}}]}
 };
 function migratePlan(st,fromVer){
   if((fromVer||0)>=3&&Array.isArray(st.routines)){
-    for(let v=fromVer+1;v<=PLAN_VER;v++){const sw=PLAN_SWAPS[v];if(!sw)continue;
-      Object.entries(sw).forEach(([rid,list])=>{const r=st.routines.find(x=>x.id===rid);if(!r||!Array.isArray(r.ex))return;
-        list.forEach(([from,to,when])=>{const e=r.ex.find(x=>x.name===from);if(e&&(!when||Object.entries(when).every(([k,v])=>(e[k]||(k==='ss'?'':e[k]))===v)))Object.assign(e,to);});});}
+    for(let v=fromVer+1;v<=PLAN_VER;v++){
+      Object.entries(PLAN_SWAPS[v]||{}).forEach(([rid,list])=>{const r=st.routines.find(x=>x.id===rid);if(!r||!Array.isArray(r.ex))return;
+        list.forEach(([from,to,when])=>{const e=r.ex.find(x=>x.name===from);if(e&&(!when||Object.entries(when).every(([k,v])=>(e[k]||(k==='ss'?'':e[k]))===v)))Object.assign(e,to);});});
+      Object.entries(PLAN_ADDS[v]||{}).forEach(([rid,list])=>{const r=st.routines.find(x=>x.id===rid);if(!r||!Array.isArray(r.ex)||!r.ex.length)return;
+        list.forEach(a=>{if(!r.ex.some(x=>String(x.name||'').toLowerCase().includes(a.unless)))r.ex.push({id:uid(),...a.ex});});});}
     st.planVer=PLAN_VER;st.pt=Date.now();return;
   }
   const p=defaultPlan();
