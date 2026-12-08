@@ -132,8 +132,9 @@ Bei jedem Lauf aktualisieren: `node jarvis/cockpit.js <kraftwerk-daten.json> ind
      (Neuerungen-Stopp erfüllt: erstes Training mit den Neuheiten am 2.12., 👍 zu Aufwärmen bereit und Coach).
      Ab jetzt `coach.json` in jedem Lauf pflegen: `heute` gilt nur am Tag von `stand`, `nachrichten` neueste zuerst (art: plan/antwort/lob/tipp/technik/erholung).
      **Regel (5.12.):** Training in `heute` immer gleich wie die App (`nextWhy()`/`nextRoutine()`: unter ~2,25 Trainings/Woche Ganzkörper) – vorher nachrechnen.
-     Als Nächstes dran: (c), über die Vorschau.
-     Offen danach: (a) Tagesform im Training (schlechter Schlaf → 1 Satz weniger), (c) Plan-Vorschläge mit «Übernehmen».
+     (c) Plan-Vorschläge mit «Übernehmen»: PR #56 in der Vorschau seit Mo 7.12. 18:50, **Merge Mi 9.12. 08:34 ohne Einwand**. Format `vorschlag` in
+     `docs/coach-wissen.md`; Antwort in `data.coachApplied` lesen, danach `vorschlag` aus `coach.json` nehmen. Erster Vorschlag `v1` liegt schon dort.
+     Offen danach: (a) Tagesform im Training (schlechter Schlaf → 1 Satz weniger).
   0b. **Körper-Funktionen** (Go 29.11., siehe Eingang): «Was ist dran», Gewicht wöchentlich, Körpermasse monatlich, Wasser entfernen.
      Gewicht wöchentlich + Körpermasse monatlich: PR #43 **live seit Di 1.12. 13:35**.
      Wasser entfernen: PR #46 (Daten bleiben) **live seit Fr 4.12. 08:35**.
@@ -150,22 +151,17 @@ Bei jedem Lauf aktualisieren: `node jarvis/cockpit.js <kraftwerk-daten.json> ind
      zwischen Geräten → eher zu wenig gezählt, nur für «nie benutzt» verwenden).
      Entfernen-Fragen erst mit genug Daten (frühestens Mitte Dezember).
   3. ~~Eiweiss-Portionen selbst anlegen~~ → PR #38 live 30.11. (Nutzung ab 14.12. prüfen, Eingang Punkt 3).
-- **Als Nächstes:** Körper-Tab Zeitraum-Umschalter wie Mockup · «In den Plan übernehmen» bei der Coach-Empfehlung (ändert den Plan
-  per Knopf → nur mit Go) · Cockpit-Muskel-Ampel mit `richtwert` statt 10/20.
+- **Als Nächstes:** Körper-Tab Zeitraum-Umschalter wie Mockup · Cockpit-Muskel-Ampel mit `richtwert` statt 10/20.
 - **Später:** Sprach-Assistent auf einem PC (Janis meldet sich).
 
 ## Eingang
 
-- **7.12. Janis (Wochenbericht-Chat): «Alles ok»** → Go für beide Fragen aus dem Wochenbericht vom 7.12.:
-  (1) Waden im Ganzkörper-Tag: Sit-up 3 → 2 Sätze, Wadenheben sitzend 2×10–15 am Schluss → **im nächsten Arbeits-Lauf bauen**, Frist
-  nicht mehr abwarten. (2) «Aufwärmen bereit» und «Coach» **behalten** → Schalter nach Ablauf der Testphase am Mo 14.12. entfernen,
-  Code bleibt, keine weitere Rückfrage.
-- **6.12. Janis (Lauf-Chat): «Dann mache ich Schultern und Arme»** → Training ist noch nicht synchronisiert (letzter App-Sync 6.12. 13:15).
-  Sobald es da ist: auswerten. Übrige Einträge vom 6.12. erledigt (PR #52 live, Wochenplan) → Archiv.
-- **2.12. App-Notizen im Training (Oberkörper, 18:14–18:41):** (1) Pausenzeit «hängt im Bildschirm», (2) Satz-Abschluss kaum sichtbar,
-  Übergang zu schnell, (3) prägnanter Ton am Pausen-Ende, Spotify nicht unterbrechen → **erledigt in PR #47, live 2.12. 19:05**.
-  (4) «Seated Row springt nach dem 1. Satz zur nächsten Übung» (Supersatz-Wechsel) → **Supersätze aus dem Standard-Plan, PR #51 live
-  3.12. 18:40** (Frist ohne Einwand). (5) «Die eine Stange ist 7.5kg» → **erledigt in PR #49, live 3.12.**
+- **7.12. Janis (Lauf-Chat):** «Es zeigt, dass ich letztes Mal eine Wdh mehr geschafft habe, stellt aber automatisch eine Wdh zurück. Warum?» →
+  beantwortet. Ursache: `buildEx()` kappt die Vorgabe am oberen Ende des Bereichs (`Math.min(letzte+1, repMax)`), auch wenn der Satz letztes Mal
+  darüber lag. **Im nächsten Arbeits-Lauf als Bugfix direkt live (vor dem Training am 8.12.):** Vorgabe nie unter dem letzten Mal, also
+  `Math.max(letzte, Math.min(letzte+1, repMax))`; Zieltext mitziehen, Test ergänzen. Comeback und Gewichtserhöhung (Wdh zurück auf `repMin`) bleiben.
+  Dabei gesehen: Übungen ohne Gewicht (Reverse Crunch, Sit-up) schlagen nach «alle am Limit» 1 kg vor → dort stattdessen mehr Wdh vorgeben.
+- **Termin Mo 14.12.:** «Aufwärmen bereit» und «Coach» **behalten** (Janis 7.12.: «Alles ok») → Schalter entfernen, Code bleibt, keine Rückfrage.
 - **29.11. Frage von Janis (Lauf-Chat):** «Machen Eiweiss-Tracker, Gewicht etc. so Sinn? Was kann man rausholen, fehlt etwas, das dem
   Nutzer weiterhilft?» → beantwortet im Chat. **Go von Janis 29.11.: «Kann so umgesetzt werden»** – alle 6 Punkte wie unten (Wasser: Go zum Entfernen gilt mit).
   1. «Was ist dran»: Übersicht schlägt das Training vor, das am längsten fehlt (Muskel-Balance), statt fester Reihenfolge → **bauen** (Vorschau).
@@ -186,7 +182,7 @@ Bei jedem Lauf aktualisieren: `node jarvis/cockpit.js <kraftwerk-daten.json> ind
 
 ## Offene Fragen (Standard gilt ohne Antwort)
 
-- Waden im Ganzkörper-Tag und «Neu im Test» (Aufwärmen bereit, Coach): **entschieden 7.12. (Janis: «Alles ok»)**, siehe Eingang.
+- **PR #56 Plan-Vorschlag vom Coach** (Vorschau): Standard **live**, Frist Mi 9.12. 08:34.
 - **29.11. Janis: «Wie ist es mit den Trainingstipps – werden die Trainings angepasst, wo bringt es am meisten?»** → im Chat beantwortet.
   Vorschläge (Standard + Frist Mo 30.11. 18:34): (a) Coach passt den Plan selbst an statt nur Tipps zu geben, auf 3 Ebenen: pro
   Training (Ziel-Gewicht/Wdh, an Tagesform angepasst), pro Woche (Wochenplan Mo), alle 4–6 Wochen (Block: Wdh-Bereiche, Tausch bei
@@ -202,6 +198,17 @@ Bei jedem Lauf aktualisieren: `node jarvis/cockpit.js <kraftwerk-daten.json> ind
 
 Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
+### Mo 7.12.2026 – Arbeits-Lauf 18:34
+
+- **Live:** [PR #55](https://github.com/Geissi23/Kraftwerk/pull/55) Plan v8 (Go vom 7.12.). Vorher → Nachher im Ganzkörper: Sit-up 3 → 2 Sätze, neu am
+  Schluss Wadenheben sitzend 2×10–15. Eigene Anpassungen und Verlauf bleiben (mit dem echten Datenstand lokal geprüft).
+- **Vorschau:** [PR #56](https://github.com/Geissi23/Kraftwerk/pull/56) Der Coach schlägt eine Plan-Änderung vor, Janis tippt «Übernehmen» oder «Nein»
+  (mit Rückgängig). Review-Agent: nichts Blockierendes, alle 7 Befunde behoben (wichtigster: Doppeltipp machte die Änderung sofort rückgängig). CI grün.
+  Testen: Vorschau › Übersicht, unter der Coach-Karte (dort muss der Jarvis-Sync verbunden sein).
+- **Sync-Wächter:** App-Sync von heute 18:33 ok. Das für Sonntag angekündigte Schultern-&-Arme-Training ist nicht gespeichert → in `coach.json`
+  erwähnt, sonst erledigt. Garmin liefert wieder, Erholung «normal». Keine neuen App-Notizen, 👍/👎 oder Kommentare.
+- `coach.json`: Tagesbotschaft abends, Nachricht zu den Waden, erster Plan-Vorschlag (die Live-App ignoriert das Feld bis zum Merge).
+
 ### Mo 7.12.2026 – Arbeits-Lauf 13:34 (erster Lauf des Tages, vom 08:34-Lauf gibt es keine Spur)
 
 - **Live:** [PR #52](https://github.com/Geissi23/Kraftwerk/pull/52) Plan v7 (Frist 08:34 ohne Einwand abgelaufen). Vorher → Nachher im Bonus:
@@ -216,23 +223,6 @@ Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
   synchronisiert) → Erholung nicht beurteilbar, im Push erwähnt. Keine neuen App-Notizen, 👍/👎 oder Kommentare.
 - Cockpit: Daten identisch (Prüfsummen verglichen), nur Zeitstempel. Testen: Fortschritt › Training nach unten; Plan › Bonus. Keine neuen Fragen.
 
-### So 6.12.2026 – Arbeits-Lauf 13:34 (kurz)
-
-- Seit dem Morgen: Janis' Chat-Fragen (Bonus-Inhalt, Training heute) waren schon beantwortet, `coach.json` angepasst. Sync 13:15 ok
-  (App geöffnet), noch kein Training heute, keine neuen Notizen/👍👎, keine offenen PRs/Kommentare, Pages grün.
-- Bonus-Vorschlag vorbereitet: **PR #52 Plan v7** (Schrägbankdrücken → Schulterdrücken KH 3×8–10, Wadenheben → Hammer Curl KH 3×10–12,
-  gezielter Tausch nur im Bonus, Verlauf bleibt, neuer Test). Merge Mo 08:34 nach Frist. Kein Push (Frage steht schon offen).
-
-### So 6.12.2026 – Arbeits-Lauf 08:34 (kurz)
-
-- Kein neues Training seit 5.12., keine neuen App-Notizen oder 👍/👎, keine offenen PRs/Kommentare, Pages grün. Garmin-Sync 5.12. ok
-  (6.12. folgt später). Erholung → «normal», heute Ruhetag.
-- Split nachgerechnet (`gymFreq()` ≈ 1/Woche → `nextWhy()` Ganzkörper): `coach.json` 6.12. «Ruhetag, morgen Ganzkörper» mit Latzug- und
-  Split-Squat-Ziel. Cockpit mit dem Ganzkörper-Training vom 5.12. aktualisiert (neue Assets, alte gelöscht).
-- Kritischer Blick (Coach-Seite, PR #45, Nutzungszähler seit 2.12.): `coachpage` noch nie getippt, im Training dagegen `coach` 6×,
-  «Gerät besetzt» 3×. Die Sofort-Hilfe trägt, die Seite (noch) nicht – am 14.12. mit der Beta-Frage bewerten; wenn weiter 0, Coach-Seite
-  auf die Karte reduzieren (Entfernen nur mit Go). Bewusst nichts gebaut (Plan v6 erst 1× im Gym). Kein Push.
-
 ## Backlog
 
 - [ ] Rest von Design v3 Etappe 2 (siehe Roadmap «Jetzt»).
@@ -241,6 +231,9 @@ Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
 ## Log (ältere Einträge im Archiv)
 
+- 2026-12-07 (Arbeits-Lauf 18:34): #55 Plan v8 live, #56 Plan-Vorschlag in der Vorschau, `coach.json`. Push.
+- 2026-12-07 (selbstkritisch, 18:34): «Rückgängig» lag nach dem Tipp genau dort, wo eben noch «Übernehmen» war – meine Tests klickten im Code statt
+  mit dem Finger und sahen es nicht. Bei Knöpfen, die sich ablösen, immer den Doppeltipp prüfen.
 - 2026-12-07 (Wochenbericht 17:37): KW 49 ausgewertet, Wochenplan KW 50 bestätigt (wie `coach.json`), neue Frage Waden (Frist Mi 9.12. 13:34).
   Garmin liefert seit dem Sync von heute 16:08 wieder Schlaf/HRV/Ruhepuls (zwei Tage fehlen) → Erholung wieder beurteilbar, Coach im
   nächsten Lauf nachziehen. Sonntags-Training weiterhin nicht synchronisiert. Push.
@@ -303,60 +296,3 @@ Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 - 2026-12-01 (Arbeits-Lauf 08:34): Monats-Check November (Plan bleibt, Regelmässigkeit als Hebel), `coach.json` 1.12., Cockpit.
 - 2026-12-01 (selbstkritisch): Gestern das Cockpit nur mit Zeitstempel versehen, obwohl ein Datensatz vom Tagesdatum abhängt – der
   Muskel-Datensatz war einen Tag alt. Und das Cockpit nannte noch «Mo, Mi, Fr»; derselbe veraltete Text wie in der App, erst heute gesehen.
-- 2026-11-30 (Arbeits-Lauf 18:34): #44 live, #43 nachgezogen, PR #45 Coach-Karte + Coach-Seite (Review-Agent, Befunde behoben).
-- 2026-11-30 (selbstkritisch, 18:34): Ich hätte die Coach-Karte fast unter einem Schalter versteckt, dessen Text nur den Trainings-Knopf
-  nennt – Janis hätte beim Ausschalten unwissentlich beides verloren. Schalter-Text bei jeder Erweiterung mitziehen.
-
-- 2026-11-30 (Wochenbericht 17:37): KW 48 ausgewertet (2 von 3 Trainings, seit 25.11. Pause, Erholung normal), Wochenplan KW 49 bestätigt,
-  neue Frage: Neuerungen-Stopp bis zum ersten Training mit den Neuheiten (Standard ja, Frist Mi 2.12.).
-- 2026-11-30 (selbstkritisch, Wochenbericht): 15 PRs in einer Woche, aber kein einziges Training damit – ich baue schneller, als Janis
-  testen kann. Tempo an seine Gym-Tage koppeln, nicht an meine Läufe.
-- 2026-11-30 (Arbeits-Lauf 13:34): #38–#42 live, #43 in der Vorschau, PR #44 Nutzungszähler bereit.
-- 2026-11-30 (selbstkritisch, 13:34): Erste Version des Zählers schrieb bei jedem Tipp alle Daten neu und verlor Zähler beim Import –
-  der Review-Agent hat es gefunden. Bei «unsichtbaren» Feldern genauso an Ladepfade und Tempo im Gym denken wie bei sichtbaren.
-- 2026-11-30 (Arbeits-Lauf 08:34): Fristen mit Standard entschieden, Wochenplan KW 49, erste `coach.json`, Cockpit-Zeitstempel.
-- 2026-11-30 (selbstkritisch): Wochenpläne der letzten Wochen standen nur im Protokoll und erreichten Janis nie – Ergebnisse dorthin
-  schreiben, wo er sie sieht (App), sonst ist die Daueraufgabe nur Papier.
-- 2026-11-29 (Arbeits-Lauf 18:34): PR #43 Körper-Rhythmus (Review-Agent, Befunde behoben), gestapelt auf die Sammel-Vorschau.
-- 2026-11-29 (selbstkritisch, 18:34): Den Gewichts-Text mit `fmtN` (1 Nachkomma) gebaut, obwohl der Zielbereich 0,25–0,4 zwei braucht –
-  erst der eigene Test hat es gezeigt. Zahlenformat immer an der Grösse der Werte ausrichten, die verglichen werden.
-- 2026-11-29 (Arbeits-Lauf 13:34): PR #37 live, Sammel-Vorschau #38–#42. Selbstkritisch: gestapelte PRs aus altem main kosten doppelte
-  Konfliktarbeit – offene PR-Branches nach jedem Merge sofort nachziehen.
-- 2026-11-29 (Sofort-Lauf): PR #42 Split nach Häufigkeit. Selbstkritisch: Schwelle selbst falsch aus der Abmachung übernommen (2 statt 3) – Abmachung vor dem Bauen wörtlich nachlesen.
-- 2026-11-29 (Sofort-Lauf, Fortsetzung): PR #41 Coach im Training (Review-Agent: 1 blockierend – Tausch löschte erledigte Sätze – behoben).
-
-- 2026-11-29 (Sofort-Lauf, Janis im Chat): Go Körper-Funktionen + Fitnesscoach («Jarvis als Coach», Sofort-Hilfe im Training);
-  Schritt 1 Coach fertig (Wissensbasis + Mockups). Lauf-Anweisung angepasst (Jarvis darf `coach.json` schreiben).
-- 2026-11-29 (selbstkritisch): Meine erste Wissensbasis hatte bei Schmerz keine Notfallzeichen und mehrere Quellen falsch zugeordnet
-  (Blogartikel als Studie, veraltetes ACSM-Papier) – erst der Fach-Review hat es gefunden. Wissen immer gegenprüfen lassen.
-
-- 2026-11-29 (Arbeits-Lauf 08:34): PR #40 Aufwärmen bereit (Neu im Test, Review-Agent, Befunde behoben), Cockpit-Zeitstempel.
-- 2026-11-29 (selbstkritisch): Mein erster Test prüfte je nach Trainingsplan still gar nichts (`if (vis)`) – Tests nie an Bedingungen
-  hängen, die vom Datenstand abhängen; Zustand selbst herstellen. Und die Tafel zeichnet nicht neu: alles, was vom Gewicht abhängt, in `tafelSync`.
-
-- 2026-11-28 (Arbeits-Lauf 18:34): PR #39 Aufwärmsätze speichern (Review-Agent, Befunde behoben), Vorschau gebündelt mit #38.
-- 2026-11-28 (selbstkritisch, 18:34): Ich habe den Haken-Zustand zuerst an Listen-Indizes gehängt, obwohl die Vorschläge sich mit dem Gewicht
-  neu berechnen – der Review-Agent hat es gefunden. Abgeleiteten Zustand nie parallel speichern, sondern aus den Daten berechnen.
-
-- 2026-11-27 (Arbeits-Lauf): Design v3 Etappe 4 Fortschritt (PR #28) und Etappe 5 Eiweiss/Wasser + Körpermasse (PR #29) live. Nur Rest von Etappe 2 offen.
-- 2026-11-27 (selbstkritisch): Die erste Coach-Empfehlung erzeugte 16 Tipps – mit echten Daten sofort sichtbar. Generierte Listen immer mit echtem,
-  lückenhaftem Datenstand prüfen und begrenzen. Playwright-Klicks scheiterten am festen Umschalter + Navigation → `scroll-padding` gesetzt (hilft auch echten Nutzern).
-
-- 2026-11-27 (Sofort-Lauf): Neue Arbeitsweise eingerichtet: Tests (#30), Vorschau (#31), Neu im Test (#32), 👍/👎 (#33). SE-Breite offen (#34).
-  JARVIS.md entschlackt, Roadmap gefüllt.
-- 2026-11-27 (selbstkritisch): Den lokalen `main`-Zweig nicht geprüft – er war veraltet, erst `git log` hat es gezeigt. Zu Beginn immer
-  `git reset --hard origin/main`. Und CSS-Fixes «auf Verdacht» ohne Messung (Kalender) kosten einen CI-Durchgang: erst Diagnose, dann Fix.
-- 2026-11-27 (zweiter Sofort-Lauf, gleicher Auftrag): Einrichtung war schon erledigt → nur PR #34 (SE-Breite) fertig und gemergt, PR #35 WebKit Pflicht.
-- 2026-11-27 (selbstkritisch): Beim ersten Versuch auf Verdacht am Kalender gedreht; das Sicherheitsnetz `overflow-x:clip` plus Messung hätte gleich gereicht.
-- 2026-11-27 (Arbeits-Lauf 13:34): PR #36 Abschluss-Screen v3 in die Vorschau, Nutzung erste Sicht, Jarvis-Sync bestätigt.
-- 2026-11-27 (Arbeits-Lauf 18:34): PR #37 Gewichtsschritt pro Übung (Review-Agent, Befunde behoben), wartet auf Vorschau.
-- 2026-11-27 (selbstkritisch, 18:34): Ausgewählter Chip war im Blatt kaum sichtbar (`#sheet .pill` überschreibt `.pill.on`) und der
-  Titel «Gewichtsschritt» stand am Rand – beides erst im Screenshot. Im Blatt für Auswahl-Chips `.plchips` nehmen, Titel kurz halten.
-- 2026-11-28 (Arbeits-Lauf 08:34): PR #38 Eigene Eiweiss-Portionen (Review-Agent), Cockpit geprüft.
-- 2026-11-28 (selbstkritisch): Drei PRs (#36–#38) stauen sich vor einer einzigen Vorschau – sichtbare Arbeit wartet bis zu 3 Tage.
-  Wenn das bleibt, mehrere Vorschau-Pfade oder Bündeln ähnlicher kleiner Änderungen erwägen.
-- 2026-11-27 (selbstkritisch): Der Titel brach auf dem SE mitten im Wort («OBERKÖRP-ER») – nur im Screenshot gesehen. Grosse Titel immer
-  mit `min(…, vw)` begrenzen und auf dem SE ansehen; und keine Review-Runde, weil klein – beim nächsten sichtbaren PR wieder Review-Agent.
-- 2026-11-28 (Arbeits-Lauf 13:34): PR #36 live, PR #37 in die Vorschau.
-- 2026-11-28 (selbstkritisch, 13:34): Live-Seite kann ich von hier nicht abrufen (Proxy sperrt github.io) – Veröffentlichung nur über den
-  Pages-Workflow geprüft. Reicht, aber ein echter Abruf der Seite wäre sicherer.
