@@ -177,7 +177,7 @@ Bei jedem Lauf aktualisieren: `node jarvis/cockpit.js <kraftwerk-daten.json> ind
 
 ## Offene Fragen (Standard gilt ohne Antwort)
 
-- **PR #56 Plan-Vorschlag vom Coach** (Vorschau): Standard **live**, Frist Mi 9.12. 08:34. Vor dem Merge main einarbeiten (#57/#58 sind dazugekommen).
+- **PR #56 Plan-Vorschlag vom Coach** (Vorschau): Standard **live**, Frist Mi 9.12. 08:34. Main ist eingearbeitet (8.12. 18:40), CI grün.
 - **PR #59 Aufwärmsätze anpassen** (Vorschau, baut auf #56 auf): Standard **live**, Frist Mi 9.12. 13:34. Erst nach #56 mergen. Die Vorschau zeigt jetzt #60 (enthält #56 und #59).
 - **PR #60 Tagesform, 1 Satz weniger anbieten** (Vorschau, baut auf #59 auf): Standard **live**, Frist Mi 9.12. 18:34. Erst nach #59 mergen, danach Vorschau zurücksetzen.
 - **Pausenton ausserhalb der App:** geht in einer Web-App nach heutigem Wissen nur, wenn die Musik dabei anhält (Audio-Sitzung «playback»). Janis will
@@ -196,6 +196,14 @@ Bei jedem Lauf aktualisieren: `node jarvis/cockpit.js <kraftwerk-daten.json> ind
 ## Tagesprotokoll
 
 Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
+
+### Di 8.12.2026 – Arbeits-Lauf 18:34 (kurz)
+
+- **#56 bereit für morgen:** main (#57/#58) eingearbeitet, CI grün (Chromium und WebKit). Reihenfolge #56 → #59 → #60 lokal als Squash durchgespielt:
+  keine Konflikte, das Ergebnis ist derselbe Code wie in der Vorschau.
+- **Geprüft:** Trainingsvorschlag der App für Mittwoch stimmt mit dem Coach überein (Ganzkörper), der Plan-Vorschlag `v1` wird in #56 und #60 richtig gelesen.
+  Kein App-Sync seit dem 7.12. abends, keine neuen Notizen oder Kommentare, Garmin-Sync von heute ok. `coach.json` gilt bis heute Abend.
+- Nichts live, keine neue Frage, kein Push.
 
 ### Di 8.12.2026 – Arbeits-Lauf 13:34
 
@@ -234,11 +242,14 @@ Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 ## Backlog
 
 - [ ] Rest von Design v3 Etappe 2 (siehe Roadmap «Jetzt»).
+- [ ] Begründung beim Trainingsvorschlag: «etwa 1× pro Woche» rundet das Mittel über 4 Wochen ab und passt nicht, wenn die letzten Tage regelmässig waren.
+  Nur den Text anpassen, nicht die Auswahl (nach #60).
 - [ ] Cockpit-Seite: Muskel-Ampel nutzt noch feste Grenzen 10/20 statt `richtwert` (Seite nur auf Wunsch anfassen).
 - [ ] Verwaister Branch `jarvis/ci-test-probe` auf GitHub (Löschen über den Proxy nicht möglich) – Janis kann ihn bei Gelegenheit löschen.
 
 ## Log (ältere Einträge im Archiv)
 
+- 2026-12-08 (Arbeits-Lauf 18:34, kurz): #56 auf den Stand von main gebracht, Merge-Reihenfolge für morgen geprüft. Kein Push.
 - 2026-12-08 (Arbeits-Lauf 13:34): #60 Tagesform in der Vorschau. Push.
 - 2026-12-08 (selbstkritisch, 13:34): Der Comeback-Hinweis wurde beim Start immer weggescrollt, und kein Test merkte es. Bei Hinweisen immer prüfen, ob sie im Bild sind.
 - 2026-12-08 (Arbeits-Lauf 08:34): #57 Vorgaben und #58 Pausenton live, #59 Aufwärmsätze in der Vorschau, `coach.json`, Cockpit. Push.
@@ -256,11 +267,3 @@ Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 - 2026-12-07 (Arbeits-Lauf 13:34): #52 Plan v7, #53 Coach-Empfehlung zurück, #54 Plateau nach Pause live; Wochenplan KW 50, `coach.json`, Cockpit. Push.
 - 2026-12-07 (selbstkritisch): Mit #45 habe ich eine bestehende Karte gelöscht, ohne es zu merken – vier Tage lang, trotz Review-Agent und grüner
   Tests. Die Tests prüften nur das Neue. Bei neuen Funktionen zuerst nach dem Namen suchen, und jede bestehende Karte braucht einen Test.
-
-- 2026-12-06 (Arbeits-Lauf 18:34, kurz): seit 13:15 kein App-Sync, das angekündigte Schultern-&-Arme-Training ist noch nicht in den Daten →
-  Auswertung Mo 08:34. Keine neuen Notizen/Kommentare, PR #52 grün und mergebar (Frist Mo 08:34), Garmin-Automatik ok, aber ohne Schlaf-/HRV-Werte
-  der letzten zwei Nächte. `coach.json` gilt. Nichts gebaut; Coach (a)/(c) sind noch nicht begonnen, (c) ist nach #52 als Nächstes dran. Kein Push.
-- 2026-12-06 (Arbeits-Lauf 13:34, kurz): PR #52 Plan v7 (Bonus Schultern & Arme) vorbereitet, Merge Mo nach Frist. Kein Push.
-- 2026-12-06 (Arbeits-Lauf 08:34, kurz): `coach.json` 6.12., Cockpit aktualisiert, Protokolle 4.12. archiviert. Kein Push.
-- 2026-12-06 (selbstkritisch): Die Coach-Seite habe ich als Teil von #45 gebaut, ohne zu prüfen, ob Janis überhaupt eine zweite Coach-Ansicht
-  braucht – drei Tage Nutzungsdaten sagen bisher nein. Nächstes Mal zuerst die kleinste Form bauen und mit dem Zähler belegen.
