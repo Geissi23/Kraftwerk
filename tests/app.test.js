@@ -112,6 +112,28 @@ async function runDevice(browserType, bname, devName, scheme) {
   ok(vg.mix === '75x8 75x8 75x8' && vg.topr === '75.3x12 75.3x12 75.3x8', label + ': Vorgabe bei gemischten Gewichten (' + vg.mix + ' / ' + vg.topr + ')');
   ok(vg.adj === '42.5 37.5 40 42.5 12.5', label + ': Gewichtsänderung höchstens 10 % oder ein Schritt (' + vg.adj + ')');
   ok(vg.sg === '0 0 0 0 75.3 0 67.5 75.3', label + ': Gewichtsvorschlag nur ausserhalb des Bereichs (' + vg.sg + ')');
+  // Tagesform: bei tiefer Erholung 1 Satz weniger anbieten, rückgängig, Doppeltipp, nie unter 2 Sätze
+  const tf = await p.evaluate(() => { const keep = [S.active, GA.c, S.beta], o = {}, row = w => ({ w, r: 10, done: false }), ban = () => document.querySelector('#wkbody .cbban button');
+    const ex = (n, k) => ({ key: exKey(n), name: n, sets: k, repMin: 8, repMax: 10, rest: 90, ss: '', rows: Array.from({ length: k }, (_, j) => row(50 - j)) });
+    const day = sl => ({ ...keep[1], days: { [ymd(new Date())]: { sl: sl * 3600, hv: 50, hs: 'BALANCED' } } }), cnt = () => S.active.exs.map(e => e.rows.length).join('');
+    try { S.active = { id: 'tftest', routineId: 'r_k1', name: 'T', start: Date.now(), exs: [ex('Tfa', 3), ex('Tfb', 2), ex('Tfc', 4)] };
+      GA.c = day(7); renderWorkout(); o.normal = !ban();
+      GA.c = day(5); renderWorkout(); o.offer = !!ban() && ban().dataset.act === 'tfon' && cnt() === '324';
+      ban().click(); o.less = cnt() === '223' && ban().dataset.act === 'tfoff'; ban().click(); o.dbl = cnt() === '223';
+      S.active.exs[0].rows.forEach(r => r.done = true); S.active.exs[2].rows[0].done = true; TF_T = 0; ban().click();
+      o.back = cnt() === '224' && S.active.exs[2].rows[3].w === 47 && !localStorage.getItem(TF_KEY); o.late = !ban();
+      S.active.exs.forEach(e => e.rows.forEach(r => r.done = false)); S.beta = { ...keep[2], coach: false }; renderWorkout(); o.off = !ban();
+    } finally { [S.active, GA.c, S.beta] = keep; tfSet(null); persist(); document.getElementById('wkbody').innerHTML = ''; }
+    return o; });
+  ok(Object.keys(tf).length === 7 && Object.values(tf).every(Boolean), label + ': Tagesform: 1 Satz weniger anbieten und zurück ' + JSON.stringify(tf));
+  // Das Angebot muss beim Start sichtbar sein (wurde sonst weggescrollt)
+  const tv = await p.evaluate(async () => { const c = GA.c, a = S.active; let v = false;
+    try { GA.c = { ...c, days: { [ymd(new Date())]: { sl: 5 * 3600, hv: 50, hs: 'BALANCED' } } }; S.active = null; ACT.start({ dataset: { id: 'r_k1' } });
+      await new Promise(f => setTimeout(f, 600)); const b = document.querySelector('#wkbody [data-act="tfon"]'), w = document.getElementById('wkbody').getBoundingClientRect();
+      v = !!b && b.getBoundingClientRect().top >= w.top && b.getBoundingClientRect().bottom <= w.bottom;
+    } finally { GA.c = c; S.active = a; tfSet(null); persist(); ACT.wkclose(); document.getElementById('wkbody').innerHTML = ''; }
+    return v; });
+  ok(tv, label + ': Tagesform: Angebot beim Start im Bild');
   // Plateau: nach einer Pause über 14 Tage zählen nur die Trainings seither
   const pl = await p.evaluate(() => { const W = S.workouts, now = Date.now(), o = {};
     const mk = (d, w) => ({ id: 'pl' + d, routineId: 'r_k1', name: 'T', kind: 'gym', start: now - d * 864e5, end: now - d * 864e5 + 3e6, prs: 0, exs: [{ key: 'pltest', name: 'Pltest', sets: 1, repMin: 8, repMax: 10, rows: [{ w, r: 8, done: true }] }] });

@@ -581,7 +581,7 @@ input[type=range].phr{width:100%;margin:12px 0 4px}
 .pill.gearpill{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cbban{display:flex;align-items:center;gap:10px;margin:8px 0 4px;padding:8px 8px 8px 14px;background:var(--s1);font-size:14px;color:var(--fg)}
 .cbban span{flex:1}.cbban .ic{color:var(--fg);flex:none}
-.cbban button{min-height:44px;padding:0 14px;background:var(--s2);color:var(--fg);font-weight:600;font-size:14px;flex:none}
+.cbban button{border-radius:10px;min-height:44px;padding:0 14px;background:var(--s2);color:var(--fg);font-weight:600;font-size:14px;flex:none}
 /* tafel = aktiver satz */
 .tafel{background:var(--acc);color:var(--on-acc);padding:14px 16px 14px;margin:12px 0 6px;--c:18px;animation:tafin .28s ease both}
 @keyframes tafin{from{opacity:.4;transform:scale(.985)}to{opacity:1;transform:none}}
@@ -1261,6 +1261,20 @@ const CB_DAYS=14,CB_KEY='kraftwerk.cb';
 function pauseDays(){const g=gymOnly();if(!g.length)return 0;const t=Math.max(...g.map(w=>w.end||w.start));return Math.round((new Date(ymd(new Date()))-new Date(ymd(t)))/864e5);}
 function cbGet(){try{return LS.getItem(CB_KEY)||'';}catch(e){return '';}}
 function cbSet(v){try{v?LS.setItem(CB_KEY,v):LS.removeItem(CB_KEY);}catch(e){}}
+/* Tagesform: Erholung tief (gleiche Regel wie die Übersicht) → vor dem ersten Satz anbieten, pro Übung den letzten Satz wegzulassen (nie unter 2).
+   Nur ein Angebot. Weggelassene Sätze liegen bis zum nächsten Training unter eigenem Schlüssel, nicht im App-State. */
+const TF_KEY='kraftwerk.tf';let TF_T=0;
+function tfGet(A){try{const o=JSON.parse(LS.getItem(TF_KEY)||'null');return o&&A&&o.id===A.id&&Array.isArray(o.rm)?o:null;}catch(e){return null;}}
+function tfSet(o){try{o?LS.setItem(TF_KEY,JSON.stringify(o)):LS.removeItem(TF_KEY);}catch(e){}}
+const tfCan=ex=>ex.rows.length>2&&!ex.rows.some(r=>r.done);
+function tfBan(A,cbOn){
+  if(cbOn)return '';
+  if(tfGet(A))return `<div class="cbban">${ic('coach')}<span><b>Tagesform</b> · 1 Satz weniger</span><button data-act="tfoff">Normal</button></div>`;
+  if(!betaOn('coach')||doneCount(A)||!A.exs.some(tfCan))return '';
+  const R=recovery();if(R.st!=='comeback')return '';
+  const why=R.sleepH!=null&&R.sleepH<5.5?'Schlaf '+fmtHM(R.sleepH)+' h':R.hs==='LOW'||R.hs==='POOR'?'HRV '+hrvDe(R.hs):'Ruhepuls erhöht';
+  return `<div class="cbban">${ic('coach')}<span><b>Erholung tief</b> · ${why}</span><button data-act="tfon">1 Satz weniger</button></div>`;
+}
 /* Gewichte, die es am Gerät wirklich gibt: liegt ein schon benutztes Gewicht höchstens einen halben Schritt daneben, gilt dieses (75,3 statt 75,5) */
 function realW(key,target,from){
   const st=wStep({key,name:key}),dir=Math.sign(target-from);let best=null;
@@ -2077,7 +2091,17 @@ ACT.resume=()=>openWorkout();
 ACT.cboff=()=>{const A=S.active;if(!A)return;const r=S.routines.find(x=>x.id===A.routineId);
   if(r)A.exs=A.exs.map(ex=>{if(ex.rows.some(x=>x.done))return ex;const d=r.ex.find(e=>exKey(e.name)===ex.key);if(!d)return ex;const n=buildEx(d,false);if(wuList(ex).length)n.wu=wuList(ex);return n;});
   cbSet('');persist();renderWorkout();updateWk();toast('Normale Gewichte geladen');};
-function openWorkout(){$('#wk').classList.add('open');$('#wktitle').textContent=S.active.name;renderWorkout();updateWk();wake();setTimeout(()=>scrollTafel(true),30);}
+ACT.tfon=()=>{const A=S.active;if(!A||tfGet(A))return;const rm=[];
+  A.exs.forEach(ex=>{if(tfCan(ex))rm.push({key:ex.key,row:ex.rows.pop()});});if(!rm.length)return;
+  WK_FOCUS=null;TF_T=Date.now();tfSet({id:A.id,rm});persist();renderWorkout();updateWk();toast('Heute 1 Satz weniger pro Übung');};
+/* Die ersten 700 ms zählen nicht: «Normal» liegt nach dem Tipp unter dem Finger (Doppeltipp). Fertige Übungen bleiben fertig. */
+ACT.tfoff=()=>{const A=S.active,o=tfGet(A);if(!o||Date.now()-TF_T<700)return;const used=new Set();
+  o.rm.forEach(x=>{const i=A.exs.findIndex((ex,k)=>!used.has(k)&&ex.key===x.key);if(i<0)return;used.add(i);const ex=A.exs[i];
+    if(ex.rows.some(r=>!r.done))ex.rows.push(Object.assign({},x.row,{done:false}));});
+  tfSet(null);persist();renderWorkout();updateWk();toast('Alle Sätze wieder da');};
+function openWorkout(){$('#wk').classList.add('open');$('#wktitle').textContent=S.active.name;renderWorkout();updateWk();wake();
+  /* Hinweis oben (Comeback, Tagesform) vor dem ersten Satz nicht wegscrollen */
+  setTimeout(()=>{if(S.active&&!doneCount(S.active)&&$('#wkbody .cbban'))$('#wkbody').scrollTop=0;else scrollTafel(true);},30);}
 ACT.wkclose=()=>{$('#wk').classList.remove('open');render();};
 
 /* Aktiver Satz: erster offener Satz; bei Supersätzen abwechselnd. Antippen der Satznummer wählt einen anderen. */
@@ -2140,7 +2164,7 @@ function renderWorkout(){
   const cbv=cbGet().split('|'),cbOn=cbv[0]===A.id;
   const act=activeSet(A),n=A.exs.length;
   $('#wkprog').innerHTML=A.exs.map((ex,i)=>`<i class="${act&&act.i===i?'c':ex.rows.length&&ex.rows.every(r=>r.done)?'d':''}"></i>`).join('');
-  body.innerHTML=(cbOn?`<div class="cbban">${ic('history')}<span><b>Comeback</b> nach ${+cbv[1]} Tagen · 90 % · 1 Satz weniger</span><button data-act="cboff">Normal</button></div>`:'')+A.exs.map((ex,i)=>{
+  body.innerHTML=(cbOn?`<div class="cbban">${ic('history')}<span><b>Comeback</b> nach ${+cbv[1]} Tagen · 90 % · 1 Satz weniger</span><button data-act="cboff">Normal</button></div>`:tfBan(A,cbOn))+A.exs.map((ex,i)=>{
     const dn=ex.rows.filter(r=>r.done).length,isCur=!!act&&act.i===i,fin=ex.rows.length>0&&dn===ex.rows.length;
     const g=goalInfo(ex),mg=mgOf(ex.name),sug=suggestNext(ex);
     const rows=ex.rows.map((r,j)=>{
