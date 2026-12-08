@@ -369,9 +369,17 @@ async function runDevice(browserType, bname, devName, scheme) {
       const wo = await p.evaluate(o => { const A = S.active, ex = A.exs[o.i], W0 = S.workouts, r = {}; r.saved = JSON.stringify(wuList(ex)) === '[{"w":22.5,"r":12}]' && wuDone(ex)[0] && doneCount(A) === o.d;
         const x = { key: ex.key, name: ex.name, rows: [{ w: 100, r: 8, done: false }] }, f = () => warmupSets(x).map(y => y.w + 'x' + y.r).join(','), calc = wuCalc(x, 100).map(y => y.w + 'x' + y.r).join(',');
         const past = wu => [{ id: 'wo', kind: 'gym', start: 1, end: 2, exs: [{ key: ex.key, name: ex.name, rows: [{ w: 80, r: 8, done: true }], wu }] }];
-        try { S.workouts = past([{ w: 40, r: 12 }, { w: 64, r: 4 }]); r.next = f() === '50x12,80x4'; S.workouts = past(wuCalc(x, 80).slice(0, 2).map(y => ({ w: y.w, r: y.r }))); r.std = f() === calc; } finally { S.workouts = W0; }
+        try { S.workouts = past([{ w: 40, r: 12 }, { w: 64, r: 4 }]); r.next = f() === '50x12,80x4'; S.workouts = past(wuCalc(x, 80).slice(0, 2).map(y => ({ w: y.w, r: y.r }))); r.std = f() === calc;
+          const bx = { key: 'wubb (langhantel)', name: 'Wubb (Langhantel)', rows: [{ w: 80, r: 8, done: false }] }, g = () => warmupSets(bx).map(y => y.w + 'x' + y.r).join(','), c80 = wuCalc(bx, 80), cs = c80.map(y => y.w + 'x' + y.r).join(',');
+          const pb = (w, wu) => { S.workouts = [{ id: 'wb', kind: 'gym', start: 1, end: 2, exs: [{ key: bx.key, name: bx.name, rows: [{ w, r: 8, done: true }], wu: wu.map(y => ({ w: y.w, r: y.r })) }] }]; return g(); };
+          r.leichter = pb(75, c80) === cs && pb(75, c80.slice(0, 1)) === cs; r.prozent = pb(80, wuCalc(bx, 80, false)) === cs; r.rest = pb(80, [{ w: 30, r: 12 }]).startsWith('30x12,') && g().split(',').length === c80.length; } finally { S.workouts = W0; }
+        const inp = (j, f) => document.querySelector(`#wkbody .wuset [data-wuf="${f}"][data-j="${j}"]`), tick = j => document.querySelector(`#wkbody .wuset [data-act="wucheck"][data-j="${j}"]`).click();
+        if (A.exs.length > 1) { const k0 = JSON.stringify(warmupSets(ex)); A.exs.push(A.exs.shift()); r.order = JSON.stringify(warmupSets(ex)) === k0; A.exs.unshift(A.exs.pop()); }
+        inp(1, 'w').value = '22,5'; inp(1, 'r').value = '12'; tick(1); r.gleich = wuList(ex).length === 2;
+        ex.wu = []; delete WU[wuKey(ex)].ov; S.wstep = { [ex.key]: 1.25 }; const tw = ex.rows.map(y => y.w); ex.rows.forEach(y => { y.w = 27.5; }); renderWorkout(); const x0 = warmupSets(ex)[0].w; tick(0); r.zwei = wuList(ex)[0].w === x0;
+        S.wstep = {}; ex.rows.forEach((y, q) => { y.w = tw[q]; }); WU[wuKey(ex)].ov = { 0: { w: 1000 } }; r.ueber = warmupSets(ex).every(y => y.w < topW(ex));
         ex.wu = []; delete WU[wuKey(ex)].ov; renderWorkout(); r.sw = document.documentElement.scrollWidth <= innerWidth && document.querySelector('#wkbody').scrollWidth <= document.querySelector('#wkbody').clientWidth + 1; return r; }, wa);
-      ok(wo.saved && wo.next && wo.std && wo.sw, label + ': Aufwärmsätze anpassen, gilt fürs nächste Mal ' + JSON.stringify(wo));
+      ok(Object.keys(wo).length >= 10 && Object.values(wo).every(Boolean), label + ': Aufwärmsätze anpassen, gilt fürs nächste Mal ' + JSON.stringify(wo));
       await p.locator('#wkbody .pill[data-act="wutoggle"]').click(); await p.waitForTimeout(150);
       ok(await p.evaluate(i => { const ex = S.active.exs[i], v0 = document.querySelector('#wusug' + i + ' [data-act="wuall"]').dataset.v; for (let k = 0; k < 4; k++) ACT.step({ dataset: { i: String(i), j: '0', d: '1', f: 'w' } });
         const b = document.querySelector('#wusug' + i + ' [data-act="wuall"]'); return !!b && b.dataset.v === warmupSets(ex).map(x => x.w + 'x' + x.r).join(',') && b.dataset.v !== v0; }, wa.i), label + ': Aufwärmen bereit: Zeile folgt dem Gewicht');
