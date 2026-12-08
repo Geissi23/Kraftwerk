@@ -132,7 +132,7 @@ Bei jedem Lauf aktualisieren: `node jarvis/cockpit.js <kraftwerk-daten.json> ind
      (Neuerungen-Stopp erfüllt: erstes Training mit den Neuheiten am 2.12., 👍 zu Aufwärmen bereit und Coach).
      Ab jetzt `coach.json` in jedem Lauf pflegen: `heute` gilt nur am Tag von `stand`, `nachrichten` neueste zuerst (art: plan/antwort/lob/tipp/technik/erholung).
      **Regel (5.12.):** Training in `heute` immer gleich wie die App (`nextWhy()`/`nextRoutine()`: unter ~2,25 Trainings/Woche Ganzkörper) – vorher nachrechnen.
-     (c) Plan-Vorschläge mit «Übernehmen»: PR #56 in der Vorschau seit Mo 7.12. 18:50, **Merge Mi 9.12. 08:34 ohne Einwand**. Format `vorschlag` in
+     (c) Plan-Vorschläge mit «Übernehmen»: PR #56 in der Vorschau seit Mo 7.12. 18:50 (seit 8.12. zusammen mit #59), **Merge Mi 9.12. 08:34 ohne Einwand**. Format `vorschlag` in
      `docs/coach-wissen.md`; Antwort in `data.coachApplied` lesen, danach `vorschlag` aus `coach.json` nehmen. Erster Vorschlag `v1` liegt schon dort.
      Offen danach: (a) Tagesform im Training (schlechter Schlaf → 1 Satz weniger).
   0b. **Körper-Funktionen** (Go 29.11., siehe Eingang): «Was ist dran», Gewicht wöchentlich, Körpermasse monatlich, Wasser entfernen.
@@ -156,11 +156,6 @@ Bei jedem Lauf aktualisieren: `node jarvis/cockpit.js <kraftwerk-daten.json> ind
 
 ## Eingang
 
-- **7.12. Janis (Lauf-Chat):** «Es zeigt, dass ich letztes Mal eine Wdh mehr geschafft habe, stellt aber automatisch eine Wdh zurück. Warum?» →
-  beantwortet. Ursache: `buildEx()` kappt die Vorgabe am oberen Ende des Bereichs (`Math.min(letzte+1, repMax)`), auch wenn der Satz letztes Mal
-  darüber lag. **Im nächsten Arbeits-Lauf als Bugfix direkt live (vor dem Training am 8.12.):** Vorgabe nie unter dem letzten Mal, also
-  `Math.max(letzte, Math.min(letzte+1, repMax))`; Zieltext mitziehen, Test ergänzen. Comeback und Gewichtserhöhung (Wdh zurück auf `repMin`) bleiben.
-  Dabei gesehen: Übungen ohne Gewicht (Reverse Crunch, Sit-up) schlagen nach «alle am Limit» 1 kg vor → dort stattdessen mehr Wdh vorgeben.
 - **Termin Mo 14.12.:** «Aufwärmen bereit» und «Coach» **behalten** (Janis 7.12.: «Alles ok») → Schalter entfernen, Code bleibt, keine Rückfrage.
 - **29.11. Frage von Janis (Lauf-Chat):** «Machen Eiweiss-Tracker, Gewicht etc. so Sinn? Was kann man rausholen, fehlt etwas, das dem
   Nutzer weiterhilft?» → beantwortet im Chat. **Go von Janis 29.11.: «Kann so umgesetzt werden»** – alle 6 Punkte wie unten (Wasser: Go zum Entfernen gilt mit).
@@ -182,7 +177,10 @@ Bei jedem Lauf aktualisieren: `node jarvis/cockpit.js <kraftwerk-daten.json> ind
 
 ## Offene Fragen (Standard gilt ohne Antwort)
 
-- **PR #56 Plan-Vorschlag vom Coach** (Vorschau): Standard **live**, Frist Mi 9.12. 08:34.
+- **PR #56 Plan-Vorschlag vom Coach** (Vorschau): Standard **live**, Frist Mi 9.12. 08:34. Vor dem Merge main einarbeiten (#57/#58 sind dazugekommen).
+- **PR #59 Aufwärmsätze anpassen** (Vorschau, baut auf #56 auf): Standard **live**, Frist Mi 9.12. 13:34. Erst nach #56 mergen, danach Vorschau zurücksetzen.
+- **Pausenton ausserhalb der App:** geht in einer Web-App nach heutigem Wissen nur, wenn die Musik dabei anhält (Audio-Sitzung «playback»). Janis will
+  Musik ohne Unterbruch (2.12.) → Standard **bleibt aus**, Frist Mi 9.12. 18:34.
 - **29.11. Janis: «Wie ist es mit den Trainingstipps – werden die Trainings angepasst, wo bringt es am meisten?»** → im Chat beantwortet.
   Vorschläge (Standard + Frist Mo 30.11. 18:34): (a) Coach passt den Plan selbst an statt nur Tipps zu geben, auf 3 Ebenen: pro
   Training (Ziel-Gewicht/Wdh, an Tagesform angepasst), pro Woche (Wochenplan Mo), alle 4–6 Wochen (Block: Wdh-Bereiche, Tausch bei
@@ -198,6 +196,19 @@ Bei jedem Lauf aktualisieren: `node jarvis/cockpit.js <kraftwerk-daten.json> ind
 
 Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
+### Di 8.12.2026 – Arbeits-Lauf 08:34
+
+- **Live:** [PR #57](https://github.com/Geissi23/Kraftwerk/pull/57) Bugfix Vorgaben: Wdh nie unter dem letzten Mal; kein Vorschlag für anderes Gewicht, solange
+  der Satz im Bereich liegt (± 1 Wdh); Vorschläge nehmen schon benutzte Gewichte; ohne Gewicht 1 Wdh mehr statt 1 kg.
+- **Live:** [PR #58](https://github.com/Geissi23/Kraftwerk/pull/58) Bugfix Pausenton: Tonausgabe wird nach einem App-Wechsel erneuert. Ursache wahrscheinlich, aber auf
+  dem iPhone nicht nachgestellt → beim nächsten Training prüfen, ob die Notiz wiederkommt.
+- **Vorschau:** [PR #59](https://github.com/Geissi23/Kraftwerk/pull/59) Aufwärmsätze: Gewicht und Wdh im Kasten ändern, gilt auch nächstes Mal. Enthält auch #56.
+- **Review-Agent** zu allen drei PRs: mehrere blockierende Befunde. #57/#58: alle behoben vor dem Merge. #59: alle behoben, CI siehe PR.
+- **App-Notizen:** 4 neue vom Training am 7.12. (Aufwärmen, Pausenton im Hintergrund, Pausenton fehlt, Gewichtsvorschläge) → alle oben oder unter «Offene Fragen».
+- **Sync-Wächter:** App und Garmin ok. Plan v8 war beim letzten Sync noch nicht auf dem Gerät (kommt beim nächsten Öffnen). Aktivitäten in `garmin.json` sind leer.
+- `coach.json` (Antworten, Training vom 7.12., Wochenplan angepasst) und Cockpit aktualisiert.
+- Testen: nächstes Training, Vorgaben und Pausenton nach einem Wechsel zu Spotify.
+
 ### Mo 7.12.2026 – Arbeits-Lauf 18:34
 
 - **Live:** [PR #55](https://github.com/Geissi23/Kraftwerk/pull/55) Plan v8 (Go vom 7.12.). Vorher → Nachher im Ganzkörper: Sit-up 3 → 2 Sätze, neu am
@@ -209,20 +220,6 @@ Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
   erwähnt, sonst erledigt. Garmin liefert wieder, Erholung «normal». Keine neuen App-Notizen, 👍/👎 oder Kommentare.
 - `coach.json`: Tagesbotschaft abends, Nachricht zu den Waden, erster Plan-Vorschlag (die Live-App ignoriert das Feld bis zum Merge).
 
-### Mo 7.12.2026 – Arbeits-Lauf 13:34 (erster Lauf des Tages, vom 08:34-Lauf gibt es keine Spur)
-
-- **Live:** [PR #52](https://github.com/Geissi23/Kraftwerk/pull/52) Plan v7 (Frist 08:34 ohne Einwand abgelaufen). Vorher → Nachher im Bonus:
-  Schrägbankdrücken → Schulterdrücken (Kurzhantel) 3×8–10, Wadenheben → Hammer Curl (Kurzhantel) 3×10–12.
-- **Live:** [PR #53](https://github.com/Geissi23/Kraftwerk/pull/53) Bugfix: «Coach-Empfehlung» unter Fortschritt › Training fehlte seit #45 (3.12.),
-  weil zwei Funktionen `coachCard` hiessen. Neuer Test findet doppelte Funktionsnamen.
-- **Live:** [PR #54](https://github.com/Geissi23/Kraftwerk/pull/54) Bugfix: Plateau-Meldung vergleicht nach einer Pause über 14 Tage nur noch mit den
-  Trainings seither (riet vorher zu weniger Gewicht, während der Coach zu mehr riet).
-- **Wochenplan KW 50** in `coach.json`: Di · Do · Sa Ganzkörper (Split nachgerechnet: `nextRoutine()` = Ganzkörper), Di auf Mi, falls die Beine
-  noch müde sind. Heute Pause und wiegen.
-- **Sync-Wächter:** Garmin-Automatik läuft, liefert aber seit dem Abend des 4.12. keine Werte (Uhr nicht getragen oder nicht mit Garmin Connect
-  synchronisiert) → Erholung nicht beurteilbar, im Push erwähnt. Keine neuen App-Notizen, 👍/👎 oder Kommentare.
-- Cockpit: Daten identisch (Prüfsummen verglichen), nur Zeitstempel. Testen: Fortschritt › Training nach unten; Plan › Bonus. Keine neuen Fragen.
-
 ## Backlog
 
 - [ ] Rest von Design v3 Etappe 2 (siehe Roadmap «Jetzt»).
@@ -230,6 +227,10 @@ Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 - [ ] Verwaister Branch `jarvis/ci-test-probe` auf GitHub (Löschen über den Proxy nicht möglich) – Janis kann ihn bei Gelegenheit löschen.
 
 ## Log (ältere Einträge im Archiv)
+
+- 2026-12-08 (Arbeits-Lauf 08:34): #57 Vorgaben und #58 Pausenton live, #59 Aufwärmsätze in der Vorschau, `coach.json`, Cockpit. Push.
+- 2026-12-08 (selbstkritisch): Der Gewichtsvorschlag zielte seit Beginn auf die Mitte des Bereichs und riet so bei guten Sätzen zu weniger Gewicht. Ich habe ihn
+  nie mit echten Sätzen durchgerechnet. Vorschläge ab jetzt immer mit den letzten Trainings gegenprüfen.
 
 - 2026-12-07 (Arbeits-Lauf 18:34): #55 Plan v8 live, #56 Plan-Vorschlag in der Vorschau, `coach.json`. Push.
 - 2026-12-07 (selbstkritisch, 18:34): «Rückgängig» lag nach dem Tipp genau dort, wo eben noch «Übernehmen» war – meine Tests klickten im Code statt
@@ -268,31 +269,3 @@ Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 - 2026-12-04 (Arbeits-Lauf 08:34): PR #46 live (Wasser weg), Vorschau zurückgesetzt, `coach.json`, Cockpit-Zeitstempel. Push.
 - 2026-12-04 (selbstkritisch): Der Code-Klon stand wieder auf losgelöstem HEAD (Vorschau-Commit) – die Regel «zu Beginn
   `checkout -B main origin/main`» gilt für beide Repos und gehört in den ersten Befehl, nicht in den zweiten.
-
-- 2026-12-03 (Arbeits-Lauf 18:34): PR #51 live (Supersätze raus), #46 nachgezogen, `coach.json`. Push.
-- 2026-12-03 (selbstkritisch, 18:34): Die Supersatz-Frage hat zwei Meldungen gebraucht – beim ersten Mal hätte ich fragen statt beschriften sollen.
-- 2026-12-03 (Arbeits-Lauf 13:34): PR #51 Supersätze raus vorbereitet (Merge 18:34 nach Frist). Kein Push.
-- 2026-12-03 (selbstkritisch, 13:34): Der Daten-Klon stand wieder auf losgelöstem HEAD – diesmal vor dem Lesen bemerkt. Zu Beginn
-  beide Repos immer mit `checkout -B main origin/main` holen.
-- 2026-12-03 (Arbeits-Lauf 08:34): #45 live (Stopp erfüllt), #49 Stange 7,5 kg, #50 Blatt-Titel SE, #46 in der Vorschau, Coach, Cockpit. Push.
-- 2026-12-03 (selbstkritisch): Mein Sheet-Test prüfte nur das Dokument, nicht das Blatt selbst – darum fiel der seitlich verschiebbare
-  Scheibenrechner auf dem SE nie auf. Scroll-Container einzeln prüfen, nicht nur `documentElement`.
-
-- 2026-12-02 (Arbeits-Lauf 18:34): PR #47 live (Pause unten, Satz-Bestätigung, Ton) aus 3 Gym-Notizen, #48 Nachbesserung, Frage Supersätze, `coach.json`. Push.
-- 2026-12-02 (selbstkritisch, 18:34): `git push` im Daten-Repo lief still ins Leere (losgelöster HEAD aus einem alten Klon) – erst
-  `git status` hat es gezeigt. Nach jedem Push `origin/main` prüfen. Und «umgesetzt» stand in `coach.json` kurz vor dem Merge.
-- 2026-12-02 (Arbeits-Lauf 13:34, kurz): nichts zu tun – kein neues Training/Sync seit 30.11., keine neuen App-Notizen, keine
-  PR-Kommentare, CI grün, Garmin-Sync 2.12. ok, `coach.json` 2.12. passt. #45/#46 warten (Stopp). Kein Push.
-- 2026-12-02 (Arbeits-Lauf 08:34): Stopp gilt, #45 bleibt Vorschau, `coach.json` 2.12., Cockpit-Zeitstempel, Garmin ok. Push.
-- 2026-12-02 (selbstkritisch): Zwei offene Fragen widersprachen sich seit dem 1.12. (#45 live Mi 13:34 vs. Stopp «Coach-Karte nur
-  Vorschau») und ich habe es gestern zweimal überlesen. Neue Fristen immer gegen die bestehenden offenen Fragen prüfen.
-
-- 2026-12-01 (Arbeits-Lauf 18:34): kurze Prüfung, nichts zu tun; Garmin-Sync von heute fehlt noch (Prüfung Mi 08:34). Kein Push.
-- 2026-12-01 (selbstkritisch, 18:34): Den veralteten Notiz-Text habe ich am 30.11. als «erledigt» notiert, obwohl die Korrektur nur
-  im noch nicht gemergten #45 steckt. «Behoben» erst schreiben, wenn es live ist.
-- 2026-12-01 (Arbeits-Lauf 13:34): #43 live, #45 in der Vorschau, PR #46 Wasser entfernen.
-- 2026-12-01 (selbstkritisch, 13:34): Beim ersten `git checkout` des PR-Branchs (flacher Klon) lief der Merge still auf `main` – nur lokal,
-  aber gefährlich. Branches im flachen Klon immer mit vollem Refspec holen und `git branch` prüfen, bevor ich merge.
-- 2026-12-01 (Arbeits-Lauf 08:34): Monats-Check November (Plan bleibt, Regelmässigkeit als Hebel), `coach.json` 1.12., Cockpit.
-- 2026-12-01 (selbstkritisch): Gestern das Cockpit nur mit Zeitstempel versehen, obwohl ein Datensatz vom Tagesdatum abhängt – der
-  Muskel-Datensatz war einen Tag alt. Und das Cockpit nannte noch «Mo, Mi, Fr»; derselbe veraltete Text wie in der App, erst heute gesehen.
