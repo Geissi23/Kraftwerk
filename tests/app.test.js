@@ -348,6 +348,16 @@ async function runDevice(browserType, bname, devName, scheme) {
       await shot('5a-aufwaermen-bereit');
       await p.locator('#wkbody .wuline.sug [data-act="wutoggle"]').click(); await p.waitForTimeout(150);
       ok(await p.evaluate(() => !!document.querySelector('#wkbody .wu') && !document.querySelector('#wkbody .wuline.sug') && !!document.querySelector('#wkbody .pill[data-act="wutoggle"][aria-expanded="true"]')), label + ': Aufwärmen bereit: Text öffnet Einzel-Abhaken');
+      // Aufwärmsätze anpassen: Feld ändern → Haken speichert den neuen Wert; nächstes Mal im Verhältnis zum Arbeitsgewicht
+      await shot('5a2-aufwaermen-anpassen');
+      await p.fill('#wkbody .wuset [data-wuf="w"][data-j="0"]', '22,5'); await p.fill('#wkbody .wuset [data-wuf="r"][data-j="0"]', '12'); await p.locator('#wkbody .wuset [data-wuf="r"][data-j="0"]').blur();
+      await p.locator('#wkbody .wuset [data-act="wucheck"][data-j="0"]').click(); await p.waitForTimeout(150);
+      const wo = await p.evaluate(o => { const A = S.active, ex = A.exs[o.i], W0 = S.workouts, r = {}; r.saved = JSON.stringify(wuList(ex)) === '[{"w":22.5,"r":12}]' && wuDone(ex)[0] && doneCount(A) === o.d;
+        const x = { key: ex.key, name: ex.name, rows: [{ w: 100, r: 8, done: false }] }, f = () => warmupSets(x).map(y => y.w + 'x' + y.r).join(','), calc = wuCalc(x, 100).map(y => y.w + 'x' + y.r).join(',');
+        const past = wu => [{ id: 'wo', kind: 'gym', start: 1, end: 2, exs: [{ key: ex.key, name: ex.name, rows: [{ w: 80, r: 8, done: true }], wu }] }];
+        try { S.workouts = past([{ w: 40, r: 12 }, { w: 64, r: 4 }]); r.next = f() === '50x12,80x4'; S.workouts = past(wuCalc(x, 80).slice(0, 2).map(y => ({ w: y.w, r: y.r }))); r.std = f() === calc; } finally { S.workouts = W0; }
+        ex.wu = []; delete WU[wuKey(ex)].ov; renderWorkout(); r.sw = document.documentElement.scrollWidth <= innerWidth && document.querySelector('#wkbody').scrollWidth <= document.querySelector('#wkbody').clientWidth + 1; return r; }, wa);
+      ok(wo.saved && wo.next && wo.std && wo.sw, label + ': Aufwärmsätze anpassen, gilt fürs nächste Mal ' + JSON.stringify(wo));
       await p.locator('#wkbody .pill[data-act="wutoggle"]').click(); await p.waitForTimeout(150);
       ok(await p.evaluate(i => { const ex = S.active.exs[i], v0 = document.querySelector('#wusug' + i + ' [data-act="wuall"]').dataset.v; for (let k = 0; k < 4; k++) ACT.step({ dataset: { i: String(i), j: '0', d: '1', f: 'w' } });
         const b = document.querySelector('#wusug' + i + ' [data-act="wuall"]'); return !!b && b.dataset.v === warmupSets(ex).map(x => x.w + 'x' + x.r).join(',') && b.dataset.v !== v0; }, wa.i), label + ': Aufwärmen bereit: Zeile folgt dem Gewicht');
