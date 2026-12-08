@@ -2547,17 +2547,21 @@ function wuCalc(ex,W){
   }
   return out;
 }
-document.addEventListener('change',e=>{const t=e.target;if(!t.dataset||!t.dataset.wuf||!S.active)return;const ex=S.active.exs[+t.dataset.i];if(!ex)return;
+function wuSet(t){const ex=S.active&&S.active.exs[+t.dataset.i];if(!ex)return false;
   const k=wuKey(ex),j=+t.dataset.j,f=t.dataset.wuf,v=num(t.value),W=topW(ex),st=WU[k]=WU[k]||{open:true};
-  if(!/\d/.test(t.value)||(f==='r'?!(v>=1&&v<=50):!(v>=0&&v<W))){toast(f==='r'?'Wiederholungen: 1 bis 50.':'Leichter als das Arbeitsgewicht ('+fmtN(W)+' kg).');const x=warmupSets(ex)[j];if(x)t.value=f==='r'?x.r:fmtN(x.w);return;}
+  if(!/\d/.test(t.value)||(f==='r'?!(v>=1&&v<=50):!(v>=0&&v<W))){toast(f==='r'?'Wiederholungen: 1 bis 50.':'Leichter als das Arbeitsgewicht ('+fmtN(W)+' kg).');const x=warmupSets(ex)[j];if(x)t.value=f==='r'?x.r:fmtN(x.w);return false;}
+  const x0=warmupSets(ex)[j];if(!x0)return false;if(x0[f]===v)return true;
   st.ov=st.ov||{};st.ov[j]={...st.ov[j],[f]:f==='r'?Math.round(v):Math.round(v*100)/100};
-  const x=warmupSets(ex)[j],lb=t.closest('.wuset').querySelector('.small');t.value=f==='r'?x.r:fmtN(x.w);if(lb)lb.textContent=x.t;});
+  const x=warmupSets(ex)[j],lb=t.closest('.wuset').querySelector('.small');t.value=f==='r'?x.r:fmtN(x.w);if(lb)lb.textContent=x.t;return true;}
+document.addEventListener('change',e=>{if(e.target.dataset&&e.target.dataset.wuf)wuSet(e.target);});
 const firstHeavy=()=>S.active?S.active.exs.findIndex(isCompound):-1;
 ACT.wuall=b=>{const ex=S.active&&S.active.exs[+b.dataset.i];if(!ex)return;if(b.dataset.v!==warmupSets(ex).map(x=>x.w+'x'+x.r).join(',')){renderWorkout();toast('Vorschlag angepasst – bitte nochmals.');return;}const dn=wuDone(ex);let n=0;
   warmupSets(ex).forEach((x,j)=>{if(!dn[j]&&wuAdd(ex,x.w,x.r))n++;});if(!n)return;
   const st=WU[wuKey(ex)];if(st)st.open=false;persist();renderWorkout();toast('Aufgewärmt. Jetzt zählt\'s!');};
 ACT.wutoggle=b=>{const ex=S.active&&S.active.exs[+b.dataset.i];if(!ex)return;if(!warmupSets(ex).length){if(b.closest('#sheet'))closeSheet();toast('Trag zuerst dein Arbeitsgewicht ein.');return;}const k=wuKey(ex);WU[k]=WU[k]||{done:[]};WU[k].open=!WU[k].open;if(b.closest('#sheet'))closeSheet();renderWorkout();};
 ACT.wucheck=b=>{const ex=S.active&&S.active.exs[+b.dataset.i];if(!ex)return;const k=wuKey(ex),j=+b.dataset.j,st=WU[k]=WU[k]||{open:true};
+  /* iOS: Tippen auf den Haken verlässt das Feld nicht immer → Eingabe hier übernehmen */
+  const box=b.closest&&b.closest('.wuset');if(box&&![...box.querySelectorAll('[data-wuf]')].every(wuSet))return;
   const x=warmupSets(ex)[j];if(!x)return;
   if(wuDone(ex)[j]){ex.wu=wuList(ex);for(let m=ex.wu.length-1;m>=0;m--)if(num(ex.wu[m].w)===x.w&&num(ex.wu[m].r)===x.r){ex.wu.splice(m,1);break;}}
   else if(!wuAdd(ex,x.w,x.r)){toast('Höchstens '+WU_MAX+' Aufwärmsätze.');return;}
