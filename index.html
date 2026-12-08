@@ -1253,13 +1253,20 @@ const CB_DAYS=14,CB_KEY='kraftwerk.cb';
 function pauseDays(){const g=gymOnly();if(!g.length)return 0;const t=Math.max(...g.map(w=>w.end||w.start));return Math.round((new Date(ymd(new Date()))-new Date(ymd(t)))/864e5);}
 function cbGet(){try{return LS.getItem(CB_KEY)||'';}catch(e){return '';}}
 function cbSet(v){try{v?LS.setItem(CB_KEY,v):LS.removeItem(CB_KEY);}catch(e){}}
+/* Gewichte, die es am Gerät wirklich gibt: liegt ein schon benutztes Gewicht höchstens einen halben Schritt daneben, gilt dieses (75,3 statt 75,5) */
+function realW(key,target,from){
+  const st=wStep({key,name:key}),dir=Math.sign(target-from);let best=null;
+  gymOnly().forEach(w=>(w.exs||[]).forEach(x=>{if(x.key===key)x.rows.forEach(r=>{const v=num(r.w);
+    if(r.done&&v>0&&Math.abs(v-target)<=st/2&&Math.sign(v-from)===dir&&(best===null||Math.abs(v-target)<Math.abs(best-target)))best=v;});}));
+  return best===null?Math.round(target*100)/100:best;
+}
 function buildEx(e,cb){
   const key=exKey(e.name),last=lastSession(key);
   let rows=[],hint='',go=false,sets=e.sets;
   if(last){
     const top=Math.max(...last.rows.map(r=>num(r.w)));
     const allMax=last.rows.length>=e.sets&&last.rows.every(r=>num(r.r)>=e.repMax);
-    const inc=wStep({key,name:e.name});
+    const inc=wStep({key,name:e.name}),up=realW(key,top+inc,top);
     hint='Letztes Mal: '+last.rows.map(r=>fmtN(num(r.w))+'×'+num(r.r)).join(' · ');
     if(cb){
       sets=Math.max(2,e.sets-1);
@@ -1267,14 +1274,22 @@ function buildEx(e,cb){
       for(let j=0;j<sets;j++){const b=last.rows[j]||last.rows[last.rows.length-1];
         rows.push({w:rd(num(b.w)),r:Math.max(e.repMin,Math.min(e.repMax,num(b.r))),done:false});}
       hint+='\nComeback: '+sets+' × '+fmtP(rows[0].w)+' kg (90 %), sauber und ohne Muskelversagen.';go=true;
+    }else if(!(top>0)){
+      /* ohne Gewicht: jeder Satz +1 Wdh. statt 1 kg */
+      for(let j=0;j<sets;j++){const b=last.rows[j]||last.rows[last.rows.length-1];rows.push({w:num(b.w),r:num(b.r)+1,done:false});}
+      hint+='\nZiel: '+rows.map(r=>r.r).join('·')+' Wdh. · ohne Gewicht: pro Satz 1 Wdh. mehr';go=true;
     }else if(allMax){
-      for(let j=0;j<sets;j++){const b=last.rows[j]||last.rows[last.rows.length-1];rows.push({w:num(b.w)+inc,r:e.repMin,done:false});}
-      hint+='\nZiel: '+fmtP(top+inc)+' kg × '+e.repMin+' – alle Sätze am Limit geschafft!';go=true;
+      for(let j=0;j<sets;j++){const b=last.rows[j]||last.rows[last.rows.length-1],w=num(b.w);rows.push({w:w>=top*.9?up:realW(key,w+inc,w),r:e.repMin,done:false});}
+      hint+='\nZiel: '+fmtP(up)+' kg × '+e.repMin+' – alle Sätze am Limit geschafft!';go=true;
     }else{
-      /* P13: doppelte Progression – pro Satz +1 Wdh. bis zum oberen Ende, dann mehr Gewicht */
-      for(let j=0;j<sets;j++){const b=last.rows[j]||last.rows[last.rows.length-1];rows.push({w:num(b.w),r:Math.min(num(b.r)+1,e.repMax),done:false});}
+      /* P13: doppelte Progression – pro Satz +1 Wdh. bis zum oberen Ende, dann mehr Gewicht. Nie unter dem letzten Mal (Janis 7.12.).
+         Satz über dem Bereich, aber knapp leichter als das schwerste Gewicht: ab jetzt auch mit diesem. */
+      const topR=Math.max(...last.rows.filter(r=>num(r.w)===top).map(r=>num(r.r)));
+      for(let j=0;j<sets;j++){const b=last.rows[j]||last.rows[last.rows.length-1],w=num(b.w),r=num(b.r);
+        if(w<top&&w>=top*.9&&r>e.repMax)rows.push({w:top,r:Math.max(e.repMin,topR,Math.min(topR+1,e.repMax)),done:false});
+        else rows.push({w,r:Math.max(r,Math.min(r+1,e.repMax)),done:false});}
       const lim=last.rows.filter(r=>num(r.r)>=e.repMax).length;
-      hint+='\nZiel: '+rows.map(r=>r.r).join('·')+' Wdh. bei '+fmtN(top)+' kg · '+lim+'/'+e.sets+' am Limit · ab '+e.sets+'×'+e.repMax+' → '+fmtP(top+inc)+' kg';go=true;
+      hint+='\nZiel: '+rows.map(r=>r.r).join('·')+' Wdh. bei '+fmtN(top)+' kg · '+lim+'/'+e.sets+' am Limit · ab '+e.sets+'×'+e.repMax+' → '+fmtP(up)+' kg';go=true;
     }
   }else{
     for(let j=0;j<e.sets;j++)rows.push({w:'',r:e.repMin,done:false});
@@ -1290,14 +1305,13 @@ function suggestNext(ex){
   if(lastDone<0||!ex.rows.some(r=>!r.done))return null;
   const last=ex.rows[lastDone],w=num(last.w),r=num(last.r);
   if(!(w>0))return null;
-  const oneRM=e1(w,r);
-  if(!(oneRM>0))return null;
-  const target=Math.round((ex.repMin+ex.repMax)/2);
-  const raw=oneRM/(1+Math.min(target,12)/30);
-  const step=wStep(ex);
-  const maxDelta=w*0.10;
-  const clamped=Math.max(-maxDelta,Math.min(maxDelta,raw-w));
-  const newW=Math.round((w+Math.round(clamped/step)*step)*100)/100;
+  /* Im Bereich (± 1 Wdh.) bleibt das Gewicht; erst ab 2 Wdh. daneben anpassen, gleich wie beim Coach (Janis 7.12.) */
+  const off=r>ex.repMax?r-ex.repMax:r<ex.repMin?r-ex.repMin:0;
+  if(Math.abs(off)<2)return null;
+  const nextW=num(ex.rows.find(x=>!x.done).w);
+  if(nextW>0&&Math.sign(nextW-w)===Math.sign(off))return null;
+  /* nach oben 1 Wdh. Ermüdung abziehen: der nächste Satz wird nie so gut wie der letzte */
+  const newW=cAdj(ex,w,(off>0?off-1:-off)*.03,Math.sign(off));
   if(newW===w||!(newW>0))return null;
   return {rowIdx:lastDone,w:newW,delta:Math.round((newW-w)*100)/100};
 }
@@ -2080,7 +2094,7 @@ function goalInfo(ex){
   const hl=(ex.hint||'').split('\n'),n=ex.rows.length;
   const ws=ex.rows.map(r=>num(r.w)),rs=ex.rows.map(r=>num(r.r)),top=Math.max(0,...ws),sameR=rs.every(r=>r===rs[0]);
   const reps=ex.repMin===ex.repMax?ex.repMin:ex.repMin+'–'+ex.repMax;
-  const head=top>0?(sameR?`${n} × ${rs[0]}`:`${rs.join('·')} Wdh.`)+` bei ${fmtN(top)} kg`:`${n} × ${sameR&&rs[0]?rs[0]:reps} Wdh.`;
+  const head=top>0?(sameR?`${n} × ${rs[0]}`:`${rs.join('·')} Wdh.`)+` bei ${fmtN(top)} kg`:(sameR||!rs.every(r=>r>0)?`${n} × ${sameR&&rs[0]?rs[0]:reps}`:rs.join('·'))+' Wdh.';
   let then='',last='';
   if(hl[0])last=hl[0];
   const h1=hl[1]||'';
@@ -2274,7 +2288,8 @@ const cBack=i=>`<button class="btn ghost" data-act="coach" data-i="${i}">Zurück
 const cLast=ex=>{const d=ex.rows.filter(r=>r.done);return d[d.length-1]||null;};
 const cOpenW=ex=>{const r=ex.rows.find(r=>!r.done)||cLast(ex);return r?num(r.w):0;};
 /* neues Gewicht: pct (0–0.10) in Richtung dir, mindestens ein Schritt, auf den Gewichtsschritt gerundet */
-function cAdj(ex,w,pct,dir){const st=wStep(ex);let n=rnd(w*(1+dir*Math.min(.1,pct)),st);if(dir<0&&n>=w)n=w-st;if(dir>0&&n<=w)n=w+st;return Math.max(0,Math.round(n*100)/100);}
+function cAdj(ex,w,pct,dir){const st=wStep(ex);let n=rnd(w*(1+dir*Math.min(.1,pct)),st);if(dir<0&&n>=w)n=w-st;if(dir>0&&n<=w)n=w+st;if(Math.abs(n-w)>w*.1+1e-9&&Math.abs(n-w)>st+1e-9)n-=dir*st;if(!(n>0))return 0;n=Math.round(n*100)/100;
+  const v=realW(ex.key,n,w),d=Math.abs(v-w);return d<=w*.1+1e-9||d<=Math.abs(n-w)?v:n;}
 const cOpen=ex=>ex.rows.some(r=>!r.done);
 ACT.coach=b=>{const c=cEx(b);if(!c)return;const {i,ex}=c;const L=cLast(ex),dn=ex.rows.filter(r=>r.done).length,op=cOpen(ex);
   openSheet(`<h2>Coach</h2><div class="muted small">${esc(ex.name)} · ${L?`Satz ${dn} von ${ex.rows.length}: ${fmtN(num(L.w))} kg × ${num(L.r)}`:`${ex.sets} × ${ex.repMin===ex.repMax?ex.repMin:ex.repMin+'–'+ex.repMax}`}</div>
@@ -2303,8 +2318,8 @@ function cWeight(b,dir){const c=cEx(b);if(!c)return;const {i,ex}=c;let L=cLast(e
   if(L&&off<=0){why=num(L.r)>hi?`Du hast sogar ${num(L.r)} Wdh geschafft. Fühlt es sich trotzdem zu schwer an: einen Schritt runter.`:`Du warst im Bereich (${num(L.r)} Wdh). Fühlt es sich trotzdem zu schwer an: einen Schritt runter.`;off=1;}
   else if(!L)why=dir<0?'Noch kein Satz eingetragen – ein Schritt runter für den Einstieg.':'Noch kein Satz eingetragen – ein Schritt rauf, dann am ersten Satz prüfen.';
   else if(rirx)why='Noch 3+ Wdh Reserve – so zählt der Satz wenig. Ein Schritt rauf, damit du wieder nahe ans Limit kommst.';
-  else why=dir<0?`${off} Wdh unter dem Bereich → rund ${Math.min(10,off*3)} % leichter, damit du ${lo}–${hi} nahe am Limit schaffst.`:`${off} Wdh über dem Bereich → rund ${Math.min(10,off*3)} % schwerer, damit die Sätze wieder ${lo}–${hi} Wdh nahe am Limit sind.`;
-  const nw=cAdj(ex,w0,L?off*.03:0,dir);
+  else why=dir<0?`${off} Wdh unter dem Bereich → rund ${Math.min(10,off*3)} % leichter, damit du ${lo}–${hi} nahe am Limit schaffst.`:`${off} Wdh über dem Bereich → ${off>1?`rund ${Math.min(10,(off-1)*3)} %`:'ein Schritt'} schwerer, damit die Sätze wieder ${lo}–${hi} Wdh nahe am Limit sind.`;
+  const nw=cAdj(ex,w0,L?(dir>0?off-1:off)*.03:0,dir);
   openSheet(`<h2>${dir<0?'Zu schwer':'Zu leicht'}</h2><div class="muted small">${esc(ex.name)}${L?` · ${fmtN(w0)} kg × ${num(L.r)} (Ziel ${lo}–${hi})`:''}</div>
     <div class="cans"><span class="eyebrow">${L?'Restliche Sätze':'Startgewicht'}</span><span class="big">${fmtN(nw)} KG</span><p>${esc(why)}</p></div>
     ${cSrc('unsicher','Praxisregel 2–4 % pro Wdh, max. 10 % · Nähe zum Versagen: mittel')}
