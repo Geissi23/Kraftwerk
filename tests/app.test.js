@@ -98,6 +98,20 @@ async function runDevice(browserType, bname, devName, scheme) {
     finally { S.beta = off; TAB = t; render(); }
     return o; });
   ok(ce.tip && ce.beta && ce.dom, label + ': Fortschritt zeigt die Coach-Empfehlung ' + JSON.stringify(ce));
+  // Vorgabe: nie unter dem letzten Mal, echte Gewichte, ohne Gewicht mehr Wdh; im Bereich kein Gewichtsvorschlag (Janis 7.12.)
+  const vg = await p.evaluate(() => { const W = S.workouts, now = Date.now(), o = {}, nm = 'Vgtest (Maschine)', key = exKey(nm);
+    const mk = (d, rows) => ({ id: 'vg' + d, routineId: 'r_k1', name: 'T', kind: 'gym', start: now - d * 864e5, end: now - d * 864e5 + 3e6, prs: 0, exs: [{ key, name: nm, sets: rows.length, repMin: 8, repMax: 10, rest: 90, ss: '', rows: rows.map(([w, r]) => ({ w, r, done: true })) }] });
+    const b = (rows, cb, more) => { S.workouts = (more || []).concat([mk(3, rows)]); return buildEx({ name: nm, sets: rows.length, repMin: 8, repMax: 10, rest: 90, ss: '' }, cb).rows.map(r => r.w + 'x' + r.r).join(' '); };
+    const sg = (w, r, next) => { const x = suggestNext({ key, name: nm, repMin: 8, repMax: 10, rows: [{ w, r, done: true }, { w: next || w, r: 8 }] }); return x ? x.w : 0; };
+    try { o.nie = b([[70, 12], [70, 10], [70, 7]]); o.max = b([[70, 12], [70, 10], [70, 10]]); o.echt = b([[73, 10], [73, 10]], false, [mk(9, [[75.3, 5]])]);
+      o.knapp = b([[73, 12], [75.3, 8], [75.3, 5]]); o.mix = b([[70, 12], [72.5, 10], [72.5, 10]]); o.topr = b([[73, 12], [75.3, 12], [75.3, 7]]);
+      o.adj = [[40, 1], [40, -1], [37.5, 1], [45, -1], [10, 1]].map(([w, d]) => cAdj({ key: 'adjtest', name: 'Adjtest (Maschine)' }, w, .1, d)).join(' '); o.rampe = b([[50, 12], [80, 11], [100, 8]]); o.kg0 = b([[0, 20], [0, 20], [0, 16]]); o.cb = b([[70, 12], [70, 10], [70, 7]], true);
+      S.workouts = [mk(9, [[75.3, 5]])]; o.sg = [sg(73, 8), sg(73, 10), sg(73, 11), sg(73, 7), sg(73, 12), sg(73, 12, 75.3), sg(73, 6), sg(70, 13)].join(' '); } finally { S.workouts = W; }
+    return o; });
+  ok(vg.nie === '70x12 70x10 70x8' && vg.max === '72.5x8 72.5x8 72.5x8' && vg.echt === '75.3x8 75.3x8' && vg.knapp === '75.3x9 75.3x9 75.3x6' && vg.rampe === '50x12 80x11 100x9' && vg.kg0 === '0x21 0x21 0x17' && vg.cb === '62.5x10 62.5x10', label + ': Vorgabe nie unter dem letzten Mal ' + JSON.stringify(vg));
+  ok(vg.mix === '75x8 75x8 75x8' && vg.topr === '75.3x12 75.3x12 75.3x8', label + ': Vorgabe bei gemischten Gewichten (' + vg.mix + ' / ' + vg.topr + ')');
+  ok(vg.adj === '42.5 37.5 40 42.5 12.5', label + ': Gewichtsänderung höchstens 10 % oder ein Schritt (' + vg.adj + ')');
+  ok(vg.sg === '0 0 0 0 75.3 0 67.5 75.3', label + ': Gewichtsvorschlag nur ausserhalb des Bereichs (' + vg.sg + ')');
   // Plateau: nach einer Pause über 14 Tage zählen nur die Trainings seither
   const pl = await p.evaluate(() => { const W = S.workouts, now = Date.now(), o = {};
     const mk = (d, w) => ({ id: 'pl' + d, routineId: 'r_k1', name: 'T', kind: 'gym', start: now - d * 864e5, end: now - d * 864e5 + 3e6, prs: 0, exs: [{ key: 'pltest', name: 'Pltest', sets: 1, repMin: 8, repMax: 10, rows: [{ w, r: 8, done: true }] }] });
@@ -420,6 +434,28 @@ async function runDevice(browserType, bname, devName, scheme) {
   await p.click('#rest [data-act="restundo"]'); await p.waitForTimeout(150);
   ok(await p.evaluate(() => !S.active.exs[0].rows[0].done), label + ': Rückgängig öffnet den Satz wieder');
   await confirm();
+  // Pausenton (simulierte Tonausgabe): angehaltene oder stehende Ausgabe nach dem Hintergrund → neu anstossen
+  const pt = await p.evaluate(async () => { const keep = [window.AudioContext, window.webkitAudioContext, AC, S.sound, restState && { ...restState }], o = {}, made = [], wait = ms => new Promise(r => setTimeout(r, ms));
+    class Fake { constructor() { this.state = Fake.st; this.t0 = performance.now(); this.stuck = Fake.stuck; this.n = 0; this.res = 0; this.destination = {}; made.push(this); }
+      get currentTime() { return this.stuck || this.state !== 'running' ? 0 : (performance.now() - this.t0) / 1000; }
+      async resume() { this.res++; if (!this.dead) this.state = 'running'; } async suspend() { if (!this.dead) this.state = 'suspended'; } async close() { this.state = 'closed'; }
+      createDynamicsCompressor() { return { threshold: {}, ratio: {}, connect() {} }; }
+      createGain() { return { gain: { setValueAtTime() {}, exponentialRampToValueAtTime() {} }, connect() {} }; }
+      createOscillator() { const c = this; return { frequency: {}, connect() {}, start() { c.n++; }, stop() {} }; } }
+    const end = async (ms = 1, w = 600) => { AC_BEEP = 0; restState = { end: Date.now() - ms, total: 60, label: 'T', fired: false }; tickRest(); await wait(w); };
+    const hide = v => Object.defineProperty(document, 'hidden', { configurable: true, get: () => v });
+    try { window.AudioContext = window.webkitAudioContext = Fake; S.sound = true; AC_STALE = false; AC = null; Fake.st = 'running'; Fake.stuck = false;
+      unlockAudio(); await end(1, 50); const n = made[0].n; tapAudio(); await wait(500); tapAudio(); o.ok = made.length === 1 && n > 0 && made[0].n === n;
+      made[0].state = 'interrupted'; unlockAudio(); await wait(20); o.inter = made[0].state === 'running';
+      made[0].stuck = true; await end(1, 2300); o.drop = made[0].state === 'closed' && AC === null;
+      AC_BEEP = 0; tapAudio(); o.neu = made.length === 2 && made[1].n === 0;
+      AC_STALE = true; tapAudio(); o.fresh = made.length === 3 && !AC_STALE; tapAudio(); o.once = made.length === 3;
+      hide(true); await end(1, 50); o.hid = made[2].n === 0 && !restState.fired; hide(false); tickRest(); o.back = made[2].n > 0;
+      const k = made[2].n; await end(60000, 50); o.late = made[2].n === k;
+      S.sound = false; await end(1, 50); o.off = made[2].n === k;
+    } finally { delete document.hidden; [window.AudioContext, window.webkitAudioContext, AC, S.sound, restState] = keep; AC_STALE = false; AC_BEEP = 0; tickRest(); }
+    return o; });
+  ok(Object.keys(pt).length === 10 && Object.values(pt).every(Boolean), label + ': Pausenton kommt auch nach dem Hintergrund, nie doppelt oder zu spät ' + JSON.stringify(pt));
   await p.click('#rest [data-act="restskip"]'); await p.waitForTimeout(100);
   ok(await p.evaluate(() => !document.getElementById('rest').classList.contains('on')), label + ': Pause beenden');
   // Restliche Sätze der ersten Übung (bei Supersätzen auch die Partner-Übung)
