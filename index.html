@@ -2018,7 +2018,26 @@ document.addEventListener('input',e=>{
 let restState=null,wl=null,AC=null;
 /* Ton mischt sich zur Musik (Spotify läuft weiter, wird nur übertönt): Audio-Sitzung «ambient», wo Safari das kennt (Notiz Janis 2.12.) */
 function audioMix(){try{if(navigator.audioSession&&navigator.audioSession.type!=='ambient')navigator.audioSession.type='ambient';}catch(e){}}
-function unlockAudio(){audioMix();try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();}catch(e){}}
+/* iOS hält den Ton an, sobald die App im Hintergrund war (Zustand «interrupted», oder «running» mit stehender Uhr, WebKit-Bug 263627).
+   Darum: beim Zurückkommen neu anstossen, beim nächsten Tippen eine frische Tonausgabe (Notiz Janis 7.12.). */
+let AC_STALE=false,AC_BORN=0,AC_BEEP=0;
+const acResume=c=>{try{const r=c.resume();if(r&&r.catch)r.catch(()=>{});}catch(e){}};
+const acDrop=()=>{const c=AC;AC=null;if(c)try{const r=c.close();if(r&&r.catch)r.catch(()=>{});}catch(e){}};
+function unlockAudio(){audioMix();try{if(AC&&AC.state==='closed')AC=null;
+  if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();AC_BORN=Date.now();AC_STALE=false;}
+  if(AC.state!=='running')acResume(AC);}catch(e){}}
+function kickAudio(){const c=AC;if(!c||c.state==='closed')return;audioMix();try{const r=c.suspend();if(r&&r.then)r.then(()=>acResume(c),()=>acResume(c));}catch(e){}setTimeout(()=>{if(c.state!=='running'&&c.state!=='closed')acResume(c);},250);}
+/* Nur echtes Tippen (click): Wischen erlaubt iOS keinen neuen Ton. Einen laufenden Pausenton nie abschneiden. */
+function tapAudio(){if(!S.active||!S.sound||Date.now()-AC_BEEP<1800)return;
+  if(AC&&!AC_STALE&&(AC.state==='running'||Date.now()-AC_BORN<1000))return;
+  acDrop();unlockAudio();}
+document.addEventListener('click',tapAudio,true);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)AC_STALE=!!AC;else if(S.active)kickAudio();});
+/* Pausenton mit Kontrolle: steht die Uhr der Tonausgabe, neu anstossen (der Ton ist eingereiht). Kommt er nicht innert 2 s, verwerfen statt zu spät spielen. */
+function restBeep(){if(!S.sound)return;beep(3);AC_BEEP=Date.now();const c=AC;if(!c)return;const t=c.currentTime;
+  const ok=()=>c.state==='running'&&c.currentTime>t+.1;
+  setTimeout(()=>{if(AC!==c)return;if(ok()){AC_STALE=false;return;}kickAudio();
+    setTimeout(()=>{if(AC!==c)return;if(ok())AC_STALE=false;else acDrop();},1600);},400);}
 /* Pausen-Ende: prägnanter Doppel-Dreiklang (hell, obertonreich, über Musik hörbar); times=1 bleibt ein kurzer Bestätigungston */
 function beep(times=2){
   if(!S.sound)return;
@@ -3463,7 +3482,7 @@ function tickRest(){
   if(!restState)return;
   const left=(restState.end-Date.now())/1000;
   if(left<=0){
-    if(!restState.fired){restState.fired=true;beep(3);}
+    if(!restState.fired&&!document.hidden){restState.fired=true;if(left>-6)restBeep();}
     $('#rest').className='on go';$('#resttime').textContent='0:00';$('#restlbl').textContent='Los!';restFill(0);
     if(left<-6)stopRest();return;
   }
