@@ -98,6 +98,17 @@ async function runDevice(browserType, bname, devName, scheme) {
     finally { S.beta = off; TAB = t; render(); }
     return o; });
   ok(ce.tip && ce.beta && ce.dom, label + ': Fortschritt zeigt die Coach-Empfehlung ' + JSON.stringify(ce));
+  // Vorgabe: nie unter dem letzten Mal, echte Gewichte, ohne Gewicht mehr Wdh; im Bereich kein Gewichtsvorschlag (Janis 7.12.)
+  const vg = await p.evaluate(() => { const W = S.workouts, now = Date.now(), o = {}, nm = 'Vgtest (Maschine)', key = exKey(nm);
+    const mk = (d, rows) => ({ id: 'vg' + d, routineId: 'r_k1', name: 'T', kind: 'gym', start: now - d * 864e5, end: now - d * 864e5 + 3e6, prs: 0, exs: [{ key, name: nm, sets: rows.length, repMin: 8, repMax: 10, rest: 90, ss: '', rows: rows.map(([w, r]) => ({ w, r, done: true })) }] });
+    const b = (rows, cb, more) => { S.workouts = (more || []).concat([mk(3, rows)]); return buildEx({ name: nm, sets: rows.length, repMin: 8, repMax: 10, rest: 90, ss: '' }, cb).rows.map(r => r.w + 'x' + r.r).join(' '); };
+    const sg = (w, r, next) => { const x = suggestNext({ key, name: nm, repMin: 8, repMax: 10, rows: [{ w, r, done: true }, { w: next || w, r: 8 }] }); return x ? x.w : 0; };
+    try { o.nie = b([[70, 12], [70, 10], [70, 7]]); o.max = b([[70, 12], [70, 10], [70, 10]]); o.echt = b([[73, 10], [73, 10]], false, [mk(9, [[75.3, 5]])]);
+      o.knapp = b([[73, 12], [75.3, 8], [75.3, 5]]); o.rampe = b([[50, 12], [80, 11], [100, 8]]); o.kg0 = b([[0, 20], [0, 20], [0, 16]]); o.cb = b([[70, 12], [70, 10], [70, 7]], true);
+      S.workouts = [mk(9, [[75.3, 5]])]; o.sg = [sg(73, 8), sg(73, 10), sg(73, 11), sg(73, 7), sg(73, 12), sg(73, 12, 75.3), sg(73, 6), sg(70, 13)].join(' '); } finally { S.workouts = W; }
+    return o; });
+  ok(vg.nie === '70x12 70x10 70x8' && vg.max === '72.5x8 72.5x8 72.5x8' && vg.echt === '75.3x8 75.3x8' && vg.knapp === '75.3x9 75.3x9 75.3x6' && vg.rampe === '50x12 80x11 100x9' && vg.kg0 === '0x21 0x21 0x17' && vg.cb === '62.5x10 62.5x10', label + ': Vorgabe nie unter dem letzten Mal ' + JSON.stringify(vg));
+  ok(vg.sg === '0 0 0 0 75.3 0 67.5 75.3', label + ': Gewichtsvorschlag nur ausserhalb des Bereichs (' + vg.sg + ')');
   // Plateau: nach einer Pause über 14 Tage zählen nur die Trainings seither
   const pl = await p.evaluate(() => { const W = S.workouts, now = Date.now(), o = {};
     const mk = (d, w) => ({ id: 'pl' + d, routineId: 'r_k1', name: 'T', kind: 'gym', start: now - d * 864e5, end: now - d * 864e5 + 3e6, prs: 0, exs: [{ key: 'pltest', name: 'Pltest', sets: 1, repMin: 8, repMax: 10, rows: [{ w, r: 8, done: true }] }] });
