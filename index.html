@@ -2090,15 +2090,19 @@ ACT.start=b=>{
 ACT.resume=()=>openWorkout();
 ACT.cboff=()=>{const A=S.active;if(!A)return;const r=S.routines.find(x=>x.id===A.routineId);
   if(r)A.exs=A.exs.map(ex=>{if(ex.rows.some(x=>x.done))return ex;const d=r.ex.find(e=>exKey(e.name)===ex.key);if(!d)return ex;const n=buildEx(d,false);if(wuList(ex).length)n.wu=wuList(ex);return n;});
-  cbSet('');persist();renderWorkout();updateWk();toast('Normale Gewichte geladen');};
-ACT.tfon=()=>{const A=S.active;if(!A||tfGet(A))return;const rm=[];
-  A.exs.forEach(ex=>{if(tfCan(ex))rm.push({key:ex.key,row:ex.rows.pop()});});if(!rm.length)return;
+  TF_T=Date.now();cbSet('');persist();renderWorkout();updateWk();toast('Normale Gewichte geladen');};
+/* Doppeltipp: Angebot und «Normal» liegen am selben Ort, darum zählen nach jedem Wechsel die ersten 700 ms nicht. */
+const tfLock=()=>Date.now()-TF_T<700;
+ACT.tfon=()=>{const A=S.active;if(!A||tfGet(A)||tfLock())return;const rm=[],seen={};
+  A.exs.forEach(ex=>{const n=seen[ex.key]=(seen[ex.key]||0)+1;if(!tfCan(ex))return;
+    const row=ex.rows.pop();ex.sets=Math.max(1,ex.sets-1);rm.push({key:ex.key,n,row,lw:ex.rows[ex.rows.length-1].w});});
+  if(!rm.length)return;
   WK_FOCUS=null;TF_T=Date.now();tfSet({id:A.id,rm});persist();renderWorkout();updateWk();toast('Heute 1 Satz weniger pro Übung');};
-/* Die ersten 700 ms zählen nicht: «Normal» liegt nach dem Tipp unter dem Finger (Doppeltipp). Fertige Übungen bleiben fertig. */
-ACT.tfoff=()=>{const A=S.active,o=tfGet(A);if(!o||Date.now()-TF_T<700)return;const used=new Set();
-  o.rm.forEach(x=>{const i=A.exs.findIndex((ex,k)=>!used.has(k)&&ex.key===x.key);if(i<0)return;used.add(i);const ex=A.exs[i];
-    if(ex.rows.some(r=>!r.done))ex.rows.push(Object.assign({},x.row,{done:false}));});
-  tfSet(null);persist();renderWorkout();updateWk();toast('Alle Sätze wieder da');};
+/* Fertige oder getauschte Übungen bleiben, wie sie sind. Wurde das Gewicht inzwischen geändert, gilt das neue auch für den zurückgeholten Satz. */
+ACT.tfoff=()=>{const A=S.active,o=tfGet(A);if(!o||tfLock())return;let k=0;
+  o.rm.forEach(x=>{const ex=A.exs.filter(e=>e.key===x.key)[x.n-1];if(!ex||!ex.rows.some(r=>!r.done))return;
+    const l=ex.rows[ex.rows.length-1];ex.rows.push({...x.row,w:l.w!==x.lw?l.w:x.row.w,done:false});ex.sets++;k++;});
+  TF_T=Date.now();tfSet(null);persist();renderWorkout();updateWk();toast(k?'Sätze wieder da':'Keine offene Übung mehr');};
 function openWorkout(){$('#wk').classList.add('open');$('#wktitle').textContent=S.active.name;renderWorkout();updateWk();wake();
   /* Hinweis oben (Comeback, Tagesform) vor dem ersten Satz nicht wegscrollen */
   setTimeout(()=>{if(S.active&&!doneCount(S.active)&&$('#wkbody .cbban'))$('#wkbody').scrollTop=0;else scrollTafel(true);},30);}

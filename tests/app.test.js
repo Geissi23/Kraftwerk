@@ -119,16 +119,18 @@ async function runDevice(browserType, bname, devName, scheme) {
     try { S.active = { id: 'tftest', routineId: 'r_k1', name: 'T', start: Date.now(), exs: [ex('Tfa', 3), ex('Tfb', 2), ex('Tfc', 4)] };
       GA.c = day(7); renderWorkout(); o.normal = !ban();
       GA.c = day(5); renderWorkout(); o.offer = !!ban() && ban().dataset.act === 'tfon' && cnt() === '324';
-      ban().click(); o.less = cnt() === '223' && ban().dataset.act === 'tfoff'; ban().click(); o.dbl = cnt() === '223';
+      ban().click(); o.less = cnt() === '223' && S.active.exs.map(e => e.sets).join('') === '223' && ban().dataset.act === 'tfoff'; ban().click(); o.dbl = cnt() === '223';
       S.active.exs[0].rows.forEach(r => r.done = true); S.active.exs[2].rows[0].done = true; TF_T = 0; ban().click();
       o.back = cnt() === '224' && S.active.exs[2].rows[3].w === 47 && !localStorage.getItem(TF_KEY); o.late = !ban();
+      S.active.exs = [ex('Tfd', 2), ex('Tfd', 4), ex('Tfe', 3)]; TF_T = 0; renderWorkout(); ban().click(); o.dup1 = cnt() === '232'; S.active.exs[2].rows.forEach(r => r.w = 45);
+      TF_T = 0; ban().click(); o.dup2 = cnt() === '243' && S.active.exs[2].rows[2].w === 45 && S.active.exs[1].rows[3].w === 47; ban().click(); o.dblBack = cnt() === '243';
       S.active.exs.forEach(e => e.rows.forEach(r => r.done = false)); S.beta = { ...keep[2], coach: false }; renderWorkout(); o.off = !ban();
     } finally { [S.active, GA.c, S.beta] = keep; tfSet(null); persist(); document.getElementById('wkbody').innerHTML = ''; }
     return o; });
-  ok(Object.keys(tf).length === 7 && Object.values(tf).every(Boolean), label + ': Tagesform: 1 Satz weniger anbieten und zurück ' + JSON.stringify(tf));
+  ok(Object.keys(tf).length === 10 && Object.values(tf).every(Boolean), label + ': Tagesform: 1 Satz weniger anbieten und zurück ' + JSON.stringify(tf));
   // Das Angebot muss beim Start sichtbar sein (wurde sonst weggescrollt)
   const tv = await p.evaluate(async () => { const c = GA.c, a = S.active; let v = false;
-    try { GA.c = { ...c, days: { [ymd(new Date())]: { sl: 5 * 3600, hv: 50, hs: 'BALANCED' } } }; S.active = null; ACT.start({ dataset: { id: 'r_k1' } });
+    try { GA.c = { ...c, days: { [ymd(new Date())]: { sl: 5 * 3600, hv: 50, hs: 'BALANCED' } } }; S.active = null; TF_T = 0; ACT.start({ dataset: { id: 'r_k1' } });
       await new Promise(f => setTimeout(f, 600)); const b = document.querySelector('#wkbody [data-act="tfon"]'), w = document.getElementById('wkbody').getBoundingClientRect();
       v = !!b && b.getBoundingClientRect().top >= w.top && b.getBoundingClientRect().bottom <= w.bottom;
     } finally { GA.c = c; S.active = a; tfSet(null); persist(); ACT.wkclose(); document.getElementById('wkbody').innerHTML = ''; }
