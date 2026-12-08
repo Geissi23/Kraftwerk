@@ -388,6 +388,24 @@ async function runDevice(browserType, bname, devName, scheme) {
   await p.click('#rest [data-act="restundo"]'); await p.waitForTimeout(150);
   ok(await p.evaluate(() => !S.active.exs[0].rows[0].done), label + ': Rückgängig öffnet den Satz wieder');
   await confirm();
+  // Pausenton (simulierte Tonausgabe): angehaltene oder stehende Ausgabe nach dem Hintergrund → neu anstossen, verpassten Ton beim Tippen nachholen
+  const pt = await p.evaluate(async () => { const keep = [window.AudioContext, window.webkitAudioContext, AC, S.sound, restState, beep], o = {}, made = [], wait = ms => new Promise(r => setTimeout(r, ms));
+    class Fake { constructor() { this.state = Fake.st; this.t0 = performance.now(); this.stuck = Fake.stuck; this.n = 0; this.res = 0; this.destination = {}; made.push(this); }
+      get currentTime() { return this.stuck || this.state !== 'running' ? 0 : (performance.now() - this.t0) / 1000; }
+      async resume() { this.res++; if (!this.dead) this.state = 'running'; } async suspend() { if (!this.dead) this.state = 'suspended'; } async close() { this.state = 'closed'; }
+      createDynamicsCompressor() { return { threshold: {}, ratio: {}, connect() {} }; }
+      createGain() { return { gain: { setValueAtTime() {}, exponentialRampToValueAtTime() {} }, connect() {} }; }
+      createOscillator() { const c = this; return { frequency: {}, connect() {}, start() { c.n++; }, stop() {} }; } }
+    const end = async () => { restState = { end: Date.now() - 1, total: 60, label: 'T', fired: false }; tickRest(); await wait(1150); };
+    try { window.AudioContext = window.webkitAudioContext = Fake; S.sound = true; AC_STALE = false; BEEP_DUE = 0; AC = null; Fake.st = 'running'; Fake.stuck = false;
+      unlockAudio(); await end(); tapAudio(); o.ok = made.length === 1 && made[0].n > 0 && !BEEP_DUE;
+      made[0].state = 'interrupted'; unlockAudio(); await wait(20); o.inter = made[0].state === 'running';
+      made[0].stuck = true; made[0].n = 0; await end(); o.miss = BEEP_DUE > 0; tapAudio(); o.late = made.length === 2 && made[0].state === 'closed' && made[1].n > 0 && !BEEP_DUE;
+      AC_STALE = true; tapAudio(); o.fresh = made.length === 3 && made[2].n === 0 && !AC_STALE; tapAudio(); o.once = made.length === 3;
+      S.sound = false; await end(); o.off = !BEEP_DUE && made[2].n === 0;
+    } finally { [window.AudioContext, window.webkitAudioContext, AC, S.sound, restState] = keep; AC_STALE = false; BEEP_DUE = 0; tickRest(); }
+    return o; });
+  ok(pt.ok && pt.inter && pt.miss && pt.late && pt.fresh && pt.once && pt.off, label + ': Pausenton kommt auch nach dem Hintergrund ' + JSON.stringify(pt));
   await p.click('#rest [data-act="restskip"]'); await p.waitForTimeout(100);
   ok(await p.evaluate(() => !document.getElementById('rest').classList.contains('on')), label + ': Pause beenden');
   // Restliche Sätze der ersten Übung (bei Supersätzen auch die Partner-Übung)

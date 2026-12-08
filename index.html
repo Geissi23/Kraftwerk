@@ -2004,7 +2004,27 @@ document.addEventListener('input',e=>{
 let restState=null,wl=null,AC=null;
 /* Ton mischt sich zur Musik (Spotify läuft weiter, wird nur übertönt): Audio-Sitzung «ambient», wo Safari das kennt (Notiz Janis 2.12.) */
 function audioMix(){try{if(navigator.audioSession&&navigator.audioSession.type!=='ambient')navigator.audioSession.type='ambient';}catch(e){}}
-function unlockAudio(){audioMix();try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();}catch(e){}}
+/* iOS hält den Ton an, sobald die App im Hintergrund war (Zustand «interrupted», oder «running» mit stehender Uhr, WebKit-Bug 263627).
+   Darum: beim Zurückkommen neu anstossen, beim nächsten Tippen eine frische Tonausgabe; ein verpasster Pausenton wird nachgeholt (Notiz Janis 7.12.). */
+let AC_STALE=false,AC_BORN=0,BEEP_DUE=0;
+const acResume=c=>{try{const r=c.resume();if(r&&r.catch)r.catch(()=>{});}catch(e){}};
+function unlockAudio(){audioMix();try{if(AC&&AC.state==='closed')AC=null;
+  if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();AC_BORN=Date.now();AC_STALE=false;}
+  if(AC.state!=='running')acResume(AC);}catch(e){}}
+function kickAudio(){const c=AC;if(!c||c.state==='closed')return;audioMix();try{const r=c.suspend();if(r&&r.then)r.then(()=>acResume(c),()=>acResume(c));}catch(e){}setTimeout(()=>{if(c.state!=='running'&&c.state!=='closed')acResume(c);},250);}
+/* bei jedem Tippen im Training: alte oder stehende Tonausgabe ersetzen */
+function tapAudio(){if(!S.active||!S.sound||!AC)return;
+  const due=BEEP_DUE&&Date.now()-BEEP_DUE<10000;
+  if(!due&&!AC_STALE&&AC.state==='running')return;
+  if(!due&&!AC_STALE&&Date.now()-AC_BORN<1000)return;
+  const old=AC;AC=null;BEEP_DUE=0;try{const r=old.close();if(r&&r.catch)r.catch(()=>{});}catch(e){}
+  unlockAudio();if(due)beep(3);}
+['touchend','click'].forEach(t=>document.addEventListener(t,tapAudio,{capture:true,passive:true}));
+document.addEventListener('visibilitychange',()=>{if(document.hidden)AC_STALE=!!AC;else if(S.active)kickAudio();});
+/* Läuft die Uhr der Tonausgabe nach dem Pausenton nicht weiter, kam er nicht: neu anstossen, sonst beim nächsten Tippen nachholen */
+function beepCheck(){const c=AC,t=c?c.currentTime:0;BEEP_DUE=Date.now();
+  const ok=()=>AC!==c||(c&&c.state==='running'&&c.currentTime>t+.1);
+  setTimeout(()=>{if(ok()){if(AC===c){BEEP_DUE=0;AC_STALE=false;}return;}kickAudio();setTimeout(()=>{if(AC===c&&ok()){BEEP_DUE=0;AC_STALE=false;}},600);},400);}
 /* Pausen-Ende: prägnanter Doppel-Dreiklang (hell, obertonreich, über Musik hörbar); times=1 bleibt ein kurzer Bestätigungston */
 function beep(times=2){
   if(!S.sound)return;
@@ -3448,7 +3468,7 @@ function tickRest(){
   if(!restState)return;
   const left=(restState.end-Date.now())/1000;
   if(left<=0){
-    if(!restState.fired){restState.fired=true;beep(3);}
+    if(!restState.fired){restState.fired=true;beep(3);if(S.sound)beepCheck();}
     $('#rest').className='on go';$('#resttime').textContent='0:00';$('#restlbl').textContent='Los!';restFill(0);
     if(left<-6)stopRest();return;
   }
