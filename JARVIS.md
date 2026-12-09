@@ -142,8 +142,8 @@ Bei jedem Lauf aktualisieren: `node jarvis/cockpit.js <kraftwerk-daten.json> ind
      **Regel Steigerung (Janis 9.12.):** «Mehr Gewicht» nur, wenn ALLE Arbeitssätze am oberen Ende waren (doppelte Progression), nie wegen eines
      guten Satzes – gilt für App-Code und jeden Coach-Text. Im Training nach oben nur, wenn auch der nächste Satz nach üblicher Ermüdung drüber läge (PR #61).
      **Regel (5.12.):** Training in `heute` immer gleich wie die App (`nextWhy()`/`nextRoutine()`: unter ~2,25 Trainings/Woche Ganzkörper) – vorher nachrechnen.
-     (c) Plan-Vorschläge mit «Übernehmen»: PR #56 in der Vorschau seit Mo 7.12. 18:50 (seit 8.12. zusammen mit #59), **Merge Mi 9.12. 08:34 ohne Einwand**. Format `vorschlag` in
-     `docs/coach-wissen.md`; Antwort in `data.coachApplied` lesen, danach `vorschlag` aus `coach.json` nehmen. Erster Vorschlag `v1` liegt schon dort.
+     (c) Plan-Vorschläge mit «Übernehmen»: PR #56 **live seit Mi 9.12. 08:45**. Format `vorschlag` in
+     `docs/coach-wissen.md`; Antwort in `data.coachApplied` lesen, danach `vorschlag` aus `coach.json` nehmen. Erster Vorschlag `v1` liegt schon dort (Antwort beim nächsten Sync prüfen).
      (a) Tagesform im Training: PR #60 in der Vorschau seit Di 8.12. 13:50 (baut auf #59 auf), **Merge Mi 9.12. 18:34 ohne Einwand**. Danach ist Schritt 2 komplett.
   0a. **Monats-Bilanz** (Go 9.12.): ein Screen mit Trainings vs. Ziel, Kraft, Gewicht und was fehlte. Nach #56/#59/#60, über die Vorschau.
   0b. **Körper-Funktionen** (Go 29.11., siehe Eingang): «Was ist dran», Gewicht wöchentlich, Körpermasse monatlich, Wasser entfernen.
@@ -176,7 +176,7 @@ Bei jedem Lauf aktualisieren: `node jarvis/cockpit.js <kraftwerk-daten.json> ind
 
 - **9.12. Janis:** Steigerung muss stimmen (nicht nur wegen eines guten Satzes) → geprüft, PR #61 live, Regel unter Roadmap 0, `coach.json` korrigiert (Latzug-Tipp vom 5.12. war zu früh). Ideen aus dem App-Vergleich: **Go**.
 - **9.12. Janis (Lauf-Chat):** (1) App geöffnet → Plan v8 sollte beim nächsten Sync da sein, prüfen. (2) **Heute kein Training, Do 10.12. Beine**
-  (Unterkörper) → `coach.json` für Do auf Unterkörper ausrichten (Janis' Wahl geht vor dem Vorschlag der App; Start über «Anderes Training»), Wochenplan KW 50 anpassen.
+  (Unterkörper) → erledigt 9.12.: `coach.json` «heute» und Wochenplan KW 50 neu (Mo OK ✓ · Do UK · Sa GK).
   (3) **Pausenton bei gesperrtem Bildschirm: nein** → Frage geschlossen, bleibt aus. (4) **Go Monats-Bilanz** (1 Screen: Trainings vs. Ziel, Kraft,
   Gewicht, was fehlte) → Roadmap «Jetzt», nach #56/#59/#60, über die Vorschau.
 - **9.12. Janis (Lauf-Chat): Meldungen kürzer** → als Regel unter «Arbeitsweise» eingetragen (Gemacht · Idee · Du musst; ohne Antwort = nicht gelesen). Gilt ab sofort.
@@ -201,8 +201,7 @@ Bei jedem Lauf aktualisieren: `node jarvis/cockpit.js <kraftwerk-daten.json> ind
 
 ## Offene Fragen (Standard gilt ohne Antwort)
 
-- **PR #56 Plan-Vorschlag vom Coach** (Vorschau): Standard **live**, Frist Mi 9.12. 08:34. Main ist eingearbeitet (8.12. 18:40), CI grün.
-- **PR #59 Aufwärmsätze anpassen** (Vorschau, baut auf #56 auf): Standard **live**, Frist Mi 9.12. 13:34. Erst nach #56 mergen. Die Vorschau zeigt jetzt #60 (enthält #56 und #59).
+- **PR #59 Aufwärmsätze anpassen** (Vorschau, baut auf #56 auf): Standard **live**, Frist Mi 9.12. 13:34. #56 ist live, main (#56, #61) am 9.12. eingearbeitet. Die Vorschau zeigt #60 (enthält #59).
 - **PR #60 Tagesform, 1 Satz weniger anbieten** (Vorschau, baut auf #59 auf): Standard **live**, Frist Mi 9.12. 18:34. Erst nach #59 mergen, danach Vorschau zurücksetzen.
 - **Pausenton ausserhalb der App:** entschieden 9.12. (Janis: nein) → bleibt aus.
 - **29.11. Janis: «Wie ist es mit den Trainingstipps – werden die Trainings angepasst, wo bringt es am meisten?»** → im Chat beantwortet.
@@ -219,6 +218,13 @@ Bei jedem Lauf aktualisieren: `node jarvis/cockpit.js <kraftwerk-daten.json> ind
 ## Tagesprotokoll
 
 Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
+
+### Mi 9.12.2026 – Arbeits-Lauf 08:34
+
+- **Live:** [PR #56](https://github.com/Geissi23/Kraftwerk/pull/56) Coach-Plan-Vorschlag mit «Übernehmen» (Frist ohne Einwand abgelaufen). Vorher main (#61) eingearbeitet,
+  CI grün (Chromium und WebKit), Pages hat veröffentlicht. Testen: Übersicht, unter der Coach-Karte steht der Latzug-Vorschlag.
+- #59 und #60 auf den neuen Stand von main gebracht (nur noch ihr eigener Code im Diff), Vorschau zeigt #60. Merge #59 um 13:34, #60 um 18:34.
+- `coach.json`: Wochenplan KW 50 neu (Do Beine). Cockpit aktualisiert. Kein neuer App-Sync seit dem 7.12. abends → Plan v8 und `coachApplied` noch offen.
 
 ### Di 8.12.2026 – Arbeits-Lauf 18:34 (kurz)
 
@@ -271,6 +277,8 @@ Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
 ## Log (ältere Einträge im Archiv)
 
+- 2026-12-09 (Arbeits-Lauf 08:34): #56 live, #59/#60 nachgezogen, Wochenplan KW 50, Cockpit. Push.
+- 2026-12-09 (selbstkritisch): Der Wochenplan in `coach.json` blieb nach Janis' Änderung (Do Beine) bis zu diesem Lauf alt – bei jeder Planänderung im Eingang auch die Wochen-Nachricht nachziehen.
 - 2026-12-08 (Arbeits-Lauf 18:34, kurz): #56 auf den Stand von main gebracht, Merge-Reihenfolge für morgen geprüft. Kein Push.
 - 2026-12-08 (Arbeits-Lauf 13:34): #60 Tagesform in der Vorschau. Push.
 - 2026-12-08 (selbstkritisch, 13:34): Der Comeback-Hinweis wurde beim Start immer weggescrollt, und kein Test merkte es. Bei Hinweisen immer prüfen, ob sie im Bild sind.
