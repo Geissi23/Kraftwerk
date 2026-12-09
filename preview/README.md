@@ -1,1 +1,1 @@
-Vorschau von Branch jarvis/tagesform (f9f0921), automatisch erstellt. Nicht von Hand bearbeiten.
+Vorschau von Branch jarvis/monats-bilanz (2266cc8), automatisch erstellt. Nicht von Hand bearbeiten.
