@@ -160,7 +160,14 @@ Bei jedem Lauf aktualisieren: `node jarvis/cockpit.js <kraftwerk-daten.json> ind
      zwischen Geräten → eher zu wenig gezählt, nur für «nie benutzt» verwenden).
      Entfernen-Fragen erst mit genug Daten (frühestens Mitte Dezember).
   3. ~~Eiweiss-Portionen selbst anlegen~~ → PR #38 live 30.11. (Nutzung ab 14.12. prüfen, Eingang Punkt 3).
-- **Als Nächstes:** Körper-Tab Zeitraum-Umschalter wie Mockup · Cockpit-Muskel-Ampel mit `richtwert` statt 10/20.
+- **Als Nächstes (Vergleich mit Hevy, Strong, Fitbod, Alpha Progression, RP Hypertrophy, JEFIT, Boostcamp, 9.12.; Reihenfolge = Standard,
+  nach der Monats-Bilanz, je über die Vorschau; Janis kann umstellen):**
+  1. **Trainingstage in den iPhone-Kalender** (.ics-Datei mit Erinnerung, kein Dienst nötig) – Regelmässigkeit ist der grösste Hebel.
+  2. **Muskeln bereit** (wie Fitbod): pro Muskel erholt / noch müde aus Sätzen der letzten Tage + Garmin, auf der Übersicht in einer Zeile.
+  3. **Block mit Deload sichtbar** (wie Alpha/JEFIT): «Woche 3 von 6», Deload-Woche plant die App selbst leichter.
+  4. **Muskelkater/Pump mit einem Tipp** (wie RP): beim nächsten Training zum letzten fragen, Coach passt Sätze pro Muskel an.
+  Geht als Web-App nicht: Sperrbildschirm-Anzeige (Live Activity) und Apple-Watch-App. Bewusst nicht: Social, Programm-Bibliothek, KI-Plan-Generator.
+  Bisher: Körper-Tab Zeitraum-Umschalter wie Mockup · Cockpit-Muskel-Ampel mit `richtwert` statt 10/20.
 - **Später:** Sprach-Assistent auf einem PC (Janis meldet sich).
 
 ## Eingang
