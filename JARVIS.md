@@ -254,7 +254,6 @@ Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
 ## Backlog
 
-- [ ] Rest von Design v3 Etappe 2 (siehe Roadmap «Jetzt»).
 - [ ] Begründung beim Trainingsvorschlag: «etwa 1× pro Woche» rundet das Mittel über 4 Wochen ab und passt nicht, wenn die letzten Tage regelmässig waren.
   Nur den Text anpassen, nicht die Auswahl (nach #60).
 - [ ] Cockpit-Seite: Muskel-Ampel nutzt noch feste Grenzen 10/20 statt `richtwert` (Seite nur auf Wunsch anfassen).
