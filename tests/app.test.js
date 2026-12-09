@@ -259,6 +259,38 @@ async function runDevice(browserType, bname, devName, scheme) {
     await p.evaluate(() => { closeSheet(); render(); document.querySelector('#main .coachc').scrollIntoView({ block: 'center' }); }); await p.waitForTimeout(150); await noHScroll('Coach-Karte'); await shot('1c-coach-karte');
     ok(await p.evaluate(() => { CO.c.stand = Date.now() - 864e5 * 1.5; render(); const r = !document.querySelector('#main .coachc'); return r; }), label + ': alte Tagesbotschaft wird nicht gezeigt');
     ok(await p.evaluate(() => { CO.c.stand = Date.now(); S.beta = { coach: false }; render(); const r = !document.querySelector('#main .coachc') && !document.querySelector('[data-act="coachpage"]'); S.beta = {}; return r; }), label + ': Coach aus → wie bisher');
+    // Plan-Vorschlag mit «Übernehmen» (Feld vorschlag in coach.json, Antwort in S.coachApplied)
+    const cv = await p.evaluate(() => {
+      const o = {}, R0 = JSON.stringify(S.routines), W0 = JSON.stringify(S.workouts), A0 = S.coachApplied, act = S.active, GS = ghSchedule; window.ghSchedule = () => {}; S.active = null;
+      const r = S.routines[0], e = r.ex[0], nm = 'Testübung <b>neu</b>';
+      const mk = (id, aend) => ({ id, titel: 'Tausch:', text: 'Weil <i>du</i> sie nie machst.', aend });
+      const set = v => { CO.c = Object.assign({ t: Date.now(), repo: GH.repo, err: '' }, coParse({ stand: new Date().toISOString(), vorschlag: v })); coSave(); TAB = 'today'; render(); return document.querySelector('#main .coachv'); };
+      const good = [{ r: r.id, ex: e.name, neu: { name: nm, sets: 2 } }, { r: r.id, neu: { name: 'Zusatz', sets: 2, repMin: 10, repMax: 15, rest: 60 } }];
+      try {
+        S.coachApplied = {}; let c = set(mk('v1', good));
+        o.card = !!c && c.querySelectorAll('.cvd>div').length === 2 && !c.querySelector('.cvd b b') && !c.querySelector('p i') && JSON.stringify(S.routines) === R0;
+        c.querySelector('[data-act="cvyes"]').click();
+        o.yes = S.routines[0].ex[0].name === nm && S.routines[0].ex[0].sets === 2 && S.routines[0].ex[0].id === e.id && S.routines[0].ex.at(-1).name === 'Zusatz' && S.coachApplied.v1 === 1 && JSON.stringify(S.workouts) === W0 && JSON.parse(LS.getItem(KEY)).coachApplied.v1 === 1;
+        document.querySelector('[data-act="cvundo"]').click(); o.dbl = S.coachApplied.v1 === 1 && S.routines[0].ex[0].name === nm;
+        CV_UNDO.t = 0; document.querySelector('[data-act="cvundo"]').click();
+        o.undo = JSON.stringify(S.routines) === R0 && !('v1' in S.coachApplied) && !!document.querySelector('#main [data-act="cvyes"]');
+        c = set(mk('v2', good)); c.querySelector('[data-act="cvno"]').click();
+        o.no = JSON.stringify(S.routines) === R0 && S.coachApplied.v2 === -1 && !!document.querySelector('#main [data-act="cvundo"]') && !document.querySelector('#main [data-act="cvyes"]');
+        o.next = !!set(mk('v5', good)).querySelector('[data-act="cvyes"]'); CV_UNDO = null; o.no = o.no && !set(mk('v2', good));
+        o.bad = [mk('x1', good), mk('v3', []), mk('v3', [{ r: r.id, ex: 'Gibt es nicht', neu: { sets: 2 } }]), mk('v3', [{ r: r.id, ex: e.name, neu: { name: 'Hip Thrust' } }]), mk('v3', [{ r: r.id, ex: e.name, neu: { sets: 99 } }]),
+          mk('v3', [{ r: r.id, ex: e.name, neu: { sets: e.sets } }]), mk('v3', [good[0], { r: 'weg', ex: 'a', neu: { sets: 2 } }]), mk('v3', [{ r: r.id, ex: e.name, neu: { name: r.ex[1].name } }]), mk('v3', [{ r: r.id, neu: { name: 'Halb' } }]),
+          mk(['v3'], good), mk('v3', [{ r: r.id, ex: e.name, neu: { name: 5, sets: 2 } }]), mk('v3', [{ ...good[1], ex: '' }]), mk('v3', [{ r: r.id, ex: e.name, neu: { name: 'Hip-Thrust' } }])].every(v => !set(v));
+        o.norm = (() => { S.coachApplied = { v1: 1, v2: 5, '__proto__x': 1 }; normExtras(); return JSON.stringify(S.coachApplied) === '{"v1":1}'; })();
+        S.coachApplied = {}; o.show = !!set(mk('v4', [{ r: r.id, ex: e.name, neu: { name: 'Lat Pulldown (breiter Griff)' } }]));
+        o.sync = 'coachApplied' in planPart();
+      } finally { window.__cvBack = () => { S.routines = JSON.parse(R0); S.coachApplied = A0; S.active = act; CV_UNDO = null; persist(); window.ghSchedule = GS; }; }
+      return o; });
+    ok(cv.card && cv.show, label + ': Plan-Vorschlag zeigt Vorher → Nachher (Text escaped) ' + JSON.stringify(cv));
+    ok(cv.yes && cv.undo && cv.dbl && cv.next, label + ': Plan-Vorschlag übernehmen und rückgängig (Doppeltipp sicher), Verlauf bleibt');
+    ok(cv.no && cv.bad, label + ': Plan-Vorschlag ablehnen; Ungültiges, Tabu und Unpassendes wird nie gezeigt');
+    ok(cv.norm && cv.sync, label + ': Plan-Vorschlag: Antworten geprüft und im Sync');
+    await p.evaluate(() => document.querySelector('#main .coachv').scrollIntoView({ block: 'center' })); await p.waitForTimeout(150); await noHScroll('Plan-Vorschlag'); await shot('1d-plan-vorschlag');
+    await p.evaluate(() => window.__cvBack());
     await p.evaluate(() => { BETA.length = 0; if (window.__co0 === null) localStorage.removeItem('kraftwerk.coach'); else localStorage.setItem('kraftwerk.coach', window.__co0); CO.c = window.__co1; render(); window.scrollTo(0, 0); }); await p.waitForTimeout(150);
   }
   // Eigene Eiweiss-Portionen: anlegen, Knopf zählt, entfernen (danach wie vorher)
