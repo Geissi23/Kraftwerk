@@ -106,12 +106,14 @@ async function runDevice(browserType, bname, devName, scheme) {
     try { o.nie = b([[70, 12], [70, 10], [70, 7]]); o.max = b([[70, 12], [70, 10], [70, 10]]); o.echt = b([[73, 10], [73, 10]], false, [mk(9, [[75.3, 5]])]);
       o.knapp = b([[73, 12], [75.3, 8], [75.3, 5]]); o.mix = b([[70, 12], [72.5, 10], [72.5, 10]]); o.topr = b([[73, 12], [75.3, 12], [75.3, 7]]);
       o.adj = [[40, 1], [40, -1], [37.5, 1], [45, -1], [10, 1]].map(([w, d]) => cAdj({ key: 'adjtest', name: 'Adjtest (Maschine)' }, w, .1, d)).join(' '); o.rampe = b([[50, 12], [80, 11], [100, 8]]); o.kg0 = b([[0, 20], [0, 20], [0, 16]]); o.cb = b([[70, 12], [70, 10], [70, 7]], true);
-      S.workouts = [mk(9, [[75.3, 5]])]; o.sg = [sg(73, 8), sg(73, 10), sg(73, 11), sg(73, 7), sg(73, 12), sg(73, 12, 75.3), sg(73, 6), sg(70, 13)].join(' '); } finally { S.workouts = W; }
+      S.workouts = [mk(9, [[75.3, 5]])]; o.sg = [sg(73, 8), sg(73, 10), sg(73, 11), sg(73, 7), sg(73, 12), sg(73, 12, 75.3), sg(73, 6), sg(70, 13), sg(73, 14)].join(' ');
+      S.workouts = [mk(9, [[75.3, 5]]), mk(6, [[73, 12], [73, 12], [73, 11]]), mk(4, [[73, 12], [73, 12], [73, 12]])]; o.sg2 = [sg(73, 12), sg(73, 11)].join(' '); } finally { S.workouts = W; }
     return o; });
   ok(vg.nie === '70x12 70x10 70x8' && vg.max === '72.5x8 72.5x8 72.5x8' && vg.echt === '75.3x8 75.3x8' && vg.knapp === '75.3x9 75.3x9 75.3x6' && vg.rampe === '50x12 80x11 100x9' && vg.kg0 === '0x21 0x21 0x17' && vg.cb === '62.5x10 62.5x10', label + ': Vorgabe nie unter dem letzten Mal ' + JSON.stringify(vg));
   ok(vg.mix === '75x8 75x8 75x8' && vg.topr === '75.3x12 75.3x12 75.3x8', label + ': Vorgabe bei gemischten Gewichten (' + vg.mix + ' / ' + vg.topr + ')');
   ok(vg.adj === '42.5 37.5 40 42.5 12.5', label + ': Gewichtsänderung höchstens 10 % oder ein Schritt (' + vg.adj + ')');
-  ok(vg.sg === '0 0 0 0 75.3 0 67.5 75.3', label + ': Gewichtsvorschlag nur ausserhalb des Bereichs (' + vg.sg + ')');
+  ok(vg.sg === '0 0 0 0 0 0 67.5 0 75.3', label + ': Gewichtsvorschlag nur ausserhalb des Bereichs, nach oben erst wenn auch der nächste Satz drüber läge (' + vg.sg + ')');
+  ok(vg.sg2 === '75.3 0', label + ': ohne übliche Ermüdung reicht schon ein Satz 2 Wdh. über dem Bereich (' + vg.sg2 + ')');
   // Plateau: nach einer Pause über 14 Tage zählen nur die Trainings seither
   const pl = await p.evaluate(() => { const W = S.workouts, now = Date.now(), o = {};
     const mk = (d, w) => ({ id: 'pl' + d, routineId: 'r_k1', name: 'T', kind: 'gym', start: now - d * 864e5, end: now - d * 864e5 + 3e6, prs: 0, exs: [{ key: 'pltest', name: 'Pltest', sets: 1, repMin: 8, repMax: 10, rows: [{ w, r: 8, done: true }] }] });
