@@ -945,3 +945,76 @@ Erholung unverändert seit dem Morgen, Empfehlung **normal**. Daten aufräumen /
 - 2026-11-28 (Arbeits-Lauf 13:34): PR #36 live, PR #37 in die Vorschau.
 - 2026-11-28 (selbstkritisch, 13:34): Live-Seite kann ich von hier nicht abrufen (Proxy sperrt github.io) – Veröffentlichung nur über den
   Pages-Workflow geprüft. Reicht, aber ein echter Abruf der Seite wäre sicherer.
+
+## Archiviert am 8.12.2026
+
+### Mo 7.12.2026 – Arbeits-Lauf 13:34 (erster Lauf des Tages, vom 08:34-Lauf gibt es keine Spur)
+
+- **Live:** [PR #52](https://github.com/Geissi23/Kraftwerk/pull/52) Plan v7 (Frist 08:34 ohne Einwand abgelaufen). Vorher → Nachher im Bonus:
+  Schrägbankdrücken → Schulterdrücken (Kurzhantel) 3×8–10, Wadenheben → Hammer Curl (Kurzhantel) 3×10–12.
+- **Live:** [PR #53](https://github.com/Geissi23/Kraftwerk/pull/53) Bugfix: «Coach-Empfehlung» unter Fortschritt › Training fehlte seit #45 (3.12.),
+  weil zwei Funktionen `coachCard` hiessen. Neuer Test findet doppelte Funktionsnamen.
+- **Live:** [PR #54](https://github.com/Geissi23/Kraftwerk/pull/54) Bugfix: Plateau-Meldung vergleicht nach einer Pause über 14 Tage nur noch mit den
+  Trainings seither (riet vorher zu weniger Gewicht, während der Coach zu mehr riet).
+- **Wochenplan KW 50** in `coach.json`: Di · Do · Sa Ganzkörper (Split nachgerechnet: `nextRoutine()` = Ganzkörper), Di auf Mi, falls die Beine
+  noch müde sind. Heute Pause und wiegen.
+- **Sync-Wächter:** Garmin-Automatik läuft, liefert aber seit dem Abend des 4.12. keine Werte (Uhr nicht getragen oder nicht mit Garmin Connect
+  synchronisiert) → Erholung nicht beurteilbar, im Push erwähnt. Keine neuen App-Notizen, 👍/👎 oder Kommentare.
+- Cockpit: Daten identisch (Prüfsummen verglichen), nur Zeitstempel. Testen: Fortschritt › Training nach unten; Plan › Bonus. Keine neuen Fragen.
+
+### Log 1.–3.12.2026
+
+- 2026-12-03 (Arbeits-Lauf 18:34): PR #51 live (Supersätze raus), #46 nachgezogen, `coach.json`. Push.
+- 2026-12-03 (selbstkritisch, 18:34): Die Supersatz-Frage hat zwei Meldungen gebraucht – beim ersten Mal hätte ich fragen statt beschriften sollen.
+- 2026-12-03 (Arbeits-Lauf 13:34): PR #51 Supersätze raus vorbereitet (Merge 18:34 nach Frist). Kein Push.
+- 2026-12-03 (selbstkritisch, 13:34): Der Daten-Klon stand wieder auf losgelöstem HEAD – diesmal vor dem Lesen bemerkt. Zu Beginn
+  beide Repos immer mit `checkout -B main origin/main` holen.
+- 2026-12-03 (Arbeits-Lauf 08:34): #45 live (Stopp erfüllt), #49 Stange 7,5 kg, #50 Blatt-Titel SE, #46 in der Vorschau, Coach, Cockpit. Push.
+- 2026-12-03 (selbstkritisch): Mein Sheet-Test prüfte nur das Dokument, nicht das Blatt selbst – darum fiel der seitlich verschiebbare
+  Scheibenrechner auf dem SE nie auf. Scroll-Container einzeln prüfen, nicht nur `documentElement`.
+
+- 2026-12-02 (Arbeits-Lauf 18:34): PR #47 live (Pause unten, Satz-Bestätigung, Ton) aus 3 Gym-Notizen, #48 Nachbesserung, Frage Supersätze, `coach.json`. Push.
+- 2026-12-02 (selbstkritisch, 18:34): `git push` im Daten-Repo lief still ins Leere (losgelöster HEAD aus einem alten Klon) – erst
+  `git status` hat es gezeigt. Nach jedem Push `origin/main` prüfen. Und «umgesetzt» stand in `coach.json` kurz vor dem Merge.
+- 2026-12-02 (Arbeits-Lauf 13:34, kurz): nichts zu tun – kein neues Training/Sync seit 30.11., keine neuen App-Notizen, keine
+  PR-Kommentare, CI grün, Garmin-Sync 2.12. ok, `coach.json` 2.12. passt. #45/#46 warten (Stopp). Kein Push.
+- 2026-12-02 (Arbeits-Lauf 08:34): Stopp gilt, #45 bleibt Vorschau, `coach.json` 2.12., Cockpit-Zeitstempel, Garmin ok. Push.
+- 2026-12-02 (selbstkritisch): Zwei offene Fragen widersprachen sich seit dem 1.12. (#45 live Mi 13:34 vs. Stopp «Coach-Karte nur
+  Vorschau») und ich habe es gestern zweimal überlesen. Neue Fristen immer gegen die bestehenden offenen Fragen prüfen.
+
+- 2026-12-01 (Arbeits-Lauf 18:34): kurze Prüfung, nichts zu tun; Garmin-Sync von heute fehlt noch (Prüfung Mi 08:34). Kein Push.
+- 2026-12-01 (selbstkritisch, 18:34): Den veralteten Notiz-Text habe ich am 30.11. als «erledigt» notiert, obwohl die Korrektur nur
+  im noch nicht gemergten #45 steckt. «Behoben» erst schreiben, wenn es live ist.
+- 2026-12-01 (Arbeits-Lauf 13:34): #43 live, #45 in der Vorschau, PR #46 Wasser entfernen.
+- 2026-12-01 (selbstkritisch, 13:34): Beim ersten `git checkout` des PR-Branchs (flacher Klon) lief der Merge still auf `main` – nur lokal,
+  aber gefährlich. Branches im flachen Klon immer mit vollem Refspec holen und `git branch` prüfen, bevor ich merge.
+- 2026-12-01 (Arbeits-Lauf 08:34): Monats-Check November (Plan bleibt, Regelmässigkeit als Hebel), `coach.json` 1.12., Cockpit.
+- 2026-12-01 (selbstkritisch): Gestern das Cockpit nur mit Zeitstempel versehen, obwohl ein Datensatz vom Tagesdatum abhängt – der
+  Muskel-Datensatz war einen Tag alt. Und das Cockpit nannte noch «Mo, Mi, Fr»; derselbe veraltete Text wie in der App, erst heute gesehen.
+
+## Log 4.–5.12.2026 (archiviert am 8.12.2026)
+
+- 2026-12-06 (Arbeits-Lauf 18:34, kurz): seit 13:15 kein App-Sync, das angekündigte Schultern-&-Arme-Training ist noch nicht in den Daten →
+  Auswertung Mo 08:34. Keine neuen Notizen/Kommentare, PR #52 grün und mergebar (Frist Mo 08:34), Garmin-Automatik ok, aber ohne Schlaf-/HRV-Werte
+  der letzten zwei Nächte. `coach.json` gilt. Nichts gebaut; Coach (a)/(c) sind noch nicht begonnen, (c) ist nach #52 als Nächstes dran. Kein Push.
+- 2026-12-06 (Arbeits-Lauf 13:34, kurz): PR #52 Plan v7 (Bonus Schultern & Arme) vorbereitet, Merge Mo nach Frist. Kein Push.
+- 2026-12-06 (Arbeits-Lauf 08:34, kurz): `coach.json` 6.12., Cockpit aktualisiert, Protokolle 4.12. archiviert. Kein Push.
+- 2026-12-06 (selbstkritisch): Die Coach-Seite habe ich als Teil von #45 gebaut, ohne zu prüfen, ob Janis überhaupt eine zweite Coach-Ansicht
+  braucht – drei Tage Nutzungsdaten sagen bisher nein. Nächstes Mal zuerst die kleinste Form bauen und mit dem Zähler belegen.
+- 2026-12-05 (Arbeits-Lauf 18:34): Ganzkörper-Training ausgewertet, `coach.json` an die App angeglichen, Protokolle 3.12. archiviert. Kein Push.
+- 2026-12-05 (selbstkritisch, 18:34): Zwei Tage «Unterkörper» als Tagesbotschaft, während die App nach meiner eigenen Regel (#42) Ganzkörper
+  vorschlug – ich habe die Empfehlung aus dem Wochenplan abgeschrieben statt aus dem Code nachgerechnet. Zwei Stimmen, die sich widersprechen, kosten Vertrauen.
+- 2026-12-05 (Arbeits-Lauf 13:34, kurz): Sync ok, Plan v6 auf dem Gerät migriert, sonst nichts zu tun. Kein Push.
+- 2026-12-05 (Arbeits-Lauf 08:34, kurz): kein Training seit 2.12., `coach.json` 5.12., Cockpit-Zeitstempel, Protokolle 2.12. archiviert. Kein Push.
+- 2026-12-05 (selbstkritisch): Die Tagesbotschaft vom 4.12. hat das Training angekündigt, das dann ausfiel – sie gilt aber nur einen
+  Tag; besser wäre, sie offen für «heute oder morgen» zu formulieren, wenn das Wochenende Spielraum lässt.
+
+- 2026-12-04 (Arbeits-Lauf 18:34, kurz): kein Training/Sync seit 2.12., keine Notizen, PRs oder Kommentare, CI/Pages grün,
+  Garmin-Sync ok (keine Aktivität heute), `coach.json` gilt. Unterkörper offen → Plan v6 erst nach dem nächsten Training bewerten. Kein Push.
+- 2026-12-04 (Arbeits-Lauf 13:34, kurz): nichts Neues; «Was ist dran» war schon gebaut → Roadmap bereinigt. Kein Push.
+- 2026-12-04 (selbstkritisch, 13:34): «Was ist dran» stand fünf Tage als offen auf der Roadmap, obwohl die Logik längst existierte –
+  vor dem Eintragen einer Aufgabe kurz im Code nachsehen.
+
+- 2026-12-04 (Arbeits-Lauf 08:34): PR #46 live (Wasser weg), Vorschau zurückgesetzt, `coach.json`, Cockpit-Zeitstempel. Push.
+- 2026-12-04 (selbstkritisch): Der Code-Klon stand wieder auf losgelöstem HEAD (Vorschau-Commit) – die Regel «zu Beginn
+  `checkout -B main origin/main`» gilt für beide Repos und gehört in den ersten Befehl, nicht in den zweiten.

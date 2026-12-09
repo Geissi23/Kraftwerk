@@ -581,7 +581,7 @@ input[type=range].phr{width:100%;margin:12px 0 4px}
 .pill.gearpill{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cbban{display:flex;align-items:center;gap:10px;margin:8px 0 4px;padding:8px 8px 8px 14px;background:var(--s1);font-size:14px;color:var(--fg)}
 .cbban span{flex:1}.cbban .ic{color:var(--fg);flex:none}
-.cbban button{min-height:44px;padding:0 14px;background:var(--s2);color:var(--fg);font-weight:600;font-size:14px;flex:none}
+.cbban button{border-radius:10px;min-height:44px;padding:0 14px;background:var(--s2);color:var(--fg);font-weight:600;font-size:14px;flex:none}
 /* tafel = aktiver satz */
 .tafel{background:var(--acc);color:var(--on-acc);padding:14px 16px 14px;margin:12px 0 6px;--c:18px;animation:tafin .28s ease both}
 @keyframes tafin{from{opacity:.4;transform:scale(.985)}to{opacity:1;transform:none}}
@@ -948,7 +948,7 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--fg);backgro
    Unter /preview/ läuft eine Test-Version auf derselben Herkunft wie die echte App. Sie liest die echten Daten,
    schreibt aber nur in einen eigenen Namensraum («kraftwerk.preview:…») und nie in die echten Schlüssel.
    Claude-Sync, Jarvis-Sync (Schreiben) und Fotos sind in der Vorschau getrennt bzw. aus. */
-const PREVIEW=/\/preview\/(index\.html)?$/.test(location.pathname),PREVIEW_BUILD='3b8b021'; // PREVIEW_BUILD setzt der Workflow «Vorschau»
+const PREVIEW=/\/preview\/(index\.html)?$/.test(location.pathname),PREVIEW_BUILD='cfa1aac'; // PREVIEW_BUILD setzt der Workflow «Vorschau»
 const LS=(()=>{let ls=null;try{ls=window.localStorage;}catch(e){}
   const dead={getItem:()=>null,setItem:()=>{},removeItem:()=>{}};if(!ls)return dead;if(!PREVIEW)return ls;
   const P='kraftwerk.preview:',G='kraftwerk.preview-del:',M='kraftwerk.preview-meta';
@@ -1261,6 +1261,20 @@ const CB_DAYS=14,CB_KEY='kraftwerk.cb';
 function pauseDays(){const g=gymOnly();if(!g.length)return 0;const t=Math.max(...g.map(w=>w.end||w.start));return Math.round((new Date(ymd(new Date()))-new Date(ymd(t)))/864e5);}
 function cbGet(){try{return LS.getItem(CB_KEY)||'';}catch(e){return '';}}
 function cbSet(v){try{v?LS.setItem(CB_KEY,v):LS.removeItem(CB_KEY);}catch(e){}}
+/* Tagesform: Erholung tief (gleiche Regel wie die Übersicht) → vor dem ersten Satz anbieten, pro Übung den letzten Satz wegzulassen (nie unter 2).
+   Nur ein Angebot. Weggelassene Sätze liegen bis zum nächsten Training unter eigenem Schlüssel, nicht im App-State. */
+const TF_KEY='kraftwerk.tf';let TF_T=0;
+function tfGet(A){try{const o=JSON.parse(LS.getItem(TF_KEY)||'null');return o&&A&&o.id===A.id&&Array.isArray(o.rm)?o:null;}catch(e){return null;}}
+function tfSet(o){try{o?LS.setItem(TF_KEY,JSON.stringify(o)):LS.removeItem(TF_KEY);}catch(e){}}
+const tfCan=ex=>ex.rows.length>2&&!ex.rows.some(r=>r.done);
+function tfBan(A,cbOn){
+  if(cbOn)return '';
+  if(tfGet(A))return `<div class="cbban">${ic('coach')}<span><b>Tagesform</b> · 1 Satz weniger</span><button data-act="tfoff">Normal</button></div>`;
+  if(!betaOn('coach')||doneCount(A)||!A.exs.some(tfCan))return '';
+  const R=recovery();if(R.st!=='comeback')return '';
+  const why=R.sleepH!=null&&R.sleepH<5.5?'Schlaf '+fmtHM(R.sleepH)+' h':R.hs==='LOW'||R.hs==='POOR'?'HRV '+hrvDe(R.hs):'Ruhepuls erhöht';
+  return `<div class="cbban">${ic('coach')}<span><b>Erholung tief</b> · ${why}</span><button data-act="tfon">1 Satz weniger</button></div>`;
+}
 /* Gewichte, die es am Gerät wirklich gibt: liegt ein schon benutztes Gewicht höchstens einen halben Schritt daneben, gilt dieses (75,3 statt 75,5) */
 function realW(key,target,from){
   const st=wStep({key,name:key}),dir=Math.sign(target-from);let best=null;
@@ -2076,8 +2090,22 @@ ACT.start=b=>{
 ACT.resume=()=>openWorkout();
 ACT.cboff=()=>{const A=S.active;if(!A)return;const r=S.routines.find(x=>x.id===A.routineId);
   if(r)A.exs=A.exs.map(ex=>{if(ex.rows.some(x=>x.done))return ex;const d=r.ex.find(e=>exKey(e.name)===ex.key);if(!d)return ex;const n=buildEx(d,false);if(wuList(ex).length)n.wu=wuList(ex);return n;});
-  cbSet('');persist();renderWorkout();updateWk();toast('Normale Gewichte geladen');};
-function openWorkout(){$('#wk').classList.add('open');$('#wktitle').textContent=S.active.name;renderWorkout();updateWk();wake();setTimeout(()=>scrollTafel(true),30);}
+  TF_T=Date.now();cbSet('');persist();renderWorkout();updateWk();toast('Normale Gewichte geladen');};
+/* Doppeltipp: Angebot und «Normal» liegen am selben Ort, darum zählen nach jedem Wechsel die ersten 700 ms nicht. */
+const tfLock=()=>Date.now()-TF_T<700;
+ACT.tfon=()=>{const A=S.active;if(!A||tfGet(A)||tfLock())return;const rm=[],seen={};
+  A.exs.forEach(ex=>{const n=seen[ex.key]=(seen[ex.key]||0)+1;if(!tfCan(ex))return;
+    const row=ex.rows.pop();ex.sets=Math.max(1,ex.sets-1);rm.push({key:ex.key,n,row,lw:ex.rows[ex.rows.length-1].w});});
+  if(!rm.length)return;
+  WK_FOCUS=null;TF_T=Date.now();tfSet({id:A.id,rm});persist();renderWorkout();updateWk();toast('Heute 1 Satz weniger pro Übung');};
+/* Fertige oder getauschte Übungen bleiben, wie sie sind. Wurde das Gewicht inzwischen geändert, gilt das neue auch für den zurückgeholten Satz. */
+ACT.tfoff=()=>{const A=S.active,o=tfGet(A);if(!o||tfLock())return;let k=0;
+  o.rm.forEach(x=>{const ex=A.exs.filter(e=>e.key===x.key)[x.n-1];if(!ex||!ex.rows.some(r=>!r.done))return;
+    const l=ex.rows[ex.rows.length-1];ex.rows.push({...x.row,w:l.w!==x.lw?l.w:x.row.w,done:false});ex.sets++;k++;});
+  TF_T=Date.now();tfSet(null);persist();renderWorkout();updateWk();toast(k?'Sätze wieder da':'Keine offene Übung mehr');};
+function openWorkout(){$('#wk').classList.add('open');$('#wktitle').textContent=S.active.name;renderWorkout();updateWk();wake();
+  /* Hinweis oben (Comeback, Tagesform) vor dem ersten Satz nicht wegscrollen */
+  setTimeout(()=>{if(S.active&&!doneCount(S.active)&&$('#wkbody .cbban'))$('#wkbody').scrollTop=0;else scrollTafel(true);},30);}
 ACT.wkclose=()=>{$('#wk').classList.remove('open');render();};
 
 /* Aktiver Satz: erster offener Satz; bei Supersätzen abwechselnd. Antippen der Satznummer wählt einen anderen. */
@@ -2140,7 +2168,7 @@ function renderWorkout(){
   const cbv=cbGet().split('|'),cbOn=cbv[0]===A.id;
   const act=activeSet(A),n=A.exs.length;
   $('#wkprog').innerHTML=A.exs.map((ex,i)=>`<i class="${act&&act.i===i?'c':ex.rows.length&&ex.rows.every(r=>r.done)?'d':''}"></i>`).join('');
-  body.innerHTML=(cbOn?`<div class="cbban">${ic('history')}<span><b>Comeback</b> nach ${+cbv[1]} Tagen · 90 % · 1 Satz weniger</span><button data-act="cboff">Normal</button></div>`:'')+A.exs.map((ex,i)=>{
+  body.innerHTML=(cbOn?`<div class="cbban">${ic('history')}<span><b>Comeback</b> nach ${+cbv[1]} Tagen · 90 % · 1 Satz weniger</span><button data-act="cboff">Normal</button></div>`:tfBan(A,cbOn))+A.exs.map((ex,i)=>{
     const dn=ex.rows.filter(r=>r.done).length,isCur=!!act&&act.i===i,fin=ex.rows.length>0&&dn===ex.rows.length;
     const g=goalInfo(ex),mg=mgOf(ex.name),sug=suggestNext(ex);
     const rows=ex.rows.map((r,j)=>{
@@ -2213,6 +2241,7 @@ function tafelSync(i,j){
   const A=S.active,ex=A&&A.exs[i];if(!ex)return;
   const gv=$('#gv'+i);if(gv)gv.textContent=goalInfo(ex).head;
   const sg=$('#wusug'+i);if(sg){const h=wuSugRow(ex,i);if(h)sg.outerHTML=h;else sg.remove();}
+  const wr=$('#wurows'+i);if(wr)wr.innerHTML=wuRows(ex,i);
   const old=$('#tfpl'),w=num(ex.rows[j].w),html=isBarbell(ex)&&w>0?platesMini(w,i):'';
   if(old){if(html)old.outerHTML=html;else old.remove();}else if(html){const ok=$('#wkbody .tafel .tf-ok');if(ok)ok.insertAdjacentHTML('beforebegin',html);}
 }
@@ -2506,9 +2535,9 @@ document.addEventListener('input',e=>{if(e.target.id==='plw'){PL_CUR.w=num(e.tar
 
 /* P2 – Aufwärmsätze */
 const WU={};
-const wuKey=ex=>(S.active?S.active.id:'')+'|'+(S.active?S.active.exs.indexOf(ex):'')+'|'+ex.key;
+const wuKey=ex=>(S.active?S.active.id+'|'+S.active.exs.filter(x=>x.key===ex.key).indexOf(ex):'')+'|'+ex.key;
 /* Neu im Test «wuauto»: 40/60/80 % wie Design v3 Mockup 3, sonst bisher 50/70/85 % */
-const wuPct=bb=>betaOn('wuauto')?[[.4,10],[.6,5],[.8,2]]:bb?[[.5,6],[.7,3],[.85,1]]:[[.5,8],[.7,4],[.85,1]];
+const wuPct=(bb,au)=>au?[[.4,10],[.6,5],[.8,2]]:bb?[[.5,6],[.7,3],[.85,1]]:[[.5,8],[.7,4],[.85,1]];
 /* Vorschlagszeile: nur erste schwere Übung, noch nichts gespeichert, Box zu */
 function wuSugShow(ex,i){if(!betaOn('wuauto')||wuList(ex).length||i!==firstHeavy()||ex.rows.some(r=>r.done))return false;const st=WU[wuKey(ex)];return !(st&&st.open)&&warmupSets(ex).length>0;}
 const wuSugTxt=ex=>warmupSets(ex).map(x=>fmtN(x.w)+' × '+x.r).join(' · ');
@@ -2519,7 +2548,7 @@ const wuSugHtml=ex=>warmupSets(ex).map(x=>`<span class="nw">${fmtN(x.w)} × ${x.
 function warmupSets(ex){
   const W=topW(ex);if(!(W>0))return [];
   const base=wuLast(ex,W)||wuCalc(ex,W),ov=(WU[wuKey(ex)]||{}).ov;
-  return ov?base.map((x,j)=>ov[j]?{...x,...ov[j],t:wuT(ov[j].w??x.w,W)}:x):base;
+  return ov?base.map((x,j)=>{const o=ov[j];if(!o)return x;const w=o.w!==undefined&&o.w<W?o.w:x.w;return {w,r:o.r??x.r,t:w===x.w?x.t:wuT(w,W)};}):base;
 }
 const wuT=(w,W)=>num(w)>0?Math.round(num(w)/W*100)+' %':'Ohne';
 /* letztes Training mit Aufwärmsätzen; nur wenn sie vom berechneten Vorschlag abweichen */
@@ -2527,43 +2556,50 @@ function wuLast(ex,W){
   const g=gymOnly();
   for(let i=g.length-1;i>=0;i--){const x=(g[i].exs||[]).find(y=>y.key===ex.key&&wuList(y).length&&y.rows.some(r=>r.done));if(!x)continue;
     const L=Math.max(0,...x.rows.filter(r=>r.done).map(r=>num(r.w)));if(!(L>0))return null;
-    const c=wuCalc(ex,L),l=wuList(x);
-    if(l.every(y=>c.some(z=>z.w===num(y.w)&&z.r===num(y.r))))return null;
-    const bb=isBarbell(ex),st=bb?2.5:wStep(ex),out=[];
-    l.forEach(y=>{const w0=num(y.w);let w=W===L||!(w0>0)?w0:rnd(w0*W/L,st);if(bb&&w0>=barOf(ex))w=Math.max(barOf(ex),w);w=Math.round(w*100)/100;if(w<W)out.push({w,r:num(y.r),t:wuT(w,W)});});
+    const l=wuList(x),bb=isBarbell(ex),st=bb?2.5:wStep(ex),out=[];
+    /* Standard, wenn alles zu einem berechneten Vorschlag passt: auch bei kurz danach geändertem Arbeitsgewicht und mit den anderen Prozenten */
+    for(let k=-3;k<=3;k++)for(const au of [true,false]){const c=wuCalc(ex,L+k*wStep(ex),au);if(l.every(y=>c.some(z=>z.w===num(y.w)&&z.r===num(y.r))))return null;}
+    l.forEach((y,k)=>{const w0=num(y.w);let w=W===L||!(w0>0)?w0:Math.max(st,rnd(w0*W/L,st));if(bb&&w0>=barOf(ex))w=Math.max(barOf(ex),w);w=Math.round(w*100)/100;
+      if(w<W&&!(k&&out.length&&out[out.length-1].w===w&&num(l[k-1].w)!==w0))out.push({w,r:num(y.r),t:wuT(w,W)});});
+    /* letztes Mal nicht alle abgehakt: der Rest kommt wieder aus der Berechnung */
+    if(out.length){const c=wuCalc(ex,W);c.forEach(z=>{if(out.length<c.length&&z.w>out[out.length-1].w)out.push(z);});}
     return out.length?out:null;}
   return null;
 }
-function wuCalc(ex,W){
+function wuCalc(ex,W,au=betaOn('wuauto')){
   const out=[];let prev=0;
   if(isBarbell(ex)){
     const bar=barOf(ex);if(W<=bar)return [];
-    if(betaOn('wuauto')){const w0=rnd(W*.4,2.5);if(w0<=bar){out.push({w:bar,r:10,t:'Stange'});prev=bar;}}
+    if(au){const w0=rnd(W*.4,2.5);if(w0<=bar){out.push({w:bar,r:10,t:'Stange'});prev=bar;}}
     else{out.push({w:bar,r:10,t:'Stange'});prev=bar;}
-    wuPct(true).forEach(([p,r])=>{const w=rnd(W*p,2.5);if(w>prev&&w<W){out.push({w,r,t:Math.round(p*100)+' %'});prev=w;}});
+    wuPct(true,au).forEach(([p,r])=>{const w=rnd(W*p,2.5);if(w>prev&&w<W){out.push({w,r,t:Math.round(p*100)+' %'});prev=w;}});
   }else{
     const step=wStep(ex);
-    wuPct(false).forEach(([p,r])=>{const w=rnd(W*p,step);if(w>0&&w>prev&&w<W){out.push({w,r,t:Math.round(p*100)+' %'});prev=w;}});
+    wuPct(false,au).forEach(([p,r])=>{const w=rnd(W*p,step);if(w>0&&w>prev&&w<W){out.push({w,r,t:Math.round(p*100)+' %'});prev=w;}});
   }
   return out;
 }
 function wuSet(t){const ex=S.active&&S.active.exs[+t.dataset.i];if(!ex)return false;
   const k=wuKey(ex),j=+t.dataset.j,f=t.dataset.wuf,v=num(t.value),W=topW(ex),st=WU[k]=WU[k]||{open:true};
-  if(!/\d/.test(t.value)||(f==='r'?!(v>=1&&v<=50):!(v>=0&&v<W))){toast(f==='r'?'Wiederholungen: 1 bis 50.':'Leichter als das Arbeitsgewicht ('+fmtN(W)+' kg).');const x=warmupSets(ex)[j];if(x)t.value=f==='r'?x.r:fmtN(x.w);return false;}
+  if(!/\d/.test(t.value)||(f==='r'?!(v>=1&&v<=50):!(v>=0&&v<W))){toast(f==='r'?'Wiederholungen: 1 bis 50.':'Leichter als das Arbeitsgewicht ('+fmtN(W)+' kg).');const x=warmupSets(ex)[j];if(x)t.value=f==='r'?x.r:fmtP(x.w);return false;}
   const x0=warmupSets(ex)[j];if(!x0)return false;if(x0[f]===v)return true;
   st.ov=st.ov||{};st.ov[j]={...st.ov[j],[f]:f==='r'?Math.round(v):Math.round(v*100)/100};
-  const x=warmupSets(ex)[j],lb=t.closest('.wuset').querySelector('.small');t.value=f==='r'?x.r:fmtN(x.w);if(lb)lb.textContent=x.t;return true;}
+  const x=warmupSets(ex)[j],lb=t.closest('.wuset').querySelector('.small');t.value=f==='r'?x.r:fmtP(x.w);if(lb)lb.textContent=x.t;return true;}
 document.addEventListener('change',e=>{if(e.target.dataset&&e.target.dataset.wuf)wuSet(e.target);});
+const wuCommit=()=>[...document.querySelectorAll('#wkbody .wu [data-wuf]')].every(wuSet);
+const wuRows=(ex,i)=>{const dn=wuDone(ex);return warmupSets(ex).map((x,j)=>wuRow(x,i,j,dn[j])).join('');};
+function wuRow(x,i,j,dn){const inp=(f,v,l)=>`<input class="ti" inputmode="${f==='w'?'decimal':'numeric'}" data-wuf="${f}" data-i="${i}" data-j="${j}" value="${v}" aria-label="Aufwärmsatz ${j+1}, ${l}">`;
+  return `<div class="wuset${dn?' done':''}"><span class="small muted">${esc(x.t)}</span>${dn?`<b>${fmtP(x.w)} kg × ${x.r}</b>`:`<span class="wuin">${inp('w',fmtP(x.w),'Gewicht in kg')}kg ×${inp('r',x.r,'Wiederholungen')}</span>`}<button class="chk" data-act="wucheck" data-i="${i}" data-j="${j}" aria-label="Aufwärmsatz ${j+1} abhaken" aria-pressed="${!!dn}">${checkSvg}</button></div>`;}
 const firstHeavy=()=>S.active?S.active.exs.findIndex(isCompound):-1;
 ACT.wuall=b=>{const ex=S.active&&S.active.exs[+b.dataset.i];if(!ex)return;if(b.dataset.v!==warmupSets(ex).map(x=>x.w+'x'+x.r).join(',')){renderWorkout();toast('Vorschlag angepasst – bitte nochmals.');return;}const dn=wuDone(ex);let n=0;
   warmupSets(ex).forEach((x,j)=>{if(!dn[j]&&wuAdd(ex,x.w,x.r))n++;});if(!n)return;
   const st=WU[wuKey(ex)];if(st)st.open=false;persist();renderWorkout();toast('Aufgewärmt. Jetzt zählt\'s!');};
-ACT.wutoggle=b=>{const ex=S.active&&S.active.exs[+b.dataset.i];if(!ex)return;if(!warmupSets(ex).length){if(b.closest('#sheet'))closeSheet();toast('Trag zuerst dein Arbeitsgewicht ein.');return;}const k=wuKey(ex);WU[k]=WU[k]||{done:[]};WU[k].open=!WU[k].open;if(b.closest('#sheet'))closeSheet();renderWorkout();};
+ACT.wutoggle=b=>{const ex=S.active&&S.active.exs[+b.dataset.i];if(!ex)return;wuCommit();if(!warmupSets(ex).length){if(b.closest('#sheet'))closeSheet();toast('Trag zuerst dein Arbeitsgewicht ein.');return;}const k=wuKey(ex);WU[k]=WU[k]||{done:[]};WU[k].open=!WU[k].open;if(b.closest('#sheet'))closeSheet();renderWorkout();};
 ACT.wucheck=b=>{const ex=S.active&&S.active.exs[+b.dataset.i];if(!ex)return;const k=wuKey(ex),j=+b.dataset.j,st=WU[k]=WU[k]||{open:true};
   /* iOS: Tippen auf den Haken verlässt das Feld nicht immer → Eingabe hier übernehmen */
-  const box=b.closest&&b.closest('.wuset');if(box&&![...box.querySelectorAll('[data-wuf]')].every(wuSet))return;
+  const was=b.getAttribute?b.getAttribute('aria-pressed')==='true':wuDone(ex)[j];if(!wuCommit())return;
   const x=warmupSets(ex)[j];if(!x)return;
-  if(wuDone(ex)[j]){ex.wu=wuList(ex);for(let m=ex.wu.length-1;m>=0;m--)if(num(ex.wu[m].w)===x.w&&num(ex.wu[m].r)===x.r){ex.wu.splice(m,1);break;}}
+  if(was){ex.wu=wuList(ex);for(let m=ex.wu.length-1;m>=0;m--)if(num(ex.wu[m].w)===x.w&&num(ex.wu[m].r)===x.r){ex.wu.splice(m,1);break;}}
   else if(!wuAdd(ex,x.w,x.r)){toast('Höchstens '+WU_MAX+' Aufwärmsätze.');return;}
   persist();
   const dn=wuDone(ex);if(dn.length&&dn.every(Boolean)){st.open=false;toast('Aufgewärmt. Jetzt zählt\'s!');}
@@ -2646,7 +2682,7 @@ function exExtras(ex,i){
   else if(['Maschine','Kabelzug'].includes(gearOf(ex)))pills.push(`<button class="pill" data-act="gearedit" data-i="${i}">${ic('gear')}Einstellung</button>`);
   let wuBox='';
   if(showWu&&st&&st.open){
-    wuBox=`<div class="wu"><div class="wuh">Zum Ändern antippen, gilt auch nächstes Mal.</div>${wus.map((x,j)=>{const dn=wdn[j];return `<div class="wuset${dn?' done':''}"><span class="small muted">${esc(x.t)}</span>${dn?`<b>${fmtN(x.w)} kg × ${x.r}</b>`:`<span class="wuin"><input class="ti" inputmode="decimal" data-wuf="w" data-i="${i}" data-j="${j}" value="${fmtN(x.w)}" aria-label="Aufwärmsatz ${j+1}, Gewicht in kg">kg ×<input class="ti" inputmode="numeric" data-wuf="r" data-i="${i}" data-j="${j}" value="${x.r}" aria-label="Aufwärmsatz ${j+1}, Wiederholungen"></span>`}<button class="chk" data-act="wucheck" data-i="${i}" data-j="${j}" aria-label="Aufwärmsatz ${j+1} abhaken" aria-pressed="${dn}">${checkSvg}</button></div>`;}).join('')}</div>`;
+    wuBox=`<div class="wu"><div class="wuh">Zum Ändern antippen, gilt auch nächstes Mal.</div><div id="wurows${i}">${wuRows(ex,i)}</div></div>`;
   }
   return (pills.length?`<div class="pills">${pills.join('')}</div>`:'')+wuBox+plateauHtml(ex,i);
 }
