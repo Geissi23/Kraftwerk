@@ -145,9 +145,9 @@ Bei jedem Lauf aktualisieren: `node jarvis/cockpit.js <kraftwerk-daten.json> ind
      (c) Plan-Vorschläge mit «Übernehmen»: PR #56 **live seit Mi 9.12. 08:45**. Format `vorschlag` in
      `docs/coach-wissen.md`; Antwort in `data.coachApplied` lesen, danach `vorschlag` aus `coach.json` nehmen. Erster Vorschlag `v1` liegt schon dort (Antwort beim nächsten Sync prüfen).
      Aufwärmsätze anpassen: PR #59 **live seit Mi 9.12. 13:40**.
-     (a) Tagesform im Training: PR #60 in der Vorschau (auf main nachgezogen 9.12. 13:40, nur noch eigener Code), **Merge Mi 9.12. 18:34 ohne Einwand**. Danach ist Schritt 2 komplett.
-  0a. **Monats-Bilanz** (Go 9.12.): ein Screen mit Trainings vs. Ziel, Kraft, Gewicht und was fehlte. **PR #62 fertig** (Review-Agent, Befunde behoben, Tests lokal grün).
-     Nach dem Merge von #60 (18:34) in die Vorschau + Push «zum Ausprobieren», ohne Einwand 24 h später live. Story-Rückblick bleibt über «Als Story».
+     (a) Tagesform im Training: PR #60 **live seit Mi 9.12. 18:35** → Schritt 2 komplett.
+  0a. **Monats-Bilanz** (Go 9.12.): ein Screen mit Trainings vs. Ziel, Kraft, Gewicht und was fehlte. **PR #62 in der Vorschau seit Mi 9.12. 18:40**
+     (main nachgezogen, CI grün). **Merge Do 10.12. 18:34 ohne Einwand.** Story-Rückblick bleibt über «Als Story».
   0b. **Körper-Funktionen** (Go 29.11., siehe Eingang): «Was ist dran», Gewicht wöchentlich, Körpermasse monatlich, Wasser entfernen.
      Gewicht wöchentlich + Körpermasse monatlich: PR #43 **live seit Di 1.12. 13:35**.
      Wasser entfernen: PR #46 (Daten bleiben) **live seit Fr 4.12. 08:35**.
@@ -203,7 +203,7 @@ Bei jedem Lauf aktualisieren: `node jarvis/cockpit.js <kraftwerk-daten.json> ind
 
 ## Offene Fragen (Standard gilt ohne Antwort)
 
-- **PR #60 Tagesform, 1 Satz weniger anbieten** (Vorschau): Standard **live**, Frist Mi 9.12. 18:34. #59 ist drin, danach Vorschau auf #62 (Monats-Bilanz) umstellen.
+- **PR #62 Monats-Bilanz** (Vorschau): Standard **live**, Frist Do 10.12. 18:34.
 - **Pausenton ausserhalb der App:** entschieden 9.12. (Janis: nein) → bleibt aus.
 - **29.11. Janis: «Wie ist es mit den Trainingstipps – werden die Trainings angepasst, wo bringt es am meisten?»** → im Chat beantwortet.
   Vorschläge (Standard + Frist Mo 30.11. 18:34): (a) Coach passt den Plan selbst an statt nur Tipps zu geben, auf 3 Ebenen: pro
@@ -219,6 +219,14 @@ Bei jedem Lauf aktualisieren: `node jarvis/cockpit.js <kraftwerk-daten.json> ind
 ## Tagesprotokoll
 
 Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
+
+### Mi 9.12.2026 – Arbeits-Lauf 18:34
+
+- **Live:** [PR #60](https://github.com/Geissi23/Kraftwerk/pull/60) Tagesform (Frist ohne Einwand abgelaufen, CI grün, Pages veröffentlicht).
+- **Live:** [PR #63](https://github.com/Geissi23/Kraftwerk/pull/63) Text beim Trainingsvorschlag rundet die Häufigkeit statt abzurunden (Backlog).
+- **Vorschau:** [PR #62](https://github.com/Geissi23/Kraftwerk/pull/62) Monats-Bilanz, main nachgezogen, CI grün. Testen: Vorschau › Fortschritt › Training › unten.
+- **Feature-Check:** Sofort-Hilfe «Coach» im Training wird genutzt (auch «Gerät besetzt» und Tausch) → behalten wie entschieden.
+- Kein neuer App-Sync seit dem 7.12. abends, keine neuen Notizen, Garmin-Sync von heute steht noch aus. `coach.json` für Do (Beine) folgt im Lauf 08:34.
 
 ### Mi 9.12.2026 – Arbeits-Lauf 13:34
 
@@ -281,14 +289,14 @@ Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
 ## Backlog
 
-- [ ] Begründung beim Trainingsvorschlag: «etwa 1× pro Woche» rundet das Mittel über 4 Wochen ab und passt nicht, wenn die letzten Tage regelmässig waren.
-  Nur den Text anpassen, nicht die Auswahl (nach #60).
 - [ ] Story-Rückblick zählt «Wochen mit Ziel» auch angeschnittene Wochen, die Bilanz nur volle – vereinheitlichen. `reviewCard()` ist toter Code.
 - [ ] Cockpit-Seite: Muskel-Ampel nutzt noch feste Grenzen 10/20 statt `richtwert` (Seite nur auf Wunsch anfassen).
 - [ ] Verwaister Branch `jarvis/ci-test-probe` auf GitHub (Löschen über den Proxy nicht möglich) – Janis kann ihn bei Gelegenheit löschen.
 
 ## Log (ältere Einträge im Archiv)
 
+- 2026-12-09 (Arbeits-Lauf 18:34): #60 und #63 live, #62 in der Vorschau. Push.
+- 2026-12-09 (selbstkritisch, 18:34): Die Vorschau-Kette #56→#59→#60→#62 hielt jede Neuheit einen Tag länger zurück als nötig – unabhängige PRs künftig parallel über die Vorschau schicken.
 - 2026-12-09 (Arbeits-Lauf 13:34): #59 live, #60 nachgezogen, #62 Monats-Bilanz gebaut (Vorschau ab 18:34). Push.
 - 2026-12-09 (selbstkritisch, 13:34): Die Bilanz rechnete zuerst bei leeren Monaten «12 Muskeln fehlen» – Randfälle (leer, Monatsanfang) hätte ich selbst durchspielen müssen, nicht erst der Review-Agent.
 - 2026-12-09 (Arbeits-Lauf 08:34): #56 live, #59/#60 nachgezogen, Wochenplan KW 50, Cockpit. Push.
