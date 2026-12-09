@@ -2982,8 +2982,9 @@ function bilanzData(y,m){
   const c=rangeStats(from,to),goal=S.goal||3,days=Math.max(1,Math.round((end-beg)/864e5));
   const target=Math.max(1,Math.round(goal*days/7));
   /* volle Wochen (Mo–So) im Monat: Ziel erreicht? */
-  let wk=0,wkMet=0;for(let d=monday(new Date(from));d.getTime()+7*864e5<=end;d=new Date(d.getTime()+7*864e5)){
-    if(d.getTime()<beg)continue;wk++;if(rangeStats(d.getTime(),d.getTime()+7*864e5).n>=goal)wkMet++;}
+  const plus7=d=>{const x=new Date(d);x.setDate(x.getDate()+7);return x;};
+  let wk=0,wkMet=0;for(let d=monday(new Date(from));plus7(d).getTime()<=end;d=plus7(d)){
+    if(d.getTime()<beg)continue;wk++;if(rangeStats(d.getTime(),plus7(d).getTime()).n>=goal)wkMet++;}
   /* Kraft: bestes e1RM im Monat gegen die 8 Wochen davor, je Übung (nur Übungen mit Gewicht) */
   const pf=from-56*864e5,best={},names={};
   gymOnly().filter(w=>w.start>=pf&&w.start<to).forEach(w=>w.exs.forEach(ex=>ex.rows.forEach(r=>{
@@ -2993,12 +2994,12 @@ function bilanzData(y,m){
     (g>=0.025?kr.up:g<=-0.025?kr.dn:kr.eq).push({name:names[k],g});});
   kr.up.sort((a,b)=>b.g-a.g);kr.dn.sort((a,b)=>a.g-b.g);
   /* Gewicht: Mittel im Monat gegen Mittel im Vormonat */
-  const bwIn=(a,b)=>(S.bodyweight||[]).filter(x=>{const t=new Date(x.d+'T12:00:00').getTime();return t>=a&&t<b;}).map(x=>x.kg);
+  const bwIn=(a,b)=>(S.bodyweight||[]).filter(x=>{const t=new Date(x.d+'T12:00:00').getTime();return t>=a&&t<b;}).map(x=>num(x.kg)).filter(v=>v>0);
   const mean=a=>a.length?a.reduce((s,v)=>s+v,0)/a.length:0,bwC=bwIn(from,to),bwP=bwIn(new Date(y,m-1,1).getTime(),from);
   /* Was fehlte: Muskeln mit Richtwert, deren Ø Sätze pro Woche darunter lagen (grösste Lücke zuerst) */
   const {cnt}=muscleSetsRange(from,to),wks=Math.max(1,days/7);
   const miss=MG.filter(g=>MG_INFO[g].lo&&cnt[g]/wks<MG_INFO[g].lo).map(g=>({g,v:cnt[g]/wks,lo:MG_INFO[g].lo})).sort((a,b)=>(a.v/a.lo)-(b.v/b.lo));
-  return {y,m,label:MONTHS[m]+' '+y,partial,c,goal,target,wk,wkMet,kr,bw:{n:bwC.length,cur:mean(bwC),prev:mean(bwP)},miss};
+  return {y,m,label:MONTHS[m]+' '+y,partial,early:partial&&days<7,before:!f0||t0>=end,c,goal,target,wk,wkMet,kr,bw:{n:bwC.length,cur:mean(bwC),prev:mean(bwP)},miss};
 }
 function bilanzHtml(y,m){
   const d=bilanzData(y,m),c=d.c,r5=v=>Math.round(v*2)/2,pct=Math.min(100,c.n/d.target*100);
@@ -3006,7 +3007,7 @@ function bilanzHtml(y,m){
   const canBack=(y*12+m)>(fm.getFullYear()*12+fm.getMonth()),canFwd=(y*12+m)<(now.getFullYear()*12+now.getMonth());
   const nav=`<div class="perh sm"><button data-act="bilnav" data-d="-1" aria-label="Voriger Monat" ${canBack?'':'disabled'}>‹</button><b>${esc(d.label)}${d.partial?' · bis heute':''}</b><button data-act="bilnav" data-d="1" aria-label="Nächster Monat" ${canFwd?'':'disabled'}>›</button></div>`;
   const row=(t,v,sub)=>`<div class="bilr"><span class="lb">${t}</span><span class="num">${v}</span><p>${sub}</p></div>`;
-  const tr=row('Trainings',`${c.n}<small> / ${d.target}</small>`,`<span class="gb2" role="img" aria-label="${c.n} von ${d.target} Trainings"><i style="width:${pct.toFixed(1)}%;background:${c.n>=d.target?'var(--ok)':'var(--warn)'}"></i></span>`+
+  const tr=d.before?row('Trainings','–','Noch keine Trainings mit der App.'):row('Trainings',`${c.n}<small> / ${d.target}</small>`,`<span class="gb2" role="img" aria-label="${c.n} von ${d.target} Trainings"><i style="width:${pct.toFixed(1)}%;background:${c.n>=d.target?'var(--ok)':'var(--warn)'}"></i></span>`+
     (d.wk?`Ziel ${d.goal}× pro Woche in ${d.wkMet} von ${d.wk} vollen Wochen erreicht.`:`Ziel ${d.goal}× pro Woche.`));
   const k=d.kr,nk=k.up.length+k.eq.length+k.dn.length;
   const kraft=row('Kraft',nk?`${k.up.length}<small> / ${nk} stärker</small>`:'–',nk?
@@ -3018,14 +3019,14 @@ function bilanzHtml(y,m){
   const gew=row('Gewicht',b.n?`${fmtN(Math.round(b.cur*10)/10)}<small> kg</small>`:'–',b.n?
     (dw!==null?`Monatsmittel ${dw>0?'+':dw<0?'−':'±'}${fmtN(Math.abs(dw))} kg gegenüber ${MONTHS[(d.m+11)%12]}. ${b.n} Eintr${b.n===1?'ag':'äge'}.`:`${b.n} Eintr${b.n===1?'ag':'äge'}, kein Vergleich zum Vormonat.`)
     :'Kein Eintrag in diesem Monat.');
-  const fehlt=row('Was fehlte',d.miss.length?`${d.miss.length}<small> Muskel${d.miss.length===1?'':'n'}</small>`:'–',
+  const fehlt=!c.n?row('Was fehlte','–','Keine Trainings in diesem Monat.'):d.early?row('Was fehlte','–','Noch zu früh im Monat, Bilanz ab der zweiten Woche.'):row('Was fehlte',d.miss.length?`${d.miss.length}<small> Muskel${d.miss.length===1?'':'n'}</small>`:'–',
     d.miss.length?d.miss.slice(0,3).map(x=>`${esc(x.g)} ${fmtN(r5(x.v))} statt ${x.lo}`).join(' · ')+' Sätze pro Woche.'
-    :c.n?'Alle Muskeln im Richtwert.':'Keine Trainings in diesem Monat.');
+    :'Alle Muskeln im Richtwert.');
   return `<h2>Monats-Bilanz</h2>${nav}<div class="bil">${tr}${kraft}${gew}${fehlt}</div>
     <div class="btnrow"><button class="btn ghost" data-act="review" data-y="${d.y}" data-m="${d.m}">Als Story</button><button class="btn" data-act="closesheet">Schliessen</button></div>`;
 }
 ACT.bilanz=b=>{BIL={y:+b.dataset.y,m:+b.dataset.m};openSheet(bilanzHtml(BIL.y,BIL.m));};
-ACT.bilnav=b=>{if(!BIL)return;const t=new Date(BIL.y,BIL.m+(+b.dataset.d),1);BIL={y:t.getFullYear(),m:t.getMonth()};$('#sheetc').innerHTML=bilanzHtml(BIL.y,BIL.m);};
+ACT.bilnav=b=>{if(!BIL)return;const t=new Date(BIL.y,BIL.m+(+b.dataset.d),1);BIL={y:t.getFullYear(),m:t.getMonth()};$('#sheetc').innerHTML=bilanzHtml(BIL.y,BIL.m);$('#sheet').scrollTop=0;};
 let STORY=null;
 function storySlides(d){
   const c=d.c,p=d.p,mon=MONTHS[d.m];
