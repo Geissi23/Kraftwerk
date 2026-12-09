@@ -1302,6 +1302,10 @@ function buildEx(e,cb){
   return {key,name:e.name,sets,repMin:e.repMin,repMax:e.repMax,rest:e.rest,ss:e.ss||'',rows,hint,go};
 }
 
+/* Übliche Wdh.-Abnahme von einem Satz zum nächsten bei gleichem Gewicht (Median aus den letzten Trainings, 0–4, sonst 2) */
+function repDrop(key){const d=[];const add=rows=>{const x=rows.filter(q=>q.done);for(let j=1;j<x.length;j++)if(num(x[j].w)===num(x[j-1].w)&&num(x[j].w)>0)d.push(num(x[j-1].r)-num(x[j].r));};
+  gymOnly().slice(-12).forEach(w=>w.exs.filter(e=>e.key===key).forEach(e=>add(e.rows)));
+  if(d.length<2)return 2;d.sort((a,b)=>a-b);return Math.max(0,Math.min(4,d[Math.floor(d.length/2)]));}
 /* auto weight suggestion for the remaining open sets, based on the last checked set */
 function suggestNext(ex){
   let lastDone=-1;
@@ -1314,8 +1318,10 @@ function suggestNext(ex){
   if(Math.abs(off)<2)return null;
   const nextW=num(ex.rows.find(x=>!x.done).w);
   if(nextW>0&&Math.sign(nextW-w)===Math.sign(off))return null;
-  /* nach oben 1 Wdh. Ermüdung abziehen: der nächste Satz wird nie so gut wie der letzte */
-  const newW=cAdj(ex,w,(off>0?off-1:-off)*.03,Math.sign(off));
+  /* Nach oben nur, wenn auch der NÄCHSTE Satz noch über dem Bereich läge: deine übliche Ermüdung von Satz zu Satz abziehen
+     (aus deinen Trainings, sonst 2 Wdh.). Ein starker erster Satz allein ist kein Grund für mehr Gewicht (Janis 9.12.). */
+  let up=off;if(off>0){up=r-repDrop(ex.key)-ex.repMax;if(up<2)return null;}
+  const newW=cAdj(ex,w,(off>0?up-1:-off)*.03,Math.sign(off));
   if(newW===w||!(newW>0))return null;
   return {rowIdx:lastDone,w:newW,delta:Math.round((newW-w)*100)/100};
 }
@@ -2317,7 +2323,7 @@ function cWeight(b,dir){const c=cEx(b);if(!c)return;const {i,ex}=c;let L=cLast(e
     <div class="cans"><span class="eyebrow">Gewicht halten</span><span class="big">${fmtN(w0)} KG</span><p>Nur 1 Wdh unter dem Bereich – dranbleiben, ein paar Wdh weniger sind ok. Nächstes Mal kommt die Wdh.</p></div>
     ${cSrc('unsicher','Praxisregel · Nähe zum Versagen zählt, nicht das Gewicht')}<div class="btnrow">${cBack(i)}</div>`);return;}
   if(L&&off<=0&&dir>0){openSheet(`<h2>Zu leicht</h2><div class="muted small">${esc(ex.name)} · ${fmtN(w0)} kg × ${num(L.r)} (Ziel ${lo}–${hi})</div>
-    <div class="cans"><span class="eyebrow">Gewicht halten</span><span class="big">${fmtN(w0)} KG</span><p>${num(L.r)<hi?`Erst die Wdh steigern bis ${hi}, dann kommt mehr Gewicht.`:`Du bist am oberen Ende – ab dem nächsten Training mehr Gewicht.`} Fühlt es sich leicht an: näher ans Limit gehen (1–2 Wdh Reserve).</p></div>
+    <div class="cans"><span class="eyebrow">Gewicht halten</span><span class="big">${fmtN(w0)} KG</span><p>${num(L.r)<hi?`Erst die Wdh steigern bis ${hi}, dann kommt mehr Gewicht.`:`Oberes Ende erreicht. Mehr Gewicht gibt es, wenn alle ${ex.sets} Sätze ${hi} Wdh schaffen – nicht wegen eines guten Satzes.`} Fühlt es sich leicht an: näher ans Limit gehen (1–2 Wdh Reserve).</p></div>
     ${cSrc('unsicher','Doppelte Progression · Praxisregel')}<div class="btnrow">${cBack(i)}</div>`);return;}
   if(L&&off<=0){why=num(L.r)>hi?`Du hast sogar ${num(L.r)} Wdh geschafft. Fühlt es sich trotzdem zu schwer an: einen Schritt runter.`:`Du warst im Bereich (${num(L.r)} Wdh). Fühlt es sich trotzdem zu schwer an: einen Schritt runter.`;off=1;}
   else if(!L)why=dir<0?'Noch kein Satz eingetragen – ein Schritt runter für den Einstieg.':'Noch kein Satz eingetragen – ein Schritt rauf, dann am ersten Satz prüfen.';
