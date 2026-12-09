@@ -1718,10 +1718,10 @@ function fullBodyRoutine(rot){return rot.find(r=>r.id==='r_k3')||rot.find(r=>/ga
 function nextWhy(){const rot=S.routines.filter(r=>r.rot&&r.ex.length);if(rot.length<2)return null;
   const gk=fullBodyRoutine(rot),f=gymFreq();if(!gk||f==null||f>=2.75)return null;
   if(f>=2.25){const G=gymOnly(),last=G[G.length-1];if(!last||last.routineId!==gk.id)return null;}
-  const lt=routineLast(gk.id).t,x=Math.floor(f*2)/2;
+  const lt=routineLast(gk.id).t,x=Math.max(1,Math.round(f*2)/2);
   const txt=lt&&Date.now()-lt<36*36e5?'Nächstes Mal wieder Ganzkörper – mit mindestens einem Tag Pause dazwischen.'
     :f<.5?'Wiedereinstieg: Ganzkörper trifft jeden Muskel auf einmal.'
-    :`Du trainierst zurzeit etwa ${x<1?'1':fmtN(x)}× pro Woche – mit Ganzkörper kommt jeder Muskel jede Woche dran.`;
+    :`Zuletzt im Schnitt etwa ${fmtN(x)}× pro Woche – mit Ganzkörper kommt jeder Muskel jede Woche dran.`;
   return {r:gk,f,txt};}
 function nextRoutine(){
   const rot=S.routines.filter(r=>r.rot&&r.ex.length);if(!rot.length)return null;
