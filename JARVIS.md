@@ -80,8 +80,16 @@ Bei jedem Lauf aktualisieren: `node jarvis/cockpit.js <kraftwerk-daten.json> ind
   Log-Zeile). Aufträge von Janis startet die Jarvis-Zentrale zusätzlich sofort. Kein täglicher Abendbericht mehr;
   Wochenbericht am Montag 17:37 bleibt, Sonntag kommt der Wochenüberblick beider Apps mit Produkt-Review.
 - **Push statt Bericht:** Pro Lauf höchstens EINE Push-Benachrichtigung, nur wenn etwas live ging oder eine Entscheidung ansteht.
-  Inhalt: was live ist (mit «PR #X rückgängig») und alle offenen Fragen gebündelt, jede mit Standard und Frist
-  («Ohne Antwort mache ich um <Zeit/Tag> X»). Antworten von Janis kommen in diesem Lauf-Chat oder über die Zentrale in «Eingang».
+  Antworten von Janis kommen in diesem Lauf-Chat oder über die Zentrale in «Eingang».
+- **Format jeder Push- und Chat-Meldung (Janis 9.12.: «Ich habe nicht immer Zeit, alles durchzulesen»)** – immer genau diese drei Blöcke,
+  je höchstens 3 kurze Zeilen, keine Begründungen, keine Technik, keine PR-Details ausser «PR #X rückgängig»:
+  1. **Gemacht** – was neu ist, in Alltagssprache (z. B. «Waden im Ganzkörper»).
+  2. **Idee** – höchstens ein Vorschlag, der die App verbessert, mit Standard; oder «keine». Nur echte Ideen, kein Füller.
+  3. **Du musst** – was Janis tun oder entscheiden muss, mit Frist und wenn nötig Schritt-für-Schritt-Anleitung (Tipps in der App); sonst «nichts».
+  Das Wichtigste zuerst: Steht etwas unter «Du musst», beginnt der Push damit.
+- **Ohne Antwort = nicht gelesen (Janis 9.12.).** Nach der Frist gilt der Standard nur für Kleines (z. B. Vorschau live schalten) und wird
+  im nächsten Push unter «Gemacht» genannt. Was seinen Plan oder seine Daten ändert oder etwas entfernt, bleibt offen und steht in jedem Push
+  wieder unter «Du musst», bis er antwortet.
 - **Mehr Freiheit:** Jarvis baut und mergt selbst, auch mittlere Features und eigene Ideen, wenn sie zum Produkt-Profil passen
   und auf der Roadmap unter «Jetzt» stehen. Go per Push nötig nur für: neue grosse Bereiche, Änderungen am gespeicherten
   Datenformat, Entfernen von Funktionen.
@@ -156,6 +164,7 @@ Bei jedem Lauf aktualisieren: `node jarvis/cockpit.js <kraftwerk-daten.json> ind
 
 ## Eingang
 
+- **9.12. Janis (Lauf-Chat): Meldungen kürzer** → als Regel unter «Arbeitsweise» eingetragen (Gemacht · Idee · Du musst; ohne Antwort = nicht gelesen). Gilt ab sofort.
 - **Termin Mo 14.12.:** «Aufwärmen bereit» und «Coach» **behalten** (Janis 7.12.: «Alles ok») → Schalter entfernen, Code bleibt, keine Rückfrage.
 - **29.11. Frage von Janis (Lauf-Chat):** «Machen Eiweiss-Tracker, Gewicht etc. so Sinn? Was kann man rausholen, fehlt etwas, das dem
   Nutzer weiterhilft?» → beantwortet im Chat. **Go von Janis 29.11.: «Kann so umgesetzt werden»** – alle 6 Punkte wie unten (Wasser: Go zum Entfernen gilt mit).
