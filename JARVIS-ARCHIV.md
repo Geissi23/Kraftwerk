@@ -111,6 +111,50 @@ Ausgelagert am 27.11.2026 (Einrichtung neue Arbeitsweise). Nur zum Nachschlagen;
   PR #22 (Tafel) + PR #23 (alle Screens). Details im Tagesprotokoll 26.11. Feinschliff nur noch nach Janis' Rückmeldung vom iPhone.
 - App-Notizen (`jarvisNotes` im privaten Repo): 2 Notizen vom 25.11. (im Training) → beide erledigt in PR #22. Zuletzt gelesen: 27.11.2026 08:35 (keine neuen).
 
+## Tagesprotokolle 7.–8.12.2026
+
+### Di 8.12.2026 – Arbeits-Lauf 18:34 (kurz)
+
+- **#56 bereit für morgen:** main (#57/#58) eingearbeitet, CI grün (Chromium und WebKit). Reihenfolge #56 → #59 → #60 lokal als Squash durchgespielt:
+  keine Konflikte, das Ergebnis ist derselbe Code wie in der Vorschau.
+- **Geprüft:** Trainingsvorschlag der App für Mittwoch stimmt mit dem Coach überein (Ganzkörper), der Plan-Vorschlag `v1` wird in #56 und #60 richtig gelesen.
+  Kein App-Sync seit dem 7.12. abends, keine neuen Notizen oder Kommentare, Garmin-Sync von heute ok. `coach.json` gilt bis heute Abend.
+- Nichts live, keine neue Frage, kein Push.
+
+### Di 8.12.2026 – Arbeits-Lauf 13:34
+
+- **Vorschau:** [PR #60](https://github.com/Geissi23/Kraftwerk/pull/60) Tagesform: Ist die Erholung laut Garmin tief, bietet die App vor dem ersten Satz «1 Satz weniger» an,
+  mit «Normal» zurück. Nie unter 2 Sätze, Gewichte bleiben. Bisher stand auf der Übersicht «lockerer», im Training passierte aber nichts.
+  Behoben dabei: Der Hinweis oben (auch beim Comeback) wurde beim Öffnen weggescrollt.
+- **Review-Agent:** nichts Blockierendes. Behoben: Satzzahl im Kopf, Doppeltipp auf «Normal», geändertes Gewicht, gleiche Übung zweimal im Training, Meldung nach «Normal».
+  Bewusst offen: Nach einem Tag mit weniger Sätzen steigt das Gewicht nicht automatisch (wie beim Comeback). CI grün (Chromium und WebKit).
+- Testen: erscheint nur an Tagen mit tiefer Erholung, sonst sieht man nichts davon.
+- **Geprüft:** kein neuer App-Sync seit dem 7.12. abends, keine neuen Notizen oder Kommentare. #56 und #59 grün und mergebar, Fristen laufen. `coach.json` gilt.
+
+### Di 8.12.2026 – Arbeits-Lauf 08:34
+
+- **Live:** [PR #57](https://github.com/Geissi23/Kraftwerk/pull/57) Bugfix Vorgaben: Wdh nie unter dem letzten Mal; kein Vorschlag für anderes Gewicht, solange
+  der Satz im Bereich liegt (± 1 Wdh); Vorschläge nehmen schon benutzte Gewichte; ohne Gewicht 1 Wdh mehr statt 1 kg.
+- **Live:** [PR #58](https://github.com/Geissi23/Kraftwerk/pull/58) Bugfix Pausenton: Tonausgabe wird nach einem App-Wechsel erneuert. Ursache wahrscheinlich, aber auf
+  dem iPhone nicht nachgestellt → beim nächsten Training prüfen, ob die Notiz wiederkommt.
+- **Vorschau:** [PR #59](https://github.com/Geissi23/Kraftwerk/pull/59) Aufwärmsätze: Gewicht und Wdh im Kasten ändern, gilt auch nächstes Mal. Enthält auch #56.
+- **Review-Agent** zu allen drei PRs: mehrere blockierende Befunde. #57/#58: alle behoben vor dem Merge. #59: alle behoben, CI siehe PR.
+- **App-Notizen:** 4 neue vom Training am 7.12. (Aufwärmen, Pausenton im Hintergrund, Pausenton fehlt, Gewichtsvorschläge) → alle oben oder unter «Offene Fragen».
+- **Sync-Wächter:** App und Garmin ok. Plan v8 war beim letzten Sync noch nicht auf dem Gerät (kommt beim nächsten Öffnen). Aktivitäten in `garmin.json` sind leer.
+- `coach.json` (Antworten, Training vom 7.12., Wochenplan angepasst) und Cockpit aktualisiert.
+- Testen: nächstes Training, Vorgaben und Pausenton nach einem Wechsel zu Spotify.
+
+### Mo 7.12.2026 – Arbeits-Lauf 18:34
+
+- **Live:** [PR #55](https://github.com/Geissi23/Kraftwerk/pull/55) Plan v8 (Go vom 7.12.). Vorher → Nachher im Ganzkörper: Sit-up 3 → 2 Sätze, neu am
+  Schluss Wadenheben sitzend 2×10–15. Eigene Anpassungen und Verlauf bleiben (mit dem echten Datenstand lokal geprüft).
+- **Vorschau:** [PR #56](https://github.com/Geissi23/Kraftwerk/pull/56) Der Coach schlägt eine Plan-Änderung vor, Janis tippt «Übernehmen» oder «Nein»
+  (mit Rückgängig). Review-Agent: nichts Blockierendes, alle 7 Befunde behoben (wichtigster: Doppeltipp machte die Änderung sofort rückgängig). CI grün.
+  Testen: Vorschau › Übersicht, unter der Coach-Karte (dort muss der Jarvis-Sync verbunden sein).
+- **Sync-Wächter:** App-Sync von heute 18:33 ok. Das für Sonntag angekündigte Schultern-&-Arme-Training ist nicht gespeichert → in `coach.json`
+  erwähnt, sonst erledigt. Garmin liefert wieder, Erholung «normal». Keine neuen App-Notizen, 👍/👎 oder Kommentare.
+- `coach.json`: Tagesbotschaft abends, Nachricht zu den Waden, erster Plan-Vorschlag (die Live-App ignoriert das Feld bis zum Merge).
+
 ## Eingang 6.12.2026 (erledigt)
 
 - **6.12. Janis (Lauf-Chat):** Diese Woche Oberkörper + Ganzkörper, Beine mit Muskelkater – «was heute trainieren?» → beantwortet:
