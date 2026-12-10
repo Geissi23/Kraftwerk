@@ -148,6 +148,9 @@ Bei jedem Lauf aktualisieren: `node jarvis/cockpit.js <kraftwerk-daten.json> ind
      (a) Tagesform im Training: PR #60 **live seit Mi 9.12. 18:35** → Schritt 2 komplett.
   0a. **Monats-Bilanz** (Go 9.12.): ein Screen mit Trainings vs. Ziel, Kraft, Gewicht und was fehlte. **PR #62 in der Vorschau seit Mi 9.12. 18:40**
      (main nachgezogen, CI grün). **Merge Do 10.12. 18:34 ohne Einwand.** Story-Rückblick bleibt über «Als Story».
+  0c. **Trainingstage in den iPhone-Kalender** (aus «Als Nächstes» 1, Go 9.12.): statische Dateien `kalender/*.ics` (PR #64, live,
+     `jarvis/kalender.js`) + Einstellungen › «Trainingstage im Kalender» **PR #65** (Review-Agent, Befunde behoben). Vorschau ab Do 10.12. 18:34
+     (nach Merge #62), **Merge Fr 11.12. 18:34 ohne Einwand.** Offen: Verhalten in der Home-Bildschirm-App nur am iPhone prüfbar.
   0b. **Körper-Funktionen** (Go 29.11., siehe Eingang): «Was ist dran», Gewicht wöchentlich, Körpermasse monatlich, Wasser entfernen.
      Gewicht wöchentlich + Körpermasse monatlich: PR #43 **live seit Di 1.12. 13:35**.
      Wasser entfernen: PR #46 (Daten bleiben) **live seit Fr 4.12. 08:35**.
@@ -166,7 +169,7 @@ Bei jedem Lauf aktualisieren: `node jarvis/cockpit.js <kraftwerk-daten.json> ind
   3. ~~Eiweiss-Portionen selbst anlegen~~ → PR #38 live 30.11. (Nutzung ab 14.12. prüfen, Eingang Punkt 3).
 - **Als Nächstes (Vergleich mit Hevy, Strong, Fitbod, Alpha Progression, RP Hypertrophy, JEFIT, Boostcamp, 9.12.; Reihenfolge = Standard,
   nach der Monats-Bilanz, je über die Vorschau; Janis kann umstellen):**
-  1. **Trainingstage in den iPhone-Kalender** (.ics-Datei mit Erinnerung, kein Dienst nötig) – Regelmässigkeit ist der grösste Hebel.
+  1. ~~Trainingstage in den iPhone-Kalender~~ → «Jetzt» 0c.
   2. **Muskeln bereit** (wie Fitbod): pro Muskel erholt / noch müde aus Sätzen der letzten Tage + Garmin, auf der Übersicht in einer Zeile.
   3. **Block mit Deload sichtbar** (wie Alpha/JEFIT): «Woche 3 von 6», Deload-Woche plant die App selbst leichter.
   4. **Muskelkater/Pump mit einem Tipp** (wie RP): beim nächsten Training zum letzten fragen, Coach passt Sätze pro Muskel an.
@@ -204,6 +207,9 @@ Bei jedem Lauf aktualisieren: `node jarvis/cockpit.js <kraftwerk-daten.json> ind
 ## Offene Fragen (Standard gilt ohne Antwort)
 
 - **PR #62 Monats-Bilanz** (Vorschau): Standard **live**, Frist Do 10.12. 18:34.
+- **PR #65 Kalender** (Vorschau ab 10.12. 18:34): Standard **live**, Frist Fr 11.12. 18:34.
+- **Idee 10.12.: Coach bestimmt das Training von heute** – `coach.json` `heute` bekommt optional die Routine-ID, die App schlägt dann
+  dieses Training vor (statt «Anderes Training starten»). Grund: heute Beine laut Janis/Coach, die App schlägt anderes vor. Standard: bauen ab Fr 11.12. (Vorschau).
 - **Pausenton ausserhalb der App:** entschieden 9.12. (Janis: nein) → bleibt aus.
 - **29.11. Janis: «Wie ist es mit den Trainingstipps – werden die Trainings angepasst, wo bringt es am meisten?»** → im Chat beantwortet.
   Vorschläge (Standard + Frist Mo 30.11. 18:34): (a) Coach passt den Plan selbst an statt nur Tipps zu geben, auf 3 Ebenen: pro
@@ -219,6 +225,17 @@ Bei jedem Lauf aktualisieren: `node jarvis/cockpit.js <kraftwerk-daten.json> ind
 ## Tagesprotokoll
 
 Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
+
+### Do 10.12.2026 – Arbeits-Lauf 08:34
+
+- **Live:** [PR #64](https://github.com/Geissi23/Kraftwerk/pull/64) Kalender-Dateien (statisch, ohne persönliche Daten; App unverändert).
+- **Neu:** [PR #65](https://github.com/Geissi23/Kraftwerk/pull/65) Einstellungen › «Trainingstage im Kalender»: Tage + Startzeit, je Tag ein wöchentlicher
+  Termin mit Erinnerung. Review-Agent: nichts Blockierendes; behoben: echter Link statt window.open (kein Hängenbleiben in der Home-Bildschirm-App),
+  «Geöffnet» statt «Hinzugefügt», Hinweis bei anderer Startzeit, Wochenziel 7, Label, mehr Tests. Bewusst: Doppeltipp öffnet den Dialog zweimal (harmlos).
+  Vorschau ab 18:34 (bis dahin zeigt sie #62).
+- `coach.json`: heute Beine (Gewichte wie am 23.11., Muskelkater-Hinweis). Cockpit: Daten unverändert seit 9.12. → nichts hochgeladen.
+- **Feature-Check:** Trainingsvorschlag der App vs. Coach-Wochenplan – heute widersprechen sie sich (Janis will Beine, die App schlägt anderes vor) → Idee unter «Offene Fragen».
+- Kein neuer App-Sync seit dem 7.12. abends (Plan v8, `coachApplied` weiter offen), keine Notizen, Garmin-Sync gestern ok (Schlaf der letzten Nacht fehlt noch).
 
 ### Mi 9.12.2026 – Arbeits-Lauf 18:34
 
@@ -294,6 +311,9 @@ Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 - [ ] Verwaister Branch `jarvis/ci-test-probe` auf GitHub (Löschen über den Proxy nicht möglich) – Janis kann ihn bei Gelegenheit löschen.
 
 ## Log (ältere Einträge im Archiv)
+
+- 2026-12-10 (Arbeits-Lauf 08:34): #64 live, #65 Kalender gebaut (Vorschau ab 18:34), `coach.json`. Push.
+- 2026-12-10 (selbstkritisch): Ich habe zuerst `ACT.calday` doppelt vergeben (gibt es schon im Fortschritts-Kalender) – der Test fing es ab, aber ein Namens-Grep vor dem Schreiben hätte gereicht.
 
 - 2026-12-09 (Arbeits-Lauf 18:34): #60 und #63 live, #62 in der Vorschau. Push.
 - 2026-12-09 (selbstkritisch, 18:34): Die Vorschau-Kette #56→#59→#60→#62 hielt jede Neuheit einen Tag länger zurück als nötig – unabhängige PRs künftig parallel über die Vorschau schicken.
