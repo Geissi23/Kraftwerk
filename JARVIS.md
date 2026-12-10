@@ -312,7 +312,7 @@ Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
 ## Log (ältere Einträge im Archiv)
 
-- 2026-12-10 (Arbeits-Lauf 08:34): #64 live, #65 Kalender gebaut (Vorschau ab 18:34), `coach.json`. Push.
+- 2026-12-10 (Arbeits-Lauf 08:34): #64 live, #65 Kalender gebaut, CI grün (Vorschau ab 18:34), `coach.json`. Kein Push – Kalender «zum Ausprobieren» und die Coach-Idee kommen gebündelt im Push um 18:34.
 - 2026-12-10 (selbstkritisch): Ich habe zuerst `ACT.calday` doppelt vergeben (gibt es schon im Fortschritts-Kalender) – der Test fing es ab, aber ein Namens-Grep vor dem Schreiben hätte gereicht.
 
 - 2026-12-09 (Arbeits-Lauf 18:34): #60 und #63 live, #62 in der Vorschau. Push.
