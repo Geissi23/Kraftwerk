@@ -226,6 +226,11 @@ Bei jedem Lauf aktualisieren: `node jarvis/cockpit.js <kraftwerk-daten.json> ind
 
 Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
+### Do 10.12.2026 – Arbeits-Lauf 13:34 (kurz)
+
+- Nichts fällig (Merge #62 und Vorschau #65 um 18:34, Coach-Idee ab Fr). Kein neuer App-Sync seit dem 7.12. abends, keine Notizen, keine Kommentare, CI grün.
+- **Feature-Check:** Scheibenrechner wird im Training genutzt (seit 2.12. mehrfach) → behalten.
+
 ### Do 10.12.2026 – Arbeits-Lauf 08:34
 
 - **Live:** [PR #64](https://github.com/Geissi23/Kraftwerk/pull/64) Kalender-Dateien (statisch, ohne persönliche Daten; App unverändert).
@@ -312,6 +317,7 @@ Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
 ## Log (ältere Einträge im Archiv)
 
+- 2026-12-10 (Arbeits-Lauf 13:34, kurz): nichts fällig, nur geprüft. Kein Push.
 - 2026-12-10 (Arbeits-Lauf 08:34): #64 live, #65 Kalender gebaut, CI grün (Vorschau ab 18:34), `coach.json`. Kein Push – Kalender «zum Ausprobieren» und die Coach-Idee kommen gebündelt im Push um 18:34.
 - 2026-12-10 (selbstkritisch): Ich habe zuerst `ACT.calday` doppelt vergeben (gibt es schon im Fortschritts-Kalender) – der Test fing es ab, aber ein Namens-Grep vor dem Schreiben hätte gereicht.
 
