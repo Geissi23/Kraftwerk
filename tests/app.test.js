@@ -247,6 +247,22 @@ async function runDevice(browserType, bname, devName, scheme) {
   await p.evaluate(() => ACT.settings()); await p.waitForTimeout(200);
   ok(await p.isVisible('#sheet, .sheet.open, [role="dialog"]').catch(() => true), label + ': Einstellungen öffnen');
   await shot('4-einstellungen');
+  // Trainingstage im Kalender: Tage wählen, Zeit, Link auf die passende .ics-Datei; Trainingsdaten bleiben unverändert
+  {
+    const wk = () => p.evaluate(() => { const d = JSON.parse(localStorage.getItem('kraftwerk.v1')); return JSON.stringify([d.workouts, d.routines, d.goal]); }); const before = await wk();
+    await p.click('[data-act="iksheet"]'); await p.waitForTimeout(200);
+    ok(await p.evaluate(() => document.querySelectorAll('[data-act="ikday"].on').length === Math.min(6, S.goal)), label + ': Kalender – Standardtage nach Wochenziel');
+    await p.click('[data-act="ikday"][data-d="sa"]'); await p.waitForTimeout(100);
+    await p.selectOption('#ikh', '19'); await p.waitForTimeout(150);
+    const cal = await p.evaluate(() => { const o = []; window.open = u => { o.push(u); return {}; };
+      document.querySelector('[data-act="ikadd"][data-d="sa"]').click(); return { o, c: JSON.parse(localStorage.getItem('kraftwerk.cal')) }; });
+    ok(cal.o.length === 1 && /\/kalender\/sa-19\.ics$/.test(cal.o[0]) && cal.c.h === 19 && cal.c.d.includes('sa') && cal.c.ok.includes('sa-19'), label + ': Kalender – Link und Auswahl gespeichert');
+    await p.waitForTimeout(500);
+    ok(await p.evaluate(() => /Hinzugefügt/.test(document.querySelector('[data-act="ikadd"][data-d="sa"]').textContent)), label + ': Kalender – Tag als hinzugefügt markiert');
+    ok(fs.existsSync(path.join(path.dirname(HTML), 'kalender', 'sa-19.ics')), label + ': Kalender – Datei vorhanden');
+    await noHScroll('Kalender'); await shot('4b-kalender');
+    ok(await wk() === before, label + ': Kalender ändert keine Trainingsdaten');
+  }
   await p.evaluate(() => closeSheet()); await p.waitForTimeout(200);
   // Neu im Test: Schalter erscheint, lässt sich ausschalten, wird gespeichert
   await p.evaluate(() => { BETA.push({ id: 'testfunktion', name: 'Testfunktion', desc: 'Nur für den Test', since: ymd(new Date()) }); ACT.settings(); });
