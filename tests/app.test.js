@@ -243,6 +243,18 @@ async function runDevice(browserType, bname, devName, scheme) {
   await p.click('[data-tab="stats"]'); await p.waitForTimeout(200);
   for (const s of ['tr', 'body', 'rec']) { await p.click(`[data-act="statsub"][data-s="${s}"]`); await p.waitForTimeout(200); await noHScroll('Fortschritt ' + s); }
   await shot('3-fortschritt');
+  // Monats-Bilanz (9.12.2026): öffnet aus Fortschritt, 4 Zeilen, Monat wechseln, «Als Story» schliesst das Blatt
+  await p.click('[data-act="statsub"][data-s="tr"]'); await p.waitForTimeout(150);
+  await p.click('[data-act="bilanz"]'); await p.waitForTimeout(300);
+  const bil = await p.evaluate(() => ({ rows: document.querySelectorAll('#sheetc .bilr').length, tr: (document.querySelector('#sheetc .bilr .num') || {}).textContent || '',
+    txt: document.querySelector('#sheetc').innerText }));
+  ok(bil.rows === 4 && /\d+\s*\/\s*\d+/.test(bil.tr) && /Kraft/.test(bil.txt) && /Was fehlte/.test(bil.txt) && !/NaN|undefined|Infinity/.test(bil.txt), label + ': Monats-Bilanz zeigt Trainings, Kraft, Gewicht, was fehlte');
+  await noHScroll('Monats-Bilanz');
+  await p.click('#sheetc [data-act="bilnav"][data-d="1"]'); await p.waitForTimeout(200);
+  ok(await p.evaluate(() => /bis heute/.test(document.querySelector('#sheetc').innerText) && document.querySelector('#sheetc [data-act="bilnav"][data-d="1"]').disabled), label + ': Monats-Bilanz: aktueller Monat, nicht weiter in die Zukunft');
+  await p.click('#sheetc [data-act="review"]'); await p.waitForTimeout(300);
+  ok(await p.evaluate(() => document.querySelector('#story').classList.contains('open') && !document.querySelector('#sheetbg').classList.contains('open')), label + ': Monats-Bilanz → Als Story');
+  await p.evaluate(() => ACT.storyx && ACT.storyx()); await p.waitForTimeout(200);
   await p.click('[data-tab="plan"]'); await p.waitForTimeout(200);
   await p.evaluate(() => ACT.settings()); await p.waitForTimeout(200);
   ok(await p.isVisible('#sheet, .sheet.open, [role="dialog"]').catch(() => true), label + ': Einstellungen öffnen');
