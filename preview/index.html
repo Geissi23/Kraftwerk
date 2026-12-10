@@ -322,6 +322,12 @@ details.more>summary:focus-visible{outline:2px solid var(--fg);outline-offset:2p
 .revs .ri{width:40px;height:40px;background:var(--s2);display:grid;place-items:center;flex:none}
 .revs b{display:block;font-family:var(--body);font-style:normal;font-stretch:100%;text-transform:none;letter-spacing:0;font-size:24px;font-weight:700;line-height:1.05}
 .revs span{font-size:14px;color:var(--mut)}
+/* Monats-Bilanz */
+.bil{display:grid;gap:0;margin:4px 0 14px}
+.bilr{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:2px 12px;padding:12px 0;border-top:1px solid var(--s2)}
+.bilr .num{font-size:28px;white-space:nowrap}.bilr .num small{font-size:16px;color:var(--mut);font-style:normal}
+.bilr p{grid-column:1/-1;margin:4px 0 0;font-size:14px;color:var(--mut);line-height:1.35}
+.bilr .gb2{display:block;height:6px;border-radius:3px;background:var(--s2);overflow:hidden;margin:4px 0 8px}.bilr .gb2 i{display:block;height:6px;border-radius:3px}
 
 /* ===== plan ===== */
 .rc{background:var(--s1);padding:14px 16px 16px;margin-bottom:10px}
@@ -948,7 +954,7 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--fg);backgro
    Unter /preview/ läuft eine Test-Version auf derselben Herkunft wie die echte App. Sie liest die echten Daten,
    schreibt aber nur in einen eigenen Namensraum («kraftwerk.preview:…») und nie in die echten Schlüssel.
    Claude-Sync, Jarvis-Sync (Schreiben) und Fotos sind in der Vorschau getrennt bzw. aus. */
-const PREVIEW=/\/preview\/(index\.html)?$/.test(location.pathname),PREVIEW_BUILD='f9f0921'; // PREVIEW_BUILD setzt der Workflow «Vorschau»
+const PREVIEW=/\/preview\/(index\.html)?$/.test(location.pathname),PREVIEW_BUILD='2266cc8'; // PREVIEW_BUILD setzt der Workflow «Vorschau»
 const LS=(()=>{let ls=null;try{ls=window.localStorage;}catch(e){}
   const dead={getItem:()=>null,setItem:()=>{},removeItem:()=>{}};if(!ls)return dead;if(!PREVIEW)return ls;
   const P='kraftwerk.preview:',G='kraftwerk.preview-del:',M='kraftwerk.preview-meta';
@@ -1899,7 +1905,7 @@ function trainingPane(){
   const cal=`<section class="card"><div class="blkh"><h2>Trainingskalender ${y}</h2><span class="num lb16">${yearCount(y)} Training${yearCount(y)===1?'':'s'}</span></div>${yearGrid(y)}
     <details class="more" data-g="__cal"${MG_OPEN.has('__cal')?' open':''}><summary>Monatsansicht &amp; alle Trainings<span class="chev" aria-hidden="true">›</span></summary>${calendarCard(true)}${histHtml}</details></section>`;
   const now=new Date(),pm=new Date(now.getFullYear(),now.getMonth()-1,1);
-  const rev=`<button class="revs" data-act="review" data-y="${pm.getFullYear()}" data-m="${pm.getMonth()}"><span class="ri">${ic('sparkle','lg')}</span><span style="flex:1"><b>Monats-Rückblick</b><span>${MONTHS[pm.getMonth()]} ansehen</span></span><span class="chev" aria-hidden="true">›</span></button>`;
+  const rev=`<button class="revs" data-act="bilanz" data-y="${pm.getFullYear()}" data-m="${pm.getMonth()}"><span class="ri">${ic('sparkle','lg')}</span><span style="flex:1"><b>Monats-Bilanz</b><span>${MONTHS[pm.getMonth()]}: Ziel, Kraft, Gewicht, was fehlte</span></span><span class="chev" aria-hidden="true">›</span></button>`;
   return pchips([['w','Woche'],['m','Monat'],['y','Jahr'],['a','Gesamt']],STAT_P,'statp','p','Zeitraum')+nav+kpi+cal+muscleCard()+coachTipCard()+moreNumbers()+rev;
 }
 function yearCount(y){return gymOnly().filter(w=>new Date(w.start).getFullYear()===y).length;}
@@ -2994,6 +3000,61 @@ function reviewCard(){
   return `<div class="card revcta"><div style="flex:1"><h2>Monats-Rückblick</h2><div class="small" style="opacity:.9">Deine Highlights im Story-Stil.</div></div>
     <div style="display:grid;gap:6px"><button class="btn" data-act="review" data-y="${pm.getFullYear()}" data-m="${pm.getMonth()}">${MONTHS[pm.getMonth()]}</button><button class="btn" data-act="review" data-y="${now.getFullYear()}" data-m="${now.getMonth()}">${MONTHS[now.getMonth()]}</button></div></div>`;
 }
+/* Monats-Bilanz (Go Janis 9.12.2026): ein Screen – Trainings vs. Ziel, Kraft, Gewicht, was fehlte. Liest nur, speichert nichts.
+   Der Story-Rückblick bleibt über «Als Story» erreichbar. */
+let BIL=null;
+function bilanzData(y,m){
+  const from=new Date(y,m,1).getTime(),to=new Date(y,m+1,1).getTime(),end=Math.min(to,Date.now()),partial=to>Date.now();
+  /* erster Monat mit der App: Ziel erst ab dem ersten Training rechnen */
+  const f0=gymOnly()[0],t0=f0?new Date(new Date(f0.start).setHours(0,0,0,0)).getTime():from,beg=Math.max(from,Math.min(t0,end));
+  const c=rangeStats(from,to),goal=S.goal||3,days=Math.max(1,Math.round((end-beg)/864e5));
+  const target=Math.max(1,Math.round(goal*days/7));
+  /* volle Wochen (Mo–So) im Monat: Ziel erreicht? */
+  const plus7=d=>{const x=new Date(d);x.setDate(x.getDate()+7);return x;};
+  let wk=0,wkMet=0;for(let d=monday(new Date(from));plus7(d).getTime()<=end;d=plus7(d)){
+    if(d.getTime()<beg)continue;wk++;if(rangeStats(d.getTime(),plus7(d).getTime()).n>=goal)wkMet++;}
+  /* Kraft: bestes e1RM im Monat gegen die 8 Wochen davor, je Übung (nur Übungen mit Gewicht) */
+  const pf=from-56*864e5,best={},names={};
+  gymOnly().filter(w=>w.start>=pf&&w.start<to).forEach(w=>w.exs.forEach(ex=>ex.rows.forEach(r=>{
+    if(!r.done)return;const v=e1(num(r.w),num(r.r));if(!v)return;const k=ex.key;names[k]=names[k]||ex.name;
+    const b=best[k]||(best[k]={pre:0,cur:0});if(w.start<from)b.pre=Math.max(b.pre,v);else b.cur=Math.max(b.cur,v);})));
+  const kr={up:[],eq:[],dn:[]};Object.keys(best).forEach(k=>{const b=best[k];if(!b.cur||!b.pre)return;const g=(b.cur-b.pre)/b.pre;
+    (g>=0.025?kr.up:g<=-0.025?kr.dn:kr.eq).push({name:names[k],g});});
+  kr.up.sort((a,b)=>b.g-a.g);kr.dn.sort((a,b)=>a.g-b.g);
+  /* Gewicht: Mittel im Monat gegen Mittel im Vormonat */
+  const bwIn=(a,b)=>(S.bodyweight||[]).filter(x=>{const t=new Date(x.d+'T12:00:00').getTime();return t>=a&&t<b;}).map(x=>num(x.kg)).filter(v=>v>0);
+  const mean=a=>a.length?a.reduce((s,v)=>s+v,0)/a.length:0,bwC=bwIn(from,to),bwP=bwIn(new Date(y,m-1,1).getTime(),from);
+  /* Was fehlte: Muskeln mit Richtwert, deren Ø Sätze pro Woche darunter lagen (grösste Lücke zuerst) */
+  const {cnt}=muscleSetsRange(from,to),wks=Math.max(1,days/7);
+  const miss=MG.filter(g=>MG_INFO[g].lo&&cnt[g]/wks<MG_INFO[g].lo).map(g=>({g,v:cnt[g]/wks,lo:MG_INFO[g].lo})).sort((a,b)=>(a.v/a.lo)-(b.v/b.lo));
+  return {y,m,label:MONTHS[m]+' '+y,partial,early:partial&&days<7,before:!f0||t0>=end,c,goal,target,wk,wkMet,kr,bw:{n:bwC.length,cur:mean(bwC),prev:mean(bwP)},miss};
+}
+function bilanzHtml(y,m){
+  const d=bilanzData(y,m),c=d.c,r5=v=>Math.round(v*2)/2,pct=Math.min(100,c.n/d.target*100);
+  const now=new Date(),first=gymOnly()[0],fm=first?new Date(first.start):now;
+  const canBack=(y*12+m)>(fm.getFullYear()*12+fm.getMonth()),canFwd=(y*12+m)<(now.getFullYear()*12+now.getMonth());
+  const nav=`<div class="perh sm"><button data-act="bilnav" data-d="-1" aria-label="Voriger Monat" ${canBack?'':'disabled'}>‹</button><b>${esc(d.label)}${d.partial?' · bis heute':''}</b><button data-act="bilnav" data-d="1" aria-label="Nächster Monat" ${canFwd?'':'disabled'}>›</button></div>`;
+  const row=(t,v,sub)=>`<div class="bilr"><span class="lb">${t}</span><span class="num">${v}</span><p>${sub}</p></div>`;
+  const tr=d.before?row('Trainings','–','Noch keine Trainings mit der App.'):row('Trainings',`${c.n}<small> / ${d.target}</small>`,`<span class="gb2" role="img" aria-label="${c.n} von ${d.target} Trainings"><i style="width:${pct.toFixed(1)}%;background:${c.n>=d.target?'var(--ok)':'var(--warn)'}"></i></span>`+
+    (d.wk?`Ziel ${d.goal}× pro Woche in ${d.wkMet} von ${d.wk} vollen Wochen erreicht.`:`Ziel ${d.goal}× pro Woche.`));
+  const k=d.kr,nk=k.up.length+k.eq.length+k.dn.length;
+  const kraft=row('Kraft',nk?`${k.up.length}<small> / ${nk} stärker</small>`:'–',nk?
+    [k.up.length?`Am meisten: ${k.up.slice(0,2).map(x=>`${esc(x.name)} +${Math.round(x.g*100)} %`).join(', ')}.`:'',
+     k.dn.length?`Schwächer: ${k.dn.slice(0,2).map(x=>esc(x.name)).join(', ')}.`:'',
+     k.eq.length?`${k.eq.length} gleich geblieben.`:''].filter(Boolean).join(' ')
+    :'Kein Vergleich: Übungen mit Gewicht brauchen auch Sätze in den 8 Wochen davor.');
+  const b=d.bw,dw=b.prev?Math.round((b.cur-b.prev)*10)/10:null;
+  const gew=row('Gewicht',b.n?`${fmtN(Math.round(b.cur*10)/10)}<small> kg</small>`:'–',b.n?
+    (dw!==null?`Monatsmittel ${dw>0?'+':dw<0?'−':'±'}${fmtN(Math.abs(dw))} kg gegenüber ${MONTHS[(d.m+11)%12]}. ${b.n} Eintr${b.n===1?'ag':'äge'}.`:`${b.n} Eintr${b.n===1?'ag':'äge'}, kein Vergleich zum Vormonat.`)
+    :'Kein Eintrag in diesem Monat.');
+  const fehlt=!c.n?row('Was fehlte','–','Keine Trainings in diesem Monat.'):d.early?row('Was fehlte','–','Noch zu früh im Monat, Bilanz ab der zweiten Woche.'):row('Was fehlte',d.miss.length?`${d.miss.length}<small> Muskel${d.miss.length===1?'':'n'}</small>`:'–',
+    d.miss.length?d.miss.slice(0,3).map(x=>`${esc(x.g)} ${fmtN(r5(x.v))} statt ${x.lo}`).join(' · ')+' Sätze pro Woche.'
+    :'Alle Muskeln im Richtwert.');
+  return `<h2>Monats-Bilanz</h2>${nav}<div class="bil">${tr}${kraft}${gew}${fehlt}</div>
+    <div class="btnrow"><button class="btn ghost" data-act="review" data-y="${d.y}" data-m="${d.m}">Als Story</button><button class="btn" data-act="closesheet">Schliessen</button></div>`;
+}
+ACT.bilanz=b=>{BIL={y:+b.dataset.y,m:+b.dataset.m};openSheet(bilanzHtml(BIL.y,BIL.m));};
+ACT.bilnav=b=>{if(!BIL)return;const t=new Date(BIL.y,BIL.m+(+b.dataset.d),1);BIL={y:t.getFullYear(),m:t.getMonth()};$('#sheetc').innerHTML=bilanzHtml(BIL.y,BIL.m);$('#sheet').scrollTop=0;};
 let STORY=null;
 function storySlides(d){
   const c=d.c,p=d.p,mon=MONTHS[d.m];
@@ -3019,6 +3080,7 @@ function renderStory(){
     <div class="sbtn">${cur.last?`<button class="btn" data-act="storyshare">Als Bild teilen</button><button class="btn ghost2" data-act="storyx">Fertig</button>`:`<button class="btn ghost2" data-act="storynext">Weiter</button>`}</div>`;
 }
 ACT.review=b=>{
+  if(b.closest&&b.closest('#sheet'))closeSheet();
   const y=+b.dataset.y,m=+b.dataset.m,d=monthData(y,m);
   STORY={d,sl:storySlides(d),i:0};
   try{const s=revSeen(),id=y+'-'+(m+1);if(!s.includes(id)){s.push(id);LS.setItem(REV_KEY,JSON.stringify(s.slice(-24)));}}catch(e){}
