@@ -204,6 +204,7 @@ mit solchen Fristen werden nicht mehr automatisch entschieden.
 
 ## Eingang
 
+- **11.12. 11:16 (Janis, über die Jarvis-Zentrale): «Vorschau auto» bestätigt.** Sichtbare Änderungen gehen nach 24 h Vorschau automatisch live (umkehrbar). Keine Rückfrage mehr dazu nötig; Eintrag nach dem nächsten Lauf aus «Eingang» entfernen.
 - **9.12. Janis:** Steigerung muss stimmen (nicht nur wegen eines guten Satzes) → geprüft, PR #61 live, Regel unter Roadmap 0, `coach.json` korrigiert (Latzug-Tipp vom 5.12. war zu früh). Ideen aus dem App-Vergleich: **Go**.
 - **9.12. Janis (Lauf-Chat):** (1) App geöffnet → Plan v8 sollte beim nächsten Sync da sein, prüfen. (2) **Heute kein Training, Do 10.12. Beine**
   (Unterkörper) → erledigt 9.12.: `coach.json` «heute» und Wochenplan KW 50 neu (Mo OK ✓ · Do UK · Sa GK).
