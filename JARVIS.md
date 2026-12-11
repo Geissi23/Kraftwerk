@@ -204,7 +204,6 @@ mit solchen Fristen werden nicht mehr automatisch entschieden.
 
 ## Eingang
 
-- **11.12. 11:16 (Janis, über die Jarvis-Zentrale): «Vorschau auto» bestätigt.** Sichtbare Änderungen gehen nach 24 h Vorschau automatisch live (umkehrbar). Keine Rückfrage mehr dazu nötig; Eintrag nach dem nächsten Lauf aus «Eingang» entfernen.
 - **9.12. Janis:** Steigerung muss stimmen (nicht nur wegen eines guten Satzes) → geprüft, PR #61 live, Regel unter Roadmap 0, `coach.json` korrigiert (Latzug-Tipp vom 5.12. war zu früh). Ideen aus dem App-Vergleich: **Go**.
 - **9.12. Janis (Lauf-Chat):** (1) App geöffnet → Plan v8 sollte beim nächsten Sync da sein, prüfen. (2) **Heute kein Training, Do 10.12. Beine**
   (Unterkörper) → erledigt 9.12.: `coach.json` «heute» und Wochenplan KW 50 neu (Mo OK ✓ · Do UK · Sa GK).
@@ -250,6 +249,12 @@ mit solchen Fristen werden nicht mehr automatisch entschieden.
 
 Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
+### Fr 11.12.2026 – Arbeits-Lauf 13:34 (kurz)
+
+- Nichts fällig (Merge #65 und Vorschau #66 um 18:34). Kein neuer App-Sync seit gestern Abend, keine neuen Notizen oder Kommentare, CI von #65/#66 grün.
+- Eingang «Vorschau auto» (Janis 11.12.) erledigt: gilt bereits unter «Arbeitsweise › Vorschau» (24 h, dann live) → aus «Eingang» entfernt.
+- **Feature-Check:** Coach «Gerät besetzt» mit Tausch wird im Training genutzt → behalten.
+
 ### Fr 11.12.2026 – Arbeits-Lauf 08:34
 
 - **Neu:** [PR #66](https://github.com/Geissi23/Kraftwerk/pull/66) Coach wählt das Training von heute (Offene Frage 10.12., Standard bauen): `heute.act`
@@ -291,6 +296,7 @@ Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
 ## Log (ältere Einträge im Archiv)
 
+- 2026-12-11 (Arbeits-Lauf 13:34, kurz): nichts fällig, nur geprüft. Kein Push.
 - 2026-12-11 (Arbeits-Lauf 08:34): #66 Coach wählt Training gebaut (Vorschau ab 18:34), `coach.json`, Cockpit. Kein Push – kommt gebündelt mit #65 um 18:34.
 - 2026-12-11 (selbstkritisch): `heute.act` gab es seit #45, ich habe es in `coach.json` nie gesetzt – darum widersprach die App am 10.12. dem Coach. Erst vorhandene Felder nutzen, dann neue Ideen.
 - 2026-12-10 (Arbeits-Lauf 18:34): #62 live, #65 in der Vorschau. Push.
