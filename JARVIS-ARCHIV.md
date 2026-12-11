@@ -111,6 +111,33 @@ Ausgelagert am 27.11.2026 (Einrichtung neue Arbeitsweise). Nur zum Nachschlagen;
   PR #22 (Tafel) + PR #23 (alle Screens). Details im Tagesprotokoll 26.11. Feinschliff nur noch nach Janis' Rückmeldung vom iPhone.
 - App-Notizen (`jarvisNotes` im privaten Repo): 2 Notizen vom 25.11. (im Training) → beide erledigt in PR #22. Zuletzt gelesen: 27.11.2026 08:35 (keine neuen).
 
+## Tagesprotokolle 9.12.2026
+
+### Mi 9.12.2026 – Arbeits-Lauf 18:34
+
+- **Live:** [PR #60](https://github.com/Geissi23/Kraftwerk/pull/60) Tagesform (Frist ohne Einwand abgelaufen, CI grün, Pages veröffentlicht).
+- **Live:** [PR #63](https://github.com/Geissi23/Kraftwerk/pull/63) Text beim Trainingsvorschlag rundet die Häufigkeit statt abzurunden (Backlog).
+- **Vorschau:** [PR #62](https://github.com/Geissi23/Kraftwerk/pull/62) Monats-Bilanz, main nachgezogen, CI grün. Testen: Vorschau › Fortschritt › Training › unten.
+- **Feature-Check:** Sofort-Hilfe «Coach» im Training wird genutzt (auch «Gerät besetzt» und Tausch) → behalten wie entschieden.
+- Kein neuer App-Sync seit dem 7.12. abends, keine neuen Notizen, Garmin-Sync von heute steht noch aus. `coach.json` für Do (Beine) folgt im Lauf 08:34.
+
+### Mi 9.12.2026 – Arbeits-Lauf 13:34
+
+- **Live:** [PR #59](https://github.com/Geissi23/Kraftwerk/pull/59) Aufwärmsätze im Training anpassen (Frist ohne Einwand abgelaufen, CI grün, Pages veröffentlicht).
+  Testen: im Training den Aufwärm-Kasten antippen, Gewicht/Wdh ändern – gilt auch nächstes Mal.
+- [PR #60](https://github.com/Geissi23/Kraftwerk/pull/60) auf main nachgezogen (Tests grün), Merge um 18:34.
+- **Neu:** [PR #62](https://github.com/Geissi23/Kraftwerk/pull/62) Monats-Bilanz (Fortschritt › Training › unten). Review-Agent: nichts Blockierendes, 6 Befunde behoben
+  (leerer Monat, Monatsanfang, Monat vor dem ersten Training, Zeitumstellung, Scroll, Gewicht als Zahl). Vorschau ab 18:34.
+- **Feature-Check:** Story-Rückblick seit Beginn des Nutzungszählers (2.12.) nie geöffnet → bleibt hinter «Als Story» in der Bilanz; Mitte Januar erneut prüfen.
+- Kein neuer App-Sync seit dem 7.12. abends, keine neuen Notizen. `coach.json` gilt für heute.
+
+### Mi 9.12.2026 – Arbeits-Lauf 08:34
+
+- **Live:** [PR #56](https://github.com/Geissi23/Kraftwerk/pull/56) Coach-Plan-Vorschlag mit «Übernehmen» (Frist ohne Einwand abgelaufen). Vorher main (#61) eingearbeitet,
+  CI grün (Chromium und WebKit), Pages hat veröffentlicht. Testen: Übersicht, unter der Coach-Karte steht der Latzug-Vorschlag.
+- #59 und #60 auf den neuen Stand von main gebracht (nur noch ihr eigener Code im Diff), Vorschau zeigt #60. Merge #59 um 13:34, #60 um 18:34.
+- `coach.json`: Wochenplan KW 50 neu (Do Beine). Cockpit aktualisiert. Kein neuer App-Sync seit dem 7.12. abends → Plan v8 und `coachApplied` noch offen.
+
 ## Tagesprotokolle 7.–8.12.2026
 
 ### Di 8.12.2026 – Arbeits-Lauf 18:34 (kurz)

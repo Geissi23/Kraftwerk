@@ -119,6 +119,29 @@ Bei jedem Lauf aktualisieren: `node jarvis/cockpit.js <kraftwerk-daten.json> ind
 - **👍/👎 nach dem Training** (PR #33): Feld `fb: [{t,id,v,w}]` in `kraftwerk-daten.json`.
 - **Review-Agent:** grössere PRs vor dem Merge von einem frischen Agenten prüfen lassen (nur lesen), Befunde beheben.
 
+## Berichtsformat (Janis, 11.12.2026 – verbindlich für jede Push-Nachricht, jeden Bericht und jede Antwort an Janis)
+
+Immer diese Blöcke in dieser Reihenfolge, ein leerer Block bleibt mit «Keine» stehen. Pro Punkt eine Zeile (max. ~8 Wörter),
+Details gehören in den PR. Keine Erklärtexte, keine Begeisterung. Push max. 15 Zeilen, Wochenbericht max. 30.
+
+```
+<APP> · <Wochentag Datum> · <Zeit>
+✅ ERLEDIGT   was, (PR #X)
+💡 IDEEN      je eine Zeile, sonst «Keine»
+👉 DU         1. Titel (Dauer)
+                 Was: worum es geht, ein kurzer Satz
+                 Tun: was Janis tun muss
+                 Wie: 1–3 kurze Schritte
+                 Antwort: «41 ok» / «41 weg»
+⏳ OFFEN      was noch läuft, wann es weitergeht
+```
+Wochenbericht zusätzlich oben «📊 WOCHE» (genau 3 Zahlen) und unten «🔍 SELBSTKRITIK» (max. 2 Zeilen).
+
+**Keine Antwort = nicht gelesen (nicht Zustimmung).** Was ein Go braucht, wird ohne Antwort nicht gemacht; der Punkt bleibt unter
+«👉 DU» und kommt im nächsten Wochenbericht wieder. Selbst entschieden werden nur kleine, jederzeit umkehrbare Dinge (dann unter
+«✅ ERLEDIGT» mit «PR #X rückgängig»). Die alte Regel «Ohne Antwort mache ich am … X» ist aufgehoben; bestehende offene Fragen
+mit solchen Fristen werden nicht mehr automatisch entschieden.
+
 ## Produkt-Profil (was Janis will – jeder Lauf hält sich daran)
 
 - Ziel: gut funktionierende, moderne, ansprechende App; einfach zu bedienen: wenig Text, klare Icons, wenig Scrollen.
@@ -151,6 +174,8 @@ Bei jedem Lauf aktualisieren: `node jarvis/cockpit.js <kraftwerk-daten.json> ind
   0c. **Trainingstage in den iPhone-Kalender** (aus «Als Nächstes» 1, Go 9.12.): statische Dateien `kalender/*.ics` (PR #64, live,
      `jarvis/kalender.js`) + Einstellungen › «Trainingstage im Kalender» **PR #65** (Review-Agent, Befunde behoben). **In der Vorschau seit Do 10.12. 18:45**
      (main nachgezogen, CI siehe PR), **Merge Fr 11.12. 18:34 ohne Einwand.** Offen: Verhalten in der Home-Bildschirm-App nur am iPhone prüfbar.
+  0d. **Coach wählt das Training von heute** (Idee 10.12., Standard): **PR #66** gebaut 11.12., Vorschau nach Merge #65, live Sa 12.12. 18:34.
+     Ab jetzt in `coach.json` `heute.act` setzen, wenn ein Training dran ist (nie an Ruhetagen).
   0b. **Körper-Funktionen** (Go 29.11., siehe Eingang): «Was ist dran», Gewicht wöchentlich, Körpermasse monatlich, Wasser entfernen.
      Gewicht wöchentlich + Körpermasse monatlich: PR #43 **live seit Di 1.12. 13:35**.
      Wasser entfernen: PR #46 (Daten bleiben) **live seit Fr 4.12. 08:35**.
@@ -207,8 +232,7 @@ Bei jedem Lauf aktualisieren: `node jarvis/cockpit.js <kraftwerk-daten.json> ind
 ## Offene Fragen (Standard gilt ohne Antwort)
 
 - **PR #65 Kalender** (Vorschau seit 10.12. 18:45): Standard **live**, Frist Fr 11.12. 18:34.
-- **Idee 10.12.: Coach bestimmt das Training von heute** – `coach.json` `heute` bekommt optional die Routine-ID, die App schlägt dann
-  dieses Training vor (statt «Anderes Training starten»). Grund: heute Beine laut Janis/Coach, die App schlägt anderes vor. Standard: bauen ab Fr 11.12. (Vorschau).
+- **Coach bestimmt das Training von heute** (Idee 10.12.): gebaut als **PR #66**, Vorschau ab Fr 11.12. 18:34, Standard **live** Sa 12.12. 18:34.
 - **Pausenton ausserhalb der App:** entschieden 9.12. (Janis: nein) → bleibt aus.
 - **29.11. Janis: «Wie ist es mit den Trainingstipps – werden die Trainings angepasst, wo bringt es am meisten?»** → im Chat beantwortet.
   Vorschläge (Standard + Frist Mo 30.11. 18:34): (a) Coach passt den Plan selbst an statt nur Tipps zu geben, auf 3 Ebenen: pro
@@ -224,6 +248,20 @@ Bei jedem Lauf aktualisieren: `node jarvis/cockpit.js <kraftwerk-daten.json> ind
 ## Tagesprotokoll
 
 Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
+
+### Fr 11.12.2026 – Arbeits-Lauf 13:34 (kurz)
+
+- Nichts fällig (Merge #65 und Vorschau #66 um 18:34). Kein neuer App-Sync seit gestern Abend, keine neuen Notizen oder Kommentare, CI von #65/#66 grün.
+- Eingang «Vorschau auto» (Janis 11.12.) erledigt: gilt bereits unter «Arbeitsweise › Vorschau» (24 h, dann live) → aus «Eingang» entfernt.
+- **Feature-Check:** Coach «Gerät besetzt» mit Tausch wird im Training genutzt → behalten.
+
+### Fr 11.12.2026 – Arbeits-Lauf 08:34
+
+- **Neu:** [PR #66](https://github.com/Geissi23/Kraftwerk/pull/66) Coach wählt das Training von heute (Offene Frage 10.12., Standard bauen): `heute.act`
+  `start:<id>` macht das Training zu «Heute dran» und «Als Nächstes», nur am selben Tag und vor dem Training. Tests lokal grün. Vorschau ab 18:34 (nach Merge #65).
+- `coach.json`: heute Pause, Samstag Ganzkörper mit Zielen. Cockpit aktualisiert (neues Training vom 10.12.).
+- **Feature-Check:** Abschluss-Dialog «Training beenden?» – Do-Beintraining nach 10 Min. mit 1 Satz bewusst beendet (zwei Tipps nötig) → kein Datenverlust, Dialog bleibt.
+- App-Sync 10.12. abends angekommen: Plan v8 ist da ✓, `coachApplied` leer (Vorschlag v1 weiter offen). Garmin: Schlaf/HRV für 9./10.12. fehlen (Uhr vermutlich nicht synchronisiert), beobachten.
 
 ### Do 10.12.2026 – Arbeits-Lauf 18:34
 
@@ -250,31 +288,6 @@ Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 - **Feature-Check:** Trainingsvorschlag der App vs. Coach-Wochenplan – heute widersprechen sie sich (Janis will Beine, die App schlägt anderes vor) → Idee unter «Offene Fragen».
 - Kein neuer App-Sync seit dem 7.12. abends (Plan v8, `coachApplied` weiter offen), keine Notizen, Garmin-Sync gestern ok (Schlaf der letzten Nacht fehlt noch).
 
-### Mi 9.12.2026 – Arbeits-Lauf 18:34
-
-- **Live:** [PR #60](https://github.com/Geissi23/Kraftwerk/pull/60) Tagesform (Frist ohne Einwand abgelaufen, CI grün, Pages veröffentlicht).
-- **Live:** [PR #63](https://github.com/Geissi23/Kraftwerk/pull/63) Text beim Trainingsvorschlag rundet die Häufigkeit statt abzurunden (Backlog).
-- **Vorschau:** [PR #62](https://github.com/Geissi23/Kraftwerk/pull/62) Monats-Bilanz, main nachgezogen, CI grün. Testen: Vorschau › Fortschritt › Training › unten.
-- **Feature-Check:** Sofort-Hilfe «Coach» im Training wird genutzt (auch «Gerät besetzt» und Tausch) → behalten wie entschieden.
-- Kein neuer App-Sync seit dem 7.12. abends, keine neuen Notizen, Garmin-Sync von heute steht noch aus. `coach.json` für Do (Beine) folgt im Lauf 08:34.
-
-### Mi 9.12.2026 – Arbeits-Lauf 13:34
-
-- **Live:** [PR #59](https://github.com/Geissi23/Kraftwerk/pull/59) Aufwärmsätze im Training anpassen (Frist ohne Einwand abgelaufen, CI grün, Pages veröffentlicht).
-  Testen: im Training den Aufwärm-Kasten antippen, Gewicht/Wdh ändern – gilt auch nächstes Mal.
-- [PR #60](https://github.com/Geissi23/Kraftwerk/pull/60) auf main nachgezogen (Tests grün), Merge um 18:34.
-- **Neu:** [PR #62](https://github.com/Geissi23/Kraftwerk/pull/62) Monats-Bilanz (Fortschritt › Training › unten). Review-Agent: nichts Blockierendes, 6 Befunde behoben
-  (leerer Monat, Monatsanfang, Monat vor dem ersten Training, Zeitumstellung, Scroll, Gewicht als Zahl). Vorschau ab 18:34.
-- **Feature-Check:** Story-Rückblick seit Beginn des Nutzungszählers (2.12.) nie geöffnet → bleibt hinter «Als Story» in der Bilanz; Mitte Januar erneut prüfen.
-- Kein neuer App-Sync seit dem 7.12. abends, keine neuen Notizen. `coach.json` gilt für heute.
-
-### Mi 9.12.2026 – Arbeits-Lauf 08:34
-
-- **Live:** [PR #56](https://github.com/Geissi23/Kraftwerk/pull/56) Coach-Plan-Vorschlag mit «Übernehmen» (Frist ohne Einwand abgelaufen). Vorher main (#61) eingearbeitet,
-  CI grün (Chromium und WebKit), Pages hat veröffentlicht. Testen: Übersicht, unter der Coach-Karte steht der Latzug-Vorschlag.
-- #59 und #60 auf den neuen Stand von main gebracht (nur noch ihr eigener Code im Diff), Vorschau zeigt #60. Merge #59 um 13:34, #60 um 18:34.
-- `coach.json`: Wochenplan KW 50 neu (Do Beine). Cockpit aktualisiert. Kein neuer App-Sync seit dem 7.12. abends → Plan v8 und `coachApplied` noch offen.
-
 ## Backlog
 
 - [ ] Story-Rückblick zählt «Wochen mit Ziel» auch angeschnittene Wochen, die Bilanz nur volle – vereinheitlichen. `reviewCard()` ist toter Code.
@@ -283,6 +296,9 @@ Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
 ## Log (ältere Einträge im Archiv)
 
+- 2026-12-11 (Arbeits-Lauf 13:34, kurz): nichts fällig, nur geprüft. Kein Push.
+- 2026-12-11 (Arbeits-Lauf 08:34): #66 Coach wählt Training gebaut (Vorschau ab 18:34), `coach.json`, Cockpit. Kein Push – kommt gebündelt mit #65 um 18:34.
+- 2026-12-11 (selbstkritisch): `heute.act` gab es seit #45, ich habe es in `coach.json` nie gesetzt – darum widersprach die App am 10.12. dem Coach. Erst vorhandene Felder nutzen, dann neue Ideen.
 - 2026-12-10 (Arbeits-Lauf 18:34): #62 live, #65 in der Vorschau. Push.
 - 2026-12-10 (selbstkritisch, 18:34): #62 lag einen Tag ohne #64 – ich hätte main schon im Lauf 08:34 nachziehen können, dann wäre heute nur noch der Merge übrig gewesen.
 - 2026-12-10 (Arbeits-Lauf 13:34, kurz): nichts fällig, nur geprüft. Kein Push.

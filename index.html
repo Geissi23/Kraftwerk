@@ -3869,6 +3869,7 @@ ACT.settings=()=>{
   openSheet(`<h2>Einstellungen</h2>
     <div class="row2" style="margin-bottom:16px"><div><div class="t" style="font-weight:600">Wochenziel</div><div class="small muted">Trainings pro Woche</div></div>
       <div class="stepper"><button data-act="goalm" aria-label="Weniger">−</button><b id="goalv">${S.goal}</b><button data-act="goalp" aria-label="Mehr">+</button></div></div>
+    <button class="item" data-act="iksheet" style="margin-bottom:16px;background:var(--s2);padding:12px 14px"><div style="display:flex;gap:12px;align-items:center"><span class="ti2" style="width:38px;height:38px;background:var(--s3)">${ic('calendar')}</span><div><div class="t" style="font-weight:600">Trainingstage im Kalender</div><div class="small muted">Feste Tage mit Erinnerung</div></div></div><span class="chev" aria-hidden="true">›</span></button>
     <div class="row2" style="margin-bottom:8px"><div><div class="t" style="font-weight:600">Ton am Pausenende</div><div class="small muted">Signal, wenn die Pause vorbei ist</div></div>
       <button class="tog ${S.sound?'on':''}" data-act="sound" role="switch" aria-checked="${S.sound}" aria-label="Ton"><i></i></button></div>
     <div class="small muted" style="margin-bottom:16px">Der Ton mischt sich in deine Musik ein und unterbricht sie nicht. Dafür funktioniert er nur, solange der Bildschirm an ist und dein iPhone nicht stummgeschaltet ist (Lautlos-Schalter).</div>
@@ -3885,6 +3886,35 @@ ACT.settings=()=>{
       <div class="small muted">iPhone (Safari): Teilen-Symbol, dann «Zum Home-Bildschirm». Android (Chrome): Menü ⋮, dann «Zum Startbildschirm hinzufügen».</div></div>
     <div class="btnrow"><button class="btn" data-act="closesheet">Fertig</button></div>`);
 };
+/* Trainingstage in den iPhone-Kalender: verlinkt statische .ics-Dateien (kalender/<tag>-<HH>.ics, jarvis/kalender.js) –
+   je Tag ein wöchentlicher Termin mit Erinnerung. Auswahl nur lokal (eigener Schlüssel, nicht im Backup/Sync). */
+const IK_KEY='kraftwerk.cal',IK_D=[['mo','Mo'],['di','Di'],['mi','Mi'],['do','Do'],['fr','Fr'],['sa','Sa'],['so','So']];
+const IK_DEF={1:['mo'],2:['mo','do'],3:['mo','mi','fr'],4:['mo','di','do','sa'],5:['mo','di','mi','fr','sa'],6:['mo','di','mi','do','fr','sa'],7:['mo','di','mi','do','fr','sa','so']};
+function ikGet(){let o={};try{o=JSON.parse(LS.getItem(IK_KEY)||'{}')||{};}catch(e){o={};}
+  const ok=IK_D.map(d=>d[0]);let days=Array.isArray(o.d)?o.d.filter(x=>ok.includes(x)):null;
+  if(!days||!days.length)days=(IK_DEF[Math.min(7,Math.max(1,S.goal|0))]||IK_DEF[3]).slice();
+  const h=Number.isInteger(o.h)&&o.h>=6&&o.h<=22?o.h:18;const done=Array.isArray(o.ok)?o.ok.filter(x=>typeof x==='string'):[];
+  return {d:days,h,ok:done};}
+function ikSet(c){try{LS.setItem(IK_KEY,JSON.stringify(c));}catch(e){}}
+const ikUrl=(t,h)=>new URL((PREVIEW?'../':'')+'kalender/'+t+'-'+String(h).padStart(2,'0')+'.ics',location.href).href;
+function ikBody(){const c=ikGet(),hh=String(c.h).padStart(2,'0');
+  const sel=IK_D.filter(d=>c.d.includes(d[0]));
+  return `<div class="seg" role="group" aria-label="Trainingstage" style="grid-template-columns:repeat(7,1fr)">${IK_D.map(([k,t])=>`<button class="${c.d.includes(k)?'on':''}" data-act="ikday" data-d="${k}" aria-pressed="${c.d.includes(k)}">${t}</button>`).join('')}</div>
+    <div class="row2" style="margin-bottom:16px"><label for="ikh" class="t" style="font-weight:600">Startzeit</label>
+      <select id="ikh" aria-label="Startzeit" style="width:auto;min-width:120px">${Array.from({length:17},(_,i)=>i+6).map(h=>`<option value="${h}"${h===c.h?' selected':''}>${String(h).padStart(2,'0')}:00</option>`).join('')}</select></div>
+    ${sel.map(([k,t])=>{const done=c.ok.includes(k+'-'+hh);return `<a class="item" data-ik="${k}" href="${esc(ikUrl(k,c.h))}" target="_blank" rel="noopener" style="margin-bottom:8px;background:var(--s2);padding:12px 14px;text-decoration:none;color:inherit"><div class="t" style="font-weight:600">${t} · ${hh}:00</div><span class="small ${done?'':'muted'}" style="display:flex;align-items:center;gap:6px">${done?ic('check')+'Geöffnet':'Hinzufügen'}<span class="chev" aria-hidden="true">›</span></span></a>`;}).join('')}
+    <p class="small muted" style="margin:8px 0 0">Jeder Tag kommt als wöchentlicher Termin (75 Min.) mit Erinnerung 1 Std. vorher. Tippe jeden Tag einmal an und bestätige «Hinzufügen». Andere Zeit: zuerst den alten Termin löschen (im Kalender öffnen › «Alle zukünftigen Termine»).</p>`;}
+ACT.iksheet=()=>{openSheet(`<h2>Trainingstage im Kalender</h2><p class="small muted" style="margin:-4px 0 14px">Feste Tage helfen am meisten, dranzubleiben.</p><div id="ikb">${ikBody()}</div>
+  <div class="btnrow"><button class="btn ghost" data-act="settings">Zurück</button></div>`);};
+function ikRe(){const b=$('#ikb');if(b)b.innerHTML=ikBody();}
+ACT.ikday=b=>{const c=ikGet(),k=b.dataset.d;if(!IK_D.some(d=>d[0]===k))return;
+  if(c.d.includes(k)){if(c.d.length<=1)return toast('Mindestens ein Tag');c.d=c.d.filter(x=>x!==k);}else c.d=IK_D.map(d=>d[0]).filter(x=>x===k||c.d.includes(x));
+  ikSet(c);ikRe();};
+/* Echter Link (zuverlässiger in der Home-Bildschirm-App, kein Hängenbleiben); hier nur merken, dass der Tag geöffnet wurde */
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[data-ik]');if(!a)return;const c=ikGet(),k=a.dataset.ik;if(!IK_D.some(d=>d[0]===k))return;
+  const id=k+'-'+String(c.h).padStart(2,'0');if(!c.ok.includes(id))c.ok=c.ok.concat(id).slice(-30);ikSet(c);
+  setTimeout(()=>{ikRe();const n=document.querySelector('a[data-ik="'+k+'"]');if(n)n.focus();},400);});
+document.addEventListener('change',e=>{if(e.target&&e.target.id==='ikh'){const c=ikGet(),h=+e.target.value;if(h>=6&&h<=22){c.h=h;ikSet(c);ikRe();const n=$('#ikh');if(n)n.focus();}}});
 ACT.goalm=()=>{S.goal=Math.max(1,S.goal-1);$('#goalv').textContent=S.goal;savePlan();};
 ACT.goalp=()=>{S.goal=Math.min(7,S.goal+1);$('#goalv').textContent=S.goal;savePlan();};
 ACT.sound=b=>{S.sound=!S.sound;b.classList.toggle('on',S.sound);b.setAttribute('aria-checked',S.sound);savePlan();if(S.sound){unlockAudio();beep(1);}};
