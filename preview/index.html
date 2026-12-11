@@ -954,7 +954,7 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--fg);backgro
    Unter /preview/ läuft eine Test-Version auf derselben Herkunft wie die echte App. Sie liest die echten Daten,
    schreibt aber nur in einen eigenen Namensraum («kraftwerk.preview:…») und nie in die echten Schlüssel.
    Claude-Sync, Jarvis-Sync (Schreiben) und Fotos sind in der Vorschau getrennt bzw. aus. */
-const PREVIEW=/\/preview\/(index\.html)?$/.test(location.pathname),PREVIEW_BUILD='5a31db9'; // PREVIEW_BUILD setzt der Workflow «Vorschau»
+const PREVIEW=/\/preview\/(index\.html)?$/.test(location.pathname),PREVIEW_BUILD='b196d24'; // PREVIEW_BUILD setzt der Workflow «Vorschau»
 const LS=(()=>{let ls=null;try{ls=window.localStorage;}catch(e){}
   const dead={getItem:()=>null,setItem:()=>{},removeItem:()=>{}};if(!ls)return dead;if(!PREVIEW)return ls;
   const P='kraftwerk.preview:',G='kraftwerk.preview-del:',M='kraftwerk.preview-meta';
@@ -1729,7 +1729,15 @@ function nextWhy(){const rot=S.routines.filter(r=>r.rot&&r.ex.length);if(rot.len
     :f<.5?'Wiedereinstieg: Ganzkörper trifft jeden Muskel auf einmal.'
     :`Zuletzt im Schnitt etwa ${fmtN(x)}× pro Woche – mit Ganzkörper kommt jeder Muskel jede Woche dran.`;
   return {r:gk,f,txt};}
+/* Coach wählt das Training von heute (coach.json heute.act «start:<id>»): gilt nur am Tag der Botschaft und
+   nur, solange heute noch kein Training gemacht ist – danach wieder die übliche Regel. */
+function coachPick(){
+  try{if(!betaOn('coach'))return null;const h=coachToday(),m=h&&/^start:(.+)$/.exec(h.act||'');if(!m)return null;
+    const r=S.routines.find(x=>x.id===m[1]&&x.ex.length);if(!r)return null;
+    const td=ymd(new Date());if(gymOnly().some(w=>ymd(w.start)===td))return null;return r;}catch(e){return null;}
+}
 function nextRoutine(){
+  const cp=coachPick();if(cp)return cp;
   const rot=S.routines.filter(r=>r.rot&&r.ex.length);if(!rot.length)return null;
   const why=nextWhy();if(why)return why.r;
   let best=null,bt=Infinity;rot.forEach(r=>{const t=routineLast(r.id).t;if(t<bt){bt=t;best=r;}});
@@ -1789,7 +1797,7 @@ function viewToday(){
       if(bst&&bst.w>0)beat=`<button class="hc-b" data-act="start" data-id="${r.id}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg><span>Heute schlagen: ${esc(first.name.replace(/\s*\(.*\)/,''))} <span class="num">${fmtN(bst.w)} × ${bst.r}</span></span></button>`;}
     hero=`<section class="hcard" aria-label="Nächstes Training"><div class="hc-h"><span class="lb">${today.length?'Heute erledigt · als Nächstes':'Heute dran'}</span>${recLine}</div>
       <div class="hc-m"><span class="hc-n">${esc(r.name)}</span><button class="hc-go" data-act="start" data-id="${r.id}" aria-label="${esc(r.name)} starten">${ic('play')}</button></div>
-      <span class="hc-s">${r.ex.length} Übungen · ${estMin(r)} Min · ${esc(agoText(routineLast(r.id).t).replace('Zuletzt ','zuletzt ').replace('Noch nie','noch nie'))}</span>${(()=>{const w=nextWhy();return w&&w.r.id===r.id?`<span class="hc-why">${ic('coach')}<span>${esc(w.txt)}</span></span>`:'';})()}${beat}</section>`;
+      <span class="hc-s">${r.ex.length} Übungen · ${estMin(r)} Min · ${esc(agoText(routineLast(r.id).t).replace('Zuletzt ','zuletzt ').replace('Noch nie','noch nie'))}</span>${(()=>{const cp=coachPick();if(cp&&cp.id===r.id)return `<span class="hc-why">${ic('coach')}<span>Vom Coach für heute gewählt.</span></span>`;const w=nextWhy();return w&&w.r.id===r.id?`<span class="hc-why">${ic('coach')}<span>${esc(w.txt)}</span></span>`:'';})()}${beat}</section>`;
   }else{
     hero=`<section class="hcard"><div class="hc-h"><span class="lb">Los geht's</span></div><span class="hc-n">Bereit?</span><p class="hc-s">Schalte unter «Plan» bei deinen Kern-Trainings «Im Vorschlag» ein.</p></section>`;
   }
@@ -1838,7 +1846,7 @@ function viewPlan(){
   if(nx){const names=nx.ex.map(e=>e.name.replace(/\s*\(.*\)/,''));
     top=`<section class="pnext"><div class="hc-h"><span class="pill-y">Als Nächstes</span><span class="lb">zuletzt ${esc(ago(nx))}</span></div>
       <button class="pn-t" data-act="rsheet" data-id="${nx.id}" aria-label="${esc(nx.name)}: Optionen"><h2>${esc(nx.name)}</h2><span class="hc-s">${meta(nx)} · ${esc(names.slice(0,2).join(', '))}${names.length>2?' …':''}</span></button>
-      ${(()=>{const w=nextWhy();return w&&w.r.id===nx.id?`<span class="hc-why">${ic('coach')}<span>${esc(w.txt)} Ab 3× pro Woche wechseln deine Trainings ab.</span></span>`:'';})()}
+      ${(()=>{const cp=coachPick();if(cp&&cp.id===nx.id)return `<span class="hc-why">${ic('coach')}<span>Vom Coach für heute gewählt.</span></span>`;const w=nextWhy();return w&&w.r.id===nx.id?`<span class="hc-why">${ic('coach')}<span>${esc(w.txt)} Ab 3× pro Woche wechseln deine Trainings ab.</span></span>`:'';})()}
       <button class="btn acc full" data-act="start" data-id="${nx.id}">${ic('play')} Starten</button></section>`;}
   const rows=S.routines.filter(r=>!nx||r.id!==nx.id).map(r=>`<button class="prow" data-act="rsheet" data-id="${r.id}"><span class="pr-t"><b>${esc(r.name)}</b><span>${meta(r)} · ${r.rot?esc(ago(r)):'Extra · nur bei guter Erholung'}</span></span><span class="chev" aria-hidden="true">›</span></button>`).join('');
   return viewTop()+pageHead('','Plan',`<button class="btn sm ghost" data-act="newroutine">${ic('plus')} Neu</button>`)+`
