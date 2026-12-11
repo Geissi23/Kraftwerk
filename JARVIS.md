@@ -119,6 +119,29 @@ Bei jedem Lauf aktualisieren: `node jarvis/cockpit.js <kraftwerk-daten.json> ind
 - **👍/👎 nach dem Training** (PR #33): Feld `fb: [{t,id,v,w}]` in `kraftwerk-daten.json`.
 - **Review-Agent:** grössere PRs vor dem Merge von einem frischen Agenten prüfen lassen (nur lesen), Befunde beheben.
 
+## Berichtsformat (Janis, 11.12.2026 – verbindlich für jede Push-Nachricht, jeden Bericht und jede Antwort an Janis)
+
+Immer diese Blöcke in dieser Reihenfolge, ein leerer Block bleibt mit «Keine» stehen. Pro Punkt eine Zeile (max. ~8 Wörter),
+Details gehören in den PR. Keine Erklärtexte, keine Begeisterung. Push max. 15 Zeilen, Wochenbericht max. 30.
+
+```
+<APP> · <Wochentag Datum> · <Zeit>
+✅ ERLEDIGT   was, (PR #X)
+💡 IDEEN      je eine Zeile, sonst «Keine»
+👉 DU         1. Titel (Dauer)
+                 Was: worum es geht, ein kurzer Satz
+                 Tun: was Janis tun muss
+                 Wie: 1–3 kurze Schritte
+                 Antwort: «41 ok» / «41 weg»
+⏳ OFFEN      was noch läuft, wann es weitergeht
+```
+Wochenbericht zusätzlich oben «📊 WOCHE» (genau 3 Zahlen) und unten «🔍 SELBSTKRITIK» (max. 2 Zeilen).
+
+**Keine Antwort = nicht gelesen (nicht Zustimmung).** Was ein Go braucht, wird ohne Antwort nicht gemacht; der Punkt bleibt unter
+«👉 DU» und kommt im nächsten Wochenbericht wieder. Selbst entschieden werden nur kleine, jederzeit umkehrbare Dinge (dann unter
+«✅ ERLEDIGT» mit «PR #X rückgängig»). Die alte Regel «Ohne Antwort mache ich am … X» ist aufgehoben; bestehende offene Fragen
+mit solchen Fristen werden nicht mehr automatisch entschieden.
+
 ## Produkt-Profil (was Janis will – jeder Lauf hält sich daran)
 
 - Ziel: gut funktionierende, moderne, ansprechende App; einfach zu bedienen: wenig Text, klare Icons, wenig Scrollen.
