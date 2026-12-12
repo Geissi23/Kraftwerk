@@ -248,6 +248,11 @@ mit solchen Fristen werden nicht mehr automatisch entschieden.
 
 Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
+### Sa 12.12.2026 – Arbeits-Lauf 13:34 (kurz)
+
+- Nichts fällig (Merge #66 um 18:34, CI grün inkl. WebKit). Kein neuer App-Sync seit 10.12. abends, keine Notizen, keine Kommentare. Garmin-Lücke unverändert → Push 18:34.
+- **Feature-Check:** Pausen-Anpassung (`restp`) wird im Training genutzt → behalten.
+
 ### Sa 12.12.2026 – Arbeits-Lauf 08:34
 
 - **Live:** [PR #67](https://github.com/Geissi23/Kraftwerk/pull/67) Story-Rückblick zählt Zielwochen wie die Monats-Bilanz (nur volle Wochen), toter Code `reviewCard()` entfernt (Backlog). CI grün, Pages veröffentlicht.
@@ -310,6 +315,7 @@ Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
 ## Log (ältere Einträge im Archiv)
 
+- 2026-12-12 (Arbeits-Lauf 13:34, kurz): nichts fällig, nur geprüft. Kein Push.
 - 2026-12-12 (Arbeits-Lauf 08:34): #67 live (Backlog), #66 nachgezogen, `coach.json`. Kein Push – kommt gebündelt mit #66 um 18:34.
 - 2026-12-12 (selbstkritisch): Die Garmin-Lücke sehe ich seit dem 11.12. und habe nur «beobachten» notiert, statt Janis gleich einen Handgriff zu nennen.
 - 2026-12-11 (Arbeits-Lauf 18:34): #65 live, #66 in der Vorschau. Push.
