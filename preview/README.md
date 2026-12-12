@@ -1,1 +1,1 @@
-Vorschau von Branch jarvis/coach-heute (b196d24), automatisch erstellt. Nicht von Hand bearbeiten.
+Vorschau von Branch jarvis/coach-heute (a244d3a), automatisch erstellt. Nicht von Hand bearbeiten.
