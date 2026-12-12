@@ -299,20 +299,28 @@ async function runDevice(browserType, bname, devName, scheme) {
       BETA.push(...window.__BETA0.filter(b => b.id === 'coach')); TAB = 'today'; render();
       const card = document.querySelector('#main .coachc');
       o.card = !!card && /Beine sind dran:/.test(card.querySelector('p b').textContent) && !document.querySelector('#main .jmeint:not(.coachc)');
-      o.go = !!card && !!card.querySelector(`[data-act="start"][data-id="${other.id}"]`);
+      // Coach wählt das Training von heute: Hauptkarte und Plan zeigen es, kein doppelter Knopf in der Coach-Karte
+      const heroGo = document.querySelector('#main .hcard .hc-go');
+      o.go = !!card && !card.querySelector('[data-act="start"]') && !!heroGo && heroGo.dataset.id === other.id && /Vom Coach/.test(document.querySelector('#main .hcard').textContent) && nextRoutine().id === other.id;
+      { const st = CO.c.stand; CO.c.stand = Date.now() - 864e5 * 1.5; o.old = coachPick() === null; CO.c.stand = st;
+        const W = S.workouts.length; S.workouts.push({ id: 'cp_t', routineId: 'x', name: 'x', start: Date.now() - 60e3, end: Date.now(), kind: 'gym', exs: [] });
+        o.done = coachPick() === null; S.workouts.length = W;
+        const h = CO.c.heute.act; CO.c.heute.act = 'start:gibtsnicht'; o.bad = coachPick() === null; CO.c.heute.act = h; render(); }
       o.parse = CO.c.msgs.length === 2 && CO.c.msgs[0].id === 'b';
       ACT.coachpage(); const sh = document.querySelector('#sheetc');
       o.page = !!sh.querySelector('[data-coachpg]') && sh.querySelectorAll('.cmsg').length === 2 && !sh.querySelector('.cmsg b b') && /Woche <b>49<\/b>/.test(sh.querySelector('.cmsg b').textContent);
       o.store = !('coach' in JSON.parse(localStorage.getItem('kraftwerk.v1')));
       return o; });
     ok(cc.card, label + ': Coach-Karte «heute» ersetzt «Jarvis meint»');
-    ok(cc.go, label + ': Coach-Karte startet das empfohlene Training');
+    ok(cc.go, label + ': Coach wählt das Training von heute (Hauptkarte, ohne doppelten Knopf)');
+    ok(cc.old && cc.done && cc.bad, label + ': Coach-Wahl nur am selben Tag, vor dem Training und für bestehende Trainings');
     ok(cc.parse, label + ': coach.json wird geprüft (Ungültiges fällt weg, neueste zuerst)');
     ok(cc.page, label + ': Coach-Seite zeigt Nachrichten (Text escaped)');
     ok(cc.store, label + ': Coach-Daten nicht im App-Speicher');
     await p.waitForTimeout(400); await noHScroll('Coach-Seite'); await shot('1b-coach-seite');
     await p.evaluate(() => { const n = S.jarvisNotes.length; window.__jn = n; window.__GS2 = ghSchedule; window.ghSchedule = () => {}; ACT.coachask(); document.querySelector('#jnin').value = 'Reicht 1× Beine?'; ACT.jnsave(); window.ghSchedule = window.__GS2; });
     ok(await p.evaluate(() => { const n = S.jarvisNotes[S.jarvisNotes.length - 1]; const r = S.jarvisNotes.length === window.__jn + 1 && n.ctx === 'Frage an den Coach'; S.jarvisNotes.pop(); persist(); return r; }), label + ': Frage an den Coach landet als Notiz');
+    await p.evaluate(() => { closeSheet(); render(); window.scrollTo(0, 0); }); await p.waitForTimeout(150); await shot('1c-coach-wahl');
     await p.evaluate(() => { closeSheet(); render(); document.querySelector('#main .coachc').scrollIntoView({ block: 'center' }); }); await p.waitForTimeout(150); await noHScroll('Coach-Karte'); await shot('1c-coach-karte');
     ok(await p.evaluate(() => { CO.c.stand = Date.now() - 864e5 * 1.5; render(); const r = !document.querySelector('#main .coachc'); return r; }), label + ': alte Tagesbotschaft wird nicht gezeigt');
     ok(await p.evaluate(() => { CO.c.stand = Date.now(); S.beta = { coach: false }; render(); const r = !document.querySelector('#main .coachc') && !document.querySelector('[data-act="coachpage"]'); S.beta = {}; return r; }), label + ': Coach aus → wie bisher');
