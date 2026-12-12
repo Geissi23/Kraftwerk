@@ -248,6 +248,14 @@ mit solchen Fristen werden nicht mehr automatisch entschieden.
 
 Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
+### Sa 12.12.2026 – Arbeits-Lauf 08:34
+
+- **Live:** [PR #67](https://github.com/Geissi23/Kraftwerk/pull/67) Story-Rückblick zählt Zielwochen wie die Monats-Bilanz (nur volle Wochen), toter Code `reviewCard()` entfernt (Backlog). CI grün, Pages veröffentlicht.
+- [PR #66](https://github.com/Geissi23/Kraftwerk/pull/66): main (#67) nachgezogen, Tests lokal grün, Vorschau aktualisiert → Merge heute 18:34.
+- `coach.json`: heute Ganzkörper mit `heute.act` `start:r_k3` (stimmt mit `nextWhy()` überein), Nachricht «Uhr synchronisieren». Cockpit: keine neuen Daten seit 10.12. → nichts hochgeladen.
+- Kein neuer App-Sync seit 10.12. abends, keine Notizen/Kommentare. Garmin: Schlaf/HRV/Body Battery fehlen seit 9.12. (Uhr nicht synchronisiert, Schlaf-Abruf HTTP 504) → im Push 18:34 unter «👉 DU».
+- **Feature-Check:** Plan-Vorschlag «Übernehmen» (v1 seit 7.12.) noch nie getippt (`use`: kein `coachapply`) – wird wohl übersehen, weil die Coach-Seite selten offen ist. Beobachten bis Wochenbericht.
+
 ### Fr 11.12.2026 – Arbeits-Lauf 18:34
 
 - **Live:** [PR #65](https://github.com/Geissi23/Kraftwerk/pull/65) Trainingstage im Kalender (24 h Vorschau ohne Einwand). CI grün, Pages veröffentlicht.
@@ -297,12 +305,13 @@ Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
 ## Backlog
 
-- [ ] Story-Rückblick zählt «Wochen mit Ziel» auch angeschnittene Wochen, die Bilanz nur volle – vereinheitlichen. `reviewCard()` ist toter Code.
 - [ ] Cockpit-Seite: Muskel-Ampel nutzt noch feste Grenzen 10/20 statt `richtwert` (Seite nur auf Wunsch anfassen).
 - [ ] Verwaister Branch `jarvis/ci-test-probe` auf GitHub (Löschen über den Proxy nicht möglich) – Janis kann ihn bei Gelegenheit löschen.
 
 ## Log (ältere Einträge im Archiv)
 
+- 2026-12-12 (Arbeits-Lauf 08:34): #67 live (Backlog), #66 nachgezogen, `coach.json`. Kein Push – kommt gebündelt mit #66 um 18:34.
+- 2026-12-12 (selbstkritisch): Die Garmin-Lücke sehe ich seit dem 11.12. und habe nur «beobachten» notiert, statt Janis gleich einen Handgriff zu nennen.
 - 2026-12-11 (Arbeits-Lauf 18:34): #65 live, #66 in der Vorschau. Push.
 - 2026-12-11 (selbstkritisch, 18:34): #66 hätte ich schon heute Morgen parallel zu #65 in die Vorschau schicken können (Log 9.12. sagt genau das) – wieder einen halben Tag verschenkt.
 - 2026-12-11 (Arbeits-Lauf 13:34, kurz): nichts fällig, nur geprüft. Kein Push.
