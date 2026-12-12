@@ -174,7 +174,7 @@ mit solchen Fristen werden nicht mehr automatisch entschieden.
   0c. **Trainingstage in den iPhone-Kalender** (aus «Als Nächstes» 1, Go 9.12.): statische Dateien `kalender/*.ics` (PR #64, live,
      `jarvis/kalender.js`) + Einstellungen › «Trainingstage im Kalender» **PR #65** (Review-Agent, Befunde behoben). **live seit Fr 11.12. 18:36**.
      Offen: Verhalten in der Home-Bildschirm-App nur am iPhone prüfbar.
-  0d. **Coach wählt das Training von heute** (Idee 10.12., Standard): **PR #66** gebaut 11.12., **in der Vorschau seit Fr 11.12. 18:37**, live Sa 12.12. 18:34 (Vorschau auto, umkehrbar).
+  0d. **Coach wählt das Training von heute** (Idee 10.12., Standard): **PR #66 live seit Sa 12.12. 18:35** (24 h Vorschau ohne Einwand, umkehrbar).
      Ab jetzt in `coach.json` `heute.act` setzen, wenn ein Training dran ist (nie an Ruhetagen).
   0b. **Körper-Funktionen** (Go 29.11., siehe Eingang): «Was ist dran», Gewicht wöchentlich, Körpermasse monatlich, Wasser entfernen.
      Gewicht wöchentlich + Körpermasse monatlich: PR #43 **live seit Di 1.12. 13:35**.
@@ -231,7 +231,7 @@ mit solchen Fristen werden nicht mehr automatisch entschieden.
 
 ## Offene Fragen (Standard gilt ohne Antwort)
 
-- **Coach bestimmt das Training von heute** (Idee 10.12.): **PR #66** in der Vorschau seit Fr 11.12. 18:37, live Sa 12.12. 18:34 (Vorschau auto).
+- **Coach bestimmt das Training von heute** (Idee 10.12.): **PR #66 live seit Sa 12.12. 18:35** → erledigt.
 - **Pausenton ausserhalb der App:** entschieden 9.12. (Janis: nein) → bleibt aus.
 - **29.11. Janis: «Wie ist es mit den Trainingstipps – werden die Trainings angepasst, wo bringt es am meisten?»** → im Chat beantwortet.
   Vorschläge (Standard + Frist Mo 30.11. 18:34): (a) Coach passt den Plan selbst an statt nur Tipps zu geben, auf 3 Ebenen: pro
@@ -247,6 +247,13 @@ mit solchen Fristen werden nicht mehr automatisch entschieden.
 ## Tagesprotokoll
 
 Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
+
+### Sa 12.12.2026 – Arbeits-Lauf 18:34
+
+- **Live:** [PR #66](https://github.com/Geissi23/Kraftwerk/pull/66) Coach wählt das Training von heute (24 h Vorschau ohne Einwand). CI grün (Chromium + WebKit), Pages veröffentlicht, Vorschau auf main zurückgesetzt.
+  Testen: Übersicht zeigt heute «Ganzkörper» als «Heute dran» (aus `coach.json`).
+- Kein neuer App-Sync seit 10.12. abends, keine neuen Notizen/Kommentare. Garmin: Tagesdaten nur bis 8.12., Schlaf-Abruf HTTP 504 → Push «Uhr synchronisieren».
+- **Feature-Check:** Jarvis-Notizen werden genutzt (fast jede geöffnete Notiz wird gespeichert) → behalten.
 
 ### Sa 12.12.2026 – Arbeits-Lauf 13:34 (kurz)
 
@@ -315,6 +322,8 @@ Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
 ## Log (ältere Einträge im Archiv)
 
+- 2026-12-12 (Arbeits-Lauf 18:34): #66 live, Vorschau zurückgesetzt. Push (inkl. Uhr synchronisieren).
+- 2026-12-12 (selbstkritisch, 18:34): Die Garmin-Lücke geht erst heute, nach drei Tagen, als Handgriff an Janis – solche Meldungen gehören in den ersten Lauf, der sie sieht.
 - 2026-12-12 (Arbeits-Lauf 13:34, kurz): nichts fällig, nur geprüft. Kein Push.
 - 2026-12-12 (Arbeits-Lauf 08:34): #67 live (Backlog), #66 nachgezogen, `coach.json`. Kein Push – kommt gebündelt mit #66 um 18:34.
 - 2026-12-12 (selbstkritisch): Die Garmin-Lücke sehe ich seit dem 11.12. und habe nur «beobachten» notiert, statt Janis gleich einen Handgriff zu nennen.
