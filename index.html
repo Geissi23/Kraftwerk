@@ -2985,7 +2985,8 @@ function monthData(y,m){
   const fav={};c.ws.forEach(w=>{fav[w.name]=(fav[w.name]||0)+1;});
   const favName=Object.keys(fav).sort((a,b)=>fav[b]-fav[a])[0]||'';
   const mg=muscleSetsRange(from,to).cnt;const topMg=MG.slice().sort((a,b)=>mg[b]-mg[a])[0];
-  let weeksMet=0;const goal=S.goal;const wc={};c.ws.forEach(w=>{const k=monday(w.start).getTime();wc[k]=(wc[k]||0)+1;});Object.values(wc).forEach(v=>{if(v>=goal)weeksMet++;});
+  /* gleiche Zählung wie die Monats-Bilanz: nur volle Wochen (Mo–So) im Monat */
+  const weeksMet=bilanzData(y,m).wkMet;
   return {y,m,label:MONTHS[m]+' '+y,c,p,prList,star,favName,favN:fav[favName]||0,topMg,topMgN:mg[topMg]||0,weeksMet,partial:to>Date.now()};
 }
 function reviewTeaser(){
@@ -2994,11 +2995,6 @@ function reviewTeaser(){
   if(revSeen().includes(id))return '';
   if(!rangeStats(pm.getTime(),new Date(now.getFullYear(),now.getMonth(),1).getTime()).n)return '';
   return `<button class="revs" data-act="review" data-y="${pm.getFullYear()}" data-m="${pm.getMonth()}"><span class="ri">${ic('sparkle','lg')}</span><span style="flex:1"><b>Dein ${MONTHS[pm.getMonth()]}-Rückblick</b><span>Jetzt ansehen</span></span>›</button>`;
-}
-function reviewCard(){
-  const now=new Date(),pm=new Date(now.getFullYear(),now.getMonth()-1,1);
-  return `<div class="card revcta"><div style="flex:1"><h2>Monats-Rückblick</h2><div class="small" style="opacity:.9">Deine Highlights im Story-Stil.</div></div>
-    <div style="display:grid;gap:6px"><button class="btn" data-act="review" data-y="${pm.getFullYear()}" data-m="${pm.getMonth()}">${MONTHS[pm.getMonth()]}</button><button class="btn" data-act="review" data-y="${now.getFullYear()}" data-m="${now.getMonth()}">${MONTHS[now.getMonth()]}</button></div></div>`;
 }
 /* Monats-Bilanz (Go Janis 9.12.2026): ein Screen – Trainings vs. Ziel, Kraft, Gewicht, was fehlte. Liest nur, speichert nichts.
    Der Story-Rückblick bleibt über «Als Story» erreichbar. */

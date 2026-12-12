@@ -255,6 +255,9 @@ async function runDevice(browserType, bname, devName, scheme) {
   await p.click('#sheetc [data-act="review"]'); await p.waitForTimeout(300);
   ok(await p.evaluate(() => document.querySelector('#story').classList.contains('open') && !document.querySelector('#sheetbg').classList.contains('open')), label + ': Monats-Bilanz → Als Story');
   await p.evaluate(() => ACT.storyx && ACT.storyx()); await p.waitForTimeout(200);
+  // Story und Bilanz zählen «Wochen mit Ziel» gleich (nur volle Wochen), für die letzten 3 Monate
+  ok(await p.evaluate(() => { const n = new Date(); return [0, 1, 2].every(i => { const d = new Date(n.getFullYear(), n.getMonth() - i, 1);
+    return monthData(d.getFullYear(), d.getMonth()).weeksMet === bilanzData(d.getFullYear(), d.getMonth()).wkMet; }); }), label + ': Story und Bilanz zählen Zielwochen gleich');
   await p.click('[data-tab="plan"]'); await p.waitForTimeout(200);
   await p.evaluate(() => ACT.settings()); await p.waitForTimeout(200);
   ok(await p.isVisible('#sheet, .sheet.open, [role="dialog"]').catch(() => true), label + ': Einstellungen öffnen');
