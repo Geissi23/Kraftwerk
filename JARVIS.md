@@ -172,9 +172,9 @@ mit solchen Fristen werden nicht mehr automatisch entschieden.
   0a. **Monats-Bilanz** (Go 9.12.): ein Screen mit Trainings vs. Ziel, Kraft, Gewicht und was fehlte. **PR #62 live seit Do 10.12. 18:40**
      (Frist ohne Einwand). Story-Rückblick bleibt über «Als Story».
   0c. **Trainingstage in den iPhone-Kalender** (aus «Als Nächstes» 1, Go 9.12.): statische Dateien `kalender/*.ics` (PR #64, live,
-     `jarvis/kalender.js`) + Einstellungen › «Trainingstage im Kalender» **PR #65** (Review-Agent, Befunde behoben). **In der Vorschau seit Do 10.12. 18:45**
-     (main nachgezogen, CI siehe PR), **Merge Fr 11.12. 18:34 ohne Einwand.** Offen: Verhalten in der Home-Bildschirm-App nur am iPhone prüfbar.
-  0d. **Coach wählt das Training von heute** (Idee 10.12., Standard): **PR #66** gebaut 11.12., Vorschau nach Merge #65, live Sa 12.12. 18:34.
+     `jarvis/kalender.js`) + Einstellungen › «Trainingstage im Kalender» **PR #65** (Review-Agent, Befunde behoben). **live seit Fr 11.12. 18:36**.
+     Offen: Verhalten in der Home-Bildschirm-App nur am iPhone prüfbar.
+  0d. **Coach wählt das Training von heute** (Idee 10.12., Standard): **PR #66** gebaut 11.12., **in der Vorschau seit Fr 11.12. 18:37**, live Sa 12.12. 18:34 (Vorschau auto, umkehrbar).
      Ab jetzt in `coach.json` `heute.act` setzen, wenn ein Training dran ist (nie an Ruhetagen).
   0b. **Körper-Funktionen** (Go 29.11., siehe Eingang): «Was ist dran», Gewicht wöchentlich, Körpermasse monatlich, Wasser entfernen.
      Gewicht wöchentlich + Körpermasse monatlich: PR #43 **live seit Di 1.12. 13:35**.
@@ -231,8 +231,7 @@ mit solchen Fristen werden nicht mehr automatisch entschieden.
 
 ## Offene Fragen (Standard gilt ohne Antwort)
 
-- **PR #65 Kalender** (Vorschau seit 10.12. 18:45): Standard **live**, Frist Fr 11.12. 18:34.
-- **Coach bestimmt das Training von heute** (Idee 10.12.): gebaut als **PR #66**, Vorschau ab Fr 11.12. 18:34, Standard **live** Sa 12.12. 18:34.
+- **Coach bestimmt das Training von heute** (Idee 10.12.): **PR #66** in der Vorschau seit Fr 11.12. 18:37, live Sa 12.12. 18:34 (Vorschau auto).
 - **Pausenton ausserhalb der App:** entschieden 9.12. (Janis: nein) → bleibt aus.
 - **29.11. Janis: «Wie ist es mit den Trainingstipps – werden die Trainings angepasst, wo bringt es am meisten?»** → im Chat beantwortet.
   Vorschläge (Standard + Frist Mo 30.11. 18:34): (a) Coach passt den Plan selbst an statt nur Tipps zu geben, auf 3 Ebenen: pro
@@ -248,6 +247,14 @@ mit solchen Fristen werden nicht mehr automatisch entschieden.
 ## Tagesprotokoll
 
 Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
+
+### Fr 11.12.2026 – Arbeits-Lauf 18:34
+
+- **Live:** [PR #65](https://github.com/Geissi23/Kraftwerk/pull/65) Trainingstage im Kalender (24 h Vorschau ohne Einwand). CI grün, Pages veröffentlicht.
+  Testen: Einstellungen › «Trainingstage im Kalender» in der Home-Bildschirm-App.
+- **Vorschau:** [PR #66](https://github.com/Geissi23/Kraftwerk/pull/66) Coach wählt das Training von heute, main nachgezogen, Tests lokal grün. Live Sa 12.12. 18:34.
+- Kein neuer App-Sync seit 10.12. abends, keine neuen Notizen/Kommentare. `coach.json` gilt (heute Pause, Sa Ganzkörper).
+- **Feature-Check:** Fortschritt-Tab wird kaum geöffnet (Nutzungszähler) → Monats-Bilanz dort wird leicht übersehen. Idee: am Monatsanfang auf der Übersicht anbieten.
 
 ### Fr 11.12.2026 – Arbeits-Lauf 13:34 (kurz)
 
@@ -296,6 +303,8 @@ Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
 ## Log (ältere Einträge im Archiv)
 
+- 2026-12-11 (Arbeits-Lauf 18:34): #65 live, #66 in der Vorschau. Push.
+- 2026-12-11 (selbstkritisch, 18:34): #66 hätte ich schon heute Morgen parallel zu #65 in die Vorschau schicken können (Log 9.12. sagt genau das) – wieder einen halben Tag verschenkt.
 - 2026-12-11 (Arbeits-Lauf 13:34, kurz): nichts fällig, nur geprüft. Kein Push.
 - 2026-12-11 (Arbeits-Lauf 08:34): #66 Coach wählt Training gebaut (Vorschau ab 18:34), `coach.json`, Cockpit. Kein Push – kommt gebündelt mit #65 um 18:34.
 - 2026-12-11 (selbstkritisch): `heute.act` gab es seit #45, ich habe es in `coach.json` nie gesetzt – darum widersprach die App am 10.12. dem Coach. Erst vorhandene Felder nutzen, dann neue Ideen.
