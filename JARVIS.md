@@ -248,6 +248,11 @@ mit solchen Fristen werden nicht mehr automatisch entschieden.
 
 Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
+### So 13.12.2026 – Arbeits-Lauf 13:34 (kurz)
+
+- Nichts fällig (Merge #68 Mo 08:34, CI grün inkl. WebKit). Kein neuer App-Sync seit 10.12. abends, keine Notizen, keine Kommentare, kein neuer Garmin-Sync. `coach.json` gilt (Ruhetag).
+- **Feature-Check:** Scheibenrechner wird im Training genutzt (Rechner, Scheiben- und Stangenwahl) → behalten.
+
 ### So 13.12.2026 – Arbeits-Lauf 08:34
 
 - **Neu:** [PR #68](https://github.com/Geissi23/Kraftwerk/pull/68) «Coach» und «Aufwärmen bereit» behalten (Termin Mo 14.12.): Schalter weg, Code bleibt, Tests lokal grün. Merge Mo 14.12. 08:34.
@@ -303,6 +308,7 @@ Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
 ## Log (ältere Einträge im Archiv)
 
+- 2026-12-13 (Arbeits-Lauf 13:34, kurz): nichts fällig, nur geprüft. Kein Push.
 - 2026-12-13 (Arbeits-Lauf 08:34): #68 vorbereitet (Merge Mo), `coach.json` Ruhetag. Kein Push.
 - 2026-12-13 (selbstkritisch): «Behalten» hätte ich schon am 7.12. vorbereiten können – der Termin stand fest, die Arbeit war klein.
 - 2026-12-12 (Arbeits-Lauf 18:34): #66 live, Vorschau zurückgesetzt. Push (inkl. Uhr synchronisieren).
