@@ -1089,3 +1089,28 @@ Erholung unverändert seit dem Morgen, Empfehlung **normal**. Daten aufräumen /
 - 2026-12-04 (Arbeits-Lauf 08:34): PR #46 live (Wasser weg), Vorschau zurückgesetzt, `coach.json`, Cockpit-Zeitstempel. Push.
 - 2026-12-04 (selbstkritisch): Der Code-Klon stand wieder auf losgelöstem HEAD (Vorschau-Commit) – die Regel «zu Beginn
   `checkout -B main origin/main`» gilt für beide Repos und gehört in den ersten Befehl, nicht in den zweiten.
+
+### Do 10.12.2026 – Arbeits-Lauf 18:34
+
+- **Live:** [PR #62](https://github.com/Geissi23/Kraftwerk/pull/62) Monats-Bilanz (Frist ohne Einwand abgelaufen). Vorher main (#64) nachgezogen, Tests lokal und CI grün
+  (Chromium und WebKit), Pages hat veröffentlicht. Testen: Fortschritt › Training › unten.
+- **Vorschau:** [PR #65](https://github.com/Geissi23/Kraftwerk/pull/65) Trainingstage im Kalender, main (#62) nachgezogen, Tests lokal grün. Testen: Vorschau › Einstellungen ›
+  «Trainingstage im Kalender». Merge Fr 11.12. 18:34 ohne Einwand.
+- **Feature-Check:** RIR-Eingabe (Reserve pro Satz) wird im Training genutzt → behalten.
+- Kein neuer App-Sync seit dem 7.12. abends (falls heute Beine trainiert wurde, kommt es beim nächsten Öffnen). Garmin-Sync von heute steht noch aus. `coach.json` gilt bis heute Abend.
+
+### Do 10.12.2026 – Arbeits-Lauf 13:34 (kurz)
+
+- Nichts fällig (Merge #62 und Vorschau #65 um 18:34, Coach-Idee ab Fr). Kein neuer App-Sync seit dem 7.12. abends, keine Notizen, keine Kommentare, CI grün.
+- **Feature-Check:** Scheibenrechner wird im Training genutzt (seit 2.12. mehrfach) → behalten.
+
+### Do 10.12.2026 – Arbeits-Lauf 08:34
+
+- **Live:** [PR #64](https://github.com/Geissi23/Kraftwerk/pull/64) Kalender-Dateien (statisch, ohne persönliche Daten; App unverändert).
+- **Neu:** [PR #65](https://github.com/Geissi23/Kraftwerk/pull/65) Einstellungen › «Trainingstage im Kalender»: Tage + Startzeit, je Tag ein wöchentlicher
+  Termin mit Erinnerung. Review-Agent: nichts Blockierendes; behoben: echter Link statt window.open (kein Hängenbleiben in der Home-Bildschirm-App),
+  «Geöffnet» statt «Hinzugefügt», Hinweis bei anderer Startzeit, Wochenziel 7, Label, mehr Tests. Bewusst: Doppeltipp öffnet den Dialog zweimal (harmlos).
+  Vorschau ab 18:34 (bis dahin zeigt sie #62).
+- `coach.json`: heute Beine (Gewichte wie am 23.11., Muskelkater-Hinweis). Cockpit: Daten unverändert seit 9.12. → nichts hochgeladen.
+- **Feature-Check:** Trainingsvorschlag der App vs. Coach-Wochenplan – heute widersprechen sie sich (Janis will Beine, die App schlägt anderes vor) → Idee unter «Offene Fragen».
+- Kein neuer App-Sync seit dem 7.12. abends (Plan v8, `coachApplied` weiter offen), keine Notizen, Garmin-Sync gestern ok (Schlaf der letzten Nacht fehlt noch).
