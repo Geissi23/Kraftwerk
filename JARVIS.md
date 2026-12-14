@@ -305,6 +305,10 @@ Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
 ## Log (ältere Einträge im Archiv)
 
+- 2026-12-14 (Wochenbericht 17:37): KW 50 ausgewertet (14 PRs live seit 7.12.), Wochenplan KW 51 wie `coach.json` (Mo · Do · Sa Ganzkörper).
+  Offen unter «👉 DU»: Eiweiss check/weg, Uhr synchronisieren (Garmin-Werte nur bis 8.12.), Latzug-Vorschlag v1 (seit 7.12. nie getippt). Push.
+- 2026-12-14 (selbstkritisch, Wochenbericht): Der Plan-Vorschlag v1 lag eine Woche unbemerkt auf der Coach-Seite – Vorschläge, die 3 Tage
+  unbeantwortet liegen, kommen ab jetzt als Punkt unter «👉 DU».
 - 2026-12-14 (Arbeits-Lauf 13:34, kurz): nichts fällig, nur geprüft. Kein Push.
 - 2026-12-14 (Arbeits-Lauf 08:34): #68 live, Wochenplan KW 51, `coach.json`. Push.
 - 2026-12-14 (selbstkritisch): Die Eiweiss-Frage war seit 29.11. auf heute terminiert, obwohl die leeren Daten schon nach einer Woche eindeutig waren – früher fragen spart Janis Platz in der App.
