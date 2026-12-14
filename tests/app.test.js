@@ -93,9 +93,9 @@ async function runDevice(browserType, bname, devName, scheme) {
   // Fortschritt › Training: Coach-Empfehlung (eigene Zahlen), nicht die Tagesbotschaft der Übersicht
   const ce = await p.evaluate(() => { const t = TAB, d = document.createElement('div'), off = S.beta; let o;
     try { d.innerHTML = coachTipCard(); o = { tip: !!d.querySelector('.coach .ctip') };
-      S.beta = { ...off, coach: false }; d.innerHTML = coachTipCard(); o.beta = !!d.querySelector('.coach .ctip'); S.beta = off;
+      KEPT.coach = false; d.innerHTML = coachTipCard(); o.beta = !!d.querySelector('.coach .ctip'); KEPT.coach = true;
       TAB = 'stats'; render(); const el = document.querySelectorAll('section.coach .ctip'); o.dom = el.length > 0 && !document.querySelector('.coachc'); }
-    finally { S.beta = off; TAB = t; render(); }
+    finally { S.beta = off; KEPT.coach = true; TAB = t; render(); }
     return o; });
   ok(ce.tip && ce.beta && ce.dom, label + ': Fortschritt zeigt die Coach-Empfehlung ' + JSON.stringify(ce));
   // Vorgabe: nie unter dem letzten Mal, echte Gewichte, ohne Gewicht mehr Wdh; im Bereich kein Gewichtsvorschlag (Janis 7.12.)
@@ -126,8 +126,8 @@ async function runDevice(browserType, bname, devName, scheme) {
       o.back = cnt() === '224' && S.active.exs[2].rows[3].w === 47 && !localStorage.getItem(TF_KEY); o.late = !ban();
       S.active.exs = [ex('Tfd', 2), ex('Tfd', 4), ex('Tfe', 3)]; TF_T = 0; renderWorkout(); ban().click(); o.dup1 = cnt() === '232'; S.active.exs[2].rows.forEach(r => r.w = 45);
       TF_T = 0; ban().click(); o.dup2 = cnt() === '243' && S.active.exs[2].rows[2].w === 45 && S.active.exs[1].rows[3].w === 47; ban().click(); o.dblBack = cnt() === '243';
-      S.active.exs.forEach(e => e.rows.forEach(r => r.done = false)); S.beta = { ...keep[2], coach: false }; renderWorkout(); o.off = !ban();
-    } finally { [S.active, GA.c, S.beta] = keep; tfSet(null); persist(); document.getElementById('wkbody').innerHTML = ''; }
+      S.active.exs.forEach(e => e.rows.forEach(r => r.done = false)); KEPT.coach = false; renderWorkout(); o.off = !ban(); KEPT.coach = true;
+    } finally { [S.active, GA.c, S.beta] = keep; KEPT.coach = true; tfSet(null); persist(); document.getElementById('wkbody').innerHTML = ''; }
     return o; });
   ok(Object.keys(tf).length === 10 && Object.values(tf).every(Boolean), label + ': Tagesform: 1 Satz weniger anbieten und zurück ' + JSON.stringify(tf));
   // Das Angebot muss beim Start sichtbar sein (wurde sonst weggescrollt)
@@ -287,16 +287,17 @@ async function runDevice(browserType, bname, devName, scheme) {
   ok(await p.evaluate(() => betaOn('testfunktion')), label + ': Neu im Test standardmässig an');
   await p.click('[data-act="betatog"][data-id="testfunktion"]'); await p.waitForTimeout(150);
   ok(await p.evaluate(() => !betaOn('testfunktion') && JSON.parse(localStorage.getItem('kraftwerk.v1')).beta.testfunktion === false), label + ': Neu im Test ausschalten wird gespeichert');
-  await p.evaluate(() => { window.__BETA0 = BETA.filter(b => b.id !== 'testfunktion'); S.beta = {}; BETA.length = 0; persist(); closeSheet(); }); await p.waitForTimeout(200);
+  ok(await p.evaluate(() => { const b0 = S.beta; S.beta = { coach: false, wuauto: false }; const r = betaOn('coach') && betaOn('wuauto') && !document.querySelector('[data-act="betatog"][data-id="coach"],[data-act="betatog"][data-id="wuauto"]'); S.beta = b0; return r; }), label + ': Coach + Aufwärmen bereit behalten: immer an, kein Schalter');
+  await p.evaluate(() => { window.__BETA0 = BETA.filter(b => b.id !== 'testfunktion'); S.beta = {}; BETA.length = 0; KEPT.coach = false; KEPT.wuauto = false; persist(); closeSheet(); }); await p.waitForTimeout(200);
   // Coach-Karte + Coach-Seite (coach.json aus dem Cache, Neu im Test «coach»)
-  if (await p.evaluate(() => (window.__BETA0 || []).some(b => b.id === 'coach'))) {
+  if (await p.evaluate(() => 'coach' in KEPT)) {
     const cc = await p.evaluate(() => {
       window.__co0 = localStorage.getItem('kraftwerk.coach'); window.__co1 = CO.c;
       const o = {}, other = S.routines.find(r => r.rot && r.id !== (nextRoutine() || {}).id);
       const file = { v: 1, stand: new Date().toISOString(), heute: { text: 'Beine sind dran: seit 6 Tagen kein Unterkörper.', warum: 'P2 · Testquelle', ev: 'stark', act: 'start:' + other.id },
         nachrichten: [{ id: 'a', t: ymd(new Date(Date.now() - 864e5)), art: 'lob', titel: 'Alt', text: 'gestern' }, { id: 'b', t: ymd(new Date()), art: 'plan', titel: 'Woche <b>49</b>', text: 'Mo GK', quelle: 'P13', ev: 'mittel' }, { bad: 1 }, 'x'] };
       CO.c = Object.assign({ t: Date.now(), repo: GH.repo, err: '' }, coParse(file)); coSave();
-      BETA.push(...window.__BETA0.filter(b => b.id === 'coach')); TAB = 'today'; render();
+      KEPT.coach = true; TAB = 'today'; render();
       const card = document.querySelector('#main .coachc');
       o.card = !!card && /Beine sind dran:/.test(card.querySelector('p b').textContent) && !document.querySelector('#main .jmeint:not(.coachc)');
       // Coach wählt das Training von heute: Hauptkarte und Plan zeigen es, kein doppelter Knopf in der Coach-Karte
@@ -323,7 +324,7 @@ async function runDevice(browserType, bname, devName, scheme) {
     await p.evaluate(() => { closeSheet(); render(); window.scrollTo(0, 0); }); await p.waitForTimeout(150); await shot('1c-coach-wahl');
     await p.evaluate(() => { closeSheet(); render(); document.querySelector('#main .coachc').scrollIntoView({ block: 'center' }); }); await p.waitForTimeout(150); await noHScroll('Coach-Karte'); await shot('1c-coach-karte');
     ok(await p.evaluate(() => { CO.c.stand = Date.now() - 864e5 * 1.5; render(); const r = !document.querySelector('#main .coachc'); return r; }), label + ': alte Tagesbotschaft wird nicht gezeigt');
-    ok(await p.evaluate(() => { CO.c.stand = Date.now(); S.beta = { coach: false }; render(); const r = !document.querySelector('#main .coachc') && !document.querySelector('[data-act="coachpage"]'); S.beta = {}; return r; }), label + ': Coach aus → wie bisher');
+    ok(await p.evaluate(() => { CO.c.stand = Date.now(); KEPT.coach = false; render(); const r = !document.querySelector('#main .coachc') && !document.querySelector('[data-act="coachpage"]'); KEPT.coach = true; return r; }), label + ': Coach aus → wie bisher');
     // Plan-Vorschlag mit «Übernehmen» (Feld vorschlag in coach.json, Antwort in S.coachApplied)
     const cv = await p.evaluate(() => {
       const o = {}, R0 = JSON.stringify(S.routines), W0 = JSON.stringify(S.workouts), A0 = S.coachApplied, act = S.active, GS = ghSchedule; window.ghSchedule = () => {}; S.active = null;
@@ -356,7 +357,7 @@ async function runDevice(browserType, bname, devName, scheme) {
     ok(cv.norm && cv.sync, label + ': Plan-Vorschlag: Antworten geprüft und im Sync');
     await p.evaluate(() => document.querySelector('#main .coachv').scrollIntoView({ block: 'center' })); await p.waitForTimeout(150); await noHScroll('Plan-Vorschlag'); await shot('1d-plan-vorschlag');
     await p.evaluate(() => window.__cvBack());
-    await p.evaluate(() => { BETA.length = 0; if (window.__co0 === null) localStorage.removeItem('kraftwerk.coach'); else localStorage.setItem('kraftwerk.coach', window.__co0); CO.c = window.__co1; render(); window.scrollTo(0, 0); }); await p.waitForTimeout(150);
+    await p.evaluate(() => { BETA.length = 0; KEPT.coach = false; if (window.__co0 === null) localStorage.removeItem('kraftwerk.coach'); else localStorage.setItem('kraftwerk.coach', window.__co0); CO.c = window.__co1; render(); window.scrollTo(0, 0); }); await p.waitForTimeout(150);
   }
   // Eigene Eiweiss-Portionen: anlegen, Knopf zählt, entfernen (danach wie vorher)
   await p.evaluate(() => { const n0 = S.nutri[ymd(new Date())]; window.__n0 = n0 ? JSON.stringify(n0) : null; ACT.gonutri(); }); await p.waitForTimeout(200);
@@ -409,11 +410,11 @@ async function runDevice(browserType, bname, devName, scheme) {
   // Blätter dürfen nicht seitlich scrollen (langer Titel «Scheibenrechner» auf dem SE)
   ok(await p.evaluate(() => { PL_CUR = { w: 60, i: 0 }; openPlates(); const sh = document.querySelector('#sheet'), r = sh.scrollWidth <= sh.clientWidth + 1; closeSheet(); return r; }), label + ': Scheibenrechner-Blatt ohne seitliches Scrollen');
   // Neu im Test «Aufwärmen bereit»: Vorschlagszeile bei der ersten schweren Übung, Haken speichert alle (zählen nicht)
-  if (await p.evaluate(() => (window.__BETA0 || []).some(b => b.id === 'wuauto'))) {
+  if (await p.evaluate(() => 'wuauto' in KEPT)) {
     const calc = await p.evaluate(() => { const mk = (key, w) => ({ key, name: key, rows: [{ w, r: 8 }] }); const f = (key, w) => warmupSets(mk(key, w)).map(x => x.w + 'x' + x.r).join(',');
       const bb = Object.keys(EX_LIB).find(k => isBarbell(mk(k, 50))), db = Object.keys(EX_LIB).find(k => gearOf(mk(k, 20)) === 'Kurzhantel');
-      const off = { bb50: bb && f(bb, 50) }; BETA.push(...window.__BETA0.filter(b => b.id === 'wuauto'));
-      const on = { bb50: bb && f(bb, 50), bb80: bb && f(bb, 80), db30: db && f(db, 30) }; S.beta = { wuauto: false }; const off2 = bb && f(bb, 50); S.beta = {};
+      const off = { bb50: bb && f(bb, 50) }; KEPT.wuauto = true;
+      const on = { bb50: bb && f(bb, 50), bb80: bb && f(bb, 80), db30: db && f(db, 30) }; KEPT.wuauto = false; const off2 = bb && f(bb, 50); KEPT.wuauto = true;
       return { bar: PL.bar, off, on, off2, bb: !!bb, db: !!db }; });
     if (calc.bb) {
       ok(calc.off.bb50 === calc.off2, label + ': Aufwärmen bereit aus = Prozente wie bisher');
@@ -452,14 +453,14 @@ async function runDevice(browserType, bname, devName, scheme) {
         const b = document.querySelector('#wusug' + i + ' [data-act="wuall"]'); return !!b && b.dataset.v === warmupSets(ex).map(x => x.w + 'x' + x.r).join(',') && b.dataset.v !== v0; }, wa.i), label + ': Aufwärmen bereit: Zeile folgt dem Gewicht');
       await p.locator('#wkbody .wuline.sug [data-act="wuall"]').click(); await p.waitForTimeout(200);
       ok(await p.evaluate(o => { const ex = S.active.exs[o.i]; return wuList(ex).length === warmupSets(ex).length && wuDone(ex).every(Boolean) && doneCount(S.active) === o.d && vol(S.active) === o.v && !document.querySelector('#wkbody .wuline.sug') && JSON.parse(localStorage.getItem('kraftwerk.v1')).active.exs[o.i].wu.length === wuList(ex).length; }, wa), label + ': Aufwärmen bereit: Haken speichert alle, zählt nicht');
-      ok(await p.evaluate(i => { const ex = S.active.exs[i]; ex.wu = []; S.beta = { wuauto: false }; renderWorkout(); const r = !document.querySelector('#wkbody .wuline.sug'); S.beta = {}; return r; }, wa.i), label + ': Aufwärmen bereit aus: keine Vorschlagszeile');
+      ok(await p.evaluate(i => { const ex = S.active.exs[i]; ex.wu = []; KEPT.wuauto = false; renderWorkout(); const r = !document.querySelector('#wkbody .wuline.sug'); KEPT.wuauto = true; return r; }, wa.i), label + ': Aufwärmen bereit aus: keine Vorschlagszeile');
       await p.evaluate(o => { const ex = S.active.exs[o.i]; ex.wu = []; ex.rows.forEach((r, k) => { r.w = o.w0[k]; }); WK_FOCUS = null; persist(); renderWorkout(); }, wa); await p.waitForTimeout(150);
     }
-    await p.evaluate(() => { BETA.length = 0; S.beta = {}; persist(); renderWorkout(); });
+    await p.evaluate(() => { BETA.length = 0; KEPT.wuauto = false; S.beta = {}; persist(); renderWorkout(); });
   }
   // Neu im Test «Coach im Training»: Sofort-Hilfe (Zustand danach vollständig zurücksetzen)
-  if (await p.evaluate(() => (window.__BETA0 || []).some(b => b.id === 'coach'))) {
-    await p.evaluate(() => { window.__CS = JSON.stringify({ a: S.active, n: S.jarvisNotes }); window.__GS = ghSchedule; window.ghSchedule = () => {}; BETA.push(...window.__BETA0.filter(b => b.id === 'coach')); renderWorkout(); });
+  if (await p.evaluate(() => 'coach' in KEPT)) {
+    await p.evaluate(() => { window.__CS = JSON.stringify({ a: S.active, n: S.jarvisNotes }); window.__GS = ghSchedule; window.ghSchedule = () => {}; KEPT.coach = true; renderWorkout(); });
     await p.waitForTimeout(150);
     ok(await p.isVisible('#wkbody [data-act="coach"]'), label + ': Coach-Knopf an der Übung');
     await p.locator('#wkbody [data-act="coach"]').first().click(); await p.waitForTimeout(250);
@@ -494,8 +495,8 @@ async function runDevice(browserType, bname, devName, scheme) {
     ok(cr.rest === 90 || cr.rest === 150, label + ': Coach setzt die Pause (' + cr.rest + ' s)');
     ok(cr.weg, label + ': Coach «weglassen» entfernt die Übung und notiert es');
     }
-    ok(await p.evaluate(() => { S.beta = { coach: false }; renderWorkout(); const r = !document.querySelector('#wkbody [data-act="coach"]') && (!EX_LIB[S.active.exs[0].key] || !!document.querySelector('#wkbody [data-act="exinfo"]')); S.beta = {}; return r; }), label + ': Coach aus → wie bisher (ⓘ)');
-    await p.evaluate(() => { const o = JSON.parse(window.__CS); S.active = o.a; S.jarvisNotes = o.n; window.ghSchedule = window.__GS; BETA.length = 0; persist(); closeSheet(); renderWorkout(); updateWk(); });
+    ok(await p.evaluate(() => { KEPT.coach = false; renderWorkout(); const r = !document.querySelector('#wkbody [data-act="coach"]') && (!EX_LIB[S.active.exs[0].key] || !!document.querySelector('#wkbody [data-act="exinfo"]')); S.beta = {}; return r; }), label + ': Coach aus → wie bisher (ⓘ)');
+    await p.evaluate(() => { const o = JSON.parse(window.__CS); S.active = o.a; S.jarvisNotes = o.n; window.ghSchedule = window.__GS; KEPT.coach = false; persist(); closeSheet(); renderWorkout(); updateWk(); });
     await p.waitForTimeout(200);
   }
   const confirm = async () => {
