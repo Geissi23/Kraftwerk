@@ -248,6 +248,11 @@ mit solchen Fristen werden nicht mehr automatisch entschieden.
 
 Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
+### Mo 14.12.2026 – Arbeits-Lauf 13:34 (kurz)
+
+- Nichts fällig: kein neuer App-Sync seit 13.12. abends, keine neuen Notizen, keine offenen PRs/Kommentare, CI und Pages grün. Garmin-Sync 13.12. ohne Fehler. `coach.json` (heute Ganzkörper) gilt.
+- **Feature-Check:** Monats-Bilanz (live seit 10.12.) laut `use` noch nie geöffnet – zu früh fürs Urteil, im Monats-Check 1.1. erneut prüfen (dann ist die Karte für Dezember am natürlichsten Zeitpunkt).
+
 ### Mo 14.12.2026 – Arbeits-Lauf 08:34
 
 - **Live:** [PR #68](https://github.com/Geissi23/Kraftwerk/pull/68) «Coach» und «Aufwärmen bereit» fest drin (Schalter weg). CI grün, Pages veröffentlicht. «Neu im Test» ist jetzt leer.
@@ -299,6 +304,7 @@ Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
 ## Log (ältere Einträge im Archiv)
 
+- 2026-12-14 (Arbeits-Lauf 13:34, kurz): nichts fällig, nur geprüft. Kein Push.
 - 2026-12-14 (Arbeits-Lauf 08:34): #68 live, Wochenplan KW 51, `coach.json`. Push.
 - 2026-12-14 (selbstkritisch): Die Eiweiss-Frage war seit 29.11. auf heute terminiert, obwohl die leeren Daten schon nach einer Woche eindeutig waren – früher fragen spart Janis Platz in der App.
 - 2026-12-13 (Arbeits-Lauf 18:34, kurz): nichts fällig, nur geprüft. Kein Push.
