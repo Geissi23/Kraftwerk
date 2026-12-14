@@ -249,6 +249,11 @@ mit solchen Fristen werden nicht mehr automatisch entschieden.
 
 Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
+### Mo 14.12.2026 – Arbeits-Lauf 18:34 (kurz)
+
+- Nichts fällig: kein neuer App-Sync seit 13.12. abends (heutiges Training noch nicht da), keine neuen Notizen, keine offenen PRs, Pages grün. Garmin unverändert (Lücke seit 9.12., steht im Wochenbericht unter «👉 DU»). `coach.json` gilt.
+- **Feature-Check:** Coach «Gerät besetzt» mit Übungstausch wird im Training genutzt → behalten.
+
 ### Mo 14.12.2026 – Arbeits-Lauf 13:34 (kurz)
 
 - Nichts fällig: kein neuer App-Sync seit 13.12. abends, keine neuen Notizen, keine offenen PRs/Kommentare, CI und Pages grün. Garmin-Sync 13.12. ohne Fehler. `coach.json` (heute Ganzkörper) gilt.
@@ -305,6 +310,7 @@ Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
 ## Log (ältere Einträge im Archiv)
 
+- 2026-12-14 (Arbeits-Lauf 18:34, kurz): nichts fällig, nur geprüft. Kein Push.
 - 2026-12-14 (Wochenbericht 17:37): KW 50 ausgewertet (14 PRs live seit 7.12.), Wochenplan KW 51 wie `coach.json` (Mo · Do · Sa Ganzkörper).
   Offen unter «👉 DU»: Eiweiss check/weg, Uhr synchronisieren (Garmin-Werte nur bis 8.12.), Latzug-Vorschlag v1 (seit 7.12. nie getippt). Push.
 - 2026-12-14 (selbstkritisch, Wochenbericht): Der Plan-Vorschlag v1 lag eine Woche unbemerkt auf der Coach-Seite – Vorschläge, die 3 Tage
