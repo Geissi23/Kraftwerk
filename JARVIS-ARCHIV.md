@@ -111,6 +111,30 @@ Ausgelagert am 27.11.2026 (Einrichtung neue Arbeitsweise). Nur zum Nachschlagen;
   PR #22 (Tafel) + PR #23 (alle Screens). Details im Tagesprotokoll 26.11. Feinschliff nur noch nach Janis' Rückmeldung vom iPhone.
 - App-Notizen (`jarvisNotes` im privaten Repo): 2 Notizen vom 25.11. (im Training) → beide erledigt in PR #22. Zuletzt gelesen: 27.11.2026 08:35 (keine neuen).
 
+## Tagesprotokolle 11.12.2026
+
+### Fr 11.12.2026 – Arbeits-Lauf 18:34
+
+- **Live:** [PR #65](https://github.com/Geissi23/Kraftwerk/pull/65) Trainingstage im Kalender (24 h Vorschau ohne Einwand). CI grün, Pages veröffentlicht.
+  Testen: Einstellungen › «Trainingstage im Kalender» in der Home-Bildschirm-App.
+- **Vorschau:** [PR #66](https://github.com/Geissi23/Kraftwerk/pull/66) Coach wählt das Training von heute, main nachgezogen, Tests lokal grün. Live Sa 12.12. 18:34.
+- Kein neuer App-Sync seit 10.12. abends, keine neuen Notizen/Kommentare. `coach.json` gilt (heute Pause, Sa Ganzkörper).
+- **Feature-Check:** Fortschritt-Tab wird kaum geöffnet (Nutzungszähler) → Monats-Bilanz dort wird leicht übersehen. Idee: am Monatsanfang auf der Übersicht anbieten.
+
+### Fr 11.12.2026 – Arbeits-Lauf 13:34 (kurz)
+
+- Nichts fällig (Merge #65 und Vorschau #66 um 18:34). Kein neuer App-Sync seit gestern Abend, keine neuen Notizen oder Kommentare, CI von #65/#66 grün.
+- Eingang «Vorschau auto» (Janis 11.12.) erledigt: gilt bereits unter «Arbeitsweise › Vorschau» (24 h, dann live) → aus «Eingang» entfernt.
+- **Feature-Check:** Coach «Gerät besetzt» mit Tausch wird im Training genutzt → behalten.
+
+### Fr 11.12.2026 – Arbeits-Lauf 08:34
+
+- **Neu:** [PR #66](https://github.com/Geissi23/Kraftwerk/pull/66) Coach wählt das Training von heute (Offene Frage 10.12., Standard bauen): `heute.act`
+  `start:<id>` macht das Training zu «Heute dran» und «Als Nächstes», nur am selben Tag und vor dem Training. Tests lokal grün. Vorschau ab 18:34 (nach Merge #65).
+- `coach.json`: heute Pause, Samstag Ganzkörper mit Zielen. Cockpit aktualisiert (neues Training vom 10.12.).
+- **Feature-Check:** Abschluss-Dialog «Training beenden?» – Do-Beintraining nach 10 Min. mit 1 Satz bewusst beendet (zwei Tipps nötig) → kein Datenverlust, Dialog bleibt.
+- App-Sync 10.12. abends angekommen: Plan v8 ist da ✓, `coachApplied` leer (Vorschlag v1 weiter offen). Garmin: Schlaf/HRV für 9./10.12. fehlen (Uhr vermutlich nicht synchronisiert), beobachten.
+
 ## Tagesprotokolle 9.12.2026
 
 ### Mi 9.12.2026 – Arbeits-Lauf 18:34

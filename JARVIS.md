@@ -191,7 +191,7 @@ mit solchen Fristen werden nicht mehr automatisch entschieden.
      Nutzungszähler (Feld `use`, zählt Tipps pro Knopf): PR #44 **live seit 30.11. 18:35**. Auswertung: `data.use.n` (Schlüssel = `data-act`, `tab.<id>`, `statsub.<id>`; Max-Merge
      zwischen Geräten → eher zu wenig gezählt, nur für «nie benutzt» verwenden).
      Entfernen-Fragen erst mit genug Daten (frühestens Mitte Dezember).
-  3. ~~Eiweiss-Portionen selbst anlegen~~ → PR #38 live 30.11. (Nutzung ab 14.12. prüfen, Eingang Punkt 3).
+  3. ~~Eiweiss-Portionen selbst anlegen~~ → PR #38 live 30.11. Nutzung 14.12.: nie → Frage an Janis (Eingang Punkt 3).
 - **Als Nächstes (Vergleich mit Hevy, Strong, Fitbod, Alpha Progression, RP Hypertrophy, JEFIT, Boostcamp, 9.12.; Reihenfolge = Standard,
   nach der Monats-Bilanz, je über die Vorschau; Janis kann umstellen):**
   1. ~~Trainingstage in den iPhone-Kalender~~ → «Jetzt» 0c.
@@ -210,12 +210,12 @@ mit solchen Fristen werden nicht mehr automatisch entschieden.
   (3) **Pausenton bei gesperrtem Bildschirm: nein** → Frage geschlossen, bleibt aus. (4) **Go Monats-Bilanz** (1 Screen: Trainings vs. Ziel, Kraft,
   Gewicht, was fehlte) → Roadmap «Jetzt», nach #56/#59/#60, über die Vorschau.
 - **9.12. Janis (Lauf-Chat): Meldungen kürzer** → als Regel unter «Arbeitsweise» eingetragen (Gemacht · Idee · Du musst; ohne Antwort = nicht gelesen). Gilt ab sofort.
-- **Termin Mo 14.12.:** «Aufwärmen bereit» und «Coach» **behalten** (Janis 7.12.: «Alles ok») → PR #68 bereit, Merge Mo 14.12. 08:34.
 - **29.11. Frage von Janis (Lauf-Chat):** «Machen Eiweiss-Tracker, Gewicht etc. so Sinn? Was kann man rausholen, fehlt etwas, das dem
   Nutzer weiterhilft?» → beantwortet im Chat. **Go von Janis 29.11.: «Kann so umgesetzt werden»** – alle 6 Punkte wie unten (Wasser: Go zum Entfernen gilt mit).
   1. «Was ist dran»: Übersicht schlägt das Training vor, das am längsten fehlt (Muskel-Balance), statt fester Reihenfolge → **bauen** (Vorschau).
   2. Gewicht: einmal pro Woche (Mo) auf der Übersicht fragen, Trend als Wochenmittel, im Monats-Check zusammen mit der Kraft deuten → **bauen**.
-  3. Eiweiss: nach 2 Wochen mit eigenen Portionen (#38) Nutzung prüfen; wenn ungenutzt → Vorschlag 1-Tipp-Tagescheck → **abwarten**.
+  3. Eiweiss: nach 2 Wochen mit eigenen Portionen (#38) Nutzung prüfen; wenn ungenutzt → Vorschlag 1-Tipp-Tagescheck → **geprüft 14.12.: nie genutzt
+     (keine Einträge, keine Portionen) → Frage an Janis «1-Tipp-Check oder weg» (Push 14.12.), offen bis Antwort.**
   4. Wasser: bringt für Muskelaufbau wenig, kostet Platz → **entfernen** (braucht Go, Standard: bleibt bis Go).
   5. Körpermasse: nur am Monatsanfang einmal anbieten statt dauernd sichtbar → **bauen**.
   6. Monats-Bilanz in der App (1 Screen: Trainings vs. Ziel, Kraft, Gewicht, was fehlte) → **Roadmap «Als Nächstes»** (passt zum Coach).
@@ -247,6 +247,14 @@ mit solchen Fristen werden nicht mehr automatisch entschieden.
 ## Tagesprotokoll
 
 Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
+
+### Mo 14.12.2026 – Arbeits-Lauf 08:34
+
+- **Live:** [PR #68](https://github.com/Geissi23/Kraftwerk/pull/68) «Coach» und «Aufwärmen bereit» fest drin (Schalter weg). CI grün, Pages veröffentlicht. «Neu im Test» ist jetzt leer.
+- App-Sync 13.12. abends angekommen: kein Training am Samstag. Woche 50 = 2 Trainings, Beine fast ganz ausgefallen.
+- **Wochenplan KW 51** (`coach.json`): Mo · Do · Sa Ganzkörper (App schlägt bei unter ~2,25/Woche ohnehin Ganzkörper vor), heute `act` `start:r_k3`.
+- Garmin: Schlaf/HRV/Ruhepuls weiter nur bis 8.12., Body Battery leer → im Push erneut unter «👉 DU». Cockpit: keine neuen Trainings → nichts hochgeladen.
+- **Feature-Check:** Eiweiss-Tracker seit 27.11. nie benutzt (keine Einträge, keine eigenen Portionen) → Frage «1-Tipp-Check oder weg» im Push.
 
 ### So 13.12.2026 – Arbeits-Lauf 18:34 (kurz)
 
@@ -284,28 +292,6 @@ Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 - Kein neuer App-Sync seit 10.12. abends, keine Notizen/Kommentare. Garmin: Schlaf/HRV/Body Battery fehlen seit 9.12. (Uhr nicht synchronisiert, Schlaf-Abruf HTTP 504) → im Push 18:34 unter «👉 DU».
 - **Feature-Check:** Plan-Vorschlag «Übernehmen» (v1 seit 7.12.) noch nie getippt (`use`: kein `coachapply`) – wird wohl übersehen, weil die Coach-Seite selten offen ist. Beobachten bis Wochenbericht.
 
-### Fr 11.12.2026 – Arbeits-Lauf 18:34
-
-- **Live:** [PR #65](https://github.com/Geissi23/Kraftwerk/pull/65) Trainingstage im Kalender (24 h Vorschau ohne Einwand). CI grün, Pages veröffentlicht.
-  Testen: Einstellungen › «Trainingstage im Kalender» in der Home-Bildschirm-App.
-- **Vorschau:** [PR #66](https://github.com/Geissi23/Kraftwerk/pull/66) Coach wählt das Training von heute, main nachgezogen, Tests lokal grün. Live Sa 12.12. 18:34.
-- Kein neuer App-Sync seit 10.12. abends, keine neuen Notizen/Kommentare. `coach.json` gilt (heute Pause, Sa Ganzkörper).
-- **Feature-Check:** Fortschritt-Tab wird kaum geöffnet (Nutzungszähler) → Monats-Bilanz dort wird leicht übersehen. Idee: am Monatsanfang auf der Übersicht anbieten.
-
-### Fr 11.12.2026 – Arbeits-Lauf 13:34 (kurz)
-
-- Nichts fällig (Merge #65 und Vorschau #66 um 18:34). Kein neuer App-Sync seit gestern Abend, keine neuen Notizen oder Kommentare, CI von #65/#66 grün.
-- Eingang «Vorschau auto» (Janis 11.12.) erledigt: gilt bereits unter «Arbeitsweise › Vorschau» (24 h, dann live) → aus «Eingang» entfernt.
-- **Feature-Check:** Coach «Gerät besetzt» mit Tausch wird im Training genutzt → behalten.
-
-### Fr 11.12.2026 – Arbeits-Lauf 08:34
-
-- **Neu:** [PR #66](https://github.com/Geissi23/Kraftwerk/pull/66) Coach wählt das Training von heute (Offene Frage 10.12., Standard bauen): `heute.act`
-  `start:<id>` macht das Training zu «Heute dran» und «Als Nächstes», nur am selben Tag und vor dem Training. Tests lokal grün. Vorschau ab 18:34 (nach Merge #65).
-- `coach.json`: heute Pause, Samstag Ganzkörper mit Zielen. Cockpit aktualisiert (neues Training vom 10.12.).
-- **Feature-Check:** Abschluss-Dialog «Training beenden?» – Do-Beintraining nach 10 Min. mit 1 Satz bewusst beendet (zwei Tipps nötig) → kein Datenverlust, Dialog bleibt.
-- App-Sync 10.12. abends angekommen: Plan v8 ist da ✓, `coachApplied` leer (Vorschlag v1 weiter offen). Garmin: Schlaf/HRV für 9./10.12. fehlen (Uhr vermutlich nicht synchronisiert), beobachten.
-
 ## Backlog
 
 - [ ] Cockpit-Seite: Muskel-Ampel nutzt noch feste Grenzen 10/20 statt `richtwert` (Seite nur auf Wunsch anfassen).
@@ -313,6 +299,8 @@ Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
 ## Log (ältere Einträge im Archiv)
 
+- 2026-12-14 (Arbeits-Lauf 08:34): #68 live, Wochenplan KW 51, `coach.json`. Push.
+- 2026-12-14 (selbstkritisch): Die Eiweiss-Frage war seit 29.11. auf heute terminiert, obwohl die leeren Daten schon nach einer Woche eindeutig waren – früher fragen spart Janis Platz in der App.
 - 2026-12-13 (Arbeits-Lauf 18:34, kurz): nichts fällig, nur geprüft. Kein Push.
 - 2026-12-13 (Arbeits-Lauf 13:34, kurz): nichts fällig, nur geprüft. Kein Push.
 - 2026-12-13 (Arbeits-Lauf 08:34): #68 vorbereitet (Merge Mo), `coach.json` Ruhetag. Kein Push.
