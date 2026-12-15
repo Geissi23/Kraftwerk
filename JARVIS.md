@@ -174,6 +174,7 @@ mit solchen Fristen werden nicht mehr automatisch entschieden.
   0c. **Trainingstage in den iPhone-Kalender** (aus «Als Nächstes» 1, Go 9.12.): statische Dateien `kalender/*.ics` (PR #64, live,
      `jarvis/kalender.js`) + Einstellungen › «Trainingstage im Kalender» **PR #65** (Review-Agent, Befunde behoben). **live seit Fr 11.12. 18:36**.
      Offen: Verhalten in der Home-Bildschirm-App nur am iPhone prüfbar.
+  0e. **Abschluss: bewegtes Gewicht mit wahrem Vergleich** (Notiz 14.12.): [PR #71](https://github.com/Geissi23/Kraftwerk/pull/71) Vorschau seit Di 15.12. 08:50 → Merge Mi 16.12. 08:34.
   0d. **Coach wählt das Training von heute** (Idee 10.12., Standard): **PR #66 live seit Sa 12.12. 18:35** (24 h Vorschau ohne Einwand, umkehrbar).
      Ab jetzt in `coach.json` `heute.act` setzen, wenn ein Training dran ist (nie an Ruhetagen).
   0b. **Körper-Funktionen** (Go 29.11., siehe Eingang): «Was ist dran», Gewicht wöchentlich, Körpermasse monatlich, Wasser entfernen.
@@ -204,6 +205,8 @@ mit solchen Fristen werden nicht mehr automatisch entschieden.
 
 ## Eingang
 
+- **14./15.12. App-Notizen (6):** Pausenton zu leise → [PR #70](https://github.com/Geissi23/Kraftwerk/pull/70) live. Gewicht am Trainingsende + wahrer Vergleich → [PR #71](https://github.com/Geissi23/Kraftwerk/pull/71) Vorschau (live Mi 16.12. 08:34).
+  Freie Coach-Fragen, App für Kollegen, Bizeps/Trizeps variieren, 3/7-Methode → in `coach.json` beantwortet (n23–n27). Erledigt.
 - **14.12. Janis (Chat): Design-Skill «unslop» (heydamir/unslop) einbauen, «Weg A»** → Janis: «Wenn es sich mit dem jetzigen Design beisst, nicht ausführen» → beisst sich (Kursiv, Grossbuchstaben, Gewicht 800/900 aus Design v3). [PR #69](https://github.com/Geissi23/Kraftwerk/pull/69) **geschlossen, nicht gemergt**. Skill nicht verwenden.
 - **9.12. Janis:** Steigerung muss stimmen (nicht nur wegen eines guten Satzes) → geprüft, PR #61 live, Regel unter Roadmap 0, `coach.json` korrigiert (Latzug-Tipp vom 5.12. war zu früh). Ideen aus dem App-Vergleich: **Go**.
 - **9.12. Janis (Lauf-Chat):** (1) App geöffnet → Plan v8 sollte beim nächsten Sync da sein, prüfen. (2) **Heute kein Training, Do 10.12. Beine**
@@ -249,6 +252,14 @@ mit solchen Fristen werden nicht mehr automatisch entschieden.
 
 Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
+### Di 15.12.2026 – Arbeits-Lauf 08:34
+
+- **Live:** [PR #70](https://github.com/Geissi23/Kraftwerk/pull/70) Pausenton deutlich lauter (Begrenzer statt Kompressor, Ton hält den Pegel; ~+14 dB gemessen). CI grün, Pages veröffentlicht.
+- **Vorschau:** [PR #71](https://github.com/Geissi23/Kraftwerk/pull/71) Abschluss zeigt immer die bewegten Tonnen + Vergleich, der höchstens 10 % danebenliegt (neu T-Rex). Merge Mi 16.12. 08:34.
+- App-Sync: Training Mo 14.12. (Oberkörper statt geplantem Ganzkörper) und 6 Notizen angekommen. `coach.json`: Ruhetag, Do · Sa Ganzkörper, 5 Antworten.
+- Garmin: Schlaf/HRV/Stress weiter nur bis 8.12. (steht unter «👉 DU»). Cockpit aktualisiert (Trainings, Übungen, Muskeln).
+- **Feature-Check:** Coach wählt das Training (#66, `act` Ganzkörper) – Janis machte trotzdem Oberkörper. Beobachten, ob «Heute dran» übersehen wird oder bewusst anders gewählt.
+
 ### Mo 14.12.2026 – Arbeits-Lauf 18:34 (kurz)
 
 - Nichts fällig: kein neuer App-Sync seit 13.12. abends (heutiges Training noch nicht da), keine neuen Notizen, keine offenen PRs, Pages grün. Garmin unverändert (Lücke seit 9.12., steht im Wochenbericht unter «👉 DU»). `coach.json` gilt.
@@ -283,26 +294,6 @@ Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 - Kein neuer App-Sync seit 10.12. abends (Samstag-Training fehlt), keine Notizen/Kommentare. Garmin-Lücke unverändert (Push gestern). `coach.json`: Ruhetag. Cockpit: keine neuen Daten.
 - **Feature-Check:** Daumen-Rückmeldung nach dem Training: nur einmal genutzt (2.12.) – nach #68 ist nichts mehr im Test, also erscheint sie nicht mehr → behalten für künftige Tests.
 
-### Sa 12.12.2026 – Arbeits-Lauf 18:34
-
-- **Live:** [PR #66](https://github.com/Geissi23/Kraftwerk/pull/66) Coach wählt das Training von heute (24 h Vorschau ohne Einwand). CI grün (Chromium + WebKit), Pages veröffentlicht, Vorschau auf main zurückgesetzt.
-  Testen: Übersicht zeigt heute «Ganzkörper» als «Heute dran» (aus `coach.json`).
-- Kein neuer App-Sync seit 10.12. abends, keine neuen Notizen/Kommentare. Garmin: Tagesdaten nur bis 8.12., Schlaf-Abruf HTTP 504 → Push «Uhr synchronisieren».
-- **Feature-Check:** Jarvis-Notizen werden genutzt (fast jede geöffnete Notiz wird gespeichert) → behalten.
-
-### Sa 12.12.2026 – Arbeits-Lauf 13:34 (kurz)
-
-- Nichts fällig (Merge #66 um 18:34, CI grün inkl. WebKit). Kein neuer App-Sync seit 10.12. abends, keine Notizen, keine Kommentare. Garmin-Lücke unverändert → Push 18:34.
-- **Feature-Check:** Pausen-Anpassung (`restp`) wird im Training genutzt → behalten.
-
-### Sa 12.12.2026 – Arbeits-Lauf 08:34
-
-- **Live:** [PR #67](https://github.com/Geissi23/Kraftwerk/pull/67) Story-Rückblick zählt Zielwochen wie die Monats-Bilanz (nur volle Wochen), toter Code `reviewCard()` entfernt (Backlog). CI grün, Pages veröffentlicht.
-- [PR #66](https://github.com/Geissi23/Kraftwerk/pull/66): main (#67) nachgezogen, Tests lokal grün, Vorschau aktualisiert → Merge heute 18:34.
-- `coach.json`: heute Ganzkörper mit `heute.act` `start:r_k3` (stimmt mit `nextWhy()` überein), Nachricht «Uhr synchronisieren». Cockpit: keine neuen Daten seit 10.12. → nichts hochgeladen.
-- Kein neuer App-Sync seit 10.12. abends, keine Notizen/Kommentare. Garmin: Schlaf/HRV/Body Battery fehlen seit 9.12. (Uhr nicht synchronisiert, Schlaf-Abruf HTTP 504) → im Push 18:34 unter «👉 DU».
-- **Feature-Check:** Plan-Vorschlag «Übernehmen» (v1 seit 7.12.) noch nie getippt (`use`: kein `coachapply`) – wird wohl übersehen, weil die Coach-Seite selten offen ist. Beobachten bis Wochenbericht.
-
 ## Backlog
 
 - [ ] Cockpit-Seite: Muskel-Ampel nutzt noch feste Grenzen 10/20 statt `richtwert` (Seite nur auf Wunsch anfassen).
@@ -310,6 +301,8 @@ Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
 ## Log (ältere Einträge im Archiv)
 
+- 2026-12-15 (Arbeits-Lauf 08:34): #70 Pausenton live, #71 Abschluss-Gewicht in der Vorschau, 5 Coach-Antworten, Cockpit. Push.
+- 2026-12-15 (selbstkritisch): Der Pausenton war seit #58 zu leise (RMS gemessen erst heute) – bei Tönen künftig den Pegel messen, nicht nur ob er kommt.
 - 2026-12-14 (Arbeits-Lauf 18:34, kurz): nichts fällig, nur geprüft. Kein Push.
 - 2026-12-14 (Wochenbericht 17:37): KW 50 ausgewertet (14 PRs live seit 7.12.), Wochenplan KW 51 wie `coach.json` (Mo · Do · Sa Ganzkörper).
   Offen unter «👉 DU»: Eiweiss check/weg, Uhr synchronisieren (Garmin-Werte nur bis 8.12.), Latzug-Vorschlag v1 (seit 7.12. nie getippt). Push.

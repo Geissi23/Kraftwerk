@@ -111,6 +111,28 @@ Ausgelagert am 27.11.2026 (Einrichtung neue Arbeitsweise). Nur zum Nachschlagen;
   PR #22 (Tafel) + PR #23 (alle Screens). Details im Tagesprotokoll 26.11. Feinschliff nur noch nach Janis' Rückmeldung vom iPhone.
 - App-Notizen (`jarvisNotes` im privaten Repo): 2 Notizen vom 25.11. (im Training) → beide erledigt in PR #22. Zuletzt gelesen: 27.11.2026 08:35 (keine neuen).
 
+## Tagesprotokolle 12.12.2026
+
+### Sa 12.12.2026 – Arbeits-Lauf 18:34
+
+- **Live:** [PR #66](https://github.com/Geissi23/Kraftwerk/pull/66) Coach wählt das Training von heute (24 h Vorschau ohne Einwand). CI grün (Chromium + WebKit), Pages veröffentlicht, Vorschau auf main zurückgesetzt.
+  Testen: Übersicht zeigt heute «Ganzkörper» als «Heute dran» (aus `coach.json`).
+- Kein neuer App-Sync seit 10.12. abends, keine neuen Notizen/Kommentare. Garmin: Tagesdaten nur bis 8.12., Schlaf-Abruf HTTP 504 → Push «Uhr synchronisieren».
+- **Feature-Check:** Jarvis-Notizen werden genutzt (fast jede geöffnete Notiz wird gespeichert) → behalten.
+
+### Sa 12.12.2026 – Arbeits-Lauf 13:34 (kurz)
+
+- Nichts fällig (Merge #66 um 18:34, CI grün inkl. WebKit). Kein neuer App-Sync seit 10.12. abends, keine Notizen, keine Kommentare. Garmin-Lücke unverändert → Push 18:34.
+- **Feature-Check:** Pausen-Anpassung (`restp`) wird im Training genutzt → behalten.
+
+### Sa 12.12.2026 – Arbeits-Lauf 08:34
+
+- **Live:** [PR #67](https://github.com/Geissi23/Kraftwerk/pull/67) Story-Rückblick zählt Zielwochen wie die Monats-Bilanz (nur volle Wochen), toter Code `reviewCard()` entfernt (Backlog). CI grün, Pages veröffentlicht.
+- [PR #66](https://github.com/Geissi23/Kraftwerk/pull/66): main (#67) nachgezogen, Tests lokal grün, Vorschau aktualisiert → Merge heute 18:34.
+- `coach.json`: heute Ganzkörper mit `heute.act` `start:r_k3` (stimmt mit `nextWhy()` überein), Nachricht «Uhr synchronisieren». Cockpit: keine neuen Daten seit 10.12. → nichts hochgeladen.
+- Kein neuer App-Sync seit 10.12. abends, keine Notizen/Kommentare. Garmin: Schlaf/HRV/Body Battery fehlen seit 9.12. (Uhr nicht synchronisiert, Schlaf-Abruf HTTP 504) → im Push 18:34 unter «👉 DU».
+- **Feature-Check:** Plan-Vorschlag «Übernehmen» (v1 seit 7.12.) noch nie getippt (`use`: kein `coachapply`) – wird wohl übersehen, weil die Coach-Seite selten offen ist. Beobachten bis Wochenbericht.
+
 ## Tagesprotokolle 11.12.2026
 
 ### Fr 11.12.2026 – Arbeits-Lauf 18:34
