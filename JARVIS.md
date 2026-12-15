@@ -205,6 +205,12 @@ mit solchen Fristen werden nicht mehr automatisch entschieden.
 
 ## Eingang
 
+- **15.12. Janis (Lauf-Chat), offen → nächster Lauf:**
+  (1) **«71 ok»** – PR #71 mergen; dazu Wunsch: **Bild zum Vergleich, nicht nur Text** (schlichte Linien-Icons pro Objekt, kein Emoji, passend zu Design v3) → eigener PR über die Vorschau.
+  (2) Frage Garmin: muss man immer zuerst Connect öffnen? → beantwortet: nein, normal synchronisiert die Uhr selbst; seit 8.12. abends kam gar nichts mehr bei Garmin an. Punkt bleibt unter «👉 DU», bis wieder Daten kommen.
+  (3) **«Eiweiss weg»** (Go zum Entfernen) → Eiweiss-Tracker ausbauen, gespeicherte Daten (`nutri`, `nport`) bleiben.
+  (4) Frage Latzug v1 «Warum?» → erklärt; Entscheid offen («v1 ok» / «v1 weg»).
+  (5) Frage 3/7-Methode sinnvoll? → beantwortet; Angebot «3/7 bei Bizeps-Curl 4 Wochen testen», Antwort offen («3/7 ja» / «3/7 nein»).
 - **14./15.12. App-Notizen (6):** Pausenton zu leise → [PR #70](https://github.com/Geissi23/Kraftwerk/pull/70) live. Gewicht am Trainingsende + wahrer Vergleich → [PR #71](https://github.com/Geissi23/Kraftwerk/pull/71) Vorschau (live Mi 16.12. 08:34).
   Freie Coach-Fragen, App für Kollegen, Bizeps/Trizeps variieren, 3/7-Methode → in `coach.json` beantwortet (n23–n27). Erledigt.
 - **14.12. Janis (Chat): Design-Skill «unslop» (heydamir/unslop) einbauen, «Weg A»** → Janis: «Wenn es sich mit dem jetzigen Design beisst, nicht ausführen» → beisst sich (Kursiv, Grossbuchstaben, Gewicht 800/900 aus Design v3). [PR #69](https://github.com/Geissi23/Kraftwerk/pull/69) **geschlossen, nicht gemergt**. Skill nicht verwenden.
