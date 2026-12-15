@@ -572,6 +572,8 @@ async function runDevice(browserType, bname, devName, scheme) {
   await p.locator('[data-act="finishok"]').first().click(); await p.waitForTimeout(600);
   await shot('6-abschluss');
   ok(await p.evaluate(() => { const h = document.querySelector('#sheet.full .fin h1'); return !!h && h.textContent === S.workouts[S.workouts.length - 1].name; }), label + ': Abschluss-Screen mit Trainingsname');
+  ok(await p.evaluate(() => { const f = document.querySelector('#sheet.full .fin .fv'), w = S.workouts[S.workouts.length - 1], kg = vol(w); return kg > 0 ? !!f && /bewegt/.test(f.textContent) : !f; }), label + ': Abschluss zeigt bewegtes Gewicht');
+  ok(await p.evaluate(() => [4, 25, 300, 1999, 9000, 16500, 24000, 60000].every(k => { const m = /etwa ([\d']+) (.+)\.$/.exec(weightCompare(k, 'x') || ''); if (!m) return false; const n = +m[1].replace(/'/g, ''), o = WEIGHT_OBJS.find(x => x.pl === m[2] || x.sg === m[2]); return o && n >= 1 && Math.abs(n * o.kg - k) / k <= .25; }) && weightCompare(2, 'x') === null), label + ': Gewichts-Vergleich liegt höchstens 25 % daneben');
   ok(await p.isVisible('[data-act="betafb"][data-v="1"]'), label + ': Abschluss fragt nach Neu im Test');
   await p.click('[data-act="betafb"][data-v="1"]'); await p.waitForTimeout(150);
   ok(await p.evaluate(() => S.fb.length === 1 && S.fb[0].id === 'testfunktion' && S.fb[0].v === 1 && S.fb[0].w === S.workouts[S.workouts.length - 1].id && JSON.parse(localStorage.getItem('kraftwerk.v1')).fb.length === 1), label + ': Daumen hoch wird gespeichert');
