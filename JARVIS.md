@@ -213,6 +213,7 @@ mit solchen Fristen werden nicht mehr automatisch entschieden.
   (5) Frage 3/7-Methode sinnvoll? → beantwortet. **Janis: «3/7 nein»** → erledigt, kein Plan-Wechsel.
   (6) **«Uhr ok»** → im nächsten Lauf prüfen, ob Garmin-Daten wieder kommen; «👉 DU»-Punkt Garmin entfällt.
   (7) Frage: Warum enger Griff im Ganzkörper? → beantwortet: stammt aus Janis' Originalplan (Sept.), kein Trainingsgrund von Jarvis; Griffbreite ändert die Rückenarbeit kaum, eng = etwas mehr Bizeps, als Abwechslung zum normalen Latzug im Oberkörper sinnvoll. v1 weiter offen.
+  (9) **«Normaler Griff» = v1 ok** → nächster Lauf: Ganzkörper Latzug auf «Lat Pulldown (Kabel)» umstellen (wie Vorschlag v1, ohne dass Janis tippen muss; seine Plan-Anpassungen bleiben), danach `vorschlag` aus `coach.json` nehmen.
   (8) Frage: Wie stark Übungen variieren? → beantwortet im Chat und in `coach.json` (n28).
 - **14./15.12. App-Notizen (6):** Pausenton zu leise → [PR #70](https://github.com/Geissi23/Kraftwerk/pull/70) live. Gewicht am Trainingsende + wahrer Vergleich → [PR #71](https://github.com/Geissi23/Kraftwerk/pull/71) Vorschau (live Mi 16.12. 08:34).
   Freie Coach-Fragen, App für Kollegen, Bizeps/Trizeps variieren, 3/7-Methode → in `coach.json` beantwortet (n23–n27). Erledigt.
