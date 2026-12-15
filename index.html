@@ -2085,11 +2085,12 @@ function restBeep(){if(!S.sound)return;beep(3);AC_BEEP=Date.now();const c=AC;if(
 /* Pausen-Ende: prägnanter Doppel-Dreiklang (hell, obertonreich, über Musik hörbar); times=1 bleibt ein kurzer Bestätigungston */
 function beep(times=2){
   if(!S.sound)return;
-  const peak=Math.max(.0001,.55*(S.soundVol??1));
+  /* Lauter (Notiz Janis 14.12. «zu leise»): Ton hält seinen Pegel bis kurz vor Schluss, Begrenzer statt Kompressor verhindert Übersteuern (~+10 dB) */
+  const peak=Math.max(.0001,1.6*(S.soundVol??1));
   try{unlockAudio();
-    if(!AC.kwOut){AC.kwOut=AC.createDynamicsCompressor();AC.kwOut.threshold.value=-18;AC.kwOut.ratio.value=6;AC.kwOut.connect(AC.destination);}const out=AC.kwOut;
-    const tone=(t,f,d,typ,m=1)=>{const o=AC.createOscillator(),g=AC.createGain();o.type=typ;o.frequency.value=f;
-      g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(Math.max(.0001,peak*m),t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+d);
+    if(!AC.kwOut){const c=AC.createDynamicsCompressor();[['threshold',-3],['knee',0],['ratio',20],['attack',.001],['release',.05]].forEach(([k,v])=>{if(c[k])c[k].value=v;});c.connect(AC.destination);AC.kwOut=c;}const out=AC.kwOut;
+    const tone=(t,f,d,typ,m=1)=>{const o=AC.createOscillator(),g=AC.createGain();o.type=typ;o.frequency.value=f;const pk=Math.max(.0001,peak*m);
+      g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(pk,t+.008);g.gain.setValueAtTime(pk,t+d*.7);g.gain.exponentialRampToValueAtTime(.0001,t+d);
       o.connect(g);g.connect(out);o.start(t);o.stop(t+d+.02);};
     const t0=AC.currentTime+.02;
     if(times<3){for(let i=0;i<times;i++)tone(t0+i*.2,i===times-1?1046:784,.16,'triangle');return;}
