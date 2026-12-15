@@ -2361,6 +2361,7 @@ ACT.coach=b=>{const c=cEx(b);if(!c)return;const {i,ex}=c;const L=cLast(ex),dn=ex
       ${EX_LIB[ex.key]?`<button data-act="exinfo" data-i="${i}">Technik<span>3 Punkte</span></button>`:''}
       <button data-act="cpause" data-i="${i}">Pause<span>Wie lange?</span></button>
       <button data-act="csatz" data-i="${i}">Noch ein Satz?<span>Lohnt es sich</span></button>
+      <button data-act="cfrage" data-i="${i}">Eigene Frage<span>Sofort in Claude</span></button>
     </div>
     <div class="btnrow"><button class="btn ghost" data-act="closesheet">Schliessen</button></div>`);};
 function cWeight(b,dir){const c=cEx(b);if(!c)return;const {i,ex}=c;let L=cLast(ex);const lo=ex.repMin,hi=ex.repMax;
@@ -2465,12 +2466,12 @@ ACT.wstepedit=b=>{
 ACT.wstepset=b=>{const ex=S.active&&S.active.exs[+b.dataset.i];if(!ex)return;const v=+b.dataset.v;
   if(v>0&&v!==wStepStd(ex))S.wstep[ex.key]=v;else delete S.wstep[ex.key];savePlan();closeSheet();renderWorkout();toast('Schritt '+fmtP(wStep(ex))+' kg');};
 /* P16: Notiz an Jarvis (geht mit dem Jarvis-Sync ins private Repo) */
-let JN_CTX='';
-ACT.jnote=(b,ctx)=>{JN_CTX=typeof ctx==='string'?ctx:'';
+let JN_CTX='',JN_EX=-1;
+ACT.jnote=(b,ctx)=>{JN_CTX=typeof ctx==='string'?ctx:'';if(!JN_CTX)JN_EX=-1;
   const list=(S.jarvisNotes||[]).slice().sort((a,b)=>b.t-a.t).slice(0,5);
-  openSheet(`<h2>${JN_CTX?esc(JN_CTX):'Notiz an Jarvis'}</h2><p class="muted small">${JN_CTX?'Deine Frage in ein paar Worten. Die Antwort steht nach dem nächsten Jarvis-Lauf (3× täglich) auf der Coach-Seite.':'Bug, Wunsch oder Idee, in ein paar Worten. Jarvis liest sie beim nächsten Arbeits-Lauf (3× täglich).'}${ghOn()?'':' <b>Jarvis-Sync ist nicht eingerichtet</b>, die Notiz bleibt vorerst auf dem iPhone.'}</p>
-    <textarea class="ti" id="jnin" maxlength="1000" rows="4" placeholder="z. B. Pausen-Ton zu leise, Gewicht beim Beinbeuger springt"></textarea>
-    <div class="btnrow"><button class="btn" data-act="jnsave">Senden</button><button class="btn ghost" data-act="closesheet">Abbrechen</button></div>
+  openSheet(`<h2>${JN_CTX?esc(JN_CTX):'Notiz an Jarvis'}</h2><p class="muted small">${JN_CTX?'«In Claude fragen» antwortet sofort, die Übung geht mit. «An Jarvis»: Antwort im nächsten Lauf.':'Bug, Wunsch oder Idee, in ein paar Worten. Jarvis liest sie beim nächsten Arbeits-Lauf (3× täglich).'}${ghOn()?'':' <b>Jarvis-Sync ist nicht eingerichtet</b>, die Notiz bleibt vorerst auf dem iPhone.'}</p>
+    <textarea class="ti" id="jnin" maxlength="1000" rows="4" placeholder="${JN_CTX?'z. B. Wie tief soll ich runtergehen?':'z. B. Pausen-Ton zu leise, Gewicht beim Beinbeuger springt'}"></textarea>
+    <div class="btnrow">${JN_CTX?'<button class="btn" data-act="cclaude">In Claude fragen</button><button class="btn ghost" data-act="jnsave">An Jarvis</button>':'<button class="btn" data-act="jnsave">Senden</button><button class="btn ghost" data-act="closesheet">Abbrechen</button>'}</div>
     ${list.length?`<div class="h3" style="margin-top:14px">Zuletzt gesendet</div>${list.map(n=>`<div class="jn"><p>${esc(n.text)}<span class="small muted">${esc(fmtDate(n.t))}${n.ctx?' · '+esc(n.ctx):''}</span></p><button class="icon" data-act="jndel" data-t="${n.t}" aria-label="Notiz löschen">×</button></div>`).join('')}`:''}`);
   setTimeout(()=>{const t=$('#jnin');if(t)t.focus();},250);
 };
@@ -2478,7 +2479,21 @@ ACT.jnsave=()=>{const v=($('#jnin').value||'').trim().slice(0,1000);if(!v){toast
   const n={t:Date.now(),text:v};if(S.active&&$('#wk').classList.contains('open'))n.ctx='im Training: '+S.active.name;
   if(JN_CTX)n.ctx=JN_CTX+(n.ctx?' · '+n.ctx:'');
   S.jarvisNotes.push(n);if(S.jarvisNotes.length>100)S.jarvisNotes=S.jarvisNotes.slice(-100);
-  const q=!!JN_CTX;JN_CTX='';savePlan();ghSchedule(800);closeSheet();toast(ghOn()?(q?'Frage an den Coach gesendet':'Notiz an Jarvis gesendet'):'Notiz gespeichert',true);};
+  const q=!!JN_CTX;JN_CTX='';JN_EX=-1;savePlan();ghSchedule(800);closeSheet();toast(ghOn()?(q?'Frage an den Coach gesendet':'Notiz an Jarvis gesendet'):'Notiz gespeichert',true);};
+/* Coach A (Go 15.12.): freie Frage sofort in Claude – Frage + Übung vorausgefüllt und zusätzlich in der Zwischenablage */
+ACT.cfrage=b=>{const c=cEx(b);ACT.jnote(null,'Frage an den Coach');JN_EX=c?c.i:-1;};
+function cClaudeText(q){const A=S.active,ex=A&&JN_EX>=0?A.exs[JN_EX]:null,ln=[];
+  ln.push(A&&$('#wk').classList.contains('open')?'Ich bin gerade im Gym ('+A.name+'), Ziel Muskelaufbau, meist 3× pro Woche.':'Ich trainiere im Gym, Ziel Muskelaufbau, meist 3× pro Woche.');
+  if(ex){const dn=ex.rows.filter(r=>r.done),L=dn[dn.length-1],rg=ex.repMin===ex.repMax?ex.repMin:ex.repMin+'–'+ex.repMax;
+    ln.push('Übung: '+ex.name+(L?', Satz '+dn.length+' von '+ex.rows.length+': '+fmtN(num(L.w))+' kg × '+num(L.r):', '+ex.rows.length+' Sätze')+' (Ziel '+rg+' Wdh).');}
+  ln.push('Meine Frage: '+q);
+  ln.push('Bitte kurz antworten (höchstens 5 Sätze), konkret für jetzt, auf Deutsch, und sag, wie gut die Evidenz ist.');
+  return ln.join('\n');}
+ACT.cclaude=()=>{const v=($('#jnin').value||'').trim().slice(0,1000);if(!v){toast('Bitte kurz die Frage eintippen.');return;}
+  const t=cClaudeText(v);
+  try{const r=navigator.clipboard&&navigator.clipboard.writeText(t);if(r&&r.catch)r.catch(()=>{});}catch(e){}
+  let w=null;try{w=window.open('https://claude.ai/new?q='+encodeURIComponent(t),'_blank');if(w)try{w.opener=null;}catch(e){}}catch(e){}
+  JN_CTX='';JN_EX=-1;closeSheet();toast(w===null?'Frage kopiert – in Claude einfügen':'Frage kopiert – fehlt sie in Claude: einfügen',true);};
 ACT.jndel=b=>{const t=+b.dataset.t;S.jarvisNotes=S.jarvisNotes.filter(n=>n.t!==t);savePlan();ACT.jnote(null,JN_CTX);};
 ACT.exrmset=b=>{const ex=S.active.exs[+b.dataset.i];if(ex.rows.length>1)ex.rows.pop();persist();closeSheet();renderWorkout();updateWk();};
 ACT.exlater=b=>{const i=+b.dataset.i,a=S.active.exs;if(i<a.length-1){a.push(a.splice(i,1)[0]);}WK_FOCUS=null;persist();closeSheet();renderWorkout();scrollTafel();};
