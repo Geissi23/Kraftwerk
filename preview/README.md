@@ -1,1 +1,1 @@
-Vorschau von Branch main (d31df4a), automatisch erstellt. Nicht von Hand bearbeiten.
+Vorschau von Branch jarvis/abschluss-gewicht (1c48c91), automatisch erstellt. Nicht von Hand bearbeiten.

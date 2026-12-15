@@ -194,6 +194,10 @@ textarea.ti{min-height:110px;padding:10px 12px;font-size:14px;font-family:var(--
 .fin .ft .num{font-size:24px;font-weight:600;white-space:nowrap}
 @media (max-width:360px){.fin .ft>div{padding:12px}}
 .fin .ft span:last-child{font-size:12px;color:var(--mut)}
+.fin .fv{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.fin .fv .num{font-size:40px;font-weight:600;font-style:italic;line-height:1}
+.fin .fv .l{font-size:14px;color:var(--mut)}
+.fin .fv .c{flex-basis:100%;font-size:14px;color:var(--mut)}
 .fin .fs{display:flex;flex-direction:column;gap:10px}
 .fin .fs>b{font-size:14px;font-weight:600}
 .fin .fpr{display:flex;align-items:center;gap:12px;background:var(--s2);border-radius:16px;padding:16px;font-size:16px}
@@ -954,7 +958,7 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--fg);backgro
    Unter /preview/ läuft eine Test-Version auf derselben Herkunft wie die echte App. Sie liest die echten Daten,
    schreibt aber nur in einen eigenen Namensraum («kraftwerk.preview:…») und nie in die echten Schlüssel.
    Claude-Sync, Jarvis-Sync (Schreiben) und Fotos sind in der Vorschau getrennt bzw. aus. */
-const PREVIEW=/\/preview\/(index\.html)?$/.test(location.pathname),PREVIEW_BUILD='d31df4a'; // PREVIEW_BUILD setzt der Workflow «Vorschau»
+const PREVIEW=/\/preview\/(index\.html)?$/.test(location.pathname),PREVIEW_BUILD='1c48c91'; // PREVIEW_BUILD setzt der Workflow «Vorschau»
 const LS=(()=>{let ls=null;try{ls=window.localStorage;}catch(e){}
   const dead={getItem:()=>null,setItem:()=>{},removeItem:()=>{}};if(!ls)return dead;if(!PREVIEW)return ls;
   const P='kraftwerk.preview:',G='kraftwerk.preview-del:',M='kraftwerk.preview-meta';
@@ -1166,9 +1170,11 @@ normExtras();
 /* ---------- Neu im Test (27.11.2026) ----------
    Grosse Neuerungen, die den Ablauf im Gym verändern, trägt Jarvis hier ein (höchstens 3). Standard: an.
    Testphase 2 Wochen ab «since», danach fragt Jarvis «behalten oder weg» und entfernt den Eintrag. */
-const BETA=[{id:'wuauto',name:'Aufwärmen bereit',desc:'Bei der ersten schweren Übung stehen die Aufwärmsätze schon da (40 % × 10, 60 % × 5, 80 % × 2). Haken = alle erledigt.',since:'2026-11-29'},{id:'coach',name:'Coach',desc:'Knopf «Coach» an jeder Übung: zu schwer, zu leicht, Gerät besetzt, zwickt, Technik, Pause, noch ein Satz – Antwort sofort, auch offline. Dazu die Coach-Karte auf der Übersicht und die Coach-Seite mit Nachrichten von Jarvis.',since:'2026-11-29'}]; // Beispiel: {id:'xyz',name:'Kurzer Name',desc:'Was es macht',since:'2026-11-27'}
+const BETA=[]; // Beispiel: {id:'xyz',name:'Kurzer Name',desc:'Was es macht',since:'2026-11-27'}
 const BETA_DAYS=14;
-const betaOn=id=>{if(!BETA.some(b=>b.id===id))return false;const v=S.beta&&S.beta[id];return typeof v==='boolean'?v:true;};
+// Nach dem Test behalten (Janis 7.12.: «Alles ok», Termin 14.12.): immer an, kein Schalter mehr. Nur die Tests schalten hier um.
+const KEPT={wuauto:true,coach:true};
+const betaOn=id=>{if(Object.prototype.hasOwnProperty.call(KEPT,id))return KEPT[id]===true;if(!BETA.some(b=>b.id===id))return false;const v=S.beta&&S.beta[id];return typeof v==='boolean'?v:true;};
 /* Nach dem Training: kurz Daumen hoch/runter zu jeder eingeschalteten Neuerung (wertet Jarvis aus) */
 const THUMB='<path d="M7 11v9H4v-9zM7 11l4-7c1.5 0 2.5 1 2.2 2.6L12.6 10H19a2 2 0 0 1 2 2.3l-1.2 6A2 2 0 0 1 17.8 20H7"/>';
 function betaFbRows(wid){
@@ -1422,8 +1428,9 @@ const WEIGHT_OBJS=[
   {kg:300,sg:'Flügel',pl:'Flügeln'},
   {kg:1200,sg:'Kleinwagen',pl:'Kleinwagen'},
   {kg:2300,sg:'Nashorn',pl:'Nashörnern'},
-  {kg:5000,sg:'afrikanischer Elefant',pl:'afrikanischen Elefanten'},
-  {kg:14000,sg:'Doppeldeckerbus',pl:'Doppeldeckerbussen'},
+  {kg:6000,sg:'Elefantenbullen',pl:'Elefantenbullen'},
+  {kg:8000,sg:'T-Rex',pl:'T-Rex'},
+  {kg:12000,sg:'leeren Doppeldeckerbus',pl:'leeren Doppeldeckerbussen'},
   {kg:40000,sg:'Sattelschlepper mit Ladung',pl:'Sattelschleppern mit Ladung'},
   {kg:80000,sg:'Lokomotive',pl:'Lokomotiven'},
   {kg:150000,sg:'Blauwal',pl:'Blauwalen'},
@@ -1434,16 +1441,16 @@ function seedIndex(seed,n){
   for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;
   return Math.abs(h)%n;
 }
+/* Vergleich muss stimmen (Notiz Janis 14.12.): grösstes Objekt, dessen Vielfaches höchstens 10 % danebenliegt (höchstens 12 Stück);
+   sonst das mit dem kleinsten Fehler. Gewichte sind typische Werte (z. B. T-Rex nach Schätzungen 6–9 t). */
 function weightCompare(kg,seed){
-  if(!(kg>0))return null;
-  let idx=-1;
-  for(let i=0;i<WEIGHT_OBJS.length;i++)if(WEIGHT_OBJS[i].kg<=kg)idx=i;
-  if(idx<0)return null;
-  let lo=idx;while(lo>0&&WEIGHT_OBJS[lo-1].kg===WEIGHT_OBJS[idx].kg)lo--;
-  let hi=idx;while(hi<WEIGHT_OBJS.length-1&&WEIGHT_OBJS[hi+1].kg===WEIGHT_OBJS[idx].kg)hi++;
-  const alts=WEIGHT_OBJS.slice(lo,hi+1);
-  const obj=alts.length>1?alts[seedIndex(seed,alts.length)]:alts[0];
-  const n=Math.max(1,Math.round(kg/obj.kg));
+  if(!(kg>0)||kg<WEIGHT_OBJS[0].kg*.9)return null;
+  const c=WEIGHT_OBJS.map((o,i)=>{const n=Math.max(1,Math.round(kg/o.kg));return {o,i,n,e:Math.abs(n*o.kg-kg)/kg};}).filter(x=>x.n<=12);
+  const ok=c.filter(x=>x.e<=.1);
+  let best=ok.length?ok[ok.length-1]:c.reduce((a,b)=>b.e<a.e?b:a);
+  const alts=(ok.length?ok:c).filter(x=>x.o.kg===best.o.kg);
+  if(alts.length>1)best=alts[seedIndex(seed,alts.length)];
+  const obj=best.o,n=best.n;
   return `Das entspricht etwa ${n.toLocaleString('de-CH')} ${n===1?obj.sg:obj.pl}.`;
 }
 
@@ -3718,13 +3725,15 @@ function finishView(A,o){
   const n=doneCount(A),rirs=A.exs.flatMap(ex=>ex.rows.map(r=>r.rir)).filter(x=>[1,2,3].includes(x));
   const avg=rirs.length?rirs.reduce((s,x)=>s+(x===1?.5:x),0)/rirs.length:null;
   const sec=Math.max(0,Math.round((A.end-A.start)/1000)),m=Math.floor(sec/60),dur=m>=60?Math.floor(m/60)+':'+pad(m%60)+' h':m+':'+pad(sec%60);
-  const tiles=[[dur,'Dauer'],[n,n===1?'Satz':'Sätze'],avg!=null?['Ø '+fmtN(Math.round(avg)),'Wdh im Tank']:[fmtKg(vol(A)),'kg bewegt']];
+  const tiles=[[dur,'Dauer'],[n,n===1?'Satz':'Sätze'],avg!=null?['Ø '+fmtN(Math.round(avg)),'Wdh im Tank']:null].filter(Boolean);
+  const kg=vol(A),wc=weightCompare(kg,A.id);
   const prs=A.exs.filter(ex=>ex.rows.some(r=>r.pr&&r.pr!=='first')).map(ex=>({name:ex.name,b:bestSet(ex.rows.filter(r=>r.pr&&r.pr!=='first'))}));
   const cmp=A.exs.filter(ex=>!prs.some(p=>p.name===ex.name)).map(ex=>({name:ex.name,c:finCompare(ex,o.last[ex.key])})).filter(x=>x.c).slice(0,5);
   const setTxt=b=>b.w>0?fmtN(b.w)+' × '+b.r:b.r+' Wdh';
   return `<div class="fin">
     <section class="fh"><span class="k">Training fertig</span><h1>${esc(A.name)}</h1><span class="d">${esc(fmtDateLong(A.start))} · ${o.nth}. Training der Woche</span></section>
-    <section class="ft">${tiles.map(([v,l])=>`<div><span class="num">${v}</span><span>${l}</span></div>`).join('')}</section>
+    <section class="ft"${tiles.length<3?' style="grid-template-columns:repeat(2,minmax(0,1fr))"':''}>${tiles.map(([v,l])=>`<div><span class="num">${v}</span><span>${l}</span></div>`).join('')}</section>
+    ${kg>0?`<section class="fv"><span class="num">${kg>=1000?fmtN(Math.round(kg/100)/10)+' t':fmtKg(kg)+' kg'}</span><span class="l">bewegt</span>${wc?`<span class="c">${esc(wc)}</span>`:''}</section>`:''}
     ${prs.length?`<section class="fs"><b>${prs.length===1?'1 neuer Rekord':prs.length+' neue Rekorde'}</b>${prs.map(p=>`<div class="fpr">${ic('trophy')}<span>${esc(p.name)}</span><span class="num">${setTxt(p.b)}</span></div>`).join('')}</section>`:''}
     ${cmp.length?`<section class="fs" style="gap:2px"><b style="margin-bottom:6px">Vergleich zum letzten Mal</b>${cmp.map(x=>`<div class="fcmp"><span>${esc(x.name)}</span><span class="num ${x.c.c}">${x.c.t}</span></div>`).join('')}</section>`:''}
     ${o.lvUp?`<div class="card"><div class="eyebrow">Neues Level</div><b>Level ${o.lvUp} erreicht: ${esc(titleOf(o.lvUp))}</b></div>`:''}
