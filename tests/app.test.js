@@ -227,6 +227,18 @@ async function runDevice(browserType, bname, devName, scheme) {
   });
   ok(m8.ver && m8.add && m8.def, label + ': Plan v8: Waden im Ganzkörper, einmalig ' + JSON.stringify(m8));
   ok(m8.own, label + ': Plan v8: eigene Anpassungen, eigene Trainings und Verlauf bleiben');
+  // Plan v9: Ganzkörper-Latzug normaler Griff (Janis 15.12.), nur wenn der enge Griff dort noch steht
+  const m9 = await p.evaluate(() => {
+    const mk = n => ({ planVer: 8, routines: [{ id: 'r_k3', name: 'Ganzkörper', ex: [{ id: 'l', name: n, sets: 4, repMin: 8, repMax: 10, rest: 120, ss: '' }] },
+      { id: 'eigen', name: 'Eigenes', ex: [{ id: 'q', name: 'Lat Pulldown (enger Griff)', sets: 3 }] }], workouts: [{ id: 'w', exs: [{ name: 'Lat Pulldown (enger Griff)' }] }] });
+    const a = mk('Lat Pulldown (enger Griff)'); migratePlan(a, 8); const b = mk('Klimmzüge'); migratePlan(b, 8);
+    const x = a.routines[0].ex[0], d = defaultPlan().routines.find(r => r.id === 'r_k3').ex.map(e => e.name);
+    return { ver: a.planVer === PLAN_VER && PLAN_VER === 9, swap: x.name === 'Lat Pulldown (Kabel)' && x.id === 'l' && x.sets === 4 && x.repMin === 8 && x.rest === 120,
+      keep: b.routines[0].ex[0].name === 'Klimmzüge' && a.routines[1].ex[0].name === 'Lat Pulldown (enger Griff)' && a.workouts[0].exs[0].name === 'Lat Pulldown (enger Griff)',
+      def: d.includes('Lat Pulldown (Kabel)') && !d.includes('Lat Pulldown (enger Griff)') };
+  });
+  ok(m9.ver && m9.swap && m9.def, label + ': Plan v9: Ganzkörper-Latzug normaler Griff ' + JSON.stringify(m9));
+  ok(m9.keep, label + ': Plan v9: eigene Übungen, eigene Trainings und Verlauf bleiben');
   const shot = async n => { if (OUT) await p.screenshot({ path: path.join(OUT, `${bname}-${devName.replace(/\s/g, '')}-${scheme}-${n}.png`) }); };
 
   // Alle Screens
