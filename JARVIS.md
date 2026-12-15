@@ -174,8 +174,10 @@ mit solchen Fristen werden nicht mehr automatisch entschieden.
   0c. **Trainingstage in den iPhone-Kalender** (aus «Als Nächstes» 1, Go 9.12.): statische Dateien `kalender/*.ics` (PR #64, live,
      `jarvis/kalender.js`) + Einstellungen › «Trainingstage im Kalender» **PR #65** (Review-Agent, Befunde behoben). **live seit Fr 11.12. 18:36**.
      Offen: Verhalten in der Home-Bildschirm-App nur am iPhone prüfbar.
-  0e. **Abschluss: bewegtes Gewicht mit wahrem Vergleich** (Notiz 14.12.): [PR #71](https://github.com/Geissi23/Kraftwerk/pull/71) Vorschau seit Di 15.12. 08:50 → Merge Mi 16.12. 08:34.
+  0e. **Abschluss: bewegtes Gewicht mit wahrem Vergleich** (Notiz 14.12.): [PR #71](https://github.com/Geissi23/Kraftwerk/pull/71) **live seit Di 15.12. 13:40** («71 ok»).
+     Vergleich als Bild (Linien-Icons, Wunsch 15.12.): [PR #74](https://github.com/Geissi23/Kraftwerk/pull/74) Vorschau seit Di 15.12. 13:45 → Merge Mi 16.12. 13:34.
   0f. **Coach: freie Fragen** (Go 15.12. «Coach A+B»): A «In Claude fragen» mit Frage + Übung vorausgefüllt, dann B Offline-Suche in der Wissensbasis (Fallback A). Je über die Vorschau.
+     **Nächster Lauf:** A bauen. Vorausfüllen am iPhone nicht prüfbar → Frage zusätzlich in die Zwischenablage kopieren, dann `claude.ai/new?q=…` öffnen (klappt das Vorausfüllen nicht, reicht Einfügen).
   0d. **Coach wählt das Training von heute** (Idee 10.12., Standard): **PR #66 live seit Sa 12.12. 18:35** (24 h Vorschau ohne Einwand, umkehrbar).
      Ab jetzt in `coach.json` `heute.act` setzen, wenn ein Training dran ist (nie an Ruhetagen).
   0b. **Körper-Funktionen** (Go 29.11., siehe Eingang): «Was ist dran», Gewicht wöchentlich, Körpermasse monatlich, Wasser entfernen.
@@ -193,7 +195,7 @@ mit solchen Fristen werden nicht mehr automatisch entschieden.
      Nutzungszähler (Feld `use`, zählt Tipps pro Knopf): PR #44 **live seit 30.11. 18:35**. Auswertung: `data.use.n` (Schlüssel = `data-act`, `tab.<id>`, `statsub.<id>`; Max-Merge
      zwischen Geräten → eher zu wenig gezählt, nur für «nie benutzt» verwenden).
      Entfernen-Fragen erst mit genug Daten (frühestens Mitte Dezember).
-  3. ~~Eiweiss-Portionen selbst anlegen~~ → PR #38 live 30.11. Nutzung 14.12.: nie → Frage an Janis (Eingang Punkt 3).
+  3. ~~Eiweiss-Portionen selbst anlegen~~ → PR #38 live 30.11. Nutzung 14.12.: nie → Janis «Eiweiss weg» → **Eiweiss-Tracker entfernt, PR #72 live 15.12. 13:40** (Daten `nutri`/`nport` bleiben).
 - **Als Nächstes (Vergleich mit Hevy, Strong, Fitbod, Alpha Progression, RP Hypertrophy, JEFIT, Boostcamp, 9.12.; Reihenfolge = Standard,
   nach der Monats-Bilanz, je über die Vorschau; Janis kann umstellen):**
   1. ~~Trainingstage in den iPhone-Kalender~~ → «Jetzt» 0c.
@@ -206,18 +208,11 @@ mit solchen Fristen werden nicht mehr automatisch entschieden.
 
 ## Eingang
 
-- **15.12. Janis (Lauf-Chat), offen → nächster Lauf:**
-  (1) **«71 ok»** – PR #71 mergen; dazu Wunsch: **Bild zum Vergleich, nicht nur Text** (schlichte Linien-Icons pro Objekt, kein Emoji, passend zu Design v3) → eigener PR über die Vorschau.
-  (2) Frage Garmin: muss man immer zuerst Connect öffnen? → beantwortet: nein, normal synchronisiert die Uhr selbst; seit 8.12. abends kam gar nichts mehr bei Garmin an. Punkt bleibt unter «👉 DU», bis wieder Daten kommen.
-  (3) **«Eiweiss weg»** (Go zum Entfernen) → Eiweiss-Tracker ausbauen, gespeicherte Daten (`nutri`, `nport`) bleiben.
-  (4) Frage Latzug v1 «Warum?» → erklärt; Entscheid offen («v1 ok» / «v1 weg»).
-  (5) Frage 3/7-Methode sinnvoll? → beantwortet. **Janis: «3/7 nein»** → erledigt, kein Plan-Wechsel.
-  (6) **«Uhr ok»** → im nächsten Lauf prüfen, ob Garmin-Daten wieder kommen; «👉 DU»-Punkt Garmin entfällt.
-  (7) Frage: Warum enger Griff im Ganzkörper? → beantwortet: stammt aus Janis' Originalplan (Sept.), kein Trainingsgrund von Jarvis; Griffbreite ändert die Rückenarbeit kaum, eng = etwas mehr Bizeps, als Abwechslung zum normalen Latzug im Oberkörper sinnvoll. v1 weiter offen.
-  (10) Frage: Wie kann der Coach freie Texte beantworten? → Optionen im Chat: A «In Claude fragen»-Knopf (Frage + Übungs-Kontext vorausgefüllt, gratis, zuerst prüfen ob Vorausfüllen in der Claude-App geht), B Offline-Suche in der Wissensbasis, C echte KI in der App (eigener API-Schlüssel, Kosten → Grenze, nur mit Go). **Janis: «Coach A+B»** → Roadmap «Jetzt»: zuerst A (Knopf «In Claude fragen», Vorausfüllen vorher prüfen), dann B (Offline-Suche, findet B nichts → A anbieten); beides über die Vorschau.
-  (9) **«Normaler Griff» = v1 ok** → nächster Lauf: Ganzkörper Latzug auf «Lat Pulldown (Kabel)» umstellen (wie Vorschlag v1, ohne dass Janis tippen muss; seine Plan-Anpassungen bleiben), danach `vorschlag` aus `coach.json` nehmen.
-  (8) Frage: Wie stark Übungen variieren? → beantwortet im Chat und in `coach.json` (n28).
-- **14./15.12. App-Notizen (6):** Pausenton zu leise → [PR #70](https://github.com/Geissi23/Kraftwerk/pull/70) live. Gewicht am Trainingsende + wahrer Vergleich → [PR #71](https://github.com/Geissi23/Kraftwerk/pull/71) Vorschau (live Mi 16.12. 08:34).
+- **15.12. Janis (Lauf-Chat):** erledigt 15.12. 13:34: «71 ok» → #71 live, Bild-Wunsch → #74 Vorschau; «Eiweiss weg» → #72 live;
+  «Normaler Griff» (v1 ok) → Plan v9 #73 live, `vorschlag` aus `coach.json` genommen (n29); 3/7 nein, Fragen beantwortet.
+  Offen: (6) **«Uhr ok»** → prüfen, ob Garmin-Daten ab 15.12. wieder kommen (Sync 15.12. 02:46 lag vor der Antwort, noch nichts neu).
+  (10) **«Coach A+B»** → Roadmap «Jetzt» 0f.
+- **14./15.12. App-Notizen (6):** Pausenton zu leise → [PR #70](https://github.com/Geissi23/Kraftwerk/pull/70) live. Gewicht am Trainingsende + wahrer Vergleich → [PR #71](https://github.com/Geissi23/Kraftwerk/pull/71) live 15.12.
   Freie Coach-Fragen, App für Kollegen, Bizeps/Trizeps variieren, 3/7-Methode → in `coach.json` beantwortet (n23–n27). Erledigt.
 - **14.12. Janis (Chat): Design-Skill «unslop» (heydamir/unslop) einbauen, «Weg A»** → Janis: «Wenn es sich mit dem jetzigen Design beisst, nicht ausführen» → beisst sich (Kursiv, Grossbuchstaben, Gewicht 800/900 aus Design v3). [PR #69](https://github.com/Geissi23/Kraftwerk/pull/69) **geschlossen, nicht gemergt**. Skill nicht verwenden.
 - **9.12. Janis:** Steigerung muss stimmen (nicht nur wegen eines guten Satzes) → geprüft, PR #61 live, Regel unter Roadmap 0, `coach.json` korrigiert (Latzug-Tipp vom 5.12. war zu früh). Ideen aus dem App-Vergleich: **Go**.
@@ -263,6 +258,15 @@ mit solchen Fristen werden nicht mehr automatisch entschieden.
 ## Tagesprotokoll
 
 Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
+
+### Di 15.12.2026 – Arbeits-Lauf 13:34
+
+- **Live:** [PR #71](https://github.com/Geissi23/Kraftwerk/pull/71) bewegtes Gewicht + wahrer Vergleich («71 ok»). [PR #72](https://github.com/Geissi23/Kraftwerk/pull/72) Eiweiss-Tracker entfernt
+  (Übersicht 3 Kacheln, «Diese Woche» breit; Daten bleiben). [PR #73](https://github.com/Geissi23/Kraftwerk/pull/73) Plan v9: Ganzkörper Lat Pulldown (enger Griff) → Lat Pulldown (Kabel), 3 × 10–12 bleibt.
+  CI grün, Pages veröffentlicht, Tests auf main lokal grün.
+- **Vorschau:** [PR #74](https://github.com/Geissi23/Kraftwerk/pull/74) Vergleich als Bild (15 Linien-Icons, so viele wie Stück). Merge Mi 16.12. 13:34.
+- `coach.json`: `vorschlag` v1 entfernt, Nachricht n29 (Latzug normaler Griff). Kein neuer App-Sync, keine neuen Notizen. Garmin: noch nichts nach 8.12. (Antwort «Uhr ok» kam nach dem Sync).
+- **Feature-Check:** Eiweiss-Tracker (seit 27.11. nie genutzt) → entfernt mit Go.
 
 ### Di 15.12.2026 – Arbeits-Lauf 08:34
 
@@ -313,6 +317,8 @@ Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
 ## Log (ältere Einträge im Archiv)
 
+- 2026-12-15 (Arbeits-Lauf 13:34): #71, #72, #73 live, #74 in der Vorschau, `coach.json`. Push.
+- 2026-12-15 (selbstkritisch, 13:34): Der Ganzkörper-Plan trug seit September den engen Griff, den Janis nie machte – Plan und echte Übungswahl hätte ich schon im Monats-Check abgleichen müssen.
 - 2026-12-15 (Arbeits-Lauf 08:34): #70 Pausenton live, #71 Abschluss-Gewicht in der Vorschau, 5 Coach-Antworten, Cockpit. Push.
 - 2026-12-15 (selbstkritisch): Der Pausenton war seit #58 zu leise (RMS gemessen erst heute) – bei Tönen künftig den Pegel messen, nicht nur ob er kommt.
 - 2026-12-14 (Arbeits-Lauf 18:34, kurz): nichts fällig, nur geprüft. Kein Push.
