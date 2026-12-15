@@ -1,1 +1,1 @@
-Vorschau von Branch jarvis/abschluss-gewicht (1c48c91), automatisch erstellt. Nicht von Hand bearbeiten.
+Vorschau von Branch jarvis/vergleich-bild (ecb412d), automatisch erstellt. Nicht von Hand bearbeiten.
