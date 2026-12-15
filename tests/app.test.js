@@ -359,26 +359,13 @@ async function runDevice(browserType, bname, devName, scheme) {
     await p.evaluate(() => window.__cvBack());
     await p.evaluate(() => { BETA.length = 0; KEPT.coach = false; if (window.__co0 === null) localStorage.removeItem('kraftwerk.coach'); else localStorage.setItem('kraftwerk.coach', window.__co0); CO.c = window.__co1; render(); window.scrollTo(0, 0); }); await p.waitForTimeout(150);
   }
-  // Eigene Eiweiss-Portionen: anlegen, Knopf zählt, entfernen (danach wie vorher)
-  await p.evaluate(() => { const n0 = S.nutri[ymd(new Date())]; window.__n0 = n0 ? JSON.stringify(n0) : null; ACT.gonutri(); }); await p.waitForTimeout(200);
-  await p.click('[data-act="nutriedit"]'); await p.waitForTimeout(150);
-  await p.fill('#npn', 'Skyr'); await p.fill('#npg', '25'); await p.click('[data-act="nportadd"]'); await p.waitForTimeout(150);
-  ok(await p.evaluate(() => JSON.parse(localStorage.getItem('kraftwerk.v1')).nport.length === 1 && S.nport[0].n === 'Skyr' && S.nport[0].g === 25), label + ': eigene Portion wird gespeichert');
-  await p.evaluate(() => closeSheet()); await p.waitForTimeout(150); await noHScroll('Eiweiss mit Portion'); await shot('3b-portion');
-  const p0 = await p.evaluate(() => nutriDay(ymd(new Date())).p);
-  await p.click('#nutri [data-act="nadd"][data-n="Skyr"]'); await p.waitForTimeout(150);
-  ok(await p.evaluate(x => nutriDay(ymd(new Date())).p === x + 25, p0), label + ': Portion-Knopf zählt Eiweiss');
-  await p.click('[data-act="nutriedit"]'); await p.waitForTimeout(150);
-  await p.click('[data-act="nportdel"][data-i="0"]'); await p.waitForTimeout(150);
-  ok(await p.evaluate(() => S.nport.length === 0 && !!document.querySelector('#nutri [data-act="nadd"][data-v="10"]')), label + ': Portion entfernen bringt Standardknöpfe zurück');
-  // Wasser entfernt (1.12.2026): kein Knopf, kein Feld; alter Wasser-Wert bleibt beim Speichern erhalten
-  ok(await p.evaluate(() => !document.querySelector('#nutri [data-f="w"]') && !/Wasser/.test(document.querySelector('#nutri').textContent)), label + ': Eiweiss-Karte ohne Wasser');
-  await p.evaluate(() => { closeSheet(); S.nutri[ymd(new Date())] = { p: 40, w: 1.5 }; persist(); render(); }); await p.waitForTimeout(150);
-  await p.click('[data-act="nutriedit"]'); await p.waitForTimeout(150);
-  ok(await p.evaluate(() => !document.querySelector('#nuw')), label + ': Korrektur-Blatt ohne Wasser-Feld');
-  await p.fill('#nup', '60'); await p.click('[data-act="nutrisave"]'); await p.waitForTimeout(150);
-  ok(await p.evaluate(() => { const d = S.nutri[ymd(new Date())]; return d.p === 60 && d.w === 1.5; }), label + ': alter Wasser-Wert bleibt beim Speichern erhalten');
-  await p.evaluate(() => { const k = ymd(new Date()); if (window.__n0) S.nutri[k] = JSON.parse(window.__n0); else delete S.nutri[k]; persist(); closeSheet(); ACT.tab({ dataset: { tab: 'today' } }); }); await p.waitForTimeout(200);
+  // Eiweiss-Tracker entfernt (15.12.2026): nirgends sichtbar, gespeicherte Werte bleiben erhalten
+  await p.evaluate(() => { window.__n0 = JSON.stringify([S.nutri, S.nport]); S.nutri['2026-11-30'] = { p: 120 }; S.nport = [{ n: 'Skyr', g: 25 }]; persist(); STATS_SUB = 'body'; ACT.tab({ dataset: { tab: 'stats' } }); }); await p.waitForTimeout(200);
+  ok(await p.evaluate(() => !document.querySelector('#nutri,[data-act="nadd"],[data-act="nutriedit"]') && !/Eiweiss/.test(document.querySelector('#main').textContent)), label + ': Körper-Tab ohne Eiweiss');
+  await p.evaluate(() => ACT.tab({ dataset: { tab: 'today' } })); await p.waitForTimeout(200);
+  ok(await p.evaluate(() => !/Eiweiss/.test(document.querySelector('#main').textContent) && document.querySelectorAll('#main .tiles4 > .tl').length === 3), label + ': Übersicht ohne Eiweiss-Kachel (3 Kacheln)');
+  ok(await p.evaluate(() => { const d = JSON.parse(localStorage.getItem('kraftwerk.v1')); return d.nutri['2026-11-30'].p === 120 && d.nport[0].n === 'Skyr' && planPart().nport.length === 1; }), label + ': Eiweiss-Daten bleiben in Speicher und Sync');
+  await p.evaluate(() => { const [n, q] = JSON.parse(window.__n0); S.nutri = n; S.nport = q; persist(); render(); }); await p.waitForTimeout(150);
 
   // Training komplett durchklicken
   await p.click('[data-tab="today"]'); await p.waitForTimeout(200);
