@@ -762,6 +762,10 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--fg);backgro
 .jn{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--s3)}
 .jn p{flex:1;margin:0;font-size:14px;white-space:pre-wrap;word-break:break-word}
 .jn .small{display:block;font-family:var(--mono);font-size:12px;}
+.cfaq{margin-top:10px;padding:12px;background:var(--s2);border-radius:var(--rad,12px)}
+.cfaq b{display:block;font-size:15px}
+.cfaq p{margin:4px 0 6px;font-size:14px}
+.cfaq .small{font-family:var(--mono);font-size:12px}
 .gearpill svg{width:15px;height:15px;color:var(--mut)}
 
 /* toast + konfetti */
@@ -2469,8 +2473,8 @@ ACT.wstepset=b=>{const ex=S.active&&S.active.exs[+b.dataset.i];if(!ex)return;con
 let JN_CTX='',JN_EX=-1;
 ACT.jnote=(b,ctx)=>{JN_CTX=typeof ctx==='string'?ctx:'';if(!JN_CTX)JN_EX=-1;
   const list=(S.jarvisNotes||[]).slice().sort((a,b)=>b.t-a.t).slice(0,5);
-  openSheet(`<h2>${JN_CTX?esc(JN_CTX):'Notiz an Jarvis'}</h2><p class="muted small">${JN_CTX?'«In Claude fragen» antwortet sofort, die Übung geht mit. «An Jarvis»: Antwort im nächsten Lauf.':'Bug, Wunsch oder Idee, in ein paar Worten. Jarvis liest sie beim nächsten Arbeits-Lauf (3× täglich).'}${ghOn()?'':' <b>Jarvis-Sync ist nicht eingerichtet</b>, die Notiz bleibt vorerst auf dem iPhone.'}</p>
-    <textarea class="ti" id="jnin" maxlength="1000" rows="4" placeholder="${JN_CTX?'z. B. Wie tief soll ich runtergehen?':'z. B. Pausen-Ton zu leise, Gewicht beim Beinbeuger springt'}"></textarea>
+  openSheet(`<h2>${JN_CTX?esc(JN_CTX):'Notiz an Jarvis'}</h2><p class="muted small">${JN_CTX?'Beim Tippen erscheint passendes Wissen. Sonst «In Claude fragen» (sofort, Übung geht mit) oder «An Jarvis» (nächster Lauf).':'Bug, Wunsch oder Idee, in ein paar Worten. Jarvis liest sie beim nächsten Arbeits-Lauf (3× täglich).'}${ghOn()?'':' <b>Jarvis-Sync ist nicht eingerichtet</b>, die Notiz bleibt vorerst auf dem iPhone.'}</p>
+    <textarea class="ti" id="jnin" maxlength="1000" rows="4" placeholder="${JN_CTX?'z. B. Wie tief soll ich runtergehen?':'z. B. Pausen-Ton zu leise, Gewicht beim Beinbeuger springt'}"></textarea>${JN_CTX?'<div id="jnfaq" aria-live="polite"></div>':''}
     <div class="btnrow">${JN_CTX?'<button class="btn" data-act="cclaude">In Claude fragen</button><button class="btn ghost" data-act="jnsave">An Jarvis</button>':'<button class="btn" data-act="jnsave">Senden</button><button class="btn ghost" data-act="closesheet">Abbrechen</button>'}</div>
     ${list.length?`<div class="h3" style="margin-top:14px">Zuletzt gesendet</div>${list.map(n=>`<div class="jn"><p>${esc(n.text)}<span class="small muted">${esc(fmtDate(n.t))}${n.ctx?' · '+esc(n.ctx):''}</span></p><button class="icon" data-act="jndel" data-t="${n.t}" aria-label="Notiz löschen">×</button></div>`).join('')}`:''}`);
   setTimeout(()=>{const t=$('#jnin');if(t)t.focus();},250);
@@ -2489,6 +2493,30 @@ function cClaudeText(q){const A=S.active,ex=A&&JN_EX>=0?A.exs[JN_EX]:null,ln=[];
   ln.push('Meine Frage: '+q);
   ln.push('Bitte kurz antworten (höchstens 5 Sätze), konkret für jetzt, auf Deutsch, und sag, wie gut die Evidenz ist.');
   return ln.join('\n');}
+/* Coach B (Go 15.12.): Offline-Suche in der Wissensbasis (docs/coach-wissen.md P1–P16) beim Tippen der eigenen Frage; Claude bleibt der Fallback */
+const C_FAQ=[
+ {q:'P4',ev:'mittel',t:'Satzpause',a:'Isolation 1–2 min, schwere Grundübungen 2–3 min. Ab ~90 s kaum Unterschied fürs Wachstum, länger hilft dem nächsten Satz.',k:['pause','satzpause','sekunden','minuten','ausruhen']},
+ {q:'P1',ev:'stark',t:'Wie viele Sätze',a:'Richtwert 10–20 harte Sätze pro Muskel und Woche. Mehr bringt wenig dazu, kostet aber deutlich mehr Erholung.',k:['wie viele saetze','saetze pro','volumen','zu viele saetze','zu wenig saetze','mehr saetze']},
+ {q:'P2',ev:'stark',t:'Wie oft pro Woche',a:'Bei gleichem Wochenvolumen ist die Anzahl Tage zweitrangig. Ab ~10 Sätzen pro Muskel lieber auf 2 Tage verteilen.',k:['wie oft','frequenz','pro woche','mal die woche','split','ganzkoerper','jeden tag']},
+ {q:'P3',ev:'stark',t:'Bis zum Versagen?',a:'1–2 Wdh in Reserve bringen fast gleich viel wie Versagen, mit weniger Ermüdung. Echtes Versagen nur an Maschinen und Isolation, nicht bei Bank oder Kniebeuge ohne Sicherung.',k:['versagen','failure','rir','reserve','ausbelasten','bis nichts mehr','bis zum schluss','bis zum ende']},
+ {q:'P5',ev:'stark',t:'Wann mehr Gewicht',a:'Erst alle Arbeitssätze ans obere Ende des Wdh-Bereichs, dann ein Gewichtsschritt (doppelte Progression). Ein guter Satz allein reicht nicht.',k:['steiger','mehr gewicht','progression','erhoeh','wann schwerer','schwerer nehmen','hochgehen']},
+ {q:'P6',ev:'mittel',t:'Wiederholungsbereich',a:'Etwa 5–30 Wdh bauen ähnlich Muskeln auf, wenn du nahe ans Versagen gehst. Schwer für Grundübungen, höher für Isolation ist Praxis, kein Muss.',k:['wiederholung','wdh','reps','wie viele wdh','leichter mit mehr','schwer oder leicht','wenig wiederholungen','viele wiederholungen']},
+ {q:'P7',ev:'mittel',t:'Wie tief / Bewegungsumfang',a:'Voller Bewegungsumfang ist die sichere Wahl, die gedehnte Position zählt besonders. Halbe Wdh unten in Dehnung sind ok, oben kurz eher schlechter.',k:['tief','bewegungsumfang','rom','teilwiederholung','partial','halbe','dehnung','gedehnt','ganz runter','ganz rauf']},
+ {q:'P8',ev:'mittel',t:'Tempo',a:'0,5–8 s pro Wdh wirken ähnlich, über 10 s ist schlechter. Kontrolliert absenken, nicht abfedern.',k:['tempo','langsam','schnell','absenken','exzentrisch','abfedern','schwung']},
+ {q:'P9',ev:'mittel',t:'Reihenfolge und Aufwärmen',a:'Fürs Wachstum egal, Kraft wächst mehr bei der Übung, die zuerst kommt. Vor der ersten schweren Grundübung 1–3 Aufwärmsätze.',k:['reihenfolge','zuerst','zuletzt','aufwaerm','einwaerm','warm machen','warmup']},
+ {q:'P10',ev:'mittel',t:'Deload / Pause machen',a:'Eine Woche Pause kostete in einer Studie keine Muskeln, nur etwas Kraft. Deload, wenn die Leistung 2 Trainings in Folge fällt oder die Erholung schlecht ist.',k:['deload','woche pause','pause machen','ferien','urlaub','entlast','auszeit']},
+ {q:'P11',ev:'unsicher',t:'Plateau',a:'3 Trainings ohne Fortschritt: zuerst Schlaf und Eiweiss prüfen, dann Wdh-Bereich wechseln oder eine gleichwertige Variante nehmen.',k:['plateau','stagn','kein fortschritt','nicht weiter','stecke fest','stillstand','komme nicht']},
+ {q:'P12',ev:'stark',t:'Eiweiss',a:'Etwa 1,6–2,2 g pro kg Körpergewicht und Tag, mehr bringt im Mittel nichts dazu. Verteilt auf 3–4 Mahlzeiten ist gut, aber kein Muss.',k:['eiweiss','protein','shake','gramm','essen']},
+ {q:'P13',ev:'mittel',t:'Training verpasst',a:'1–3 Wochen Pause kosten kaum Muskeln, der Wiederaufbau geht schnell. Wichtig ist der Wiedereinstieg, nicht das Nachholen.',k:['verpasst','ausgefallen','luecke','laenger nicht','wieder einsteigen','comeback','muskeln verlieren','verliere ich','nachholen']},
+ {q:'P14',ev:'mittel',t:'Schlecht geschlafen / müde',a:'Schlafmangel senkt die Leistung. Lieber etwas weniger Sätze oder Gewicht als ganz ausfallen lassen.',k:['schlaf','geschlafen','muede','erholung','hrv','kaputt','erschoepft','energie']},
+ {q:'P15',ev:'unsicher',t:'Körpergewicht im Aufbau',a:'Grob +0,25–0,5 % pro Woche, als Wochenmittel über 2–4 Wochen. Gewicht steigt und Kraft auch: passt.',k:['koerpergewicht','zunehmen','abnehmen','waage','bulk','kalorien','fett']},
+ {q:'P16',ev:'mittel',t:'Ausdauer dazu',a:'Laufen oder Velo bremst den Muskelaufbau kaum. Kraft und Ausdauer vertragen sich.',k:['laufen','joggen','ausdauer','cardio','velo','fahrrad','schwimmen','rennen']}];
+const cNorm=t=>String(t||'').toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/[^a-z0-9]+/g,' ').trim();
+function cFaq(q){const n=' '+cNorm(q)+' ';if(n.length<5)return [];
+  return C_FAQ.map(f=>({f,s:f.k.reduce((a,k)=>a+(n.includes(' '+k)?k.length:0),0)})).filter(x=>x.s>0).sort((a,b)=>b.s-a.s).slice(0,2).map(x=>x.f);}
+function cFaqRender(){const o=$('#jnfaq'),t=$('#jnin');if(!o||!t)return;const r=cFaq(t.value);
+  o.innerHTML=r.map(f=>`<div class="cfaq"><b>${esc(f.t)}</b><p>${esc(f.a)}</p><span class="small muted">Wissen offline · Evidenz ${esc(f.ev)} · ${esc(f.q)}</span></div>`).join('');}
+document.addEventListener('input',e=>{if(e.target.id==='jnin'&&JN_CTX)cFaqRender();});
 ACT.cclaude=()=>{const v=($('#jnin').value||'').trim().slice(0,1000);if(!v){toast('Bitte kurz die Frage eintippen.');return;}
   const t=cClaudeText(v);
   try{const r=navigator.clipboard&&navigator.clipboard.writeText(t);if(r&&r.catch)r.catch(()=>{});}catch(e){}
