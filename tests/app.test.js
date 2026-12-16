@@ -469,6 +469,16 @@ async function runDevice(browserType, bname, devName, scheme) {
     await p.locator('#sheet [data-act="cfrage"]').click(); await p.waitForTimeout(200);
     ok(await p.evaluate(() => !!document.querySelector('#sheet [data-act="cclaude"]') && !!document.querySelector('#sheet [data-act="jnsave"]')), label + ': Eigene Frage: In Claude fragen + An Jarvis');
     await shot('5c-coach-frage');
+    // Coach B: Offline-Wissen beim Tippen
+    const fq = await p.evaluate(() => { const t = document.querySelector('#jnin'); t.value = 'Wie lange Pause zwischen den Sätzen?'; t.dispatchEvent(new Event('input', { bubbles: true }));
+      const a = [...document.querySelectorAll('#jnfaq .cfaq b')].map(b => b.textContent);
+      t.value = 'Wie tief soll ich runter?'; t.dispatchEvent(new Event('input', { bubbles: true })); const b = document.querySelector('#jnfaq .cfaq b');
+      t.value = 'xyz'; t.dispatchEvent(new Event('input', { bubbles: true })); const c = document.querySelectorAll('#jnfaq .cfaq').length;
+      t.value = 'Wie lange Pause?'; t.dispatchEvent(new Event('input', { bubbles: true }));
+      return { a: a[0], b: b && b.textContent, c, all: C_FAQ.every(f => f.a && f.ev && /^P\d+$/.test(f.q) && f.k.every(k => k === cNorm(k))) }; });
+    ok(fq.a === 'Satzpause' && /tief/i.test(fq.b || '') && fq.c === 0 && fq.all, label + ': Offline-Wissen zur eigenen Frage ' + JSON.stringify(fq));
+    await shot('5c-coach-wissen');
+    await p.evaluate(() => { const t = document.querySelector('#jnin'); t.value = ''; t.dispatchEvent(new Event('input', { bubbles: true })); });
     const cq = await p.evaluate(() => { const r = {}, n0 = S.jarvisNotes.length, wo = window.open; let url = '', clip = '';
       window.open = u => { url = u; return {}; }; try { Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: t => { clip = t; return Promise.resolve(); } } }); } catch (e) {}
       ACT.cclaude(); r.empty = !!document.querySelector('#sheet [data-act="cclaude"]') && url === '';
