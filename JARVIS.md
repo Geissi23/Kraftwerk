@@ -336,7 +336,7 @@ Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 ## Log (ältere Einträge im Archiv)
 
 - 2026-12-16 (Arbeits-Lauf 08:34): #77 Coach B gebaut, Garmin-Sync blockiert (Billing) gemeldet, `coach.json`, Cockpit. Push.
-- 2026-12-16 (selbstkritisch): Die Garmin-Lücke schob ich eine Woche auf die Uhr – die Sync-Läufe selbst (Jobs, Annotationen) hätte ich schon am 11.12. öffnen sollen.
+- 2026-12-16 (selbstkritisch): Ich prüfte bisher nur garmin.json, nicht die Sync-Läufe selbst – den Fehlschlag vom 13.12. hätte ich so schon gesehen. Ab jetzt immer auch die Läufe prüfen.
 
 - 2026-12-15 (Arbeits-Lauf 18:34): #75 live, #76 Coach A in der Vorschau (mit #74), `coach.json`. Push.
 - 2026-12-15 (selbstkritisch, 18:34): Bei #70 habe ich nur 100 % gemessen – dass der Begrenzer den Regler aushebelt, hätte eine zweite Messung bei 50 % sofort gezeigt.
