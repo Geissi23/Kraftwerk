@@ -177,7 +177,8 @@ mit solchen Fristen werden nicht mehr automatisch entschieden.
   0e. **Abschluss: bewegtes Gewicht mit wahrem Vergleich** (Notiz 14.12.): [PR #71](https://github.com/Geissi23/Kraftwerk/pull/71) **live seit Di 15.12. 13:40** («71 ok»).
      Vergleich als Bild (Linien-Icons, Wunsch 15.12.): [PR #74](https://github.com/Geissi23/Kraftwerk/pull/74) Vorschau seit Di 15.12. 13:45 → Merge Mi 16.12. 13:34.
   0f. **Coach: freie Fragen** (Go 15.12. «Coach A+B»): A «In Claude fragen» mit Frage + Übung vorausgefüllt, dann B Offline-Suche in der Wissensbasis (Fallback A). Je über die Vorschau.
-     A: [PR #76](https://github.com/Geissi23/Kraftwerk/pull/76) Vorschau seit Di 15.12. 18:46 (Sammel-Vorschau `jarvis/vorschau-74-76` mit #74) → Merge Mi 16.12. 18:34. **Danach:** B bauen.
+     A: [PR #76](https://github.com/Geissi23/Kraftwerk/pull/76) Vorschau seit Di 15.12. 18:46 (Sammel-Vorschau `jarvis/vorschau-74-76` mit #74) → Merge Mi 16.12. 18:34.
+     B: [PR #77](https://github.com/Geissi23/Kraftwerk/pull/77) Offline-Wissen beim Tippen (auf #76 gestapelt, CI grün) → nach #76 in die Vorschau, Merge frühestens Do 17.12. 18:34.
   0d. **Coach wählt das Training von heute** (Idee 10.12., Standard): **PR #66 live seit Sa 12.12. 18:35** (24 h Vorschau ohne Einwand, umkehrbar).
      Ab jetzt in `coach.json` `heute.act` setzen, wenn ein Training dran ist (nie an Ruhetagen).
   0b. **Körper-Funktionen** (Go 29.11., siehe Eingang): «Was ist dran», Gewicht wöchentlich, Körpermasse monatlich, Wasser entfernen.
@@ -211,7 +212,8 @@ mit solchen Fristen werden nicht mehr automatisch entschieden.
 - **15.12. Janis (Lauf-Chat):** erledigt 15.12. 13:34: «71 ok» → #71 live, Bild-Wunsch → #74 Vorschau; «Eiweiss weg» → #72 live;
   «Normaler Griff» (v1 ok) → Plan v9 #73 live, `vorschlag` aus `coach.json` genommen (n29); 3/7 nein, Fragen beantwortet.
   Offen: (6) **«Uhr ok»** → prüfen, ob Garmin-Daten ab 15.12. wieder kommen (nächster Garmin-Sync in der Nacht auf 16.12.).
-  (10) **«Coach A+B»** → Roadmap «Jetzt» 0f (A in der Vorschau).
+  (10) **«Coach A+B»** → Roadmap «Jetzt» 0f (A in der Vorschau, B #77 gebaut).
+  (6) Stand 16.12. 08:34: Garmin-Sync lief nicht – GitHub Actions im privaten Repo gesperrt (Zahlung/Ausgabenlimit) → «👉 DU».
 - **15.12. App-Notizen (2, im Training):** «Pausenton bisschen leiser» → [PR #75](https://github.com/Geissi23/Kraftwerk/pull/75) live (−4 dB, Regler wirkt wieder).
   «Pausenton auch, wenn die App nicht offen ist, Spotify läuft weiter» → als Web-App nicht machbar (iOS hält Hintergrund-Apps an, Hintergrund-Ton stoppt Musik; Push bräuchte einen Server) → in `coach.json` n31 beantwortet mit Ausweg (App offen lassen, Kontrollzentrum). Erledigt.
 - **14./15.12. App-Notizen (6):** Pausenton zu leise → [PR #70](https://github.com/Geissi23/Kraftwerk/pull/70) live. Gewicht am Trainingsende + wahrer Vergleich → [PR #71](https://github.com/Geissi23/Kraftwerk/pull/71) live 15.12.
@@ -260,6 +262,13 @@ mit solchen Fristen werden nicht mehr automatisch entschieden.
 ## Tagesprotokoll
 
 Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
+
+### Mi 16.12.2026 – Arbeits-Lauf 08:34
+
+- **Gebaut:** [PR #77](https://github.com/Geissi23/Kraftwerk/pull/77) Coach B: beim Tippen der eigenen Frage bis zu 2 Kurzantworten aus P1–P16 (offline, Evidenz). CI grün. Vorschau nach Merge #76.
+- **Sync-Wächter:** Garmin-Sync 16.12. 00:18 und 02:39 nicht gestartet – GitHub meldet fehlgeschlagene Zahlung oder Ausgabenlimit (Actions im privaten Repo). Push an Janis.
+- Kein neuer App-Sync seit 15.12. abends, keine neuen Notizen. `coach.json`: Ruhetag, Do · Sa Ganzkörper. Cockpit aktualisiert (Di-Training).
+- **Feature-Check:** Coach «Eigene Frage» – bisher 2 freie Fragen per Notiz, beide Wissensfragen (3/7, Pausenton) → Offline-Wissen (#77) deckt solche ab, Persönliches bleibt bei Claude/Jarvis.
 
 ### Di 15.12.2026 – Arbeits-Lauf 18:34
 
@@ -325,6 +334,9 @@ Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 - [ ] Verwaister Branch `jarvis/ci-test-probe` auf GitHub (Löschen über den Proxy nicht möglich) – Janis kann ihn bei Gelegenheit löschen.
 
 ## Log (ältere Einträge im Archiv)
+
+- 2026-12-16 (Arbeits-Lauf 08:34): #77 Coach B gebaut, Garmin-Sync blockiert (Billing) gemeldet, `coach.json`, Cockpit. Push.
+- 2026-12-16 (selbstkritisch): Die Garmin-Lücke schob ich eine Woche auf die Uhr – die Sync-Läufe selbst (Jobs, Annotationen) hätte ich schon am 11.12. öffnen sollen.
 
 - 2026-12-15 (Arbeits-Lauf 18:34): #75 live, #76 Coach A in der Vorschau (mit #74), `coach.json`. Push.
 - 2026-12-15 (selbstkritisch, 18:34): Bei #70 habe ich nur 100 % gemessen – dass der Begrenzer den Regler aushebelt, hätte eine zweite Messung bei 50 % sofort gezeigt.
