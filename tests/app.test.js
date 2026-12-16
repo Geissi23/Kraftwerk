@@ -595,6 +595,9 @@ async function runDevice(browserType, bname, devName, scheme) {
   await shot('6-abschluss');
   ok(await p.evaluate(() => { const h = document.querySelector('#sheet.full .fin h1'); return !!h && h.textContent === S.workouts[S.workouts.length - 1].name; }), label + ': Abschluss-Screen mit Trainingsname');
   ok(await p.evaluate(() => { const f = document.querySelector('#sheet.full .fin .fv'), w = S.workouts[S.workouts.length - 1], kg = vol(w); return kg > 0 ? !!f && /bewegt/.test(f.textContent) : !f; }), label + ': Abschluss zeigt bewegtes Gewicht');
+  ok(await p.evaluate(() => { const f = document.querySelector('#sheet.full .fin .fv'), w = S.workouts[S.workouts.length - 1], b = weightCompareObj(vol(w), w.id); if (!f || !b) return !b;
+    const v = f.querySelector('.fvi'), r = v && v.getBoundingClientRect(); return !!v && v.querySelectorAll('svg').length === b.n && r.right <= innerWidth && v.getAttribute('aria-label').startsWith(b.n + ' ×'); }), label + ': Abschluss zeigt Vergleich als Bild (Anzahl stimmt, passt in die Breite)');
+  ok(await p.evaluate(() => WEIGHT_OBJS.every(o => WOBJ_IC[o.ico]) && [4, 300, 9000, 60000, 180000 * 12].every(k => { const h = weightCompareImg(k, 'x'), n = (h.match(/<svg/g) || []).length; return n >= 1 && n <= 12; })), label + ': jedes Vergleichsobjekt hat ein Bild, höchstens 12');
   ok(await p.evaluate(() => [4, 25, 300, 1999, 9000, 16500, 24000, 60000].every(k => { const m = /etwa ([\d']+) (.+)\.$/.exec(weightCompare(k, 'x') || ''); if (!m) return false; const n = +m[1].replace(/'/g, ''), o = WEIGHT_OBJS.find(x => x.pl === m[2] || x.sg === m[2]); return o && n >= 1 && Math.abs(n * o.kg - k) / k <= .25; }) && weightCompare(2, 'x') === null), label + ': Gewichts-Vergleich liegt höchstens 25 % daneben');
   ok(await p.isVisible('[data-act="betafb"][data-v="1"]'), label + ': Abschluss fragt nach Neu im Test');
   await p.click('[data-act="betafb"][data-v="1"]'); await p.waitForTimeout(150);
