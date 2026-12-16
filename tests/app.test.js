@@ -465,6 +465,19 @@ async function runDevice(browserType, bname, devName, scheme) {
     await p.locator('#wkbody [data-act="coach"]').first().click(); await p.waitForTimeout(250);
     ok(await p.evaluate(() => document.querySelectorAll('#sheet .cq button').length >= 6), label + ': Coach zeigt die Fragen');
     await shot('5c-coach');
+    // Coach A: eigene Frage sofort in Claude (vorausgefüllt + Zwischenablage), Notizen bleiben unverändert
+    await p.locator('#sheet [data-act="cfrage"]').click(); await p.waitForTimeout(200);
+    ok(await p.evaluate(() => !!document.querySelector('#sheet [data-act="cclaude"]') && !!document.querySelector('#sheet [data-act="jnsave"]')), label + ': Eigene Frage: In Claude fragen + An Jarvis');
+    await shot('5c-coach-frage');
+    const cq = await p.evaluate(() => { const r = {}, n0 = S.jarvisNotes.length, wo = window.open; let url = '', clip = '';
+      window.open = u => { url = u; return {}; }; try { Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: t => { clip = t; return Promise.resolve(); } } }); } catch (e) {}
+      ACT.cclaude(); r.empty = !!document.querySelector('#sheet [data-act="cclaude"]') && url === '';
+      document.querySelector('#jnin').value = 'Wie tief runter & warum?'; ACT.cclaude(); window.open = wo;
+      const q = decodeURIComponent((url.split('?q=')[1] || ''));
+      r.url = url.startsWith('https://claude.ai/new?q=') && q.includes('Meine Frage: Wie tief runter & warum?') && q.includes('Übung: ' + S.active.exs[0].name);
+      r.clip = clip === q; r.notes = S.jarvisNotes.length === n0; r.closed = !document.querySelector('#sheetbg.open'); return r; });
+    ok(cq.empty && cq.url && cq.clip && cq.notes && cq.closed, label + ': Frage geht vorausgefüllt an Claude und in die Zwischenablage ' + JSON.stringify(cq));
+    await p.locator('#wkbody [data-act="coach"]').first().click(); await p.waitForTimeout(250);
     const cr = await p.evaluate(() => {
       const A = S.active, i = A.exs.findIndex(e => e.repMin > 3 && gearOf(e) !== 'Körpergewicht'), r = {}; if (i < 0) return { skip: true }; const ex = A.exs[i];
       ex.rows.forEach(x => { x.w = 60; x.done = false; }); ex.rows[0].done = true; ex.rows[0].r = ex.repMin - 2;
