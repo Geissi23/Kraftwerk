@@ -177,8 +177,8 @@ mit solchen Fristen werden nicht mehr automatisch entschieden.
   0e. **Abschluss: bewegtes Gewicht mit wahrem Vergleich** (Notiz 14.12.): [PR #71](https://github.com/Geissi23/Kraftwerk/pull/71) **live seit Di 15.12. 13:40** («71 ok»).
      Vergleich als Bild (Linien-Icons, Wunsch 15.12.): [PR #74](https://github.com/Geissi23/Kraftwerk/pull/74) **live seit Mi 16.12. 13:35** → erledigt.
   0f. **Coach: freie Fragen** (Go 15.12. «Coach A+B»): A «In Claude fragen» mit Frage + Übung vorausgefüllt, dann B Offline-Suche in der Wissensbasis (Fallback A). Je über die Vorschau.
-     A: [PR #76](https://github.com/Geissi23/Kraftwerk/pull/76) Vorschau seit Di 15.12. 18:46 → Merge Mi 16.12. 18:34.
-     B: [PR #77](https://github.com/Geissi23/Kraftwerk/pull/77) Offline-Wissen beim Tippen (auf #76 gestapelt, CI grün) → Vorschau seit Mi 16.12. 13:38 (Sammel-Branch `jarvis/vorschau-76-77` = main + #76 + #77) → Merge Do 17.12. 13:34.
+     A: [PR #76](https://github.com/Geissi23/Kraftwerk/pull/76) **live seit Mi 16.12. 18:40**.
+     B: [PR #77](https://github.com/Geissi23/Kraftwerk/pull/77) Offline-Wissen beim Tippen (auf #76 gestapelt, CI grün) → Vorschau seit Mi 16.12. 13:38 (Sammel-Branch `jarvis/vorschau-76-77` = main + #76 + #77; #77 am 16.12. auf main umgestellt, gleicher Inhalt) → Merge Do 17.12. 13:34.
   0d. **Coach wählt das Training von heute** (Idee 10.12., Standard): **PR #66 live seit Sa 12.12. 18:35** (24 h Vorschau ohne Einwand, umkehrbar).
      Ab jetzt in `coach.json` `heute.act` setzen, wenn ein Training dran ist (nie an Ruhetagen).
   0b. **Körper-Funktionen** (Go 29.11., siehe Eingang): «Was ist dran», Gewicht wöchentlich, Körpermasse monatlich, Wasser entfernen.
@@ -263,6 +263,13 @@ mit solchen Fristen werden nicht mehr automatisch entschieden.
 
 Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
+### Mi 16.12.2026 – Arbeits-Lauf 18:34
+
+- **Live:** [PR #76](https://github.com/Geissi23/Kraftwerk/pull/76) Coach «In Claude fragen» (Branch auf main nachgezogen, CI grün, Pages veröffentlicht).
+- #77 auf main umgestellt (Rebase, Inhalt = Vorschau), Merge Do 13:34.
+- Kein neuer App-Sync, keine Notizen/Kommentare. Garmin-Sync 16.12. 15:20 wieder nicht gestartet (Billing). `coach.json` (Ruhetag) gilt.
+- **Feature-Check:** Notizen an Jarvis – rege genutzt (Haupt-Kanal für Wünsche) → behalten.
+
 ### Mi 16.12.2026 – Arbeits-Lauf 13:34
 
 - **Live:** [PR #74](https://github.com/Geissi23/Kraftwerk/pull/74) Vergleich als Bild. CI grün, Pages veröffentlicht.
@@ -342,6 +349,8 @@ Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
 ## Log (ältere Einträge im Archiv)
 
+- 2026-12-16 (Arbeits-Lauf 18:34): #76 live, #77 auf main umgestellt. Push.
+- 2026-12-16 (selbstkritisch, 18:34): Gestapelte PRs mit Squash-Merge erzeugen Konflikte – #77 hätte ich direkt auf main bauen können.
 - 2026-12-16 (Arbeits-Lauf 13:34): #74 live, #76+#77 in der Vorschau. Push.
 - 2026-12-16 (selbstkritisch, 13:34): #77 hätte ich schon heute Morgen mit #76 in die Vorschau stellen können – wieder ein halber Tag Wartezeit.
 - 2026-12-16 (Arbeits-Lauf 08:34): #77 Coach B gebaut, Garmin-Sync blockiert (Billing) gemeldet, `coach.json`, Cockpit. Push.
