@@ -209,6 +209,7 @@ mit solchen Fristen werden nicht mehr automatisch entschieden.
 
 ## Eingang
 
+- **16.12. Janis (Lauf-Chat, 18:34):** «Behalte deine Struktur der Berichte bei» – auch jede Chat-Antwort immer im Berichtsformat (✅ ERLEDIGT · 💡 IDEEN · 👉 DU · ⏳ OFFEN), nie Fliesstext. Gilt ab sofort, dauerhaft.
 - **15.12. Janis (Lauf-Chat):** erledigt 15.12. 13:34: «71 ok» → #71 live, Bild-Wunsch → #74 Vorschau; «Eiweiss weg» → #72 live;
   «Normaler Griff» (v1 ok) → Plan v9 #73 live, `vorschlag` aus `coach.json` genommen (n29); 3/7 nein, Fragen beantwortet.
   Offen: (6) **«Uhr ok»** → prüfen, ob Garmin-Daten ab 15.12. wieder kommen (nächster Garmin-Sync in der Nacht auf 16.12.).
