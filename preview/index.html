@@ -833,7 +833,7 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--fg);backgro
 .jmeint .jb{width:28px;height:28px;flex:none;border-radius:8px;background:var(--s2);display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--acc-t)}
 .jmeint>div{display:flex;flex-direction:column;gap:3px}.jmeint p{margin:0;font-size:14px;line-height:1.4}
 /* Coach (coach.json): Karte «Coach · heute» + Coach-Seite mit Nachrichten */
-.coachc>div{flex:1;min-width:0}.coachc .csrc{margin-top:6px}.coachc .cbtns{display:flex;gap:8px;margin-top:10px}.coachc .cbtns .btn{flex:1;min-width:0}.coachc .cbtns .btn.ghost{flex:none}
+.coachc .cnew{font-size:14px;min-height:44px;margin-top:4px;color:var(--acc-t)}.coachc>div{flex:1;min-width:0}.coachc .csrc{margin-top:6px}.coachc .cbtns{display:flex;gap:8px;margin-top:10px}.coachc .cbtns .btn{flex:1;min-width:0}.coachc .cbtns .btn.ghost{flex:none}
 .coachv .cvd{display:flex;flex-direction:column;gap:10px;margin-top:10px;font-size:14px;line-height:1.4}.coachv .cvd div{display:flex;flex-direction:column;gap:2px}.coachv .cvd s{color:var(--mut)}
 .cmsg{border-top:1px solid var(--s2);padding:14px 0;display:flex;flex-direction:column;gap:6px}
 .cmsg .h{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:var(--mut)}
@@ -959,7 +959,7 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--fg);backgro
    Unter /preview/ läuft eine Test-Version auf derselben Herkunft wie die echte App. Sie liest die echten Daten,
    schreibt aber nur in einen eigenen Namensraum («kraftwerk.preview:…») und nie in die echten Schlüssel.
    Claude-Sync, Jarvis-Sync (Schreiben) und Fotos sind in der Vorschau getrennt bzw. aus. */
-const PREVIEW=/\/preview\/(index\.html)?$/.test(location.pathname),PREVIEW_BUILD='7e0221c'; // PREVIEW_BUILD setzt der Workflow «Vorschau»
+const PREVIEW=/\/preview\/(index\.html)?$/.test(location.pathname),PREVIEW_BUILD='8d45fa6'; // PREVIEW_BUILD setzt der Workflow «Vorschau»
 const LS=(()=>{let ls=null;try{ls=window.localStorage;}catch(e){}
   const dead={getItem:()=>null,setItem:()=>{},removeItem:()=>{}};if(!ls)return dead;if(!PREVIEW)return ls;
   const P='kraftwerk.preview:',G='kraftwerk.preview-del:',M='kraftwerk.preview-meta';
@@ -3634,15 +3634,24 @@ const coData=()=>ghOn()&&CO.c&&CO.c.repo===GH.repo?CO.c:null;
 const coachLinkOn=()=>betaOn('coach')&&ghOn();
 /* Tagesbotschaft nur, wenn sie von heute ist – eine alte Botschaft wäre falsch (z. B. «Beine sind dran» nach dem Beintraining). */
 function coachToday(){const c=coData();if(!c||!c.heute||!c.stand||ymd(c.stand)!==ymd(new Date()))return null;return c.heute;}
+/* Neue Antworten auf Notizen: gelesen gilt, sobald die Coach-Seite offen war. Merkliste nur lokal (eigener Schlüssel, nie im Backup/Sync). */
+const CO_SEEN='kraftwerk.coachSeen';
+const coSeen=()=>{try{const a=JSON.parse(LS.getItem(CO_SEEN)||'[]');return Array.isArray(a)?a.filter(x=>typeof x==='string'):[];}catch(e){return [];}};
+function coMarkSeen(){const c=coData();if(!c||!c.msgs.length)return;
+  const a=coSeen();for(const m of c.msgs)if(m.id&&!a.includes(m.id))a.push(m.id);
+  try{LS.setItem(CO_SEEN,JSON.stringify(a.slice(-80)));}catch(e){}}
+function coUnread(){const c=coData();if(!c)return [];const a=coSeen();return c.msgs.filter(m=>m.art==='antwort'&&m.id&&!a.includes(m.id));}
 function coachCard(hero){
   if(!betaOn('coach'))return '';
   coKick();
   const h=coachToday();if(!h)return '';
+  const un=coUnread();
+  const nw=un.length?`<button class="linkbtn cnew" data-act="coachpage">${un.length===1?'Neue Antwort: '+esc(un[0].titel||'auf deine Notiz'):un.length+' neue Antworten auf deine Notizen'}</button>`:'';
   const m=/^(.{3,48}?[:.!])\s+(.+)$/.exec(h.text);
   const txt=m?`<b>${esc(m[1])}</b> ${esc(m[2])}`:esc(h.text);
   const am=/^start:(.+)$/.exec(h.act||''),rt=am&&!S.active?S.routines.find(x=>x.id===am[1]):null;
   const go=rt&&(!hero||hero.id!==rt.id)?`<button class="btn sm" data-act="start" data-id="${esc(rt.id)}">${esc(rt.name)} starten</button>`:'';
-  return `<section class="jmeint coachc"><span class="jb" aria-hidden="true">C</span><div><span class="lb">Coach · heute</span><p>${txt}</p>${h.warum||h.ev?cSrc(h.ev,h.warum):''}
+  return `<section class="jmeint coachc"><span class="jb" aria-hidden="true">C</span><div><span class="lb">Coach · heute</span><p>${txt}</p>${h.warum||h.ev?cSrc(h.ev,h.warum):''}${nw}
     <div class="cbtns">${go}<button class="btn sm ghost" data-act="coachpage">Mehr</button></div></div></section>`;
 }
 /* Wendet den Vorschlag auf eine Kopie der Trainings an; null, wenn er nicht (mehr) passt, z. B. weil Janis den Plan selbst geändert hat */
@@ -3703,6 +3712,7 @@ ACT.coachpage=()=>{
     <div class="muted small" style="text-align:center;margin-top:8px">Antwort im nächsten Jarvis-Lauf (spätestens ~5 h)</div>
     <div class="rcf"><span></span><button class="linkbtn" data-act="coachreload">Aktualisieren</button></div>`);
   $('#sheet').classList.add('full');
+  if(coUnread().length){coMarkSeen();if(TAB==='today')render();}else coMarkSeen();
 };
 ACT.coachreload=()=>{if(!ghOn()){ghSheet();return;}toast('Coach wird geladen…');coFetch(true);};
 ACT.coachask=()=>{ACT.jnote(null,'Frage an den Coach');};
