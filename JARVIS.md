@@ -264,6 +264,13 @@ mit solchen Fristen werden nicht mehr automatisch entschieden.
 
 Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
+### Do 17.12.2026 – Arbeits-Lauf 08:34 (kurz)
+
+- Kein neuer App-Sync seit 15.12. abends, keine Notizen/Kommentare. #77 CI grün, Merge wie geplant 13:34.
+- Garmin-Sync 16.12. 17:36 wieder nicht gestartet (Billing), seither kein Lauf – steht unter «👉 DU».
+- `coach.json`: heute Ganzkörper (`act` `start:r_k3`, gleich wie App: Schnitt 2/Woche). Cockpit: keine neuen Trainings → nichts hochgeladen.
+- **Feature-Check:** Coach-Seite seit 2.12. nur 1× geöffnet (`coachpage`) – Antworten auf Notizen (n23–n31) dort wohl ungelesen. Idee für nächsten Push: neue Antwort als Hinweis auf der Coach-Karte der Übersicht.
+
 ### Mi 16.12.2026 – Arbeits-Lauf 18:34
 
 - **Live:** [PR #76](https://github.com/Geissi23/Kraftwerk/pull/76) Coach «In Claude fragen» (Branch auf main nachgezogen, CI grün, Pages veröffentlicht).
@@ -349,6 +356,9 @@ Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 - [ ] Verwaister Branch `jarvis/ci-test-probe` auf GitHub (Löschen über den Proxy nicht möglich) – Janis kann ihn bei Gelegenheit löschen.
 
 ## Log (ältere Einträge im Archiv)
+
+- 2026-12-17 (Arbeits-Lauf 08:34, kurz): `coach.json` Ganzkörper, Feature-Check Coach-Seite. Kein Push.
+- 2026-12-17 (selbstkritisch): Ich beantworte Notizen seit zwei Wochen auf der Coach-Seite, ohne zu prüfen, ob Janis sie dort überhaupt sieht.
 
 - 2026-12-16 (Arbeits-Lauf 18:34): #76 live, #77 auf main umgestellt. Push.
 - 2026-12-16 (selbstkritisch, 18:34): Gestapelte PRs mit Squash-Merge erzeugen Konflikte – #77 hätte ich direkt auf main bauen können.
