@@ -178,7 +178,7 @@ mit solchen Fristen werden nicht mehr automatisch entschieden.
      Vergleich als Bild (Linien-Icons, Wunsch 15.12.): [PR #74](https://github.com/Geissi23/Kraftwerk/pull/74) **live seit Mi 16.12. 13:35** → erledigt.
   0f. **Coach: freie Fragen** (Go 15.12. «Coach A+B»): A «In Claude fragen» mit Frage + Übung vorausgefüllt, dann B Offline-Suche in der Wissensbasis (Fallback A). Je über die Vorschau.
      A: [PR #76](https://github.com/Geissi23/Kraftwerk/pull/76) **live seit Mi 16.12. 18:40**.
-     B: [PR #77](https://github.com/Geissi23/Kraftwerk/pull/77) Offline-Wissen beim Tippen (auf #76 gestapelt, CI grün) → Vorschau seit Mi 16.12. 13:38 (Sammel-Branch `jarvis/vorschau-76-77` = main + #76 + #77; #77 am 16.12. auf main umgestellt, gleicher Inhalt) → Merge Do 17.12. 13:34.
+     B: [PR #77](https://github.com/Geissi23/Kraftwerk/pull/77) Offline-Wissen beim Tippen (auf #76 gestapelt, CI grün) **live seit Do 17.12. 13:35** → 0f erledigt. Vorschau auf main zurückgesetzt.
   0d. **Coach wählt das Training von heute** (Idee 10.12., Standard): **PR #66 live seit Sa 12.12. 18:35** (24 h Vorschau ohne Einwand, umkehrbar).
      Ab jetzt in `coach.json` `heute.act` setzen, wenn ein Training dran ist (nie an Ruhetagen).
   0b. **Körper-Funktionen** (Go 29.11., siehe Eingang): «Was ist dran», Gewicht wöchentlich, Körpermasse monatlich, Wasser entfernen.
@@ -263,6 +263,13 @@ mit solchen Fristen werden nicht mehr automatisch entschieden.
 ## Tagesprotokoll
 
 Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
+
+### Do 17.12.2026 – Arbeits-Lauf 13:34
+
+- **Live:** [PR #77](https://github.com/Geissi23/Kraftwerk/pull/77) Coach B Offline-Wissen (CI grün, Pages veröffentlicht). Vorschau auf main zurückgesetzt.
+- `coach.json` Ganzkörper (`act` `start:r_k3`) jetzt wirklich geschrieben – der Lauf 08:34 hatte es nur protokolliert, nicht gepusht.
+- Garmin-Sync 17.12. 10:55 wieder nicht gestartet (Billing) → weiter unter «👉 DU». Kein neuer App-Sync seit 15.12. abends, keine Notizen/Kommentare.
+- **Feature-Check:** Coach «In Claude fragen» (#76) – erst seit gestern live, noch kein Sync danach → im Wochenbericht prüfen.
 
 ### Do 17.12.2026 – Arbeits-Lauf 08:34 (kurz)
 
@@ -357,6 +364,8 @@ Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
 ## Log (ältere Einträge im Archiv)
 
+- 2026-12-17 (Arbeits-Lauf 13:34): #77 live, `coach.json` nachgeholt. Push.
+- 2026-12-17 (selbstkritisch, 13:34): Der Lauf 08:34 meldete `coach.json` als erledigt, ohne den Push zu prüfen – nach jedem Schreiben ins Daten-Repo den Commit auf GitHub kontrollieren.
 - 2026-12-17 (Arbeits-Lauf 08:34, kurz): `coach.json` Ganzkörper, Feature-Check Coach-Seite. Kein Push.
 - 2026-12-17 (selbstkritisch): Ich beantworte Notizen seit zwei Wochen auf der Coach-Seite, ohne zu prüfen, ob Janis sie dort überhaupt sieht.
 
