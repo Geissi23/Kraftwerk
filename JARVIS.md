@@ -179,6 +179,7 @@ mit solchen Fristen werden nicht mehr automatisch entschieden.
   0f. **Coach: freie Fragen** (Go 15.12. «Coach A+B»): A «In Claude fragen» mit Frage + Übung vorausgefüllt, dann B Offline-Suche in der Wissensbasis (Fallback A). Je über die Vorschau.
      A: [PR #76](https://github.com/Geissi23/Kraftwerk/pull/76) **live seit Mi 16.12. 18:40**.
      B: [PR #77](https://github.com/Geissi23/Kraftwerk/pull/77) Offline-Wissen beim Tippen (auf #76 gestapelt, CI grün) **live seit Do 17.12. 13:35** → 0f erledigt. Vorschau auf main zurückgesetzt.
+  0g. **Neue Coach-Antworten auf der Übersicht** (Feature-Check 17.12.: Coach-Seite kaum geöffnet): [PR #78](https://github.com/Geissi23/Kraftwerk/pull/78) **Vorschau seit Do 17.12. 18:40**, live Fr 18.12. 18:34 (umkehrbar).
   0d. **Coach wählt das Training von heute** (Idee 10.12., Standard): **PR #66 live seit Sa 12.12. 18:35** (24 h Vorschau ohne Einwand, umkehrbar).
      Ab jetzt in `coach.json` `heute.act` setzen, wenn ein Training dran ist (nie an Ruhetagen).
   0b. **Körper-Funktionen** (Go 29.11., siehe Eingang): «Was ist dran», Gewicht wöchentlich, Körpermasse monatlich, Wasser entfernen.
@@ -263,6 +264,12 @@ mit solchen Fristen werden nicht mehr automatisch entschieden.
 ## Tagesprotokoll
 
 Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
+
+### Do 17.12.2026 – Arbeits-Lauf 18:34
+
+- **Vorschau:** [PR #78](https://github.com/Geissi23/Kraftwerk/pull/78) Coach-Karte zeigt ungelesene Antworten auf Notizen («Neue Antwort: …»), weg nach Öffnen der Coach-Seite; Merkliste nur lokal. Tests lokal grün. Live Fr 18:34.
+- Kein neuer App-Sync seit 15.12. abends, keine Notizen/Kommentare. Garmin-Sync 17.12. 14:47 wieder fehlgeschlagen (Billing, steht unter «👉 DU»). `coach.json` (Ganzkörper) gilt.
+- **Feature-Check:** Coach-Antworten (n23–n31) – bisher praktisch unsichtbar → mit #78 verbessert.
 
 ### Do 17.12.2026 – Arbeits-Lauf 13:34
 
@@ -364,6 +371,8 @@ Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
 ## Log (ältere Einträge im Archiv)
 
+- 2026-12-17 (Arbeits-Lauf 18:34): #78 neue Coach-Antworten in der Vorschau. Push.
+- 2026-12-17 (selbstkritisch, 18:34): Die Idee lag seit 08:34 im Protokoll – zwei Läufe später erst gebaut; kleine eigene Ideen gleich im selben Lauf umsetzen.
 - 2026-12-17 (Arbeits-Lauf 13:34): #77 live, `coach.json` nachgeholt. Push.
 - 2026-12-17 (selbstkritisch, 13:34): Der Lauf 08:34 meldete `coach.json` als erledigt, ohne den Push zu prüfen – nach jedem Schreiben ins Daten-Repo den Commit auf GitHub kontrollieren.
 - 2026-12-17 (Arbeits-Lauf 08:34, kurz): `coach.json` Ganzkörper, Feature-Check Coach-Seite. Kein Push.
