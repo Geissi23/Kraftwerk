@@ -335,6 +335,16 @@ async function runDevice(browserType, bname, devName, scheme) {
     ok(await p.evaluate(() => { const n = S.jarvisNotes[S.jarvisNotes.length - 1]; const r = S.jarvisNotes.length === window.__jn + 1 && n.ctx === 'Frage an den Coach'; S.jarvisNotes.pop(); persist(); return r; }), label + ': Frage an den Coach landet als Notiz');
     await p.evaluate(() => { closeSheet(); render(); window.scrollTo(0, 0); }); await p.waitForTimeout(150); await shot('1c-coach-wahl');
     await p.evaluate(() => { closeSheet(); render(); document.querySelector('#main .coachc').scrollIntoView({ block: 'center' }); }); await p.waitForTimeout(150); await noHScroll('Coach-Karte'); await shot('1c-coach-karte');
+    ok(await p.evaluate(() => { const s0 = localStorage.getItem('kraftwerk.coachSeen'), m0 = CO.c.msgs; localStorage.removeItem('kraftwerk.coachSeen');
+      try { closeSheet(); TAB = 'today'; render(); const o = { none: !document.querySelector('#main .coachc .cnew') };
+        CO.c.msgs = [{ id: 'n1', t: ymd(new Date()), art: 'antwort', titel: 'Zu <b>3/7</b>', text: 'x' }].concat(m0); render();
+        const b = document.querySelector('#main .coachc .cnew'); o.one = !!b && /^Neue Antwort: Zu <b>3\/7<\/b>$/.test(b.textContent);
+        CO.c.msgs = [{ id: 'n2', t: ymd(new Date()), art: 'antwort', titel: 'Y' }].concat(CO.c.msgs); render();
+        o.two = /^2 neue Antworten/.test(document.querySelector('#main .coachc .cnew').textContent);
+        document.querySelector('#main .coachc .cnew').click(); o.page = !!document.querySelector('#sheetc [data-coachpg]');
+        closeSheet(); render(); o.read = !document.querySelector('#main .coachc .cnew') && !('coachSeen' in JSON.parse(localStorage.getItem('kraftwerk.v1')));
+        return Object.values(o).every(Boolean) || JSON.stringify(o);
+      } finally { CO.c.msgs = m0; if (s0 === null) localStorage.removeItem('kraftwerk.coachSeen'); else localStorage.setItem('kraftwerk.coachSeen', s0); closeSheet(); render(); } }) === true, label + ': neue Antwort auf der Coach-Karte, nach dem Lesen weg');
     ok(await p.evaluate(() => { CO.c.stand = Date.now() - 864e5 * 1.5; render(); const r = !document.querySelector('#main .coachc'); return r; }), label + ': alte Tagesbotschaft wird nicht gezeigt');
     ok(await p.evaluate(() => { CO.c.stand = Date.now(); KEPT.coach = false; render(); const r = !document.querySelector('#main .coachc') && !document.querySelector('[data-act="coachpage"]'); KEPT.coach = true; return r; }), label + ': Coach aus → wie bisher');
     // Plan-Vorschlag mit «Übernehmen» (Feld vorschlag in coach.json, Antwort in S.coachApplied)
