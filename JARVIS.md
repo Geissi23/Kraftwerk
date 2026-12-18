@@ -216,7 +216,7 @@ mit solchen Fristen werden nicht mehr automatisch entschieden.
   «Normaler Griff» (v1 ok) → Plan v9 #73 live, `vorschlag` aus `coach.json` genommen (n29); 3/7 nein, Fragen beantwortet.
   Offen: (6) **«Uhr ok»** → prüfen, ob Garmin-Daten ab 15.12. wieder kommen (nächster Garmin-Sync in der Nacht auf 16.12.).
   (10) **«Coach A+B»** → Roadmap «Jetzt» 0f (A in der Vorschau, B #77 gebaut).
-  (6) Stand 16.12. 08:34: Garmin-Sync lief nicht – GitHub Actions im privaten Repo gesperrt (Zahlung/Ausgabenlimit) → «👉 DU».
+  (6) Stand 16.12. 08:34: Garmin-Sync lief nicht (Billing). **Erledigt 18.12.:** Sync 18.12. 10:29 erfolgreich, Schlaf/HRV bis 18.12. da → aus «👉 DU» raus.
 - **15.12. App-Notizen (2, im Training):** «Pausenton bisschen leiser» → [PR #75](https://github.com/Geissi23/Kraftwerk/pull/75) live (−4 dB, Regler wirkt wieder).
   «Pausenton auch, wenn die App nicht offen ist, Spotify läuft weiter» → als Web-App nicht machbar (iOS hält Hintergrund-Apps an, Hintergrund-Ton stoppt Musik; Push bräuchte einen Server) → in `coach.json` n31 beantwortet mit Ausweg (App offen lassen, Kontrollzentrum). Erledigt.
 - **14./15.12. App-Notizen (6):** Pausenton zu leise → [PR #70](https://github.com/Geissi23/Kraftwerk/pull/70) live. Gewicht am Trainingsende + wahrer Vergleich → [PR #71](https://github.com/Geissi23/Kraftwerk/pull/71) live 15.12.
@@ -265,6 +265,12 @@ mit solchen Fristen werden nicht mehr automatisch entschieden.
 ## Tagesprotokoll
 
 Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
+
+### Fr 18.12.2026 – Arbeits-Lauf 13:34 (kurz)
+
+- **Garmin-Sync läuft wieder** (18.12. 10:29 erfolgreich, Daten bis heute) → Punkt unter «👉 DU» erledigt. Erholung: gut → `coach.json` n32 «Uhr-Daten wieder da», Sa Ganzkörper normal (Commit geprüft).
+- Kein neuer App-Sync seit 15.12. abends, keine Notizen/Kommentare. #78 CI grün, live 18:34. Story-Frage offen.
+- **Feature-Check:** Erholungs-Anzeige aus Garmin – war 10 Tage ohne frische Daten, die App zeigte das nicht deutlich → Backlog: Hinweis «Uhr-Daten veraltet» prüfen.
 
 ### Fr 18.12.2026 – Arbeits-Lauf 08:34 (kurz)
 
@@ -374,10 +380,13 @@ Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 ## Backlog
 
 - [ ] Cockpit-Seite: Muskel-Ampel nutzt noch feste Grenzen 10/20 statt `richtwert` (Seite nur auf Wunsch anfassen).
+- [ ] Erholung: prüfen, ob die App veraltete Garmin-Daten (> 2 Tage) klar als veraltet zeigt (Feature-Check 18.12.).
 - [ ] Verwaister Branch `jarvis/ci-test-probe` auf GitHub (Löschen über den Proxy nicht möglich) – Janis kann ihn bei Gelegenheit löschen.
 
 ## Log (ältere Einträge im Archiv)
 
+- 2026-12-18 (Arbeits-Lauf 13:34, kurz): Garmin wieder da, `coach.json` n32. Kein Push.
+- 2026-12-18 (selbstkritisch, 13:34): Den erfolgreichen Garmin-Lauf von 10:29 hätte ein Blick auf die Sync-Läufe schon um 08:34 nicht zeigen können – aber ich habe die Erholung 10 Tage nur als «Lücke» geführt statt Janis zu fragen, ob die App sie ihm als veraltet anzeigt.
 - 2026-12-18 (Arbeits-Lauf 08:34, kurz): `coach.json` Ruhetag, Feature-Check Story. Kein Push.
 - 2026-12-18 (selbstkritisch): Der erste Push ins Daten-Repo ging ins Leere (Detached HEAD, Formatierung geändert) – vor dem Schreiben immer auf `main` wechseln und das Einrückformat der Datei behalten.
 - 2026-12-17 (Arbeits-Lauf 18:34): #78 neue Coach-Antworten in der Vorschau. Push.
