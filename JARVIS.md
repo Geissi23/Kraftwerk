@@ -265,6 +265,12 @@ mit solchen Fristen werden nicht mehr automatisch entschieden.
 
 Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
+### Fr 18.12.2026 – Arbeits-Lauf 08:34 (kurz)
+
+- Kein neuer App-Sync seit 15.12. abends (Do-Training unbekannt), keine Notizen/Kommentare. #78 CI grün, live wie geplant 18:34.
+- Garmin-Sync 17.12. 13:47 wieder fehlgeschlagen (Billing, steht unter «👉 DU»). `coach.json`: Ruhetag, Sa Ganzkörper (Commit geprüft). Cockpit: keine neuen Daten.
+- **Feature-Check:** Story-Rückblick (storynext/-share) seit Zählstart 30.11. nie getippt → im Wochenbericht Mo als «behalten oder weg» vorschlagen.
+
 ### Do 17.12.2026 – Arbeits-Lauf 18:34
 
 - **Vorschau:** [PR #78](https://github.com/Geissi23/Kraftwerk/pull/78) Coach-Karte zeigt ungelesene Antworten auf Notizen («Neue Antwort: …»), weg nach Öffnen der Coach-Seite; Merkliste nur lokal. Tests lokal grün. Live Fr 18:34.
@@ -371,6 +377,8 @@ Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
 ## Log (ältere Einträge im Archiv)
 
+- 2026-12-18 (Arbeits-Lauf 08:34, kurz): `coach.json` Ruhetag, Feature-Check Story. Kein Push.
+- 2026-12-18 (selbstkritisch): Der erste Push ins Daten-Repo ging ins Leere (Detached HEAD, Formatierung geändert) – vor dem Schreiben immer auf `main` wechseln und das Einrückformat der Datei behalten.
 - 2026-12-17 (Arbeits-Lauf 18:34): #78 neue Coach-Antworten in der Vorschau. Push.
 - 2026-12-17 (selbstkritisch, 18:34): Die Idee lag seit 08:34 im Protokoll – zwei Läufe später erst gebaut; kleine eigene Ideen gleich im selben Lauf umsetzen.
 - 2026-12-17 (Arbeits-Lauf 13:34): #77 live, `coach.json` nachgeholt. Push.
