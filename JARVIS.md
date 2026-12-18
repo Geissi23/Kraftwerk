@@ -210,6 +210,7 @@ mit solchen Fristen werden nicht mehr automatisch entschieden.
 
 ## Eingang
 
+- **18.12. Janis (Lauf-Chat):** «Was kann beim Story Rückblick getan werden?» → beantwortet mit 4 Optionen: «Story behalten» (Urteil nach 1.–7.1.) · «Story in Bilanz» (Story weg, Bilanz bekommt «Als Bild teilen») · «Story weg» · «Story zeigen» (am Monatsanfang einmal von selbst öffnen). Offen bis Antwort; Entfernen nur mit Go.
 - **16.12. Janis (Lauf-Chat, 18:34):** «Behalte deine Struktur der Berichte bei» – auch jede Chat-Antwort immer im Berichtsformat (✅ ERLEDIGT · 💡 IDEEN · 👉 DU · ⏳ OFFEN), nie Fliesstext. Gilt ab sofort, dauerhaft.
 - **15.12. Janis (Lauf-Chat):** erledigt 15.12. 13:34: «71 ok» → #71 live, Bild-Wunsch → #74 Vorschau; «Eiweiss weg» → #72 live;
   «Normaler Griff» (v1 ok) → Plan v9 #73 live, `vorschlag` aus `coach.json` genommen (n29); 3/7 nein, Fragen beantwortet.
@@ -269,7 +270,7 @@ Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
 - Kein neuer App-Sync seit 15.12. abends (Do-Training unbekannt), keine Notizen/Kommentare. #78 CI grün, live wie geplant 18:34.
 - Garmin-Sync 17.12. 13:47 wieder fehlgeschlagen (Billing, steht unter «👉 DU»). `coach.json`: Ruhetag, Sa Ganzkörper (Commit geprüft). Cockpit: keine neuen Daten.
-- **Feature-Check:** Story-Rückblick (storynext/-share) seit Zählstart 30.11. nie getippt → im Wochenbericht Mo als «behalten oder weg» vorschlagen.
+- **Feature-Check:** Story-Rückblick seit Zählstart 30.11. nie getippt – aber nur 1.–7.12. auf der Übersicht sichtbar (sonst nur über Monats-Bilanz › «Als Story», Bilanz auch nie geöffnet) → zu früh fürs Urteil; Optionen an Janis (Chat 18.12.).
 
 ### Do 17.12.2026 – Arbeits-Lauf 18:34
 
