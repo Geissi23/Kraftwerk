@@ -266,6 +266,11 @@ mit solchen Fristen werden nicht mehr automatisch entschieden.
 
 Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
+### Sa 19.12.2026 – Arbeits-Lauf 13:34 (kurz)
+
+- Garmin-Sync 19.12. 09:59 erfolgreich (Schlaf der letzten Nacht noch leer – Uhr noch nicht synchronisiert). Kein neuer App-Sync seit 15.12. abends, keine Notizen/Kommentare/offenen PRs. `coach.json` (Ganzkörper) gilt. Story-Frage offen.
+- **Feature-Check:** Scheibenrechner – wird im Training genutzt → behalten.
+
 ### Sa 19.12.2026 – Arbeits-Lauf 08:34 (kurz)
 
 - Kein neuer App-Sync seit 15.12. abends, keine Notizen/Kommentare/offenen PRs. Story-Frage offen.
@@ -362,6 +367,7 @@ Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
 ## Log (ältere Einträge im Archiv)
 
+- 2026-12-19 (Arbeits-Lauf 13:34, kurz): nur geprüft, Feature-Check Scheibenrechner. Kein Push.
 - 2026-12-19 (Arbeits-Lauf 08:34, kurz): `coach.json` Ganzkörper, Feature-Check Erholung. Kein Push.
 - 2026-12-19 (selbstkritisch): Den Backlog-Punkt «veraltete Garmin-Daten» hätte ein Blick in `recovery()` schon gestern erledigt – erst den Code lesen, dann Punkte anlegen.
 - 2026-12-18 (Arbeits-Lauf 18:34): #78 live, Vorschau zurückgesetzt. Push.
