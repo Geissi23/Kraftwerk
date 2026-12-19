@@ -111,6 +111,42 @@ Ausgelagert am 27.11.2026 (Einrichtung neue Arbeitsweise). Nur zum Nachschlagen;
   PR #22 (Tafel) + PR #23 (alle Screens). Details im Tagesprotokoll 26.11. Feinschliff nur noch nach Janis' Rückmeldung vom iPhone.
 - App-Notizen (`jarvisNotes` im privaten Repo): 2 Notizen vom 25.11. (im Training) → beide erledigt in PR #22. Zuletzt gelesen: 27.11.2026 08:35 (keine neuen).
 
+## Tagesprotokolle 13.–14.12.2026
+
+### Mo 14.12.2026 – Arbeits-Lauf 18:34 (kurz)
+
+- Nichts fällig: kein neuer App-Sync seit 13.12. abends (heutiges Training noch nicht da), keine neuen Notizen, keine offenen PRs, Pages grün. Garmin unverändert (Lücke seit 9.12., steht im Wochenbericht unter «👉 DU»). `coach.json` gilt.
+- **Feature-Check:** Coach «Gerät besetzt» mit Übungstausch wird im Training genutzt → behalten.
+
+### Mo 14.12.2026 – Arbeits-Lauf 13:34 (kurz)
+
+- Nichts fällig: kein neuer App-Sync seit 13.12. abends, keine neuen Notizen, keine offenen PRs/Kommentare, CI und Pages grün. Garmin-Sync 13.12. ohne Fehler. `coach.json` (heute Ganzkörper) gilt.
+- **Feature-Check:** Monats-Bilanz (live seit 10.12.) laut `use` noch nie geöffnet – zu früh fürs Urteil, im Monats-Check 1.1. erneut prüfen (dann ist die Karte für Dezember am natürlichsten Zeitpunkt).
+
+### Mo 14.12.2026 – Arbeits-Lauf 08:34
+
+- **Live:** [PR #68](https://github.com/Geissi23/Kraftwerk/pull/68) «Coach» und «Aufwärmen bereit» fest drin (Schalter weg). CI grün, Pages veröffentlicht. «Neu im Test» ist jetzt leer.
+- App-Sync 13.12. abends angekommen: kein Training am Samstag. Woche 50 = 2 Trainings, Beine fast ganz ausgefallen.
+- **Wochenplan KW 51** (`coach.json`): Mo · Do · Sa Ganzkörper (App schlägt bei unter ~2,25/Woche ohnehin Ganzkörper vor), heute `act` `start:r_k3`.
+- Garmin: Schlaf/HRV/Ruhepuls weiter nur bis 8.12., Body Battery leer → im Push erneut unter «👉 DU». Cockpit: keine neuen Trainings → nichts hochgeladen.
+- **Feature-Check:** Eiweiss-Tracker seit 27.11. nie benutzt (keine Einträge, keine eigenen Portionen) → Frage «1-Tipp-Check oder weg» im Push.
+
+### So 13.12.2026 – Arbeits-Lauf 18:34 (kurz)
+
+- Nichts fällig (Merge #68 Mo 08:34, CI grün, mergebar). Kein neuer App-Sync seit 10.12. abends, keine Notizen/Kommentare, kein neuer Garmin-Sync seit 12.12. abends. `coach.json` gilt (Ruhetag); Montag-Wochenplan im Lauf 08:34.
+- **Feature-Check:** Rekorde-Ansicht (Fortschritt › Rekorde, Übung öffnen) wird genutzt → behalten.
+
+### So 13.12.2026 – Arbeits-Lauf 13:34 (kurz)
+
+- Nichts fällig (Merge #68 Mo 08:34, CI grün inkl. WebKit). Kein neuer App-Sync seit 10.12. abends, keine Notizen, keine Kommentare, kein neuer Garmin-Sync. `coach.json` gilt (Ruhetag).
+- **Feature-Check:** Scheibenrechner wird im Training genutzt (Rechner, Scheiben- und Stangenwahl) → behalten.
+
+### So 13.12.2026 – Arbeits-Lauf 08:34
+
+- **Neu:** [PR #68](https://github.com/Geissi23/Kraftwerk/pull/68) «Coach» und «Aufwärmen bereit» behalten (Termin Mo 14.12.): Schalter weg, Code bleibt, Tests lokal grün. Merge Mo 14.12. 08:34.
+- Kein neuer App-Sync seit 10.12. abends (Samstag-Training fehlt), keine Notizen/Kommentare. Garmin-Lücke unverändert (Push gestern). `coach.json`: Ruhetag. Cockpit: keine neuen Daten.
+- **Feature-Check:** Daumen-Rückmeldung nach dem Training: nur einmal genutzt (2.12.) – nach #68 ist nichts mehr im Test, also erscheint sie nicht mehr → behalten für künftige Tests.
+
 ## Tagesprotokolle 12.12.2026
 
 ### Sa 12.12.2026 – Arbeits-Lauf 18:34
