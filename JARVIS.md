@@ -266,6 +266,11 @@ mit solchen Fristen werden nicht mehr automatisch entschieden.
 
 Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
+### So 20.12.2026 – Arbeits-Lauf 13:34 (kurz)
+
+- Kein neuer App-Sync seit 15.12. abends, keine Notizen/Kommentare/offenen PRs. Garmin-Sync 20.12. 10:04 erfolgreich, aber Uhr-Daten (Schlaf, Body Battery) seit 19.12. leer – Uhr synchronisiert nicht. Beides im Wochenbericht Mo fragen. `coach.json` gilt. Story-Frage offen.
+- **Feature-Check:** Fortschritts-Fotos (`phadd`/`phguide`) seit Zählstart 30.11. nie getippt → Kandidat, im Monats-Check 1.1. mit Abzeichen und Story fragen.
+
 ### So 20.12.2026 – Arbeits-Lauf 08:34 (kurz)
 
 - Kein neuer App-Sync seit 15.12. abends (Sa-Training unbekannt), keine Notizen/Kommentare/offenen PRs. Garmin: Sync heute noch nicht gelaufen, Uhr-Daten für 19.12. leer. Cockpit: keine neuen Daten.
@@ -326,51 +331,6 @@ Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 - `coach.json`: heute Ganzkörper (`act` `start:r_k3`, gleich wie App: Schnitt 2/Woche). Cockpit: keine neuen Trainings → nichts hochgeladen.
 - **Feature-Check:** Coach-Seite seit 2.12. nur 1× geöffnet (`coachpage`) – Antworten auf Notizen (n23–n31) dort wohl ungelesen. Idee für nächsten Push: neue Antwort als Hinweis auf der Coach-Karte der Übersicht.
 
-### Mi 16.12.2026 – Arbeits-Lauf 18:34
-
-- **Live:** [PR #76](https://github.com/Geissi23/Kraftwerk/pull/76) Coach «In Claude fragen» (Branch auf main nachgezogen, CI grün, Pages veröffentlicht).
-- #77 auf main umgestellt (Rebase, Inhalt = Vorschau), Merge Do 13:34.
-- Kein neuer App-Sync, keine Notizen/Kommentare. Garmin-Sync 16.12. 15:20 wieder nicht gestartet (Billing). `coach.json` (Ruhetag) gilt.
-- **Feature-Check:** Notizen an Jarvis – rege genutzt (Haupt-Kanal für Wünsche) → behalten.
-
-### Mi 16.12.2026 – Arbeits-Lauf 13:34
-
-- **Live:** [PR #74](https://github.com/Geissi23/Kraftwerk/pull/74) Vergleich als Bild. CI grün, Pages veröffentlicht.
-- **Vorschau:** #76 + #77 zusammen (`jarvis/vorschau-76-77`, Tests lokal grün). Merge #76 heute 18:34, #77 Do 13:34.
-- Kein neuer App-Sync, keine Notizen/Kommentare. Garmin-Sync weiter blockiert (Billing, steht unter «👉 DU»). `coach.json` (Ruhetag) gilt.
-- **Feature-Check:** Kalender-Abo (#65) – kein Zähler-Eintrag für die Einstellung; ob eingerichtet, im Wochenbericht fragen.
-
-### Mi 16.12.2026 – Arbeits-Lauf 08:34
-
-- **Gebaut:** [PR #77](https://github.com/Geissi23/Kraftwerk/pull/77) Coach B: beim Tippen der eigenen Frage bis zu 2 Kurzantworten aus P1–P16 (offline, Evidenz). CI grün. Vorschau nach Merge #76.
-- **Sync-Wächter:** Garmin-Sync 16.12. 00:18 und 02:39 nicht gestartet – GitHub meldet fehlgeschlagene Zahlung oder Ausgabenlimit (Actions im privaten Repo). Push an Janis.
-- Kein neuer App-Sync seit 15.12. abends, keine neuen Notizen. `coach.json`: Ruhetag, Do · Sa Ganzkörper. Cockpit aktualisiert (Di-Training).
-- **Feature-Check:** Coach «Eigene Frage» – bisher 2 freie Fragen per Notiz, beide Wissensfragen (3/7, Pausenton) → Offline-Wissen (#77) deckt solche ab, Persönliches bleibt bei Claude/Jarvis.
-
-### Di 15.12.2026 – Arbeits-Lauf 18:34
-
-- **Live:** [PR #75](https://github.com/Geissi23/Kraftwerk/pull/75) Pausenton −4 dB, Lautstärke-Regler sitzt nach dem Begrenzer (vorher 50 % ≈ 100 %). CI grün, Pages veröffentlicht.
-- **Vorschau:** [PR #76](https://github.com/Geissi23/Kraftwerk/pull/76) Coach «Eigene Frage» → «In Claude fragen» (vorausgefüllt + Zwischenablage). Zusammen mit #74 in der Sammel-Vorschau `jarvis/vorschau-74-76`. Merge #74 Mi 13:34, #76 Mi 18:34.
-- App-Sync: Training Di 15.12. (Unterkörper) und 2 Notizen. `coach.json`: Lob Beine (n30), Pausenton-Antwort (n31), heute erledigt, Do · Sa Ganzkörper.
-- **Feature-Check:** Lautstärke-Regler – gemessen fast wirkungslos (Begrenzer davor) → behoben in #75.
-
-### Di 15.12.2026 – Arbeits-Lauf 13:34
-
-- **Live:** [PR #71](https://github.com/Geissi23/Kraftwerk/pull/71) bewegtes Gewicht + wahrer Vergleich («71 ok»). [PR #72](https://github.com/Geissi23/Kraftwerk/pull/72) Eiweiss-Tracker entfernt
-  (Übersicht 3 Kacheln, «Diese Woche» breit; Daten bleiben). [PR #73](https://github.com/Geissi23/Kraftwerk/pull/73) Plan v9: Ganzkörper Lat Pulldown (enger Griff) → Lat Pulldown (Kabel), 3 × 10–12 bleibt.
-  CI grün, Pages veröffentlicht, Tests auf main lokal grün.
-- **Vorschau:** [PR #74](https://github.com/Geissi23/Kraftwerk/pull/74) Vergleich als Bild (15 Linien-Icons, so viele wie Stück). Merge Mi 16.12. 13:34.
-- `coach.json`: `vorschlag` v1 entfernt, Nachricht n29 (Latzug normaler Griff). Kein neuer App-Sync, keine neuen Notizen. Garmin: noch nichts nach 8.12. (Antwort «Uhr ok» kam nach dem Sync).
-- **Feature-Check:** Eiweiss-Tracker (seit 27.11. nie genutzt) → entfernt mit Go.
-
-### Di 15.12.2026 – Arbeits-Lauf 08:34
-
-- **Live:** [PR #70](https://github.com/Geissi23/Kraftwerk/pull/70) Pausenton deutlich lauter (Begrenzer statt Kompressor, Ton hält den Pegel; ~+14 dB gemessen). CI grün, Pages veröffentlicht.
-- **Vorschau:** [PR #71](https://github.com/Geissi23/Kraftwerk/pull/71) Abschluss zeigt immer die bewegten Tonnen + Vergleich, der höchstens 10 % danebenliegt (neu T-Rex). Merge Mi 16.12. 08:34.
-- App-Sync: Training Mo 14.12. (Oberkörper statt geplantem Ganzkörper) und 6 Notizen angekommen. `coach.json`: Ruhetag, Do · Sa Ganzkörper, 5 Antworten.
-- Garmin: Schlaf/HRV/Stress weiter nur bis 8.12. (steht unter «👉 DU»). Cockpit aktualisiert (Trainings, Übungen, Muskeln).
-- **Feature-Check:** Coach wählt das Training (#66, `act` Ganzkörper) – Janis machte trotzdem Oberkörper. Beobachten, ob «Heute dran» übersehen wird oder bewusst anders gewählt.
-
 ## Backlog
 
 - [ ] Cockpit-Seite: Muskel-Ampel nutzt noch feste Grenzen 10/20 statt `richtwert` (Seite nur auf Wunsch anfassen).
@@ -378,6 +338,8 @@ Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
 ## Log (ältere Einträge im Archiv)
 
+- 2026-12-20 (Arbeits-Lauf 13:34, kurz): nur geprüft, Feature-Check Fotos, Protokolle 15.–16.12. archiviert. Kein Push.
+- 2026-12-20 (selbstkritisch, 13:34): Die leeren Uhr-Daten seit 19.12. habe ich zwei Läufe nur notiert – gehört morgen als Handgriff unter «👉 DU», nicht wieder ins Protokoll.
 - 2026-12-20 (Arbeits-Lauf 08:34, kurz): `coach.json` Ruhetag, Feature-Check Monats-Bilanz. Kein Push.
 - 2026-12-20 (selbstkritisch): Fünf Tage ohne App-Sync, und ich schreibe den Coach weiter ins Blaue – im Wochenbericht Mo direkt fragen, ob die App noch synchronisiert.
 - 2026-12-19 (Arbeits-Lauf 18:34, kurz): nur geprüft, Feature-Check «Gerät besetzt». Kein Push.
