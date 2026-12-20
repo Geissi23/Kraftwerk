@@ -266,6 +266,12 @@ mit solchen Fristen werden nicht mehr automatisch entschieden.
 
 Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
+### So 20.12.2026 – Arbeits-Lauf 08:34 (kurz)
+
+- Kein neuer App-Sync seit 15.12. abends (Sa-Training unbekannt), keine Notizen/Kommentare/offenen PRs. Garmin: Sync heute noch nicht gelaufen, Uhr-Daten für 19.12. leer. Cockpit: keine neuen Daten.
+- `coach.json`: Sonntag Ruhetag, Ganzkörper nachholen falls Sa ausgefallen (kein `act`, Commit geprüft). Story-Frage offen.
+- **Feature-Check:** Monats-Bilanz seit 10.12. nie geöffnet (Knopf ganz unten in Fortschritt) → im Monats-Check 1.1. mit der Story-Frage zusammen prüfen.
+
 ### Sa 19.12.2026 – Arbeits-Lauf 18:34 (kurz)
 
 - Kein neuer App-Sync seit 15.12. abends, keine Notizen/Kommentare/offenen PRs. Garmin-Sync 19.12. 13:47 erfolgreich (Schlaf letzte Nacht weiter leer, keine Aktivität heute). `coach.json` gilt. Story-Frage offen.
@@ -372,6 +378,8 @@ Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
 ## Log (ältere Einträge im Archiv)
 
+- 2026-12-20 (Arbeits-Lauf 08:34, kurz): `coach.json` Ruhetag, Feature-Check Monats-Bilanz. Kein Push.
+- 2026-12-20 (selbstkritisch): Fünf Tage ohne App-Sync, und ich schreibe den Coach weiter ins Blaue – im Wochenbericht Mo direkt fragen, ob die App noch synchronisiert.
 - 2026-12-19 (Arbeits-Lauf 18:34, kurz): nur geprüft, Feature-Check «Gerät besetzt». Kein Push.
 - 2026-12-19 (Arbeits-Lauf 13:34, kurz): nur geprüft, Feature-Check Scheibenrechner. Kein Push.
 - 2026-12-19 (Arbeits-Lauf 08:34, kurz): `coach.json` Ganzkörper, Feature-Check Erholung. Kein Push.
