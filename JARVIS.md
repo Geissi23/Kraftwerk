@@ -266,6 +266,11 @@ mit solchen Fristen werden nicht mehr automatisch entschieden.
 
 Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
+### So 20.12.2026 – Arbeits-Lauf 18:34 (kurz)
+
+- Kein neuer App-Sync seit 15.12. abends, keine Notizen/Kommentare/offenen PRs. Garmin-Sync 20.12. 12:52 erfolgreich, Uhr-Daten weiter leer. `coach.json` (Ruhetag) gilt. Story-Frage offen. Uhr + App-Sync kommen Mo im Wochenbericht unter «👉 DU».
+- **Feature-Check:** RIR-Eingabe (`rir`) wird im Training genutzt → behalten.
+
 ### So 20.12.2026 – Arbeits-Lauf 13:34 (kurz)
 
 - Kein neuer App-Sync seit 15.12. abends, keine Notizen/Kommentare/offenen PRs. Garmin-Sync 20.12. 10:04 erfolgreich, aber Uhr-Daten (Schlaf, Body Battery) seit 19.12. leer – Uhr synchronisiert nicht. Beides im Wochenbericht Mo fragen. `coach.json` gilt. Story-Frage offen.
@@ -338,6 +343,7 @@ Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
 ## Log (ältere Einträge im Archiv)
 
+- 2026-12-20 (Arbeits-Lauf 18:34, kurz): nur geprüft, Feature-Check RIR. Kein Push.
 - 2026-12-20 (Arbeits-Lauf 13:34, kurz): nur geprüft, Feature-Check Fotos, Protokolle 15.–16.12. archiviert. Kein Push.
 - 2026-12-20 (selbstkritisch, 13:34): Die leeren Uhr-Daten seit 19.12. habe ich zwei Läufe nur notiert – gehört morgen als Handgriff unter «👉 DU», nicht wieder ins Protokoll.
 - 2026-12-20 (Arbeits-Lauf 08:34, kurz): `coach.json` Ruhetag, Feature-Check Monats-Bilanz. Kein Push.
