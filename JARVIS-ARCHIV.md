@@ -111,6 +111,28 @@ Ausgelagert am 27.11.2026 (Einrichtung neue Arbeitsweise). Nur zum Nachschlagen;
   PR #22 (Tafel) + PR #23 (alle Screens). Details im Tagesprotokoll 26.11. Feinschliff nur noch nach Janis' Rückmeldung vom iPhone.
 - App-Notizen (`jarvisNotes` im privaten Repo): 2 Notizen vom 25.11. (im Training) → beide erledigt in PR #22. Zuletzt gelesen: 27.11.2026 08:35 (keine neuen).
 
+## Tagesprotokolle 17.12.2026
+
+### Do 17.12.2026 – Arbeits-Lauf 18:34
+
+- **Vorschau:** [PR #78](https://github.com/Geissi23/Kraftwerk/pull/78) Coach-Karte zeigt ungelesene Antworten auf Notizen («Neue Antwort: …»), weg nach Öffnen der Coach-Seite; Merkliste nur lokal. Tests lokal grün. Live Fr 18:34.
+- Kein neuer App-Sync seit 15.12. abends, keine Notizen/Kommentare. Garmin-Sync 17.12. 14:47 wieder fehlgeschlagen (Billing, steht unter «👉 DU»). `coach.json` (Ganzkörper) gilt.
+- **Feature-Check:** Coach-Antworten (n23–n31) – bisher praktisch unsichtbar → mit #78 verbessert.
+
+### Do 17.12.2026 – Arbeits-Lauf 13:34
+
+- **Live:** [PR #77](https://github.com/Geissi23/Kraftwerk/pull/77) Coach B Offline-Wissen (CI grün, Pages veröffentlicht). Vorschau auf main zurückgesetzt.
+- `coach.json` Ganzkörper (`act` `start:r_k3`) jetzt wirklich geschrieben – der Lauf 08:34 hatte es nur protokolliert, nicht gepusht.
+- Garmin-Sync 17.12. 10:55 wieder nicht gestartet (Billing) → weiter unter «👉 DU». Kein neuer App-Sync seit 15.12. abends, keine Notizen/Kommentare.
+- **Feature-Check:** Coach «In Claude fragen» (#76) – erst seit gestern live, noch kein Sync danach → im Wochenbericht prüfen.
+
+### Do 17.12.2026 – Arbeits-Lauf 08:34 (kurz)
+
+- Kein neuer App-Sync seit 15.12. abends, keine Notizen/Kommentare. #77 CI grün, Merge wie geplant 13:34.
+- Garmin-Sync 16.12. 17:36 wieder nicht gestartet (Billing), seither kein Lauf – steht unter «👉 DU».
+- `coach.json`: heute Ganzkörper (`act` `start:r_k3`, gleich wie App: Schnitt 2/Woche). Cockpit: keine neuen Trainings → nichts hochgeladen.
+- **Feature-Check:** Coach-Seite seit 2.12. nur 1× geöffnet (`coachpage`) – Antworten auf Notizen (n23–n31) dort wohl ungelesen. Idee für nächsten Push: neue Antwort als Hinweis auf der Coach-Karte der Übersicht.
+
 ## Tagesprotokolle 15.–16.12.2026
 
 ### Mi 16.12.2026 – Arbeits-Lauf 18:34

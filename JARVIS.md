@@ -266,6 +266,12 @@ mit solchen Fristen werden nicht mehr automatisch entschieden.
 
 Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
+### Mo 21.12.2026 – Arbeits-Lauf 13:34 (kurz)
+
+- **App-Sync wieder da** (heute 10:10–11:49): Ganzkörper heute Vormittag synchronisiert → Punkt «App-Sync» für den Wochenbericht erledigt. Uhr-Daten (Schlaf, Body Battery) seit 19.12. weiter leer → bleibt für 17:37.
+- `coach.json`: `heute` «Ganzkörper erledigt, Mi weiter» (ohne `act`), n34 Startgewicht neue Übungen; alte Quelle «P13 · doppelte Progression» war falsch zugeordnet → jetzt P2/P5 (Commits geprüft). Keine Notizen, keine offenen PRs. Cockpit morgen 08:34.
+- **Feature-Check:** «Trainingstage im Kalender» (`iksheet`) seit 11.12. nie geöffnet → Kandidat, im Monats-Check 1.1. mit Fotos/Abzeichen/Story fragen.
+
 ### Mo 21.12.2026 – Arbeits-Lauf 08:34 (kurz)
 
 - Kein neuer App-Sync seit 15.12. abends (6 Tage), keine Notizen/Kommentare/offenen PRs. Uhr-Daten seit 19.12. leer, Garmin-Sync heute noch nicht gelaufen. Cockpit: keine neuen Daten.
@@ -322,26 +328,6 @@ Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 - Garmin-Sync 17.12. 13:47 wieder fehlgeschlagen (Billing, steht unter «👉 DU»). `coach.json`: Ruhetag, Sa Ganzkörper (Commit geprüft). Cockpit: keine neuen Daten.
 - **Feature-Check:** Story-Rückblick seit Zählstart 30.11. nie getippt – aber nur 1.–7.12. auf der Übersicht sichtbar (sonst nur über Monats-Bilanz › «Als Story», Bilanz auch nie geöffnet) → zu früh fürs Urteil; Optionen an Janis (Chat 18.12.).
 
-### Do 17.12.2026 – Arbeits-Lauf 18:34
-
-- **Vorschau:** [PR #78](https://github.com/Geissi23/Kraftwerk/pull/78) Coach-Karte zeigt ungelesene Antworten auf Notizen («Neue Antwort: …»), weg nach Öffnen der Coach-Seite; Merkliste nur lokal. Tests lokal grün. Live Fr 18:34.
-- Kein neuer App-Sync seit 15.12. abends, keine Notizen/Kommentare. Garmin-Sync 17.12. 14:47 wieder fehlgeschlagen (Billing, steht unter «👉 DU»). `coach.json` (Ganzkörper) gilt.
-- **Feature-Check:** Coach-Antworten (n23–n31) – bisher praktisch unsichtbar → mit #78 verbessert.
-
-### Do 17.12.2026 – Arbeits-Lauf 13:34
-
-- **Live:** [PR #77](https://github.com/Geissi23/Kraftwerk/pull/77) Coach B Offline-Wissen (CI grün, Pages veröffentlicht). Vorschau auf main zurückgesetzt.
-- `coach.json` Ganzkörper (`act` `start:r_k3`) jetzt wirklich geschrieben – der Lauf 08:34 hatte es nur protokolliert, nicht gepusht.
-- Garmin-Sync 17.12. 10:55 wieder nicht gestartet (Billing) → weiter unter «👉 DU». Kein neuer App-Sync seit 15.12. abends, keine Notizen/Kommentare.
-- **Feature-Check:** Coach «In Claude fragen» (#76) – erst seit gestern live, noch kein Sync danach → im Wochenbericht prüfen.
-
-### Do 17.12.2026 – Arbeits-Lauf 08:34 (kurz)
-
-- Kein neuer App-Sync seit 15.12. abends, keine Notizen/Kommentare. #77 CI grün, Merge wie geplant 13:34.
-- Garmin-Sync 16.12. 17:36 wieder nicht gestartet (Billing), seither kein Lauf – steht unter «👉 DU».
-- `coach.json`: heute Ganzkörper (`act` `start:r_k3`, gleich wie App: Schnitt 2/Woche). Cockpit: keine neuen Trainings → nichts hochgeladen.
-- **Feature-Check:** Coach-Seite seit 2.12. nur 1× geöffnet (`coachpage`) – Antworten auf Notizen (n23–n31) dort wohl ungelesen. Idee für nächsten Push: neue Antwort als Hinweis auf der Coach-Karte der Übersicht.
-
 ## Backlog
 
 - [ ] Cockpit-Seite: Muskel-Ampel nutzt noch feste Grenzen 10/20 statt `richtwert` (Seite nur auf Wunsch anfassen).
@@ -349,6 +335,8 @@ Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
 ## Log (ältere Einträge im Archiv)
 
+- 2026-12-21 (Arbeits-Lauf 13:34, kurz): App-Sync wieder da, `coach.json` nach dem Training, Feature-Check Kalender. Kein Push.
+- 2026-12-21 (selbstkritisch, 13:34): Die Coach-Quelle «P13» für doppelte Progression stand seit Tagen falsch in `heute` – Quellen-Nummer bei jedem Text gegen die Wissensbasis prüfen, nicht aus dem Vortag kopieren.
 - 2026-12-21 (Arbeits-Lauf 08:34, kurz): Wochenplan KW 52, `coach.json` Ganzkörper, Feature-Check Pausenzeit. Kein Push.
 - 2026-12-21 (selbstkritisch): Den Wochenplan schreibe ich ohne Daten seit 6 Tagen – er rät, statt zu wissen; ohne App-Sync ist der Coach blind.
 - 2026-12-20 (Arbeits-Lauf 18:34, kurz): nur geprüft, Feature-Check RIR. Kein Push.
