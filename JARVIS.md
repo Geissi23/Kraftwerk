@@ -266,6 +266,12 @@ mit solchen Fristen werden nicht mehr automatisch entschieden.
 
 Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
+### Mo 21.12.2026 – Arbeits-Lauf 08:34 (kurz)
+
+- Kein neuer App-Sync seit 15.12. abends (6 Tage), keine Notizen/Kommentare/offenen PRs. Uhr-Daten seit 19.12. leer, Garmin-Sync heute noch nicht gelaufen. Cockpit: keine neuen Daten.
+- **Wochenplan KW 52** in `coach.json` (n33): Mo · Mi · Sa Ganzkörper (Feiertage, zwei reichen). `heute` Ganzkörper (`act` `start:r_k3`, App rechnet gleich: Schnitt 2/Woche), Commit geprüft. App-Sync + Uhr kommen heute 17:37 im Wochenbericht unter «👉 DU». Story-Frage offen.
+- **Feature-Check:** Pausenzeit anpassen (`restp`) wird im Training genutzt → behalten.
+
 ### So 20.12.2026 – Arbeits-Lauf 18:34 (kurz)
 
 - Kein neuer App-Sync seit 15.12. abends, keine Notizen/Kommentare/offenen PRs. Garmin-Sync 20.12. 12:52 erfolgreich, Uhr-Daten weiter leer. `coach.json` (Ruhetag) gilt. Story-Frage offen. Uhr + App-Sync kommen Mo im Wochenbericht unter «👉 DU».
@@ -343,6 +349,8 @@ Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
 ## Log (ältere Einträge im Archiv)
 
+- 2026-12-21 (Arbeits-Lauf 08:34, kurz): Wochenplan KW 52, `coach.json` Ganzkörper, Feature-Check Pausenzeit. Kein Push.
+- 2026-12-21 (selbstkritisch): Den Wochenplan schreibe ich ohne Daten seit 6 Tagen – er rät, statt zu wissen; ohne App-Sync ist der Coach blind.
 - 2026-12-20 (Arbeits-Lauf 18:34, kurz): nur geprüft, Feature-Check RIR. Kein Push.
 - 2026-12-20 (Arbeits-Lauf 13:34, kurz): nur geprüft, Feature-Check Fotos, Protokolle 15.–16.12. archiviert. Kein Push.
 - 2026-12-20 (selbstkritisch, 13:34): Die leeren Uhr-Daten seit 19.12. habe ich zwei Läufe nur notiert – gehört morgen als Handgriff unter «👉 DU», nicht wieder ins Protokoll.
