@@ -266,6 +266,11 @@ mit solchen Fristen werden nicht mehr automatisch entschieden.
 
 Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
+### Mo 21.12.2026 – Wochenbericht 17:37
+
+- KW 51 ausgewertet (9 PRs live: #70–#78), Wochenplan KW 52 wie `coach.json` (Mo ✓ · Mi · Sa Ganzkörper). Alle drei Dateien von heute.
+- Roadmap «Jetzt» leer, «Neu im Test» leer. Unter «👉 DU»: Uhr synchronisieren (Daten seit 19.12. leer), Story-Rückblick, Go «Muskeln bereit». Push.
+
 ### Mo 21.12.2026 – Arbeits-Lauf 13:34 (kurz)
 
 - **App-Sync wieder da** (heute 10:10–11:49): Ganzkörper heute Vormittag synchronisiert → Punkt «App-Sync» für den Wochenbericht erledigt. Uhr-Daten (Schlaf, Body Battery) seit 19.12. weiter leer → bleibt für 17:37.
@@ -335,6 +340,8 @@ Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
 ## Log (ältere Einträge im Archiv)
 
+- 2026-12-21 (Wochenbericht 17:37): KW 51 ausgewertet, Wochenplan KW 52, offen: Uhr, Story, Go «Muskeln bereit». Push.
+- 2026-12-21 (selbstkritisch, Wochenbericht): Seit 18.12. ist «Jetzt» leer und ich habe drei Tage nur geprüft – wenn die Roadmap leer wird, im selben Lauf den nächsten Punkt aus «Als Nächstes» zur Freigabe vorlegen.
 - 2026-12-21 (Arbeits-Lauf 13:34, kurz): App-Sync wieder da, `coach.json` nach dem Training, Feature-Check Kalender. Kein Push.
 - 2026-12-21 (selbstkritisch, 13:34): Die Coach-Quelle «P13» für doppelte Progression stand seit Tagen falsch in `heute` – Quellen-Nummer bei jedem Text gegen die Wissensbasis prüfen, nicht aus dem Vortag kopieren.
 - 2026-12-21 (Arbeits-Lauf 08:34, kurz): Wochenplan KW 52, `coach.json` Ganzkörper, Feature-Check Pausenzeit. Kein Push.
