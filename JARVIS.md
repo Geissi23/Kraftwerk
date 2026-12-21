@@ -266,6 +266,11 @@ mit solchen Fristen werden nicht mehr automatisch entschieden.
 
 Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
+### Mo 21.12.2026 – Arbeits-Lauf 18:34 (kurz)
+
+- Kein neuer App-Sync seit 10:49, keine Notizen/Kommentare/offenen PRs. Garmin-Sync 16:15 erfolgreich, Uhr-Daten weiter leer (steht unter «👉 DU»). `coach.json` (morgen Pause, Mi Ganzkörper) gilt. Story und «Muskeln bereit» warten auf Antwort.
+- **Feature-Check:** Geräte-Einstellungen (`gearedit`/`gearadd`) werden genutzt → behalten. Abzeichen jetzt 1× getippt (war nie) → im Monats-Check 1.1. mitzählen.
+
 ### Mo 21.12.2026 – Wochenbericht 17:37
 
 - KW 51 ausgewertet (9 PRs live: #70–#78), Wochenplan KW 52 wie `coach.json` (Mo ✓ · Mi · Sa Ganzkörper). Alle drei Dateien von heute.
@@ -340,6 +345,7 @@ Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
 ## Log (ältere Einträge im Archiv)
 
+- 2026-12-21 (Arbeits-Lauf 18:34, kurz): nur geprüft, Feature-Check Geräte. Kein Push.
 - 2026-12-21 (Wochenbericht 17:37): KW 51 ausgewertet, Wochenplan KW 52, offen: Uhr, Story, Go «Muskeln bereit». Push.
 - 2026-12-21 (selbstkritisch, Wochenbericht): Seit 18.12. ist «Jetzt» leer und ich habe drei Tage nur geprüft – wenn die Roadmap leer wird, im selben Lauf den nächsten Punkt aus «Als Nächstes» zur Freigabe vorlegen.
 - 2026-12-21 (Arbeits-Lauf 13:34, kurz): App-Sync wieder da, `coach.json` nach dem Training, Feature-Check Kalender. Kein Push.
