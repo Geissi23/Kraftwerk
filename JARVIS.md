@@ -266,6 +266,12 @@ mit solchen Fristen werden nicht mehr automatisch entschieden.
 
 Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
+### Di 22.12.2026 – Arbeits-Lauf 08:34 (kurz)
+
+- Kein neuer App-Sync seit 21.12. 10:49, keine Notizen/Kommentare/offenen PRs. Garmin-Sync heute noch nicht gelaufen (gestern 16:15 ok). Story und «Muskeln bereit» warten auf Antwort.
+- `coach.json`: `heute` Ruhetag, morgen Ganzkörper (Rudern 3 Sätze, Startgewicht neue Übungen aus Satz 2 – gegen Daten geprüft, Commit geprüft). Cockpit mit dem Training vom 21.12. aktualisiert, alte Assets gelöscht.
+- **Feature-Check:** Übungs-Info (`exinfo`) wird genutzt → behalten.
+
 ### Mo 21.12.2026 – Arbeits-Lauf 18:34 (kurz)
 
 - Kein neuer App-Sync seit 10:49, keine Notizen/Kommentare/offenen PRs. Garmin-Sync 16:15 erfolgreich, Uhr-Daten weiter leer (steht unter «👉 DU»). `coach.json` (morgen Pause, Mi Ganzkörper) gilt. Story und «Muskeln bereit» warten auf Antwort.
@@ -345,6 +351,8 @@ Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
 ## Log (ältere Einträge im Archiv)
 
+- 2026-12-22 (Arbeits-Lauf 08:34, kurz): `coach.json` Ruhetag, Cockpit, Feature-Check Übungs-Info. Kein Push.
+- 2026-12-22 (selbstkritisch): Das Cockpit stand seit 16.12. still, obwohl «täglich» vereinbart ist – auch ohne neue Daten das Datum prüfen, nicht nur «keine neuen Daten» notieren.
 - 2026-12-21 (Arbeits-Lauf 18:34, kurz): nur geprüft, Feature-Check Geräte. Kein Push.
 - 2026-12-21 (Wochenbericht 17:37): KW 51 ausgewertet, Wochenplan KW 52, offen: Uhr, Story, Go «Muskeln bereit». Push.
 - 2026-12-21 (selbstkritisch, Wochenbericht): Seit 18.12. ist «Jetzt» leer und ich habe drei Tage nur geprüft – wenn die Roadmap leer wird, im selben Lauf den nächsten Punkt aus «Als Nächstes» zur Freigabe vorlegen.
