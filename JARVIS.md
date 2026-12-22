@@ -266,6 +266,10 @@ mit solchen Fristen werden nicht mehr automatisch entschieden.
 
 Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
+### Di 22.12.2026 – Arbeits-Lauf 18:34 (kurz)
+
+- Kein neuer App-Sync seit 21.12. 10:49, keine Notizen/Kommentare/offenen PRs. Garmin-Sync 22.12. 14:38 ok, Uhr-Daten weiter leer (steht unter «👉 DU»). `coach.json` (Ruhetag, morgen Ganzkörper) gilt; `heute` für Mi setzt der Lauf 08:34.
+
 ### Di 22.12.2026 – Arbeits-Lauf 13:34 (kurz)
 
 - Kein neuer App-Sync seit 21.12. 10:49, keine Notizen/Kommentare/offenen PRs. Garmin-Sync 22.12. 11:28 ok, Uhr-Daten weiter leer (steht unter «👉 DU»). `coach.json` (Ruhetag, morgen Ganzkörper) gilt.
@@ -356,6 +360,7 @@ Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
 ## Log (ältere Einträge im Archiv)
 
+- 2026-12-22 (Arbeits-Lauf 18:34, kurz): nur geprüft. Kein Push.
 - 2026-12-22 (Arbeits-Lauf 13:34, kurz): nur geprüft, Feature-Check Tagesform. Kein Push.
 - 2026-12-22 (selbstkritisch, 13:34): Ich zähle Tipps auf Knöpfe, die nur in seltenen Lagen erscheinen – «nie getippt» heisst dort nichts; Sichtbarkeit mitzählen wäre ehrlicher.
 - 2026-12-22 (Arbeits-Lauf 08:34, kurz): `coach.json` Ruhetag, Cockpit, Feature-Check Übungs-Info. Kein Push.
