@@ -266,6 +266,11 @@ mit solchen Fristen werden nicht mehr automatisch entschieden.
 
 Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
+### Mi 23.12.2026 – Arbeits-Lauf 13:34 (kurz)
+
+- Kein neuer App-Sync seit 21.12. 10:49, keine Notizen/Kommentare/offenen PRs. Garmin-Sync 23.12. 11:25 ok, Schlaf/Body Battery weiter leer (steht unter «👉 DU»). `coach.json` (heute Ganzkörper) gilt.
+- **Feature-Check:** Aufwärmsätze abhaken (`wucheck`) wird genutzt → behalten.
+
 ### Mi 23.12.2026 – Arbeits-Lauf 08:34 (kurz)
 
 - Kein neuer App-Sync seit 21.12. 10:49, keine Notizen/Kommentare/offenen PRs. Garmin-Sync heute noch nicht gelaufen (gestern 14:38 ok), Uhr-Daten weiter leer (steht unter «👉 DU»).
@@ -332,6 +337,7 @@ Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
 ## Log (ältere Einträge im Archiv)
 
+- 2026-12-23 (Arbeits-Lauf 13:34, kurz): nur geprüft, Feature-Check Aufwärmen. Kein Push.
 - 2026-12-23 (Arbeits-Lauf 08:34, kurz): `coach.json` Ganzkörper, Feature-Check Diagramm. Kein Push.
 - 2026-12-23 (selbstkritisch): Seit 19.12. melde ich leere Uhr-Daten in jedem Lauf neu, ohne Janis einen zweiten Weg zu nennen (z. B. Garmin-Connect-App öffnen) – ein Handgriff im Wochenbericht reicht nicht.
 - 2026-12-22 (Arbeits-Lauf 18:34, kurz): nur geprüft. Kein Push.
