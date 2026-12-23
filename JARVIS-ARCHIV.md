@@ -111,6 +111,42 @@ Ausgelagert am 27.11.2026 (Einrichtung neue Arbeitsweise). Nur zum Nachschlagen;
   PR #22 (Tafel) + PR #23 (alle Screens). Details im Tagesprotokoll 26.11. Feinschliff nur noch nach Janis' Rückmeldung vom iPhone.
 - App-Notizen (`jarvisNotes` im privaten Repo): 2 Notizen vom 25.11. (im Training) → beide erledigt in PR #22. Zuletzt gelesen: 27.11.2026 08:35 (keine neuen).
 
+## Tagesprotokolle 18.–19.12.2026
+
+### Sa 19.12.2026 – Arbeits-Lauf 18:34 (kurz)
+
+- Kein neuer App-Sync seit 15.12. abends, keine Notizen/Kommentare/offenen PRs. Garmin-Sync 19.12. 13:47 erfolgreich (Schlaf letzte Nacht weiter leer, keine Aktivität heute). `coach.json` gilt. Story-Frage offen.
+- **Feature-Check:** Coach «Gerät besetzt» – 4× getippt, 2× Alternative übernommen → behalten.
+
+### Sa 19.12.2026 – Arbeits-Lauf 13:34 (kurz)
+
+- Garmin-Sync 19.12. 09:59 erfolgreich (Schlaf der letzten Nacht noch leer – Uhr noch nicht synchronisiert). Kein neuer App-Sync seit 15.12. abends, keine Notizen/Kommentare/offenen PRs. `coach.json` (Ganzkörper) gilt. Story-Frage offen.
+- **Feature-Check:** Scheibenrechner – wird im Training genutzt → behalten.
+
+### Sa 19.12.2026 – Arbeits-Lauf 08:34 (kurz)
+
+- Kein neuer App-Sync seit 15.12. abends, keine Notizen/Kommentare/offenen PRs. Story-Frage offen.
+- `coach.json`: heute Ganzkörper (`act` `start:r_k3`, Commit geprüft). Garmin-Sync von heute noch nicht gelaufen (GitHub startet die Zeitpläne verspätet, gestern erst 10:29) → 13:34 prüfen. Cockpit: keine neuen Daten.
+- **Feature-Check:** Erholung bei veralteten Garmin-Daten – App nutzt nur Werte von letzter Nacht, sonst «Keine Daten von letzter Nacht» + Hinweis → klar genug, Backlog-Punkt erledigt.
+
+### Fr 18.12.2026 – Arbeits-Lauf 18:34
+
+- **Live:** [PR #78](https://github.com/Geissi23/Kraftwerk/pull/78) neue Coach-Antworten auf der Übersicht (CI grün, Pages veröffentlicht). Vorschau auf main zurückgesetzt.
+- Kein neuer App-Sync seit 15.12. abends, keine Notizen/Kommentare. `coach.json` (Ruhetag, Sa Ganzkörper) gilt. Story-Frage offen.
+- **Feature-Check:** Abzeichen (`badges`) seit Zählstart 30.11. nie getippt → Kandidat zum Entfernen, im Monats-Check 1.1. mit mehr Daten fragen.
+
+### Fr 18.12.2026 – Arbeits-Lauf 13:34 (kurz)
+
+- **Garmin-Sync läuft wieder** (18.12. 10:29 erfolgreich, Daten bis heute) → Punkt unter «👉 DU» erledigt. Erholung: gut → `coach.json` n32 «Uhr-Daten wieder da», Sa Ganzkörper normal (Commit geprüft).
+- Kein neuer App-Sync seit 15.12. abends, keine Notizen/Kommentare. #78 CI grün, live 18:34. Story-Frage offen.
+- **Feature-Check:** Erholungs-Anzeige aus Garmin – war 10 Tage ohne frische Daten, die App zeigte das nicht deutlich → Backlog: Hinweis «Uhr-Daten veraltet» prüfen.
+
+### Fr 18.12.2026 – Arbeits-Lauf 08:34 (kurz)
+
+- Kein neuer App-Sync seit 15.12. abends (Do-Training unbekannt), keine Notizen/Kommentare. #78 CI grün, live wie geplant 18:34.
+- Garmin-Sync 17.12. 13:47 wieder fehlgeschlagen (Billing, steht unter «👉 DU»). `coach.json`: Ruhetag, Sa Ganzkörper (Commit geprüft). Cockpit: keine neuen Daten.
+- **Feature-Check:** Story-Rückblick seit Zählstart 30.11. nie getippt – aber nur 1.–7.12. auf der Übersicht sichtbar (sonst nur über Monats-Bilanz › «Als Story», Bilanz auch nie geöffnet) → zu früh fürs Urteil; Optionen an Janis (Chat 18.12.).
+
 ## Tagesprotokolle 17.12.2026
 
 ### Do 17.12.2026 – Arbeits-Lauf 18:34
