@@ -266,6 +266,12 @@ mit solchen Fristen werden nicht mehr automatisch entschieden.
 
 Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
+### Do 24.12.2026 – Arbeits-Lauf 08:34 (kurz)
+
+- Kein neuer App-Sync seit 21.12. 10:49 (Mi-Training unbekannt), keine Notizen/Kommentare/offenen PRs. Garmin-Sync 23.12. 14:22 ok, Schlaf weiter leer (steht unter «👉 DU»). Cockpit: Stand 22.12. aktuell (keine neuen Daten).
+- `coach.json`: Ruhetag, Sa Ganzkörper, Mi ggf. nachholen (kein `act`, Commit geprüft).
+- **Feature-Check:** Rekorde (`statsub.rec`) werden genutzt → behalten.
+
 ### Mi 23.12.2026 – Arbeits-Lauf 18:34 (kurz)
 
 - Kein neuer App-Sync seit 21.12. 10:49, keine Notizen/Kommentare/offenen PRs. Garmin-Sync 23.12. 14:22 ok, Schlaf/Body Battery weiter leer (steht unter «👉 DU»). `coach.json` (heute Ganzkörper) gilt; `heute` für Do setzt der Lauf 08:34.
@@ -319,22 +325,6 @@ Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 - **Wochenplan KW 52** in `coach.json` (n33): Mo · Mi · Sa Ganzkörper (Feiertage, zwei reichen). `heute` Ganzkörper (`act` `start:r_k3`, App rechnet gleich: Schnitt 2/Woche), Commit geprüft. App-Sync + Uhr kommen heute 17:37 im Wochenbericht unter «👉 DU». Story-Frage offen.
 - **Feature-Check:** Pausenzeit anpassen (`restp`) wird im Training genutzt → behalten.
 
-### So 20.12.2026 – Arbeits-Lauf 18:34 (kurz)
-
-- Kein neuer App-Sync seit 15.12. abends, keine Notizen/Kommentare/offenen PRs. Garmin-Sync 20.12. 12:52 erfolgreich, Uhr-Daten weiter leer. `coach.json` (Ruhetag) gilt. Story-Frage offen. Uhr + App-Sync kommen Mo im Wochenbericht unter «👉 DU».
-- **Feature-Check:** RIR-Eingabe (`rir`) wird im Training genutzt → behalten.
-
-### So 20.12.2026 – Arbeits-Lauf 13:34 (kurz)
-
-- Kein neuer App-Sync seit 15.12. abends, keine Notizen/Kommentare/offenen PRs. Garmin-Sync 20.12. 10:04 erfolgreich, aber Uhr-Daten (Schlaf, Body Battery) seit 19.12. leer – Uhr synchronisiert nicht. Beides im Wochenbericht Mo fragen. `coach.json` gilt. Story-Frage offen.
-- **Feature-Check:** Fortschritts-Fotos (`phadd`/`phguide`) seit Zählstart 30.11. nie getippt → Kandidat, im Monats-Check 1.1. mit Abzeichen und Story fragen.
-
-### So 20.12.2026 – Arbeits-Lauf 08:34 (kurz)
-
-- Kein neuer App-Sync seit 15.12. abends (Sa-Training unbekannt), keine Notizen/Kommentare/offenen PRs. Garmin: Sync heute noch nicht gelaufen, Uhr-Daten für 19.12. leer. Cockpit: keine neuen Daten.
-- `coach.json`: Sonntag Ruhetag, Ganzkörper nachholen falls Sa ausgefallen (kein `act`, Commit geprüft). Story-Frage offen.
-- **Feature-Check:** Monats-Bilanz seit 10.12. nie geöffnet (Knopf ganz unten in Fortschritt) → im Monats-Check 1.1. mit der Story-Frage zusammen prüfen.
-
 ## Backlog
 
 - [ ] Cockpit-Seite: Muskel-Ampel nutzt noch feste Grenzen 10/20 statt `richtwert` (Seite nur auf Wunsch anfassen).
@@ -342,6 +332,8 @@ Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
 ## Log (ältere Einträge im Archiv)
 
+- 2026-12-24 (Arbeits-Lauf 08:34, kurz): `coach.json` Ruhetag, Feature-Check Rekorde, Protokolle 20.12. archiviert. Kein Push.
+- 2026-12-24 (selbstkritisch): Drei Tage ohne App-Sync, und mein Coach-Text rät wieder, ob Mittwoch trainiert wurde – ein Satz «kurz App öffnen» im nächsten Wochenbericht wäre ehrlicher als Raten.
 - 2026-12-23 (Arbeits-Lauf 18:34, kurz): nur geprüft, Feature-Check Übung tauschen. Kein Push.
 - 2026-12-23 (Arbeits-Lauf 13:34, kurz): nur geprüft, Feature-Check Aufwärmen. Kein Push.
 - 2026-12-23 (Arbeits-Lauf 08:34, kurz): `coach.json` Ganzkörper, Feature-Check Diagramm. Kein Push.

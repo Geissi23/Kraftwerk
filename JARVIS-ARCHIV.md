@@ -111,6 +111,24 @@ Ausgelagert am 27.11.2026 (Einrichtung neue Arbeitsweise). Nur zum Nachschlagen;
   PR #22 (Tafel) + PR #23 (alle Screens). Details im Tagesprotokoll 26.11. Feinschliff nur noch nach Janis' Rückmeldung vom iPhone.
 - App-Notizen (`jarvisNotes` im privaten Repo): 2 Notizen vom 25.11. (im Training) → beide erledigt in PR #22. Zuletzt gelesen: 27.11.2026 08:35 (keine neuen).
 
+## Tagesprotokolle 20.12.2026
+
+### So 20.12.2026 – Arbeits-Lauf 18:34 (kurz)
+
+- Kein neuer App-Sync seit 15.12. abends, keine Notizen/Kommentare/offenen PRs. Garmin-Sync 20.12. 12:52 erfolgreich, Uhr-Daten weiter leer. `coach.json` (Ruhetag) gilt. Story-Frage offen. Uhr + App-Sync kommen Mo im Wochenbericht unter «👉 DU».
+- **Feature-Check:** RIR-Eingabe (`rir`) wird im Training genutzt → behalten.
+
+### So 20.12.2026 – Arbeits-Lauf 13:34 (kurz)
+
+- Kein neuer App-Sync seit 15.12. abends, keine Notizen/Kommentare/offenen PRs. Garmin-Sync 20.12. 10:04 erfolgreich, aber Uhr-Daten (Schlaf, Body Battery) seit 19.12. leer – Uhr synchronisiert nicht. Beides im Wochenbericht Mo fragen. `coach.json` gilt. Story-Frage offen.
+- **Feature-Check:** Fortschritts-Fotos (`phadd`/`phguide`) seit Zählstart 30.11. nie getippt → Kandidat, im Monats-Check 1.1. mit Abzeichen und Story fragen.
+
+### So 20.12.2026 – Arbeits-Lauf 08:34 (kurz)
+
+- Kein neuer App-Sync seit 15.12. abends (Sa-Training unbekannt), keine Notizen/Kommentare/offenen PRs. Garmin: Sync heute noch nicht gelaufen, Uhr-Daten für 19.12. leer. Cockpit: keine neuen Daten.
+- `coach.json`: Sonntag Ruhetag, Ganzkörper nachholen falls Sa ausgefallen (kein `act`, Commit geprüft). Story-Frage offen.
+- **Feature-Check:** Monats-Bilanz seit 10.12. nie geöffnet (Knopf ganz unten in Fortschritt) → im Monats-Check 1.1. mit der Story-Frage zusammen prüfen.
+
 ## Tagesprotokolle 18.–19.12.2026
 
 ### Sa 19.12.2026 – Arbeits-Lauf 18:34 (kurz)
