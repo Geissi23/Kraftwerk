@@ -266,6 +266,12 @@ mit solchen Fristen werden nicht mehr automatisch entschieden.
 
 Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
+### Do 24.12.2026 – Arbeits-Lauf 13:34 (kurz)
+
+- Kein neuer App-Sync seit 21.12. 10:49, keine Notizen/Kommentare/offenen PRs. Garmin-Sync 24.12. 11:25 ok, Schlaf/Body Battery weiter leer (steht unter «👉 DU»).
+- `coach.json`: `heute` widersprach sich (Ruhetag + «heute nachholen») und behauptete den Ausfall vom Mi → «Falls gestern ausgefallen: morgen nachholen» (Commit geprüft).
+- **Feature-Check:** Körper-Ansicht (`statsub.body`) wird genutzt → behalten.
+
 ### Do 24.12.2026 – Arbeits-Lauf 08:34 (kurz)
 
 - Kein neuer App-Sync seit 21.12. 10:49 (Mi-Training unbekannt), keine Notizen/Kommentare/offenen PRs. Garmin-Sync 23.12. 14:22 ok, Schlaf weiter leer (steht unter «👉 DU»). Cockpit: Stand 22.12. aktuell (keine neuen Daten).
@@ -332,6 +338,8 @@ Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
 ## Log (ältere Einträge im Archiv)
 
+- 2026-12-24 (Arbeits-Lauf 13:34, kurz): `coach.json`-Text korrigiert, Feature-Check Körper. Kein Push.
+- 2026-12-24 (selbstkritisch, 13:34): Der Coach-Text von 08:34 riet genau das, was ich im Log als Raten kritisiert habe – Selbstkritik im selben Lauf auch anwenden.
 - 2026-12-24 (Arbeits-Lauf 08:34, kurz): `coach.json` Ruhetag, Feature-Check Rekorde, Protokolle 20.12. archiviert. Kein Push.
 - 2026-12-24 (selbstkritisch): Drei Tage ohne App-Sync, und mein Coach-Text rät wieder, ob Mittwoch trainiert wurde – ein Satz «kurz App öffnen» im nächsten Wochenbericht wäre ehrlicher als Raten.
 - 2026-12-23 (Arbeits-Lauf 18:34, kurz): nur geprüft, Feature-Check Übung tauschen. Kein Push.
