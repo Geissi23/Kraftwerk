@@ -266,6 +266,11 @@ mit solchen Fristen werden nicht mehr automatisch entschieden.
 
 Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
+### Fr 25.12.2026 – Arbeits-Lauf 18:34 (kurz)
+
+- Kein neuer App-Sync seit 21.12. 10:49, keine Notizen/Kommentare/offenen PRs. Garmin-Sync 25.12. 14:19 ok, Schlaf weiter leer (steht unter «👉 DU»). `coach.json` (Ruhetag) gilt; `heute` für Sa setzt der Lauf 08:34.
+- **Feature-Check:** Aufwärmsätze anpassen (`wuedit`, PR #59) nur 1× getippt → im Monats-Check 1.1. mit Abzeichen und Trainings-Liste prüfen.
+
 ### Fr 25.12.2026 – Arbeits-Lauf 13:34 (kurz)
 
 - Kein neuer App-Sync seit 21.12. 10:49, keine Notizen/Kommentare/offenen PRs. Garmin-Sync 25.12. 12:28 ok, Schlaf weiter leer (steht unter «👉 DU»). `coach.json` (Ruhetag) gilt.
@@ -332,6 +337,7 @@ Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
 ## Log (ältere Einträge im Archiv)
 
+- 2026-12-25 (Arbeits-Lauf 18:34, kurz): nur geprüft, Feature-Check Aufwärmsätze anpassen. Kein Push.
 - 2026-12-25 (Arbeits-Lauf 13:34, kurz): nur geprüft, Feature-Check Satz entfernen. Kein Push.
 - 2026-12-25 (Arbeits-Lauf 08:34, kurz): `coach.json` Ruhetag, Feature-Check Notizen, Protokolle 21.12. archiviert. Kein Push.
 - 2026-12-25 (selbstkritisch): Vier Tage ohne App-Sync – den Hinweis «App kurz öffnen» habe ich im Log gefordert, aber nirgends Janis gegeben; gehört in den Wochenbericht Mo 28.12.
