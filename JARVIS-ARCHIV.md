@@ -111,6 +111,30 @@ Ausgelagert am 27.11.2026 (Einrichtung neue Arbeitsweise). Nur zum Nachschlagen;
   PR #22 (Tafel) + PR #23 (alle Screens). Details im Tagesprotokoll 26.11. Feinschliff nur noch nach Janis' Rückmeldung vom iPhone.
 - App-Notizen (`jarvisNotes` im privaten Repo): 2 Notizen vom 25.11. (im Training) → beide erledigt in PR #22. Zuletzt gelesen: 27.11.2026 08:35 (keine neuen).
 
+## Tagesprotokolle 21.12.2026
+
+### Mo 21.12.2026 – Arbeits-Lauf 18:34 (kurz)
+
+- Kein neuer App-Sync seit 10:49, keine Notizen/Kommentare/offenen PRs. Garmin-Sync 16:15 erfolgreich, Uhr-Daten weiter leer (steht unter «👉 DU»). `coach.json` (morgen Pause, Mi Ganzkörper) gilt. Story und «Muskeln bereit» warten auf Antwort.
+- **Feature-Check:** Geräte-Einstellungen (`gearedit`/`gearadd`) werden genutzt → behalten. Abzeichen jetzt 1× getippt (war nie) → im Monats-Check 1.1. mitzählen.
+
+### Mo 21.12.2026 – Wochenbericht 17:37
+
+- KW 51 ausgewertet (9 PRs live: #70–#78), Wochenplan KW 52 wie `coach.json` (Mo ✓ · Mi · Sa Ganzkörper). Alle drei Dateien von heute.
+- Roadmap «Jetzt» leer, «Neu im Test» leer. Unter «👉 DU»: Uhr synchronisieren (Daten seit 19.12. leer), Story-Rückblick, Go «Muskeln bereit». Push.
+
+### Mo 21.12.2026 – Arbeits-Lauf 13:34 (kurz)
+
+- **App-Sync wieder da** (heute 10:10–11:49): Ganzkörper heute Vormittag synchronisiert → Punkt «App-Sync» für den Wochenbericht erledigt. Uhr-Daten (Schlaf, Body Battery) seit 19.12. weiter leer → bleibt für 17:37.
+- `coach.json`: `heute` «Ganzkörper erledigt, Mi weiter» (ohne `act`), n34 Startgewicht neue Übungen; alte Quelle «P13 · doppelte Progression» war falsch zugeordnet → jetzt P2/P5 (Commits geprüft). Keine Notizen, keine offenen PRs. Cockpit morgen 08:34.
+- **Feature-Check:** «Trainingstage im Kalender» (`iksheet`) seit 11.12. nie geöffnet → Kandidat, im Monats-Check 1.1. mit Fotos/Abzeichen/Story fragen.
+
+### Mo 21.12.2026 – Arbeits-Lauf 08:34 (kurz)
+
+- Kein neuer App-Sync seit 15.12. abends (6 Tage), keine Notizen/Kommentare/offenen PRs. Uhr-Daten seit 19.12. leer, Garmin-Sync heute noch nicht gelaufen. Cockpit: keine neuen Daten.
+- **Wochenplan KW 52** in `coach.json` (n33): Mo · Mi · Sa Ganzkörper (Feiertage, zwei reichen). `heute` Ganzkörper (`act` `start:r_k3`, App rechnet gleich: Schnitt 2/Woche), Commit geprüft. App-Sync + Uhr kommen heute 17:37 im Wochenbericht unter «👉 DU». Story-Frage offen.
+- **Feature-Check:** Pausenzeit anpassen (`restp`) wird im Training genutzt → behalten.
+
 ## Tagesprotokolle 20.12.2026
 
 ### So 20.12.2026 – Arbeits-Lauf 18:34 (kurz)

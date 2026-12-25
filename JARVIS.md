@@ -266,6 +266,12 @@ mit solchen Fristen werden nicht mehr automatisch entschieden.
 
 Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
+### Fr 25.12.2026 – Arbeits-Lauf 08:34 (kurz)
+
+- Kein neuer App-Sync seit 21.12. 10:49, keine Notizen/Kommentare/offenen PRs. Garmin-Sync heute noch nicht gelaufen (gestern 14:24 ok), Schlaf/Body Battery weiter leer (steht unter «👉 DU»). Cockpit: Stand 22.12. aktuell (keine neuen Daten). Protokolle 21.12. archiviert.
+- `coach.json`: Ruhetag, Sa Ganzkörper, kein Raten zum Mi (kein `act`, Commit geprüft).
+- **Feature-Check:** Notizen an Jarvis (`jnote`/`jnsave`) werden genutzt → behalten.
+
 ### Do 24.12.2026 – Arbeits-Lauf 18:34 (kurz)
 
 - Kein neuer App-Sync seit 21.12. 10:49, keine Notizen/Kommentare/offenen PRs. Garmin-Sync 24.12. 14:24 ok, Schlaf/Body Battery weiter leer (steht unter «👉 DU»). `coach.json` (Ruhetag) gilt; `heute` für Fr setzt der Lauf 08:34.
@@ -314,28 +320,6 @@ Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 - `coach.json`: `heute` Ruhetag, morgen Ganzkörper (Rudern 3 Sätze, Startgewicht neue Übungen aus Satz 2 – gegen Daten geprüft, Commit geprüft). Cockpit mit dem Training vom 21.12. aktualisiert, alte Assets gelöscht.
 - **Feature-Check:** Übungs-Info (`exinfo`) wird genutzt → behalten.
 
-### Mo 21.12.2026 – Arbeits-Lauf 18:34 (kurz)
-
-- Kein neuer App-Sync seit 10:49, keine Notizen/Kommentare/offenen PRs. Garmin-Sync 16:15 erfolgreich, Uhr-Daten weiter leer (steht unter «👉 DU»). `coach.json` (morgen Pause, Mi Ganzkörper) gilt. Story und «Muskeln bereit» warten auf Antwort.
-- **Feature-Check:** Geräte-Einstellungen (`gearedit`/`gearadd`) werden genutzt → behalten. Abzeichen jetzt 1× getippt (war nie) → im Monats-Check 1.1. mitzählen.
-
-### Mo 21.12.2026 – Wochenbericht 17:37
-
-- KW 51 ausgewertet (9 PRs live: #70–#78), Wochenplan KW 52 wie `coach.json` (Mo ✓ · Mi · Sa Ganzkörper). Alle drei Dateien von heute.
-- Roadmap «Jetzt» leer, «Neu im Test» leer. Unter «👉 DU»: Uhr synchronisieren (Daten seit 19.12. leer), Story-Rückblick, Go «Muskeln bereit». Push.
-
-### Mo 21.12.2026 – Arbeits-Lauf 13:34 (kurz)
-
-- **App-Sync wieder da** (heute 10:10–11:49): Ganzkörper heute Vormittag synchronisiert → Punkt «App-Sync» für den Wochenbericht erledigt. Uhr-Daten (Schlaf, Body Battery) seit 19.12. weiter leer → bleibt für 17:37.
-- `coach.json`: `heute` «Ganzkörper erledigt, Mi weiter» (ohne `act`), n34 Startgewicht neue Übungen; alte Quelle «P13 · doppelte Progression» war falsch zugeordnet → jetzt P2/P5 (Commits geprüft). Keine Notizen, keine offenen PRs. Cockpit morgen 08:34.
-- **Feature-Check:** «Trainingstage im Kalender» (`iksheet`) seit 11.12. nie geöffnet → Kandidat, im Monats-Check 1.1. mit Fotos/Abzeichen/Story fragen.
-
-### Mo 21.12.2026 – Arbeits-Lauf 08:34 (kurz)
-
-- Kein neuer App-Sync seit 15.12. abends (6 Tage), keine Notizen/Kommentare/offenen PRs. Uhr-Daten seit 19.12. leer, Garmin-Sync heute noch nicht gelaufen. Cockpit: keine neuen Daten.
-- **Wochenplan KW 52** in `coach.json` (n33): Mo · Mi · Sa Ganzkörper (Feiertage, zwei reichen). `heute` Ganzkörper (`act` `start:r_k3`, App rechnet gleich: Schnitt 2/Woche), Commit geprüft. App-Sync + Uhr kommen heute 17:37 im Wochenbericht unter «👉 DU». Story-Frage offen.
-- **Feature-Check:** Pausenzeit anpassen (`restp`) wird im Training genutzt → behalten.
-
 ## Backlog
 
 - [ ] Cockpit-Seite: Muskel-Ampel nutzt noch feste Grenzen 10/20 statt `richtwert` (Seite nur auf Wunsch anfassen).
@@ -343,6 +327,8 @@ Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
 ## Log (ältere Einträge im Archiv)
 
+- 2026-12-25 (Arbeits-Lauf 08:34, kurz): `coach.json` Ruhetag, Feature-Check Notizen, Protokolle 21.12. archiviert. Kein Push.
+- 2026-12-25 (selbstkritisch): Vier Tage ohne App-Sync – den Hinweis «App kurz öffnen» habe ich im Log gefordert, aber nirgends Janis gegeben; gehört in den Wochenbericht Mo 28.12.
 - 2026-12-24 (Arbeits-Lauf 18:34, kurz): nur geprüft, Feature-Check Trainings-Liste. Kein Push.
 - 2026-12-24 (Arbeits-Lauf 13:34, kurz): `coach.json`-Text korrigiert, Feature-Check Körper. Kein Push.
 - 2026-12-24 (selbstkritisch, 13:34): Der Coach-Text von 08:34 riet genau das, was ich im Log als Raten kritisiert habe – Selbstkritik im selben Lauf auch anwenden.
