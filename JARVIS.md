@@ -266,6 +266,10 @@ mit solchen Fristen werden nicht mehr automatisch entschieden.
 
 Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
+### Sa 26.12.2026 – Arbeits-Lauf 13:34 (kurz)
+
+- **Sync-Wächter:** Garmin-Sync 26.12. 11:55 nicht gestartet (Billing: Zahlung fehlgeschlagen oder Ausgabenlimit, wie 16.12.) → Push an Janis. Kein neuer App-Sync seit 21.12. 10:49 (in den Push als Handgriff), keine Notizen/Kommentare/offenen PRs. `coach.json` (Ganzkörper) gilt.
+
 ### Sa 26.12.2026 – Arbeits-Lauf 08:34 (kurz)
 
 - Kein neuer App-Sync seit 21.12. 10:49, keine Notizen/Kommentare/offenen PRs. Garmin-Sync heute noch nicht gelaufen (gestern 14:19 ok), Schlaf/HRV weiter leer (steht unter «👉 DU»). Cockpit: Stand 22.12. aktuell (keine neuen Daten). Protokolle 22.12. archiviert.
@@ -327,6 +331,9 @@ Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 - [ ] Verwaister Branch `jarvis/ci-test-probe` auf GitHub (Löschen über den Proxy nicht möglich) – Janis kann ihn bei Gelegenheit löschen.
 
 ## Log (ältere Einträge im Archiv)
+
+- 2026-12-26 (Arbeits-Lauf 13:34, kurz): Garmin-Sync blockiert (Billing) gemeldet, App öffnen als Handgriff. Push.
+- 2026-12-26 (selbstkritisch, 13:34): Den Handgriff «App kurz öffnen» habe ich fünf Tage lang nur im Log gefordert – jetzt endlich im Push.
 
 - 2026-12-26 (Arbeits-Lauf 08:34, kurz): `coach.json` Ganzkörper, Feature-Check Garmin neu laden, Protokolle 22.12. archiviert. Kein Push.
 - 2026-12-26 (selbstkritisch): Der Coach sagt «Ganzkörper», ohne zu wissen, ob Mittwoch trainiert wurde – ohne Sync kann ich nur den Wochenplan wiederholen.
