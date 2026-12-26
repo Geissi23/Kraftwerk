@@ -111,6 +111,23 @@ Ausgelagert am 27.11.2026 (Einrichtung neue Arbeitsweise). Nur zum Nachschlagen;
   PR #22 (Tafel) + PR #23 (alle Screens). Details im Tagesprotokoll 26.11. Feinschliff nur noch nach Janis' Rückmeldung vom iPhone.
 - App-Notizen (`jarvisNotes` im privaten Repo): 2 Notizen vom 25.11. (im Training) → beide erledigt in PR #22. Zuletzt gelesen: 27.11.2026 08:35 (keine neuen).
 
+## Tagesprotokolle 22.12.2026
+
+### Di 22.12.2026 – Arbeits-Lauf 18:34 (kurz)
+
+- Kein neuer App-Sync seit 21.12. 10:49, keine Notizen/Kommentare/offenen PRs. Garmin-Sync 22.12. 14:38 ok, Uhr-Daten weiter leer (steht unter «👉 DU»). `coach.json` (Ruhetag, morgen Ganzkörper) gilt; `heute` für Mi setzt der Lauf 08:34.
+
+### Di 22.12.2026 – Arbeits-Lauf 13:34 (kurz)
+
+- Kein neuer App-Sync seit 21.12. 10:49, keine Notizen/Kommentare/offenen PRs. Garmin-Sync 22.12. 11:28 ok, Uhr-Daten weiter leer (steht unter «👉 DU»). `coach.json` (Ruhetag, morgen Ganzkörper) gilt.
+- **Feature-Check:** Tagesform im Training (`tfon`/`tfoff`) seit 9.12. nie getippt – erscheint nur bei schwacher Erholung, ohne Uhr-Daten kein Urteil → im Monats-Check 1.1. erneut prüfen.
+
+### Di 22.12.2026 – Arbeits-Lauf 08:34 (kurz)
+
+- Kein neuer App-Sync seit 21.12. 10:49, keine Notizen/Kommentare/offenen PRs. Garmin-Sync heute noch nicht gelaufen (gestern 16:15 ok). Story und «Muskeln bereit» warten auf Antwort.
+- `coach.json`: `heute` Ruhetag, morgen Ganzkörper (Rudern 3 Sätze, Startgewicht neue Übungen aus Satz 2 – gegen Daten geprüft, Commit geprüft). Cockpit mit dem Training vom 21.12. aktualisiert, alte Assets gelöscht.
+- **Feature-Check:** Übungs-Info (`exinfo`) wird genutzt → behalten.
+
 ## Tagesprotokolle 21.12.2026
 
 ### Mo 21.12.2026 – Arbeits-Lauf 18:34 (kurz)
