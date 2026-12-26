@@ -210,6 +210,7 @@ mit solchen Fristen werden nicht mehr automatisch entschieden.
 
 ## Eingang
 
+- **26.12. Janis (Lauf-Chat):** «21.12 stimmt» → letzter Sync 21.12. ist korrekt, seither kein Training (kein Sync-Problem). Handgriff «App öffnen» erledigt; nächster Lauf zieht `coach.json`/Wochenplan nach (Mi-Training fiel aus).
 - **26.12. Janis (Lauf-Chat, nach 13:34):** «Billing ist erledigt» → nächster Lauf prüft, ob der Garmin-Sync wieder läuft und `garmin.json` neu ist.
 - **18.12. Janis (Lauf-Chat):** «Was kann beim Story Rückblick getan werden?» → beantwortet mit 4 Optionen: «Story behalten» (Urteil nach 1.–7.1.) · «Story in Bilanz» (Story weg, Bilanz bekommt «Als Bild teilen») · «Story weg» · «Story zeigen» (am Monatsanfang einmal von selbst öffnen). Offen bis Antwort; Entfernen nur mit Go.
 - **16.12. Janis (Lauf-Chat, 18:34):** «Behalte deine Struktur der Berichte bei» – auch jede Chat-Antwort immer im Berichtsformat (✅ ERLEDIGT · 💡 IDEEN · 👉 DU · ⏳ OFFEN), nie Fliesstext. Gilt ab sofort, dauerhaft.
