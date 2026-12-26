@@ -111,6 +111,24 @@ Ausgelagert am 27.11.2026 (Einrichtung neue Arbeitsweise). Nur zum Nachschlagen;
   PR #22 (Tafel) + PR #23 (alle Screens). Details im Tagesprotokoll 26.11. Feinschliff nur noch nach Janis' Rückmeldung vom iPhone.
 - App-Notizen (`jarvisNotes` im privaten Repo): 2 Notizen vom 25.11. (im Training) → beide erledigt in PR #22. Zuletzt gelesen: 27.11.2026 08:35 (keine neuen).
 
+## Tagesprotokolle 23.12.2026
+
+### Mi 23.12.2026 – Arbeits-Lauf 18:34 (kurz)
+
+- Kein neuer App-Sync seit 21.12. 10:49, keine Notizen/Kommentare/offenen PRs. Garmin-Sync 23.12. 14:22 ok, Schlaf/Body Battery weiter leer (steht unter «👉 DU»). `coach.json` (heute Ganzkörper) gilt; `heute` für Do setzt der Lauf 08:34.
+- **Feature-Check:** Übung tauschen im Training (`cswap`) wird genutzt → behalten.
+
+### Mi 23.12.2026 – Arbeits-Lauf 13:34 (kurz)
+
+- Kein neuer App-Sync seit 21.12. 10:49, keine Notizen/Kommentare/offenen PRs. Garmin-Sync 23.12. 11:25 ok, Schlaf/Body Battery weiter leer (steht unter «👉 DU»). `coach.json` (heute Ganzkörper) gilt.
+- **Feature-Check:** Aufwärmsätze abhaken (`wucheck`) wird genutzt → behalten.
+
+### Mi 23.12.2026 – Arbeits-Lauf 08:34 (kurz)
+
+- Kein neuer App-Sync seit 21.12. 10:49, keine Notizen/Kommentare/offenen PRs. Garmin-Sync heute noch nicht gelaufen (gestern 14:38 ok), Uhr-Daten weiter leer (steht unter «👉 DU»).
+- `coach.json`: heute Ganzkörper (`act` `start:r_k3`, App rechnet gleich: Schnitt 2/Woche), Commit geprüft. Cockpit: Stand 22.12. ist aktuell (keine neuen Daten).
+- **Feature-Check:** Fortschritts-Diagramm (`chart`) wird genutzt → behalten.
+
 ## Tagesprotokolle 22.12.2026
 
 ### Di 22.12.2026 – Arbeits-Lauf 18:34 (kurz)
