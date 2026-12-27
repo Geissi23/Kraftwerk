@@ -267,6 +267,11 @@ mit solchen Fristen werden nicht mehr automatisch entschieden.
 
 Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
+### So 27.12.2026 – Arbeits-Lauf 13:34 (kurz)
+
+- Kein neuer App-Sync seit 21.12. 10:49, keine Notizen/Kommentare/offenen PRs. Garmin-Sync 27.12. 11:07 wieder nicht gestartet (Job ohne Schritte, Billing; gestern gemeldet, steht unter «👉 DU»). `coach.json` (bedingt Ganzkörper) gilt.
+- **Feature-Check:** Training verwerfen (`discard`) selten getippt → behalten (Schutzfunktion, klein).
+
 ### So 27.12.2026 – Arbeits-Lauf 08:34 (kurz)
 
 - Kein neuer App-Sync seit 21.12. 10:49, keine Notizen/Kommentare/offenen PRs. Garmin-Sync weiter gesperrt (letzte 3 Läufe 26.12. Fehler, Billing; steht unter «👉 DU», gestern gemeldet). Cockpit: Stand 22.12. aktuell (keine neuen Daten). Protokolle 24.12. archiviert.
@@ -312,6 +317,7 @@ Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
 ## Log (ältere Einträge im Archiv)
 
+- 2026-12-27 (Arbeits-Lauf 13:34, kurz): nur geprüft (Garmin weiter gesperrt), Feature-Check Verwerfen. Kein Push.
 - 2026-12-27 (Arbeits-Lauf 08:34, kurz): `coach.json` bedingt Ganzkörper, Feature-Check Rekorde→Übung, Protokolle 24.12. archiviert. Kein Push (Billing gestern gemeldet).
 - 2026-12-27 (selbstkritisch): Sechs Tage ohne App-Sync – der Coach kann nur «falls» sagen; im Wochenbericht morgen «App kurz öffnen» als ersten Punkt.
 - 2026-12-26 (Arbeits-Lauf 18:34, kurz): Billing-Fix geprüft (Sync weiter gesperrt), `coach.json` n35. Push.
