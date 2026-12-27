@@ -113,6 +113,23 @@ Ausgelagert am 27.11.2026 (Einrichtung neue Arbeitsweise). Nur zum Nachschlagen;
 
 ## Tagesprotokolle 23.12.2026
 
+### Do 24.12.2026 – Arbeits-Lauf 18:34 (kurz)
+
+- Kein neuer App-Sync seit 21.12. 10:49, keine Notizen/Kommentare/offenen PRs. Garmin-Sync 24.12. 14:24 ok, Schlaf/Body Battery weiter leer (steht unter «👉 DU»). `coach.json` (Ruhetag) gilt; `heute` für Fr setzt der Lauf 08:34.
+- **Feature-Check:** Trainings-Liste im Fortschritt (`statsub.tr`) nur 1× getippt → im Monats-Check 1.1. mit Kalender/Abzeichen prüfen.
+
+### Do 24.12.2026 – Arbeits-Lauf 13:34 (kurz)
+
+- Kein neuer App-Sync seit 21.12. 10:49, keine Notizen/Kommentare/offenen PRs. Garmin-Sync 24.12. 11:25 ok, Schlaf/Body Battery weiter leer (steht unter «👉 DU»).
+- `coach.json`: `heute` widersprach sich (Ruhetag + «heute nachholen») und behauptete den Ausfall vom Mi → «Falls gestern ausgefallen: morgen nachholen» (Commit geprüft).
+- **Feature-Check:** Körper-Ansicht (`statsub.body`) wird genutzt → behalten.
+
+### Do 24.12.2026 – Arbeits-Lauf 08:34 (kurz)
+
+- Kein neuer App-Sync seit 21.12. 10:49 (Mi-Training unbekannt), keine Notizen/Kommentare/offenen PRs. Garmin-Sync 23.12. 14:22 ok, Schlaf weiter leer (steht unter «👉 DU»). Cockpit: Stand 22.12. aktuell (keine neuen Daten).
+- `coach.json`: Ruhetag, Sa Ganzkörper, Mi ggf. nachholen (kein `act`, Commit geprüft).
+- **Feature-Check:** Rekorde (`statsub.rec`) werden genutzt → behalten.
+
 ### Mi 23.12.2026 – Arbeits-Lauf 18:34 (kurz)
 
 - Kein neuer App-Sync seit 21.12. 10:49, keine Notizen/Kommentare/offenen PRs. Garmin-Sync 23.12. 14:22 ok, Schlaf/Body Battery weiter leer (steht unter «👉 DU»). `coach.json` (heute Ganzkörper) gilt; `heute` für Do setzt der Lauf 08:34.

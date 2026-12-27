@@ -267,6 +267,12 @@ mit solchen Fristen werden nicht mehr automatisch entschieden.
 
 Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
+### So 27.12.2026 – Arbeits-Lauf 08:34 (kurz)
+
+- Kein neuer App-Sync seit 21.12. 10:49, keine Notizen/Kommentare/offenen PRs. Garmin-Sync weiter gesperrt (letzte 3 Läufe 26.12. Fehler, Billing; steht unter «👉 DU», gestern gemeldet). Cockpit: Stand 22.12. aktuell (keine neuen Daten). Protokolle 24.12. archiviert.
+- `coach.json`: «Gestern nicht trainiert? Dann Ganzkörper, sonst Ruhetag» (kein `act`, Sa unbekannt; Quelle P13 geprüft, Commit geprüft).
+- **Feature-Check:** Rekord → Übung öffnen (`gorec`/`recex`) nur 1× → im Monats-Check 1.1. mit Abzeichen prüfen.
+
 ### Sa 26.12.2026 – Arbeits-Lauf 18:34 (kurz)
 
 - **Eingang:** «21.12 stimmt» → `coach.json` n35 «Mittwoch fiel aus» (heute Ganzkörper, sonst Sonntag; Commit geprüft), Eintrag erledigt.
@@ -299,23 +305,6 @@ Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 - `coach.json`: Ruhetag, Sa Ganzkörper, kein Raten zum Mi (kein `act`, Commit geprüft).
 - **Feature-Check:** Notizen an Jarvis (`jnote`/`jnsave`) werden genutzt → behalten.
 
-### Do 24.12.2026 – Arbeits-Lauf 18:34 (kurz)
-
-- Kein neuer App-Sync seit 21.12. 10:49, keine Notizen/Kommentare/offenen PRs. Garmin-Sync 24.12. 14:24 ok, Schlaf/Body Battery weiter leer (steht unter «👉 DU»). `coach.json` (Ruhetag) gilt; `heute` für Fr setzt der Lauf 08:34.
-- **Feature-Check:** Trainings-Liste im Fortschritt (`statsub.tr`) nur 1× getippt → im Monats-Check 1.1. mit Kalender/Abzeichen prüfen.
-
-### Do 24.12.2026 – Arbeits-Lauf 13:34 (kurz)
-
-- Kein neuer App-Sync seit 21.12. 10:49, keine Notizen/Kommentare/offenen PRs. Garmin-Sync 24.12. 11:25 ok, Schlaf/Body Battery weiter leer (steht unter «👉 DU»).
-- `coach.json`: `heute` widersprach sich (Ruhetag + «heute nachholen») und behauptete den Ausfall vom Mi → «Falls gestern ausgefallen: morgen nachholen» (Commit geprüft).
-- **Feature-Check:** Körper-Ansicht (`statsub.body`) wird genutzt → behalten.
-
-### Do 24.12.2026 – Arbeits-Lauf 08:34 (kurz)
-
-- Kein neuer App-Sync seit 21.12. 10:49 (Mi-Training unbekannt), keine Notizen/Kommentare/offenen PRs. Garmin-Sync 23.12. 14:22 ok, Schlaf weiter leer (steht unter «👉 DU»). Cockpit: Stand 22.12. aktuell (keine neuen Daten).
-- `coach.json`: Ruhetag, Sa Ganzkörper, Mi ggf. nachholen (kein `act`, Commit geprüft).
-- **Feature-Check:** Rekorde (`statsub.rec`) werden genutzt → behalten.
-
 ## Backlog
 
 - [ ] Cockpit-Seite: Muskel-Ampel nutzt noch feste Grenzen 10/20 statt `richtwert` (Seite nur auf Wunsch anfassen).
@@ -323,6 +312,8 @@ Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
 ## Log (ältere Einträge im Archiv)
 
+- 2026-12-27 (Arbeits-Lauf 08:34, kurz): `coach.json` bedingt Ganzkörper, Feature-Check Rekorde→Übung, Protokolle 24.12. archiviert. Kein Push (Billing gestern gemeldet).
+- 2026-12-27 (selbstkritisch): Sechs Tage ohne App-Sync – der Coach kann nur «falls» sagen; im Wochenbericht morgen «App kurz öffnen» als ersten Punkt.
 - 2026-12-26 (Arbeits-Lauf 18:34, kurz): Billing-Fix geprüft (Sync weiter gesperrt), `coach.json` n35. Push.
 - 2026-12-26 (selbstkritisch, 18:34): «Erledigt» von Janis habe ich nicht sofort per Handstart geprüft, sondern auf den nächsten Lauf gewartet – Prüfung gleich bei der Antwort spart ihm einen halben Tag.
 - 2026-12-26 (Arbeits-Lauf 13:34, kurz): Garmin-Sync blockiert (Billing) gemeldet, App öffnen als Handgriff. Push.
