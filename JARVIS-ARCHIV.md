@@ -113,6 +113,22 @@ Ausgelagert am 27.11.2026 (Einrichtung neue Arbeitsweise). Nur zum Nachschlagen;
 
 ## Tagesprotokolle 23.12.2026
 
+### Fr 25.12.2026 – Arbeits-Lauf 18:34 (kurz)
+
+- Kein neuer App-Sync seit 21.12. 10:49, keine Notizen/Kommentare/offenen PRs. Garmin-Sync 25.12. 14:19 ok, Schlaf weiter leer (steht unter «👉 DU»). `coach.json` (Ruhetag) gilt; `heute` für Sa setzt der Lauf 08:34.
+- **Feature-Check:** Aufwärmsätze anpassen (`wuedit`, PR #59) nur 1× getippt → im Monats-Check 1.1. mit Abzeichen und Trainings-Liste prüfen.
+
+### Fr 25.12.2026 – Arbeits-Lauf 13:34 (kurz)
+
+- Kein neuer App-Sync seit 21.12. 10:49, keine Notizen/Kommentare/offenen PRs. Garmin-Sync 25.12. 12:28 ok, Schlaf weiter leer (steht unter «👉 DU»). `coach.json` (Ruhetag) gilt.
+- **Feature-Check:** Satz/Übung entfernen im Training (`exrmset`/`exrm`) wird genutzt → behalten.
+
+### Fr 25.12.2026 – Arbeits-Lauf 08:34 (kurz)
+
+- Kein neuer App-Sync seit 21.12. 10:49, keine Notizen/Kommentare/offenen PRs. Garmin-Sync heute noch nicht gelaufen (gestern 14:24 ok), Schlaf/Body Battery weiter leer (steht unter «👉 DU»). Cockpit: Stand 22.12. aktuell (keine neuen Daten). Protokolle 21.12. archiviert.
+- `coach.json`: Ruhetag, Sa Ganzkörper, kein Raten zum Mi (kein `act`, Commit geprüft).
+- **Feature-Check:** Notizen an Jarvis (`jnote`/`jnsave`) werden genutzt → behalten.
+
 ### Do 24.12.2026 – Arbeits-Lauf 18:34 (kurz)
 
 - Kein neuer App-Sync seit 21.12. 10:49, keine Notizen/Kommentare/offenen PRs. Garmin-Sync 24.12. 14:24 ok, Schlaf/Body Battery weiter leer (steht unter «👉 DU»). `coach.json` (Ruhetag) gilt; `heute` für Fr setzt der Lauf 08:34.
