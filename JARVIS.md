@@ -267,6 +267,11 @@ mit solchen Fristen werden nicht mehr automatisch entschieden.
 
 Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
+### Mo 28.12.2026 – Arbeits-Lauf 13:34 (kurz)
+
+- Kein neuer App-Sync seit 21.12. 10:49, keine Notizen/Kommentare/offenen PRs. Garmin-Sync seit 27.12. 13:59 ohne neuen Lauf (Billing, steht unter «👉 DU», Wochenbericht 17:37). `coach.json` KW 53 gilt.
+- **Feature-Check:** «Alle Aufwärmsätze abhaken» (`wuall`) 1× vs. einzeln 12× → behalten (kleine Abkürzung, kein Platz).
+
 ### Mo 28.12.2026 – Arbeits-Lauf 08:34 (kurz)
 
 - Kein neuer App-Sync seit 21.12. 10:49, keine Notizen/Kommentare/offenen PRs. Garmin-Sync: letzter Lauf 27.12. 13:59 Fehler (Billing, steht unter «👉 DU»). Cockpit: Stand 22.12. aktuell (keine neuen Daten). Protokolle 26.12. archiviert.
@@ -296,6 +301,7 @@ Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
 ## Log (ältere Einträge im Archiv)
 
+- 2026-12-28 (Arbeits-Lauf 13:34, kurz): nur geprüft, Feature-Check Aufwärmen alle. Kein Push (Wochenbericht 17:37).
 - 2026-12-28 (Arbeits-Lauf 08:34, kurz): Wochenplan KW 53 in `coach.json`, Feature-Check Plan-Vorschlag, Protokolle 26.12. archiviert. Kein Push (Billing gemeldet, Wochenbericht 17:37).
 - 2026-12-28 (selbstkritisch): Der Wochenplan steht wieder auf «falls» – ohne Sync seit einer Woche plane ich zwei Varianten statt einer klaren Ansage.
 - 2026-12-27 (Arbeits-Lauf 18:34, kurz): nur geprüft, Feature-Check 👍/👎, Protokolle 25.12. archiviert. Kein Push (Billing gemeldet).
