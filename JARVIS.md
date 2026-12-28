@@ -212,6 +212,7 @@ mit solchen Fristen werden nicht mehr automatisch entschieden.
 
 - **26.12. Janis (Lauf-Chat, nach 13:34):** «Billing ist erledigt» → geprüft 18:34: Handstart 17:35 UTC weiterhin «payments failed / spending limit» → wieder unter «👉 DU» (Push). Offen, bis ein Lauf grün ist.
   **Stand 28.12. 17:37:** Billing gelöst – Lauf 28.12. 12:58 UTC startet wieder (alle Schritte), scheitert aber an Garmin «Token-Anfrage HTTP 429» (Rate-Limit). Aus «👉 DU» raus; nächsten Lauf prüfen.
+  **Stand 28.12. 18:34:** Garmin-Sync 17:15 UTC grün → erledigt. Aber Schlaf/HRV nur bis 18.12. (Uhr nicht mit Garmin Connect synchronisiert) → «👉 DU»: Garmin-Connect-App öffnen.
 - **18.12. Janis (Lauf-Chat):** «Was kann beim Story Rückblick getan werden?» → beantwortet mit 4 Optionen: «Story behalten» (Urteil nach 1.–7.1.) · «Story in Bilanz» (Story weg, Bilanz bekommt «Als Bild teilen») · «Story weg» · «Story zeigen» (am Monatsanfang einmal von selbst öffnen). Offen bis Antwort; Entfernen nur mit Go.
 - **16.12. Janis (Lauf-Chat, 18:34):** «Behalte deine Struktur der Berichte bei» – auch jede Chat-Antwort immer im Berichtsformat (✅ ERLEDIGT · 💡 IDEEN · 👉 DU · ⏳ OFFEN), nie Fliesstext. Gilt ab sofort, dauerhaft.
 - **15.12. Janis (Lauf-Chat):** erledigt 15.12. 13:34: «71 ok» → #71 live, Bild-Wunsch → #74 Vorschau; «Eiweiss weg» → #72 live;
@@ -268,6 +269,11 @@ mit solchen Fristen werden nicht mehr automatisch entschieden.
 
 Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
+### Mo 28.12.2026 – Arbeits-Lauf 18:34 (kurz)
+
+- Garmin-Sync 28.12. 17:15 UTC wieder grün (Billing + 429 vorbei). Uhr-Werte (Schlaf/HRV) aber nur bis 18.12. → Push «Garmin Connect öffnen». Kein App-Sync seit 21.12., keine Notizen/Kommentare/offenen PRs. `coach.json` KW 53 gilt.
+- **Feature-Check:** Zeitraum-Umschalter Fortschritt (`statp`) 3× → behalten (klein, Woche als Standard reicht meist).
+
 ### Mo 28.12.2026 – Wochenbericht 17:37
 
 - KW 52 ausgewertet (kein PR gemergt seit 18.12., kein App-Sync seit 21.12.). Wochenplan KW 53 wie `coach.json` (Mo · Mi · Sa Ganzkörper, Do frei).
@@ -307,6 +313,8 @@ Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
 ## Log (ältere Einträge im Archiv)
 
+- 2026-12-28 (Arbeits-Lauf 18:34, kurz): Garmin-Sync grün, Uhr-Daten fehlen seit 18.12. → Push.
+- 2026-12-28 (selbstkritisch, 18:34): Die leeren Uhr-Werte seit 18.12. hat der Sync-Fehler eine Woche verdeckt – auch bei kaputtem Sync das letzte echte Datum in garmin.json nennen.
 - 2026-12-28 (Wochenbericht 17:37): KW 52 ausgewertet, Wochenplan KW 53, offen: App öffnen, Muskeln bereit, Story. Billing gelöst, Garmin 429. Push.
 - 2026-12-28 (selbstkritisch, Wochenbericht): Den Garmin-Fehler von heute 13:58 habe ich zuerst als «Billing» abgelegt – bei jedem Fehlschlag den Grund im Job-Log lesen, nicht die alte Ursache annehmen.
 - 2026-12-28 (Arbeits-Lauf 13:34, kurz): nur geprüft, Feature-Check Aufwärmen alle. Kein Push (Wochenbericht 17:37).
