@@ -113,6 +113,22 @@ Ausgelagert am 27.11.2026 (Einrichtung neue Arbeitsweise). Nur zum Nachschlagen;
 
 ## Tagesprotokolle 23.12.2026
 
+### Sa 26.12.2026 – Arbeits-Lauf 18:34 (kurz)
+
+- **Eingang:** «21.12 stimmt» → `coach.json` n35 «Mittwoch fiel aus» (heute Ganzkörper, sonst Sonntag; Commit geprüft), Eintrag erledigt.
+- **Sync-Wächter:** «Billing erledigt» geprüft – Garmin-Sync per Hand gestartet, startet weiter nicht (Billing-Sperre) → Push. Keine offenen PRs/Kommentare, kein neuer App-Sync.
+- **Feature-Check:** Aufwärmen «alle abhaken» (`wuall`) nur 1× → im Monats-Check 1.1. mit `wuedit` prüfen. Protokolle 23.12. archiviert.
+
+### Sa 26.12.2026 – Arbeits-Lauf 13:34 (kurz)
+
+- **Sync-Wächter:** Garmin-Sync 26.12. 11:55 nicht gestartet (Billing: Zahlung fehlgeschlagen oder Ausgabenlimit, wie 16.12.) → Push an Janis. Kein neuer App-Sync seit 21.12. 10:49 (in den Push als Handgriff), keine Notizen/Kommentare/offenen PRs. `coach.json` (Ganzkörper) gilt.
+
+### Sa 26.12.2026 – Arbeits-Lauf 08:34 (kurz)
+
+- Kein neuer App-Sync seit 21.12. 10:49, keine Notizen/Kommentare/offenen PRs. Garmin-Sync heute noch nicht gelaufen (gestern 14:19 ok), Schlaf/HRV weiter leer (steht unter «👉 DU»). Cockpit: Stand 22.12. aktuell (keine neuen Daten). Protokolle 22.12. archiviert.
+- `coach.json`: heute Ganzkörper (`act` `start:r_k3`, wie Wochenplan; Quelle P5 geprüft), Commit geprüft.
+- **Feature-Check:** Garmin neu laden (`garminreload`) nur 1× getippt – Daten kommen per Automatik → behalten (klein, hilft bei Lücken), im Monats-Check 1.1. mitprüfen.
+
 ### Fr 25.12.2026 – Arbeits-Lauf 18:34 (kurz)
 
 - Kein neuer App-Sync seit 21.12. 10:49, keine Notizen/Kommentare/offenen PRs. Garmin-Sync 25.12. 14:19 ok, Schlaf weiter leer (steht unter «👉 DU»). `coach.json` (Ruhetag) gilt; `heute` für Sa setzt der Lauf 08:34.

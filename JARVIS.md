@@ -267,6 +267,12 @@ mit solchen Fristen werden nicht mehr automatisch entschieden.
 
 Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
+### Mo 28.12.2026 – Arbeits-Lauf 08:34 (kurz)
+
+- Kein neuer App-Sync seit 21.12. 10:49, keine Notizen/Kommentare/offenen PRs. Garmin-Sync: letzter Lauf 27.12. 13:59 Fehler (Billing, steht unter «👉 DU»). Cockpit: Stand 22.12. aktuell (keine neuen Daten). Protokolle 26.12. archiviert.
+- **Wochenplan KW 53** in `coach.json` (n36): Mo · Mi · Sa Ganzkörper, Do Neujahr frei, Alternative Di · Fr · So falls Sonntag trainiert; `heute` bedingt Ganzkörper (kein `act`, Wochenende unbekannt; Quelle P13 geprüft, Commit geprüft).
+- **Feature-Check:** Plan-Vorschlag «Übernehmen» (`applysuggest`) 2× genutzt → behalten.
+
 ### So 27.12.2026 – Arbeits-Lauf 18:34 (kurz)
 
 - Kein neuer App-Sync seit 21.12. 10:49, keine Notizen/Kommentare/offenen PRs. Garmin-Sync 27.12. 13:59 wieder fehlgeschlagen (Billing, steht unter «👉 DU»). `coach.json` (bedingt Ganzkörper) gilt; Wochenplan KW 53 morgen 08:34. Protokolle 25.12. archiviert.
@@ -283,22 +289,6 @@ Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 - `coach.json`: «Gestern nicht trainiert? Dann Ganzkörper, sonst Ruhetag» (kein `act`, Sa unbekannt; Quelle P13 geprüft, Commit geprüft).
 - **Feature-Check:** Rekord → Übung öffnen (`gorec`/`recex`) nur 1× → im Monats-Check 1.1. mit Abzeichen prüfen.
 
-### Sa 26.12.2026 – Arbeits-Lauf 18:34 (kurz)
-
-- **Eingang:** «21.12 stimmt» → `coach.json` n35 «Mittwoch fiel aus» (heute Ganzkörper, sonst Sonntag; Commit geprüft), Eintrag erledigt.
-- **Sync-Wächter:** «Billing erledigt» geprüft – Garmin-Sync per Hand gestartet, startet weiter nicht (Billing-Sperre) → Push. Keine offenen PRs/Kommentare, kein neuer App-Sync.
-- **Feature-Check:** Aufwärmen «alle abhaken» (`wuall`) nur 1× → im Monats-Check 1.1. mit `wuedit` prüfen. Protokolle 23.12. archiviert.
-
-### Sa 26.12.2026 – Arbeits-Lauf 13:34 (kurz)
-
-- **Sync-Wächter:** Garmin-Sync 26.12. 11:55 nicht gestartet (Billing: Zahlung fehlgeschlagen oder Ausgabenlimit, wie 16.12.) → Push an Janis. Kein neuer App-Sync seit 21.12. 10:49 (in den Push als Handgriff), keine Notizen/Kommentare/offenen PRs. `coach.json` (Ganzkörper) gilt.
-
-### Sa 26.12.2026 – Arbeits-Lauf 08:34 (kurz)
-
-- Kein neuer App-Sync seit 21.12. 10:49, keine Notizen/Kommentare/offenen PRs. Garmin-Sync heute noch nicht gelaufen (gestern 14:19 ok), Schlaf/HRV weiter leer (steht unter «👉 DU»). Cockpit: Stand 22.12. aktuell (keine neuen Daten). Protokolle 22.12. archiviert.
-- `coach.json`: heute Ganzkörper (`act` `start:r_k3`, wie Wochenplan; Quelle P5 geprüft), Commit geprüft.
-- **Feature-Check:** Garmin neu laden (`garminreload`) nur 1× getippt – Daten kommen per Automatik → behalten (klein, hilft bei Lücken), im Monats-Check 1.1. mitprüfen.
-
 ## Backlog
 
 - [ ] Cockpit-Seite: Muskel-Ampel nutzt noch feste Grenzen 10/20 statt `richtwert` (Seite nur auf Wunsch anfassen).
@@ -306,6 +296,8 @@ Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
 ## Log (ältere Einträge im Archiv)
 
+- 2026-12-28 (Arbeits-Lauf 08:34, kurz): Wochenplan KW 53 in `coach.json`, Feature-Check Plan-Vorschlag, Protokolle 26.12. archiviert. Kein Push (Billing gemeldet, Wochenbericht 17:37).
+- 2026-12-28 (selbstkritisch): Der Wochenplan steht wieder auf «falls» – ohne Sync seit einer Woche plane ich zwei Varianten statt einer klaren Ansage.
 - 2026-12-27 (Arbeits-Lauf 18:34, kurz): nur geprüft, Feature-Check 👍/👎, Protokolle 25.12. archiviert. Kein Push (Billing gemeldet).
 - 2026-12-27 (Arbeits-Lauf 13:34, kurz): nur geprüft (Garmin weiter gesperrt), Feature-Check Verwerfen. Kein Push.
 - 2026-12-27 (Arbeits-Lauf 08:34, kurz): `coach.json` bedingt Ganzkörper, Feature-Check Rekorde→Übung, Protokolle 24.12. archiviert. Kein Push (Billing gestern gemeldet).
