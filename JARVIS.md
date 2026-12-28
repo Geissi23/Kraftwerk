@@ -211,6 +211,7 @@ mit solchen Fristen werden nicht mehr automatisch entschieden.
 ## Eingang
 
 - **26.12. Janis (Lauf-Chat, nach 13:34):** «Billing ist erledigt» → geprüft 18:34: Handstart 17:35 UTC weiterhin «payments failed / spending limit» → wieder unter «👉 DU» (Push). Offen, bis ein Lauf grün ist.
+  **Stand 28.12. 17:37:** Billing gelöst – Lauf 28.12. 12:58 UTC startet wieder (alle Schritte), scheitert aber an Garmin «Token-Anfrage HTTP 429» (Rate-Limit). Aus «👉 DU» raus; nächsten Lauf prüfen.
 - **18.12. Janis (Lauf-Chat):** «Was kann beim Story Rückblick getan werden?» → beantwortet mit 4 Optionen: «Story behalten» (Urteil nach 1.–7.1.) · «Story in Bilanz» (Story weg, Bilanz bekommt «Als Bild teilen») · «Story weg» · «Story zeigen» (am Monatsanfang einmal von selbst öffnen). Offen bis Antwort; Entfernen nur mit Go.
 - **16.12. Janis (Lauf-Chat, 18:34):** «Behalte deine Struktur der Berichte bei» – auch jede Chat-Antwort immer im Berichtsformat (✅ ERLEDIGT · 💡 IDEEN · 👉 DU · ⏳ OFFEN), nie Fliesstext. Gilt ab sofort, dauerhaft.
 - **15.12. Janis (Lauf-Chat):** erledigt 15.12. 13:34: «71 ok» → #71 live, Bild-Wunsch → #74 Vorschau; «Eiweiss weg» → #72 live;
@@ -267,6 +268,11 @@ mit solchen Fristen werden nicht mehr automatisch entschieden.
 
 Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
+### Mo 28.12.2026 – Wochenbericht 17:37
+
+- KW 52 ausgewertet (kein PR gemergt seit 18.12., kein App-Sync seit 21.12.). Wochenplan KW 53 wie `coach.json` (Mo · Mi · Sa Ganzkörper, Do frei).
+- Garmin-Sync: Billing gelöst, jetzt Garmin-Rate-Limit (HTTP 429) beim Token. Neu unter «👉 DU»: App kurz öffnen; weiter offen: Muskeln bereit (seit 21.12.), Story (seit 18.12.).
+
 ### Mo 28.12.2026 – Arbeits-Lauf 13:34 (kurz)
 
 - Kein neuer App-Sync seit 21.12. 10:49, keine Notizen/Kommentare/offenen PRs. Garmin-Sync seit 27.12. 13:59 ohne neuen Lauf (Billing, steht unter «👉 DU», Wochenbericht 17:37). `coach.json` KW 53 gilt.
@@ -301,6 +307,8 @@ Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
 ## Log (ältere Einträge im Archiv)
 
+- 2026-12-28 (Wochenbericht 17:37): KW 52 ausgewertet, Wochenplan KW 53, offen: App öffnen, Muskeln bereit, Story. Billing gelöst, Garmin 429. Push.
+- 2026-12-28 (selbstkritisch, Wochenbericht): Den Garmin-Fehler von heute 13:58 habe ich um 13:34/18:34-Logik als «Billing» abgelegt – bei jedem Fehlschlag den Grund im Job-Log lesen, nicht die alte Ursache annehmen.
 - 2026-12-28 (Arbeits-Lauf 13:34, kurz): nur geprüft, Feature-Check Aufwärmen alle. Kein Push (Wochenbericht 17:37).
 - 2026-12-28 (Arbeits-Lauf 08:34, kurz): Wochenplan KW 53 in `coach.json`, Feature-Check Plan-Vorschlag, Protokolle 26.12. archiviert. Kein Push (Billing gemeldet, Wochenbericht 17:37).
 - 2026-12-28 (selbstkritisch): Der Wochenplan steht wieder auf «falls» – ohne Sync seit einer Woche plane ich zwei Varianten statt einer klaren Ansage.
