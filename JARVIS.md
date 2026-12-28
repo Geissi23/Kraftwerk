@@ -308,7 +308,7 @@ Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 ## Log (ältere Einträge im Archiv)
 
 - 2026-12-28 (Wochenbericht 17:37): KW 52 ausgewertet, Wochenplan KW 53, offen: App öffnen, Muskeln bereit, Story. Billing gelöst, Garmin 429. Push.
-- 2026-12-28 (selbstkritisch, Wochenbericht): Den Garmin-Fehler von heute 13:58 habe ich um 13:34/18:34-Logik als «Billing» abgelegt – bei jedem Fehlschlag den Grund im Job-Log lesen, nicht die alte Ursache annehmen.
+- 2026-12-28 (selbstkritisch, Wochenbericht): Den Garmin-Fehler von heute 13:58 habe ich zuerst als «Billing» abgelegt – bei jedem Fehlschlag den Grund im Job-Log lesen, nicht die alte Ursache annehmen.
 - 2026-12-28 (Arbeits-Lauf 13:34, kurz): nur geprüft, Feature-Check Aufwärmen alle. Kein Push (Wochenbericht 17:37).
 - 2026-12-28 (Arbeits-Lauf 08:34, kurz): Wochenplan KW 53 in `coach.json`, Feature-Check Plan-Vorschlag, Protokolle 26.12. archiviert. Kein Push (Billing gemeldet, Wochenbericht 17:37).
 - 2026-12-28 (selbstkritisch): Der Wochenplan steht wieder auf «falls» – ohne Sync seit einer Woche plane ich zwei Varianten statt einer klaren Ansage.
