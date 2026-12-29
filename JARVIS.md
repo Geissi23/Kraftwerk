@@ -269,6 +269,11 @@ mit solchen Fristen werden nicht mehr automatisch entschieden.
 
 Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
+### Di 29.12.2026 – Arbeits-Lauf 18:34 (kurz)
+
+- Kein neuer App-Sync seit 21.12. 10:49, keine Notizen/Kommentare/offenen PRs. Garmin-Sync 29.12. 15:27 UTC grün, Schlaf/HRV weiter leer (steht unter «👉 DU»). `coach.json` von 08:34 gilt.
+- **Feature-Check:** Übung entfernen im Training (`exrm`) 2× → behalten (selten, aber nötig bei vollem Gym).
+
 ### Di 29.12.2026 – Arbeits-Lauf 13:34 (kurz)
 
 - Kein neuer App-Sync seit 21.12. 10:49, keine Notizen/Kommentare/offenen PRs. Garmin-Sync 29.12. 12:25 UTC grün, Schlaf/HRV aber weiter nur bis 18.–20.12. (steht unter «👉 DU»). `coach.json` von 08:34 gilt.
@@ -308,6 +313,7 @@ Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
 ## Log (ältere Einträge im Archiv)
 
+- 2026-12-29 (Arbeits-Lauf 18:34, kurz): nur geprüft, Feature-Check Übung entfernen. Kein Push.
 - 2026-12-29 (Arbeits-Lauf 13:34, kurz): nur geprüft, Feature-Check Stange wählen. Kein Push.
 - 2026-12-29 (Arbeits-Lauf 08:34, kurz): `coach.json` bedingt Ganzkörper, Feature-Check Abzeichen, Protokolle 27.12. archiviert. Kein Push (Garmin gestern gemeldet).
 - 2026-12-29 (selbstkritisch): Acht Tage ohne Sync, und der Coach sagt erst jetzt «leicht einsteigen» – den Comeback-Hinweis (P13) hätte ich ab Tag 7 in jeden Text nehmen sollen.
