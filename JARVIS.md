@@ -269,6 +269,11 @@ mit solchen Fristen werden nicht mehr automatisch entschieden.
 
 Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
+### Di 29.12.2026 – Arbeits-Lauf 13:34 (kurz)
+
+- Kein neuer App-Sync seit 21.12. 10:49, keine Notizen/Kommentare/offenen PRs. Garmin-Sync 29.12. 12:25 UTC grün, Schlaf/HRV aber weiter nur bis 18.–20.12. (steht unter «👉 DU»). `coach.json` von 08:34 gilt.
+- **Feature-Check:** Stange wählen im Scheibenrechner (`plbar`) 2× vs. Scheibe wählen 7× → behalten (klein, gehört zum Rechner).
+
 ### Di 29.12.2026 – Arbeits-Lauf 08:34 (kurz)
 
 - Kein neuer App-Sync seit 21.12. 10:49, keine Notizen/Kommentare/offenen PRs. Garmin-Sync zuletzt 28.12. 17:15 grün, Schlaf/HRV weiter veraltet, Tageswerte bis 21.12. (gestern gemeldet, steht unter «👉 DU»). Cockpit: Stand 22.12. aktuell (keine neuen Daten). Protokolle 27.12. archiviert.
@@ -303,6 +308,7 @@ Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
 ## Log (ältere Einträge im Archiv)
 
+- 2026-12-29 (Arbeits-Lauf 13:34, kurz): nur geprüft, Feature-Check Stange wählen. Kein Push.
 - 2026-12-29 (Arbeits-Lauf 08:34, kurz): `coach.json` bedingt Ganzkörper, Feature-Check Abzeichen, Protokolle 27.12. archiviert. Kein Push (Garmin gestern gemeldet).
 - 2026-12-29 (selbstkritisch): Acht Tage ohne Sync, und der Coach sagt erst jetzt «leicht einsteigen» – den Comeback-Hinweis (P13) hätte ich ab Tag 7 in jeden Text nehmen sollen.
 - 2026-12-28 (Arbeits-Lauf 18:34, kurz): Garmin-Sync grün, Uhr-Daten fehlen seit 18.12. → Push.
