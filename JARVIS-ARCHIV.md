@@ -113,6 +113,22 @@ Ausgelagert am 27.11.2026 (Einrichtung neue Arbeitsweise). Nur zum Nachschlagen;
 
 ## Tagesprotokolle 23.12.2026
 
+### So 27.12.2026 – Arbeits-Lauf 18:34 (kurz)
+
+- Kein neuer App-Sync seit 21.12. 10:49, keine Notizen/Kommentare/offenen PRs. Garmin-Sync 27.12. 13:59 wieder fehlgeschlagen (Billing, steht unter «👉 DU»). `coach.json` (bedingt Ganzkörper) gilt; Wochenplan KW 53 morgen 08:34. Protokolle 25.12. archiviert.
+- **Feature-Check:** 👍/👎 nach dem Training (`betafb`) erscheint nur bei aktiven Tests (zurzeit keine) → behalten, stört nicht.
+
+### So 27.12.2026 – Arbeits-Lauf 13:34 (kurz)
+
+- Kein neuer App-Sync seit 21.12. 10:49, keine Notizen/Kommentare/offenen PRs. Garmin-Sync 27.12. 11:07 wieder nicht gestartet (Job ohne Schritte, Billing; gestern gemeldet, steht unter «👉 DU»). `coach.json` (bedingt Ganzkörper) gilt.
+- **Feature-Check:** Training verwerfen (`discard`) selten getippt → behalten (Schutzfunktion, klein).
+
+### So 27.12.2026 – Arbeits-Lauf 08:34 (kurz)
+
+- Kein neuer App-Sync seit 21.12. 10:49, keine Notizen/Kommentare/offenen PRs. Garmin-Sync weiter gesperrt (letzte 3 Läufe 26.12. Fehler, Billing; steht unter «👉 DU», gestern gemeldet). Cockpit: Stand 22.12. aktuell (keine neuen Daten). Protokolle 24.12. archiviert.
+- `coach.json`: «Gestern nicht trainiert? Dann Ganzkörper, sonst Ruhetag» (kein `act`, Sa unbekannt; Quelle P13 geprüft, Commit geprüft).
+- **Feature-Check:** Rekord → Übung öffnen (`gorec`/`recex`) nur 1× → im Monats-Check 1.1. mit Abzeichen prüfen.
+
 ### Sa 26.12.2026 – Arbeits-Lauf 18:34 (kurz)
 
 - **Eingang:** «21.12 stimmt» → `coach.json` n35 «Mittwoch fiel aus» (heute Ganzkörper, sonst Sonntag; Commit geprüft), Eintrag erledigt.
