@@ -269,6 +269,11 @@ mit solchen Fristen werden nicht mehr automatisch entschieden.
 
 Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
+### Mi 30.12.2026 – Arbeits-Lauf 13:34 (kurz)
+
+- Kein neuer App-Sync seit 21.12. 10:49, keine Notizen/Kommentare/offenen PRs. Garmin-Sync 30.12. 11:49 UTC grün, Uhr-Werte weiter leer (steht unter «👉 DU»). `coach.json` von 08:34 gilt.
+- **Feature-Check:** Übungsbibliothek (`exlib`, Plan › Links) seit Zählstart 30.11. nie geöffnet → im Monats-Check 1.1. mit Abzeichen als Entfernen-Kandidat prüfen (nur mit Go).
+
 ### Mi 30.12.2026 – Arbeits-Lauf 08:34 (kurz)
 
 - Kein neuer App-Sync seit 21.12. 10:49, keine Notizen/Kommentare/offenen PRs. Garmin-Sync 29.12. 15:27 UTC grün, Schlaf weiter nur bis 18.12., Stress bis 21.12. (steht unter «👉 DU»). Cockpit: Stand 22.12. aktuell (keine neuen Daten). Protokolle 28.12. archiviert.
@@ -298,6 +303,7 @@ Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
 ## Log (ältere Einträge im Archiv)
 
+- 2026-12-30 (Arbeits-Lauf 13:34, kurz): nur geprüft, Feature-Check Übungsbibliothek. Kein Push.
 - 2026-12-30 (Arbeits-Lauf 08:34, kurz): `coach.json` Mittwoch Ganzkörper, Feature-Check Trainings-Ansicht, Protokolle 28.12. archiviert. Kein Push.
 - 2026-12-30 (selbstkritisch): Der Coach sagt seit neun Tagen «ausser du hast …» – ohne Sync bleibt jede Tagesbotschaft eine Vermutung; im Monats-Check 1.1. die Sync-Lücke offen ansprechen.
 - 2026-12-29 (Arbeits-Lauf 18:34, kurz): nur geprüft, Feature-Check Übung entfernen. Kein Push.
