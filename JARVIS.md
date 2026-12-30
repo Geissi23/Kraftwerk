@@ -269,6 +269,12 @@ mit solchen Fristen werden nicht mehr automatisch entschieden.
 
 Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
+### Mi 30.12.2026 – Arbeits-Lauf 08:34 (kurz)
+
+- Kein neuer App-Sync seit 21.12. 10:49, keine Notizen/Kommentare/offenen PRs. Garmin-Sync 29.12. 15:27 UTC grün, Schlaf weiter nur bis 18.12., Stress bis 21.12. (steht unter «👉 DU»). Cockpit: Stand 22.12. aktuell (keine neuen Daten). Protokolle 28.12. archiviert.
+- `coach.json`: «Mittwoch Ganzkörper laut Wochenplan, ausser gestern trainiert; leicht einsteigen» (kein `act`, Mo/Di unbekannt; Quelle P13 geprüft, Commit geprüft).
+- **Feature-Check:** Zurück aus der Trainings-Ansicht (`wkclose`) 4× → behalten (Navigation, nötig).
+
 ### Di 29.12.2026 – Arbeits-Lauf 18:34 (kurz)
 
 - Kein neuer App-Sync seit 21.12. 10:49, keine Notizen/Kommentare/offenen PRs. Garmin-Sync 29.12. 15:27 UTC grün, Schlaf/HRV weiter leer (steht unter «👉 DU»). `coach.json` von 08:34 gilt.
@@ -285,27 +291,6 @@ Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 - `coach.json`: «Gestern trainiert? Dann Ruhetag, sonst heute Ganzkörper, leicht einsteigen» (kein `act`, Mo unbekannt; Quelle P13 geprüft, Commit geprüft).
 - **Feature-Check:** Abzeichen/Level (`badges`) nur 1× → im Monats-Check 1.1. mit Rekorde→Übung als Entfernen-Kandidat prüfen.
 
-### Mo 28.12.2026 – Arbeits-Lauf 18:34 (kurz)
-
-- Garmin-Sync 28.12. 17:15 UTC wieder grün (Billing + 429 vorbei). Uhr-Werte (Schlaf/HRV) aber nur bis 18.12. → Push «Garmin Connect öffnen». Kein App-Sync seit 21.12., keine Notizen/Kommentare/offenen PRs. `coach.json` KW 53 gilt.
-- **Feature-Check:** Zeitraum-Umschalter Fortschritt (`statp`) 3× → behalten (klein, Woche als Standard reicht meist).
-
-### Mo 28.12.2026 – Wochenbericht 17:37
-
-- KW 52 ausgewertet (kein PR gemergt seit 18.12., kein App-Sync seit 21.12.). Wochenplan KW 53 wie `coach.json` (Mo · Mi · Sa Ganzkörper, Do frei).
-- Garmin-Sync: Billing gelöst, jetzt Garmin-Rate-Limit (HTTP 429) beim Token. Neu unter «👉 DU»: App kurz öffnen; weiter offen: Muskeln bereit (seit 21.12.), Story (seit 18.12.).
-
-### Mo 28.12.2026 – Arbeits-Lauf 13:34 (kurz)
-
-- Kein neuer App-Sync seit 21.12. 10:49, keine Notizen/Kommentare/offenen PRs. Garmin-Sync seit 27.12. 13:59 ohne neuen Lauf (Billing, steht unter «👉 DU», Wochenbericht 17:37). `coach.json` KW 53 gilt.
-- **Feature-Check:** «Alle Aufwärmsätze abhaken» (`wuall`) 1× vs. einzeln 12× → behalten (kleine Abkürzung, kein Platz).
-
-### Mo 28.12.2026 – Arbeits-Lauf 08:34 (kurz)
-
-- Kein neuer App-Sync seit 21.12. 10:49, keine Notizen/Kommentare/offenen PRs. Garmin-Sync: letzter Lauf 27.12. 13:59 Fehler (Billing, steht unter «👉 DU»). Cockpit: Stand 22.12. aktuell (keine neuen Daten). Protokolle 26.12. archiviert.
-- **Wochenplan KW 53** in `coach.json` (n36): Mo · Mi · Sa Ganzkörper, Do Neujahr frei, Alternative Di · Fr · So falls Sonntag trainiert; `heute` bedingt Ganzkörper (kein `act`, Wochenende unbekannt; Quelle P13 geprüft, Commit geprüft).
-- **Feature-Check:** Plan-Vorschlag «Übernehmen» (`applysuggest`) 2× genutzt → behalten.
-
 ## Backlog
 
 - [ ] Cockpit-Seite: Muskel-Ampel nutzt noch feste Grenzen 10/20 statt `richtwert` (Seite nur auf Wunsch anfassen).
@@ -313,6 +298,8 @@ Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
 ## Log (ältere Einträge im Archiv)
 
+- 2026-12-30 (Arbeits-Lauf 08:34, kurz): `coach.json` Mittwoch Ganzkörper, Feature-Check Trainings-Ansicht, Protokolle 28.12. archiviert. Kein Push.
+- 2026-12-30 (selbstkritisch): Der Coach sagt seit neun Tagen «ausser du hast …» – ohne Sync bleibt jede Tagesbotschaft eine Vermutung; im Monats-Check 1.1. die Sync-Lücke offen ansprechen.
 - 2026-12-29 (Arbeits-Lauf 18:34, kurz): nur geprüft, Feature-Check Übung entfernen. Kein Push.
 - 2026-12-29 (Arbeits-Lauf 13:34, kurz): nur geprüft, Feature-Check Stange wählen. Kein Push.
 - 2026-12-29 (Arbeits-Lauf 08:34, kurz): `coach.json` bedingt Ganzkörper, Feature-Check Abzeichen, Protokolle 27.12. archiviert. Kein Push (Garmin gestern gemeldet).
