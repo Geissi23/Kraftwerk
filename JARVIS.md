@@ -270,6 +270,11 @@ mit solchen Fristen werden nicht mehr automatisch entschieden.
 
 Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
+### Do 31.12.2026 – Arbeits-Lauf 13:34 (kurz)
+
+- Kein neuer App-Sync seit 21.12. 10:49, keine Notizen/Kommentare/offenen PRs. Garmin-Sync 31.12. 12:14 UTC grün. `coach.json` von 08:34 gilt (Ruhetag).
+- **Feature-Check:** Fortschritt › «Training» (`statsub.tr`) 1× → behalten (ist schon die Standard-Ansicht, Tippen selten nötig).
+
 ### Do 31.12.2026 – Arbeits-Lauf 08:34 (kurz)
 
 - Kein neuer App-Sync seit 21.12. 10:49, keine Notizen/Kommentare/offenen PRs. Garmin-Sync zuletzt 30.12. 14:43 UTC grün (heute noch nicht gelaufen). Cockpit: Stand 22.12. aktuell (keine neuen Daten). Protokolle 29.12. archiviert.
@@ -301,6 +306,7 @@ Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
 ## Log (ältere Einträge im Archiv)
 
+- 2026-12-31 (Arbeits-Lauf 13:34, kurz): nur geprüft, Feature-Check Fortschritt-Training. Kein Push.
 - 2026-12-31 (Arbeits-Lauf 08:34, kurz): `coach.json` Ruhetag, Feature-Check Pausenzeit, Protokolle 29.12. archiviert. Kein Push.
 - 2026-12-31 (selbstkritisch): Zehn Tage ohne App-Sync, und ich habe Janis nur einmal (Wochenbericht 28.12.) direkt gebeten, die App zu öffnen – im Monats-Check morgen als ersten Punkt unter «👉 DU».
 - 2026-12-30 (Arbeits-Lauf 18:34, kurz): `coach.json` Skitag, Garmin-Punkt erledigt, Feature-Check Garmin neu laden. Kein Push (nichts live, nichts für Janis).
