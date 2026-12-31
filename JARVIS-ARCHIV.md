@@ -113,6 +113,22 @@ Ausgelagert am 27.11.2026 (Einrichtung neue Arbeitsweise). Nur zum Nachschlagen;
 
 ## Tagesprotokolle 23.12.2026
 
+### Di 29.12.2026 – Arbeits-Lauf 18:34 (kurz)
+
+- Kein neuer App-Sync seit 21.12. 10:49, keine Notizen/Kommentare/offenen PRs. Garmin-Sync 29.12. 15:27 UTC grün, Schlaf/HRV weiter leer (steht unter «👉 DU»). `coach.json` von 08:34 gilt.
+- **Feature-Check:** Übung entfernen im Training (`exrm`) 2× → behalten (selten, aber nötig bei vollem Gym).
+
+### Di 29.12.2026 – Arbeits-Lauf 13:34 (kurz)
+
+- Kein neuer App-Sync seit 21.12. 10:49, keine Notizen/Kommentare/offenen PRs. Garmin-Sync 29.12. 12:25 UTC grün, Schlaf/HRV aber weiter nur bis 18.–20.12. (steht unter «👉 DU»). `coach.json` von 08:34 gilt.
+- **Feature-Check:** Stange wählen im Scheibenrechner (`plbar`) 2× vs. Scheibe wählen 7× → behalten (klein, gehört zum Rechner).
+
+### Di 29.12.2026 – Arbeits-Lauf 08:34 (kurz)
+
+- Kein neuer App-Sync seit 21.12. 10:49, keine Notizen/Kommentare/offenen PRs. Garmin-Sync zuletzt 28.12. 17:15 grün, Schlaf/HRV weiter veraltet, Tageswerte bis 21.12. (gestern gemeldet, steht unter «👉 DU»). Cockpit: Stand 22.12. aktuell (keine neuen Daten). Protokolle 27.12. archiviert.
+- `coach.json`: «Gestern trainiert? Dann Ruhetag, sonst heute Ganzkörper, leicht einsteigen» (kein `act`, Mo unbekannt; Quelle P13 geprüft, Commit geprüft).
+- **Feature-Check:** Abzeichen/Level (`badges`) nur 1× → im Monats-Check 1.1. mit Rekorde→Übung als Entfernen-Kandidat prüfen.
+
 ### Mo 28.12.2026 – Arbeits-Lauf 18:34 (kurz)
 
 - Garmin-Sync 28.12. 17:15 UTC wieder grün (Billing + 429 vorbei). Uhr-Werte (Schlaf/HRV) aber nur bis 18.12. → Push «Garmin Connect öffnen». Kein App-Sync seit 21.12., keine Notizen/Kommentare/offenen PRs. `coach.json` KW 53 gilt.

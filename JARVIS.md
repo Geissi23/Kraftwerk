@@ -270,6 +270,13 @@ mit solchen Fristen werden nicht mehr automatisch entschieden.
 
 Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
+### Do 31.12.2026 – Arbeits-Lauf 08:34 (kurz)
+
+- Kein neuer App-Sync seit 21.12. 10:49, keine Notizen/Kommentare/offenen PRs. Garmin-Sync zuletzt 30.12. 14:43 UTC grün (heute noch nicht gelaufen). Cockpit: Stand 22.12. aktuell (keine neuen Daten). Protokolle 29.12. archiviert.
+- `coach.json`: Ruhetag nach dem Skitag, Freitag + Sonntag Ganzkörper, leicht einsteigen (P16/P13 geprüft, Commit geprüft).
+- **Feature-Check:** Pausenzeit wählen (`restp`) 11× → behalten (wird im Training genutzt).
+- Morgen 1.1. erster Lauf: Monats-Check Dezember (inkl. Sync-Lücke, Abzeichen + Übungsbibliothek als Entfernen-Kandidaten, Story-Urteil ab 1.1.).
+
 ### Mi 30.12.2026 – Arbeits-Lauf 18:34 (kurz)
 
 - Kein neuer App-Sync seit 21.12. 10:49, keine Notizen/Kommentare/offenen PRs. Garmin-Sync 30.12. 14:43 UTC grün, Uhr wieder synchronisiert (Schlaf bis 28.12., Aktivität heute: Skitag) → Garmin-Punkt erledigt.
@@ -287,22 +294,6 @@ Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 - `coach.json`: «Mittwoch Ganzkörper laut Wochenplan, ausser gestern trainiert; leicht einsteigen» (kein `act`, Mo/Di unbekannt; Quelle P13 geprüft, Commit geprüft).
 - **Feature-Check:** Zurück aus der Trainings-Ansicht (`wkclose`) 4× → behalten (Navigation, nötig).
 
-### Di 29.12.2026 – Arbeits-Lauf 18:34 (kurz)
-
-- Kein neuer App-Sync seit 21.12. 10:49, keine Notizen/Kommentare/offenen PRs. Garmin-Sync 29.12. 15:27 UTC grün, Schlaf/HRV weiter leer (steht unter «👉 DU»). `coach.json` von 08:34 gilt.
-- **Feature-Check:** Übung entfernen im Training (`exrm`) 2× → behalten (selten, aber nötig bei vollem Gym).
-
-### Di 29.12.2026 – Arbeits-Lauf 13:34 (kurz)
-
-- Kein neuer App-Sync seit 21.12. 10:49, keine Notizen/Kommentare/offenen PRs. Garmin-Sync 29.12. 12:25 UTC grün, Schlaf/HRV aber weiter nur bis 18.–20.12. (steht unter «👉 DU»). `coach.json` von 08:34 gilt.
-- **Feature-Check:** Stange wählen im Scheibenrechner (`plbar`) 2× vs. Scheibe wählen 7× → behalten (klein, gehört zum Rechner).
-
-### Di 29.12.2026 – Arbeits-Lauf 08:34 (kurz)
-
-- Kein neuer App-Sync seit 21.12. 10:49, keine Notizen/Kommentare/offenen PRs. Garmin-Sync zuletzt 28.12. 17:15 grün, Schlaf/HRV weiter veraltet, Tageswerte bis 21.12. (gestern gemeldet, steht unter «👉 DU»). Cockpit: Stand 22.12. aktuell (keine neuen Daten). Protokolle 27.12. archiviert.
-- `coach.json`: «Gestern trainiert? Dann Ruhetag, sonst heute Ganzkörper, leicht einsteigen» (kein `act`, Mo unbekannt; Quelle P13 geprüft, Commit geprüft).
-- **Feature-Check:** Abzeichen/Level (`badges`) nur 1× → im Monats-Check 1.1. mit Rekorde→Übung als Entfernen-Kandidat prüfen.
-
 ## Backlog
 
 - [ ] Cockpit-Seite: Muskel-Ampel nutzt noch feste Grenzen 10/20 statt `richtwert` (Seite nur auf Wunsch anfassen).
@@ -310,6 +301,8 @@ Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
 ## Log (ältere Einträge im Archiv)
 
+- 2026-12-31 (Arbeits-Lauf 08:34, kurz): `coach.json` Ruhetag, Feature-Check Pausenzeit, Protokolle 29.12. archiviert. Kein Push.
+- 2026-12-31 (selbstkritisch): Zehn Tage ohne App-Sync, und ich habe Janis nur einmal (Wochenbericht 28.12.) direkt gebeten, die App zu öffnen – im Monats-Check morgen als ersten Punkt unter «👉 DU».
 - 2026-12-30 (Arbeits-Lauf 18:34, kurz): `coach.json` Skitag, Garmin-Punkt erledigt, Feature-Check Garmin neu laden. Kein Push (nichts live, nichts für Janis).
 - 2026-12-30 (Arbeits-Lauf 13:34, kurz): nur geprüft, Feature-Check Übungsbibliothek. Kein Push.
 - 2026-12-30 (Arbeits-Lauf 08:34, kurz): `coach.json` Mittwoch Ganzkörper, Feature-Check Trainings-Ansicht, Protokolle 28.12. archiviert. Kein Push.
