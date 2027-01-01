@@ -270,6 +270,11 @@ mit solchen Fristen werden nicht mehr automatisch entschieden.
 
 Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
+### Fr 1.1.2027 – Arbeits-Lauf 13:34 (kurz)
+
+- Kein neuer App-Sync seit 21.12. 10:49, keine Notizen/Kommentare/offenen PRs. Garmin-Sync heute noch nicht gelaufen (zuletzt 31.12. 14:54 UTC grün). `coach.json` von 08:34 gilt (Ganzkörper).
+- **Feature-Check:** Plan › Training-Optionen (`rsheet`) 15× → behalten (meistgenutzter Weg in den Plan).
+
 ### Fr 1.1.2027 – Arbeits-Lauf 08:34 (Monats-Check Dezember)
 
 - Kein neuer App-Sync seit 21.12. 10:49, keine Notizen/Kommentare/offenen PRs. Garmin-Sync 31.12. 14:54 UTC grün, Erholung gut (Schlaf, HRV ausgeglichen) → normal. Cockpit: Stand 22.12. aktuell (keine neuen Daten).
@@ -306,6 +311,7 @@ Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
 ## Log (ältere Einträge im Archiv)
 
+- 2027-01-01 (Arbeits-Lauf 13:34, kurz): nur geprüft, Feature-Check Training-Optionen. Kein Push (08:34 gemeldet).
 - 2027-01-01 (Arbeits-Lauf 08:34, Monats-Check): Dezember ausgewertet, Plan unverändert, `coach.json` Ganzkörper + Bilanz, Protokolle 30.12. archiviert. Push.
 - 2027-01-01 (selbstkritisch): Vier Entfernen-Kandidaten habe ich einen Monat lang nur gesammelt – eine Frage pro Kandidat früher hätte die App längst schlanker gemacht.
 - 2026-12-31 (Arbeits-Lauf 18:34, kurz): nur geprüft, Feature-Check Zeitraum-Umschalter. Kein Push.
