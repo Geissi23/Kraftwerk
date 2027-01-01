@@ -118,6 +118,7 @@ Fehlt die Datei oder ist sie kaputt, zeigt die App einfach keinen Coach-Text (ni
 
 - Monats-Check: neue Meta-Analysen zu P1–P16 suchen, ○ an der Quelle prüfen und auf ✔ setzen, Änderungen hier mit Datum.
 - Als Erstes prüfen: Pelland (Sports Med 2026, DOI), Q14/Q15 (Jahrgang/Seiten), Q16, Q23, Q30.
+- 1.1.2027 (Monats-Check): Frequenz-Preprint (medRxiv 10.64898/2026.10.07.26365015) weiterhin nur als Preprint gelistet → P2 unverändert. Sonst keine Änderung.
 - 1.12.2026 (Monats-Check): Neu gefunden, noch nicht begutachtet (Preprint, medRxiv 10.64898/2026.10.07.26365015): «Resistance Training
   Frequency and Muscle Hypertrophy: A Systematic Review and Meta-Analysis of Volume-Equated Trials» → betrifft P2; erst nach
   Veröffentlichung und Lesen des Volltexts übernehmen. Sonst keine Änderung.

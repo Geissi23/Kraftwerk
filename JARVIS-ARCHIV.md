@@ -113,6 +113,23 @@ Ausgelagert am 27.11.2026 (Einrichtung neue Arbeitsweise). Nur zum Nachschlagen;
 
 ## Tagesprotokolle 23.12.2026
 
+### Mi 30.12.2026 – Arbeits-Lauf 18:34 (kurz)
+
+- Kein neuer App-Sync seit 21.12. 10:49, keine Notizen/Kommentare/offenen PRs. Garmin-Sync 30.12. 14:43 UTC grün, Uhr wieder synchronisiert (Schlaf bis 28.12., Aktivität heute: Skitag) → Garmin-Punkt erledigt.
+- `coach.json` «heute»: Skitag statt Gym, Do frei, Ganzkörper Fr + So (P16/P13, Commit geprüft).
+- **Feature-Check:** Garmin neu laden (`garminreload`) 1× → behalten (klein, hilft wenn der Sync spät kommt).
+
+### Mi 30.12.2026 – Arbeits-Lauf 13:34 (kurz)
+
+- Kein neuer App-Sync seit 21.12. 10:49, keine Notizen/Kommentare/offenen PRs. Garmin-Sync 30.12. 11:49 UTC grün, Uhr-Werte weiter leer (steht unter «👉 DU»). `coach.json` von 08:34 gilt.
+- **Feature-Check:** Übungsbibliothek (`exlib`, Plan › Links) seit Zählstart 30.11. nie geöffnet → im Monats-Check 1.1. mit Abzeichen als Entfernen-Kandidat prüfen (nur mit Go).
+
+### Mi 30.12.2026 – Arbeits-Lauf 08:34 (kurz)
+
+- Kein neuer App-Sync seit 21.12. 10:49, keine Notizen/Kommentare/offenen PRs. Garmin-Sync 29.12. 15:27 UTC grün, Schlaf weiter nur bis 18.12., Stress bis 21.12. (steht unter «👉 DU»). Cockpit: Stand 22.12. aktuell (keine neuen Daten). Protokolle 28.12. archiviert.
+- `coach.json`: «Mittwoch Ganzkörper laut Wochenplan, ausser gestern trainiert; leicht einsteigen» (kein `act`, Mo/Di unbekannt; Quelle P13 geprüft, Commit geprüft).
+- **Feature-Check:** Zurück aus der Trainings-Ansicht (`wkclose`) 4× → behalten (Navigation, nötig).
+
 ### Di 29.12.2026 – Arbeits-Lauf 18:34 (kurz)
 
 - Kein neuer App-Sync seit 21.12. 10:49, keine Notizen/Kommentare/offenen PRs. Garmin-Sync 29.12. 15:27 UTC grün, Schlaf/HRV weiter leer (steht unter «👉 DU»). `coach.json` von 08:34 gilt.

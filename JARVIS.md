@@ -270,6 +270,18 @@ mit solchen Fristen werden nicht mehr automatisch entschieden.
 
 Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
+### Fr 1.1.2027 – Arbeits-Lauf 08:34 (Monats-Check Dezember)
+
+- Kein neuer App-Sync seit 21.12. 10:49, keine Notizen/Kommentare/offenen PRs. Garmin-Sync 31.12. 14:54 UTC grün, Erholung gut (Schlaf, HRV ausgeglichen) → normal. Cockpit: Stand 22.12. aktuell (keine neuen Daten).
+- **Monats-Check Dezember** (Zahlen nur in `coach.json` n37): Trainings bis 21.12. leicht unter Ziel, danach Sync-Lücke (Feiertage/Ski, unbekannt ob trainiert).
+  Kraft: Bankdrücken alle Sätze oben → nächster Gewichtsschritt; Rudern, Seitheben, Beinpresse steigen; Latzug und Bizeps-Curl stehen seit ~3 Wochen (P11: erst Regelmässigkeit, dann Tausch).
+  Muskel-Balance: Beine zu selten (ein Unterkörper abgebrochen) → Ganzkörper bleibt Standard (App wählt ihn schon). Körpergewicht: seit 23.11. kein Eintrag, Körpermasse nie.
+  Ungenutzt seit Zählstart 30.11.: Fotos, Übungsbibliothek, Kalender-Sheet; Abzeichen 1× → Frage «behalten oder weg» an Janis (nur mit Go).
+  **Plan: Vorher v9 → Nachher v9 (unverändert)** – Plan v9 erst seit 15.12., Lücke seit 21.12.; Tausch bei Plateau erst nach 3 regelmässigen Trainings.
+  Wissensbasis: Frequenz-Preprint (P2) weiterhin nicht in einer Zeitschrift → keine Änderung.
+- `coach.json`: heute Ganzkörper (`act` r_k3), leicht einsteigen (P13/P14), n37 Dezember-Bilanz (Commit geprüft).
+- Push: App öffnen, Story, selten genutzte Funktionen, «Muskeln bereit».
+
 ### Do 31.12.2026 – Arbeits-Lauf 18:34 (kurz)
 
 - Kein neuer App-Sync seit 21.12. 10:49, keine Notizen/Kommentare/offenen PRs. Garmin-Sync 31.12. 14:54 UTC grün (ohne Fehler). `coach.json` von 08:34 gilt (Ruhetag, morgen Ganzkörper).
@@ -287,23 +299,6 @@ Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 - **Feature-Check:** Pausenzeit wählen (`restp`) 11× → behalten (wird im Training genutzt).
 - Morgen 1.1. erster Lauf: Monats-Check Dezember (inkl. Sync-Lücke, Abzeichen + Übungsbibliothek als Entfernen-Kandidaten, Story-Urteil ab 1.1.).
 
-### Mi 30.12.2026 – Arbeits-Lauf 18:34 (kurz)
-
-- Kein neuer App-Sync seit 21.12. 10:49, keine Notizen/Kommentare/offenen PRs. Garmin-Sync 30.12. 14:43 UTC grün, Uhr wieder synchronisiert (Schlaf bis 28.12., Aktivität heute: Skitag) → Garmin-Punkt erledigt.
-- `coach.json` «heute»: Skitag statt Gym, Do frei, Ganzkörper Fr + So (P16/P13, Commit geprüft).
-- **Feature-Check:** Garmin neu laden (`garminreload`) 1× → behalten (klein, hilft wenn der Sync spät kommt).
-
-### Mi 30.12.2026 – Arbeits-Lauf 13:34 (kurz)
-
-- Kein neuer App-Sync seit 21.12. 10:49, keine Notizen/Kommentare/offenen PRs. Garmin-Sync 30.12. 11:49 UTC grün, Uhr-Werte weiter leer (steht unter «👉 DU»). `coach.json` von 08:34 gilt.
-- **Feature-Check:** Übungsbibliothek (`exlib`, Plan › Links) seit Zählstart 30.11. nie geöffnet → im Monats-Check 1.1. mit Abzeichen als Entfernen-Kandidat prüfen (nur mit Go).
-
-### Mi 30.12.2026 – Arbeits-Lauf 08:34 (kurz)
-
-- Kein neuer App-Sync seit 21.12. 10:49, keine Notizen/Kommentare/offenen PRs. Garmin-Sync 29.12. 15:27 UTC grün, Schlaf weiter nur bis 18.12., Stress bis 21.12. (steht unter «👉 DU»). Cockpit: Stand 22.12. aktuell (keine neuen Daten). Protokolle 28.12. archiviert.
-- `coach.json`: «Mittwoch Ganzkörper laut Wochenplan, ausser gestern trainiert; leicht einsteigen» (kein `act`, Mo/Di unbekannt; Quelle P13 geprüft, Commit geprüft).
-- **Feature-Check:** Zurück aus der Trainings-Ansicht (`wkclose`) 4× → behalten (Navigation, nötig).
-
 ## Backlog
 
 - [ ] Cockpit-Seite: Muskel-Ampel nutzt noch feste Grenzen 10/20 statt `richtwert` (Seite nur auf Wunsch anfassen).
@@ -311,6 +306,8 @@ Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
 ## Log (ältere Einträge im Archiv)
 
+- 2027-01-01 (Arbeits-Lauf 08:34, Monats-Check): Dezember ausgewertet, Plan unverändert, `coach.json` Ganzkörper + Bilanz, Protokolle 30.12. archiviert. Push.
+- 2027-01-01 (selbstkritisch): Vier Entfernen-Kandidaten habe ich einen Monat lang nur gesammelt – eine Frage pro Kandidat früher hätte die App längst schlanker gemacht.
 - 2026-12-31 (Arbeits-Lauf 18:34, kurz): nur geprüft, Feature-Check Zeitraum-Umschalter. Kein Push.
 - 2026-12-31 (Arbeits-Lauf 13:34, kurz): nur geprüft, Feature-Check Fortschritt-Training. Kein Push.
 - 2026-12-31 (Arbeits-Lauf 08:34, kurz): `coach.json` Ruhetag, Feature-Check Pausenzeit, Protokolle 29.12. archiviert. Kein Push.
