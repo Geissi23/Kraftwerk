@@ -270,6 +270,11 @@ mit solchen Fristen werden nicht mehr automatisch entschieden.
 
 Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
+### Sa 2.1.2027 – Arbeits-Lauf 13:34 (kurz)
+
+- Kein neuer App-Sync seit 21.12. 10:49, keine Notizen/Kommentare/offenen PRs. Garmin-Sync 11:23 UTC grün, keine neue Aktivität seit 30.12. `coach.json` von 08:34 gilt (Ruhetag).
+- **Feature-Check:** Gewichts-Chips im Scheibenrechner (`plpick`) 7× → behalten (schneller als Tippen).
+
 ### Sa 2.1.2027 – Arbeits-Lauf 08:34 (kurz)
 
 - Kein neuer App-Sync seit 21.12. 10:49, keine Notizen/Kommentare/offenen PRs. Garmin-Sync 1.1. 15:24 UTC grün, keine neue Aktivität seit 30.12. Cockpit: Stand 22.12. aktuell (keine neuen Daten). Protokolle 31.12. archiviert.
@@ -305,6 +310,7 @@ Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
 ## Log (ältere Einträge im Archiv)
 
+- 2027-01-02 (Arbeits-Lauf 13:34, kurz): nur geprüft, Feature-Check Scheibenrechner-Chips. Kein Push.
 - 2027-01-02 (Arbeits-Lauf 08:34, kurz): `coach.json` Ruhetag, Feature-Check Übungs-Menü, Protokolle 31.12. archiviert. Kein Push (gestern gemeldet).
 - 2027-01-02 (selbstkritisch): Zwölf Tage ohne Sync und ich rate weiter, ob Freitag trainiert wurde – die App-Öffnen-Bitte gehört in den Wochenbericht Mo, nicht in jeden Coach-Text.
 - 2027-01-01 (Arbeits-Lauf 18:34, kurz): nur geprüft, Feature-Check Training-läuft-Leiste. Kein Push.
