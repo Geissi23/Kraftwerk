@@ -270,6 +270,12 @@ mit solchen Fristen werden nicht mehr automatisch entschieden.
 
 Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
+### Sa 2.1.2027 – Arbeits-Lauf 08:34 (kurz)
+
+- Kein neuer App-Sync seit 21.12. 10:49, keine Notizen/Kommentare/offenen PRs. Garmin-Sync 1.1. 15:24 UTC grün, keine neue Aktivität seit 30.12. Cockpit: Stand 22.12. aktuell (keine neuen Daten). Protokolle 31.12. archiviert.
+- `coach.json`: Ruhetag, morgen Ganzkörper (P5 · P13, Commit geprüft).
+- **Feature-Check:** Übungs-Menü im Training (`exmenu`) 13× → behalten (Weg zu Tausch, Info, Entfernen).
+
 ### Fr 1.1.2027 – Arbeits-Lauf 18:34 (kurz)
 
 - Kein neuer App-Sync seit 21.12. 10:49, keine Notizen/Kommentare/offenen PRs. Garmin-Sync 15:24 UTC grün, keine neue Aktivität seit dem Skitag 30.12. `coach.json` von 08:34 gilt (Ganzkörper).
@@ -292,23 +298,6 @@ Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 - `coach.json`: heute Ganzkörper (`act` r_k3), leicht einsteigen (P13/P14), n37 Dezember-Bilanz (Commit geprüft).
 - Push: App öffnen, Story, selten genutzte Funktionen, «Muskeln bereit».
 
-### Do 31.12.2026 – Arbeits-Lauf 18:34 (kurz)
-
-- Kein neuer App-Sync seit 21.12. 10:49, keine Notizen/Kommentare/offenen PRs. Garmin-Sync 31.12. 14:54 UTC grün (ohne Fehler). `coach.json` von 08:34 gilt (Ruhetag, morgen Ganzkörper).
-- **Feature-Check:** Fortschritt › Zeitraum-Umschalter (`statp`) 3× → behalten (klein, wird genutzt).
-
-### Do 31.12.2026 – Arbeits-Lauf 13:34 (kurz)
-
-- Kein neuer App-Sync seit 21.12. 10:49, keine Notizen/Kommentare/offenen PRs. Garmin-Sync 31.12. 12:14 UTC grün. `coach.json` von 08:34 gilt (Ruhetag).
-- **Feature-Check:** Fortschritt › «Training» (`statsub.tr`) 1× → behalten (ist schon die Standard-Ansicht, Tippen selten nötig).
-
-### Do 31.12.2026 – Arbeits-Lauf 08:34 (kurz)
-
-- Kein neuer App-Sync seit 21.12. 10:49, keine Notizen/Kommentare/offenen PRs. Garmin-Sync zuletzt 30.12. 14:43 UTC grün (heute noch nicht gelaufen). Cockpit: Stand 22.12. aktuell (keine neuen Daten). Protokolle 29.12. archiviert.
-- `coach.json`: Ruhetag nach dem Skitag, Freitag + Sonntag Ganzkörper, leicht einsteigen (P16/P13 geprüft, Commit geprüft).
-- **Feature-Check:** Pausenzeit wählen (`restp`) 11× → behalten (wird im Training genutzt).
-- Morgen 1.1. erster Lauf: Monats-Check Dezember (inkl. Sync-Lücke, Abzeichen + Übungsbibliothek als Entfernen-Kandidaten, Story-Urteil ab 1.1.).
-
 ## Backlog
 
 - [ ] Cockpit-Seite: Muskel-Ampel nutzt noch feste Grenzen 10/20 statt `richtwert` (Seite nur auf Wunsch anfassen).
@@ -316,6 +305,8 @@ Hinweis: Trainings- und Gesundheitszahlen stehen nie hier (öffentliches Repo).
 
 ## Log (ältere Einträge im Archiv)
 
+- 2027-01-02 (Arbeits-Lauf 08:34, kurz): `coach.json` Ruhetag, Feature-Check Übungs-Menü, Protokolle 31.12. archiviert. Kein Push (gestern gemeldet).
+- 2027-01-02 (selbstkritisch): Zwölf Tage ohne Sync und ich rate weiter, ob Freitag trainiert wurde – die App-Öffnen-Bitte gehört in den Wochenbericht Mo, nicht in jeden Coach-Text.
 - 2027-01-01 (Arbeits-Lauf 18:34, kurz): nur geprüft, Feature-Check Training-läuft-Leiste. Kein Push.
 - 2027-01-01 (Arbeits-Lauf 13:34, kurz): nur geprüft, Feature-Check Training-Optionen. Kein Push (08:34 gemeldet).
 - 2027-01-01 (Arbeits-Lauf 08:34, Monats-Check): Dezember ausgewertet, Plan unverändert, `coach.json` Ganzkörper + Bilanz, Protokolle 30.12. archiviert. Push.

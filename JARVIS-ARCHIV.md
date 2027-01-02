@@ -113,6 +113,23 @@ Ausgelagert am 27.11.2026 (Einrichtung neue Arbeitsweise). Nur zum Nachschlagen;
 
 ## Tagesprotokolle 23.12.2026
 
+### Do 31.12.2026 – Arbeits-Lauf 18:34 (kurz)
+
+- Kein neuer App-Sync seit 21.12. 10:49, keine Notizen/Kommentare/offenen PRs. Garmin-Sync 31.12. 14:54 UTC grün (ohne Fehler). `coach.json` von 08:34 gilt (Ruhetag, morgen Ganzkörper).
+- **Feature-Check:** Fortschritt › Zeitraum-Umschalter (`statp`) 3× → behalten (klein, wird genutzt).
+
+### Do 31.12.2026 – Arbeits-Lauf 13:34 (kurz)
+
+- Kein neuer App-Sync seit 21.12. 10:49, keine Notizen/Kommentare/offenen PRs. Garmin-Sync 31.12. 12:14 UTC grün. `coach.json` von 08:34 gilt (Ruhetag).
+- **Feature-Check:** Fortschritt › «Training» (`statsub.tr`) 1× → behalten (ist schon die Standard-Ansicht, Tippen selten nötig).
+
+### Do 31.12.2026 – Arbeits-Lauf 08:34 (kurz)
+
+- Kein neuer App-Sync seit 21.12. 10:49, keine Notizen/Kommentare/offenen PRs. Garmin-Sync zuletzt 30.12. 14:43 UTC grün (heute noch nicht gelaufen). Cockpit: Stand 22.12. aktuell (keine neuen Daten). Protokolle 29.12. archiviert.
+- `coach.json`: Ruhetag nach dem Skitag, Freitag + Sonntag Ganzkörper, leicht einsteigen (P16/P13 geprüft, Commit geprüft).
+- **Feature-Check:** Pausenzeit wählen (`restp`) 11× → behalten (wird im Training genutzt).
+- Morgen 1.1. erster Lauf: Monats-Check Dezember (inkl. Sync-Lücke, Abzeichen + Übungsbibliothek als Entfernen-Kandidaten, Story-Urteil ab 1.1.).
+
 ### Mi 30.12.2026 – Arbeits-Lauf 18:34 (kurz)
 
 - Kein neuer App-Sync seit 21.12. 10:49, keine Notizen/Kommentare/offenen PRs. Garmin-Sync 30.12. 14:43 UTC grün, Uhr wieder synchronisiert (Schlaf bis 28.12., Aktivität heute: Skitag) → Garmin-Punkt erledigt.
